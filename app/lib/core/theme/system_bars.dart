@@ -36,15 +36,18 @@ class AndroidSystemBars extends StatefulWidget {
 }
 
 class _AndroidSystemBarsState extends State<AndroidSystemBars> {
+  // Asked once: a test that plays iPhone halfway must not rebuild every page.
+  final bool _on = _android;
+
   @override
   void initState() {
     super.initState();
-    if (_android) unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
+    if (_on) unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!_android) return widget.child;
+    if (!_on) return widget.child;
     // Three navigation buttons take 48 at the bottom, or at a side in
     // landscape. The app ends there and paper lies behind them, so no screen
     // has to keep its last row clear. The gesture bar is lower: the app runs on
