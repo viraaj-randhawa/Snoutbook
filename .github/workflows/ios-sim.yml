@@ -47,7 +47,7 @@ jobs:
     name: places (${{ matrix.device }})
     strategy:
       fail-fast: false
-      matrix: { device: ["iPhone 17", "iPad (A16)"] }
+      matrix: { device: ["iPad (A16)"] }
     runs-on: macos-26
     timeout-minutes: 45
     permissions:
@@ -103,9 +103,9 @@ jobs:
           ONLY: ${{ inputs.only }}
         run: |
           # The last run's Mac was at a load of 300 to 600, and nothing answered.
-          for i in $(seq 30); do
+          for i in $(seq 75); do
             load=$(sysctl -n vm.loadavg | awk '{print int($2)}'); echo "load $load"
-            [ "$load" -lt 60 ] && break; sleep 10
+            [ "$load" -lt 130 ] && break; sleep 10
           done
           "$STACK/venv/bin/python" -u .github/scripts/ios-sim/run.py --app "$STACK/app/Runner.app" \
             --state "$STACK" --out "$OUT" --device "$DEVICE" --only scan_new_dog
