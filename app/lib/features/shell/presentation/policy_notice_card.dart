@@ -8,7 +8,8 @@ import '../../../core/theme/snout_tokens.dart';
 import '../../auth/application/auth_controller.dart';
 import '../application/policy_notice.dart';
 
-/// What changed. Approved by the owner on 26 December 2026.
+/// What changed. Approved by the owner on 26 December 2026, except the line of
+/// 27 December.
 const kPolicyNoticeLines = [
   'While notifications about dogs near you are on, we store the rough area '
       'you’re in and the eight around it.',
@@ -17,6 +18,11 @@ const kPolicyNoticeLines = [
       'dogs. The switch for this is gone. If you turned it off, it stays off '
       'for this account on this phone.',
   'When the app runs into an error, it sends us a report.',
+  // Of 27 December, with the place names and the search (policy 5.5, 5.9).
+  'We save and show the name of a dog’s place. For a street dog on the map '
+      'it can be a landmark or a street. When you search for a place, your '
+      'phone sends the words and the rough area on the map to its own map '
+      'service (on iPhone, Apple’s). We don’t get the search.',
   // Of 10 December: for who comes from an older build, or never tapped OK.
   'People without an account can see dog pages, the pins of street dogs, '
       'comments and the pack board, with the names shown on them.',
