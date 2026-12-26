@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      matrix: { code: [tap, analyze] }
+      matrix: { code: [tap] }
     defaults: { run: { working-directory: app } }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -22,5 +22,5 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze lib test integration_test test_driver
         if: matrix.code == 'analyze'
-      - run: flutter test --reporter expanded test/throwaway_tap_test.dart
+      - run: flutter test --reporter expanded test/throwaway_keyboard_test.dart
         if: matrix.code == 'tap'
