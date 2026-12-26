@@ -79,7 +79,9 @@ class _DogMapRowState extends ConsumerState<DogMapRow> {
     final wider = dog.kind == DogKind.pet
         ? Future.value(saved)
         : widerWords(app.read(placeNamerProvider),
-            cell: app.read(dogPinProvider(dog.id)).value?.cell, words: saved);
+            cell: app.read(dogPinProvider(dog.id)).value?.cell,
+            area: dog.approxGeohash,
+            words: saved);
     final off = await _run(() async {
       await pins.remove(dog.id);
       // No DELETE reaches the dog-filtered watch: read it again, or the

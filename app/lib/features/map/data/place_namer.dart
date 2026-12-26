@@ -126,16 +126,23 @@ class PhonePlaceNamer implements PlaceNamer {
 /// the dog became a pet, or is off the map. Always the neighbourhood of its
 /// pin's [cell], in place of a person's words too: they may name the spot as
 /// well, and nobody can tell them from the phone's for sure (another phone, a
-/// slow answer or another day gives other names). With no answer, or no
-/// [cell], only the town is left.
+/// slow answer or another day gives other names).
+///
+/// With no [cell], the town the dog's ~5 km [area] is in. The saved town is
+/// not used: a place that was searched for has all the typed text after the
+/// first comma there ("Rose Villa, Babar Road, New Delhi"). With no answer no
+/// words are left.
 Future<PlaceWords> widerWords(PlaceNamer namer,
-    {required String? cell, required PlaceWords words}) async {
+    {required String? cell,
+    required String? area,
+    required PlaceWords words}) async {
   if (words.area.isEmpty) return words;
-  final at = cell == null ? null : decodeGeohash(cell);
-  final name = at == null
-      ? null
-      : await namer.nameOf(at.centreLatitude, at.centreLongitude);
-  return name?.words(exact: false) ?? (area: words.city, city: '');
+  final where = cell ?? area;
+  if (where == null) return (area: '', city: '');
+  final at = decodeGeohash(where);
+  final name = await namer.nameOf(at.centreLatitude, at.centreLongitude);
+  if (name == null) return (area: '', city: '');
+  return cell == null ? (area: name.city, city: '') : name.words(exact: false);
 }
 
 /// [placeNameOf] for what ios/Runner/Places.swift answers.

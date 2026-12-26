@@ -195,8 +195,11 @@ void main() {
         spot: 'Mandi House', district: 'Connaught Place', city: 'New Delhi');
     const cell = 'ttnfv2u8';
     Future<PlaceWords> wider(PlaceName? name, String area,
-            {String? at = cell}) =>
-        widerWords(_Fixed(name), cell: at, words: (area: area, city: 'New Delhi'));
+            {String? at = cell,
+            String? around = 'ttnfv',
+            String city = 'New Delhi'}) =>
+        widerWords(_Fixed(name),
+            cell: at, area: around, words: (area: area, city: city));
 
     test('the neighbourhood, whoever wrote the words', () async {
       for (final area in [
@@ -224,7 +227,7 @@ void main() {
         final late = placeNameOfParts(
             {...parts, 'stops': <String>[], 'sights': <String>[]});
         final words = await widerWords(_Fixed(late),
-            cell: cell, words: saved.words(exact: true));
+            cell: cell, area: null, words: saved.words(exact: true));
         if (saved.spot != saved.district && words.area == saved.spot) {
           kept.add('${p['place']}: ${words.area}');
         }
@@ -232,11 +235,23 @@ void main() {
       expect(kept, isEmpty, reason: '${kept.length} of ${places.length}');
     });
 
-    test('no answer: only the town is left', () async {
-      for (final area in ['Mandi House', 'Gate 2, Rose Villa']) {
-        expect(await wider(null, area), (area: 'New Delhi', city: ''));
-        expect(await wider(mandi, area, at: null),
-            (area: 'New Delhi', city: ''));
+    // A place that was searched for is saved as it was typed: all after the
+    // first comma is the "town".
+    test('no pin: the town of its 5 km area, never the saved one', () async {
+      for (final city in ['New Delhi', 'Rose Villa', 'Babar Road, New Delhi']) {
+        expect(await wider(mandi, 'Gate 2', at: null, city: city),
+            (area: 'New Delhi', city: ''),
+            reason: city);
+        expect(await wider(mandi, 'Gate 2', at: null, around: null, city: city),
+            (area: '', city: ''),
+            reason: city);
+      }
+    });
+
+    test('no answer: no words are left', () async {
+      for (final at in [cell, null]) {
+        expect(await wider(null, 'Gate 2', at: at, city: 'Rose Villa'),
+            (area: '', city: ''));
       }
     });
 

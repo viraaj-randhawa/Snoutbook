@@ -301,6 +301,20 @@ void main() {
       expect(pins.worded, [('Connaught Place', 'New Delhi')]);
     });
 
+    testWidgets('no answer from the phone: no words are left, whatever was '
+        'typed as the town', (tester) async {
+      await pump(tester, _moti(area: 'Gate 2', city: 'Rose Villa'),
+          pin: pin, namer: const _Namer(null));
+      await tester.tap(find.byType(PencilSwitch));
+      await tester.pumpAndSettle();
+      expect(pins.removed, ['moti']);
+      expect(pins.worded, [('', '')]);
+      expect(
+          find.text('Moti’s place no longer has a name. You can give it one in '
+              'Edit details.'),
+          findsOneWidget);
+    });
+
     testWidgets('when that fails, the owner is told what still shows',
         (tester) async {
       await pump(

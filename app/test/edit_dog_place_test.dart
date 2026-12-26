@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pawid/core/location/place_trust.dart' show PlaceSource;
 import 'package:pawid/core/theme/app_theme.dart';
 import 'package:pawid/data/auth/app_user.dart';
 import 'package:pawid/data/auth/auth_repository.dart';
@@ -271,6 +272,7 @@ void main() {
           kind: DogKind.street,
           areaLabel: area,
           city: 'Bengaluru',
+          approxGeohash: 'tdr1v',
         );
     final spot = called('Jyoti Nivas College');
 
@@ -375,8 +377,12 @@ void main() {
       await openEdit(tester, dog: spot);
       namer.name = null;
       await kind(tester, 'Pet');
+      expect(
+          find.text('The place no longer has a name. You can give it one '
+              'below.'),
+          findsOneWidget);
       final (details, _) = await save(tester);
-      expect(details.areaLabel, 'Bengaluru');
+      expect(details.areaLabel, isNull);
       expect(details.city, isNull);
     });
 
@@ -398,6 +404,69 @@ void main() {
       final (details, _) = await save(tester);
       expect(details.areaLabel, 'Bengaluru');
       expect(details.city, isNull);
+    });
+
+    // A place searched for by name is saved as it was typed: the words before
+    // the first comma as the area, ALL the rest as the city.
+    Dog typed(String area, String city) => Dog(
+          id: 'moti',
+          name: 'Moti',
+          status: 'active',
+          sex: 'unknown',
+          ageBand: 'adult',
+          earNotch: 'unsure',
+          collar: 'unsure',
+          temperamentTags: const [],
+          registeredBy: 'me',
+          kind: DogKind.street,
+          areaLabel: area,
+          city: city,
+          homeSource: 'area',
+          placeSource: PlaceSource.typed,
+          approxGeohash: 'tdr1v',
+        );
+
+    for (final (area, city, never) in [
+      ('Rose Villa', 'Babar Road, Mandi House, New Delhi', 'Babar Road'),
+      ('Gate 2', 'Rose Villa', 'Rose Villa'),
+    ]) {
+      testWidgets('typed "$area, $city", off the map, then Pet: no '
+          '"$never"', (tester) async {
+        await openEdit(tester, dog: typed(area, city), onMap: false);
+        await kind(tester, 'Pet');
+        final (details, _) = await save(tester);
+        expect(details.kind, DogKind.pet);
+        expect(details.areaLabel, 'Bengaluru', reason: 'the phone’s town');
+        expect('${details.areaLabel}, ${details.city}', isNot(contains(never)));
+      });
+      testWidgets('typed "$area, $city", on the map, no answer, then '
+          'Pet: no "$never"', (tester) async {
+        await openEdit(tester, dog: typed(area, city));
+        namer.name = null;
+        await kind(tester, 'Pet');
+        final (details, _) = await save(tester);
+        expect('${details.areaLabel}, ${details.city}', isNot(contains(never)));
+      });
+    }
+
+    testWidgets('typed "Mandi House, New Delhi", then Pet',
+        (tester) async {
+      await openEdit(tester,
+          dog: typed('Mandi House', 'New Delhi'), onMap: false);
+      await kind(tester, 'Pet');
+      final (details, _) = await save(tester);
+      expect('${details.areaLabel}, ${details.city}',
+          isNot(contains('Mandi House')));
+    });
+
+    testWidgets('typed, on the map, with an answer: the '
+        'neighbourhood', (tester) async {
+      await openEdit(tester,
+          dog: typed('Rose Villa', 'Babar Road, Mandi House, New Delhi'));
+      await kind(tester, 'Pet');
+      final (details, _) = await save(tester);
+      expect(details.areaLabel, 'Koramangala');
+      expect(details.city, 'Bengaluru');
     });
 
     testWidgets('words written just now stay', (tester) async {
