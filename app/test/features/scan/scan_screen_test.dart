@@ -327,8 +327,12 @@ void main() {
 
   testWidgets('six dogs shown, the nearest one not read; tried again and the '
       'square of the six fails: they stay', (tester) async {
-    final pins = _Town(town(), {'Bruno'});
+    // Moti is as near as the six, so read he would be one of those shown.
+    final pins = _Town(town(), {'Bruno', 'Moti'});
     await scan(tester, pins);
+    for (var i = 0; i < 6; i++) {
+      expect(tile('N$i'), findsOneWidget);
+    }
     pins.unread = {'N0'};
     await tryAgain(tester);
     for (var i = 0; i < 6; i++) {
