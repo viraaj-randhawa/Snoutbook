@@ -1,3 +1,4 @@
+# THROWAWAY (sb51): pictures of the place search, iPhone 17 and iPad.
 # The app's main paths on an iPhone simulator: sign up, scan, pick, add a dog,
 # comment, archive, delete, no signal, killed halfway, an older saved state
 # (app/integration_test/main_paths_test.dart), with a picture of every step
@@ -39,6 +40,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with: { flutter-version: 3.44.6, channel: stable, cache: true }
+      - run: cd app && flutter pub get && flutter analyze --no-fatal-warnings --no-fatal-infos integration_test
   build:
     runs-on: macos-26
     timeout-minutes: 25
@@ -80,7 +90,7 @@ jobs:
   paths:
     name: main paths (iPhone simulator)
     runs-on: macos-26
-    timeout-minutes: 35
+    timeout-minutes: 45
     permissions:
       contents: read
       actions: read  # to fetch the app from the job above
@@ -146,8 +156,14 @@ jobs:
         env:
           ONLY: ${{ inputs.only }}
         run: |
-          "$STACK/venv/bin/python" -u .github/scripts/ios-sim/run.py --app "$STACK/app/Runner.app" \
-            --state "$STACK" --out "$OUT" --device "$DEVICE" --only "$ONLY"
+          bad=0
+          for d in "iPhone 17" "iPad (A16)"; do
+            out="$OUT/${d%% *}"; mkdir -p "$out"
+            "$STACK/venv/bin/python" -u .github/scripts/ios-sim/run.py --app "$STACK/app/Runner.app" \
+              --state "$STACK" --out "$out" --device "$d" --only scan_new_dog || bad=1
+            xcrun simctl shutdown all || true
+          done
+          exit $bad
 
       - name: Keep the logs
         if: always()

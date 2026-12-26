@@ -20,6 +20,7 @@ import 'dart:io';
 // ignore: depend_on_referenced_packages
 import 'package:camera_platform_interface/camera_platform_interface.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show TextInputAction;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/common.dart' show Failure;
 import 'package:integration_test/integration_test.dart';
@@ -35,7 +36,7 @@ final _scenarios = <String, Future<void> Function(Phone)>{
   'first_run': _firstRun,
   'stays_signed_in': _staysSignedIn,
   'stays_signed_in_after': _staysSignedInAfter,
-  'scan_new_dog': _scanNewDog,
+  'scan_new_dog': _places,
   'scan_pick': _scanPick,
   'own_dog': _ownDog,
   'killed_adding': _killedAdding,
@@ -279,6 +280,80 @@ Future<void> _scanNewDog(Phone p) async {
   // iPad's short window they push the button below the edge.
   await p.tap(key('celebration-open'), below: true);
   await p.down(find.text('No comments yet.'));
+  await p.shot('dog-page');
+}
+
+// THROWAWAY (sb51): pictures of the place search and the place's words.
+Future<void> _look(Phone p, int seconds) {
+  final end = DateTime.now().add(Duration(seconds: seconds));
+  return p.until(() => DateTime.now().isAfter(end), 'the time to pass', seconds: seconds + 20);
+}
+
+Future<void> _findPlace(Phone p, String text, String name) async {
+  await p.type(key('place-search'), text);
+  await p.shot('$name-typed');
+  p.tester
+      .state<EditableTextState>(
+          find.descendant(of: key('place-search'), matching: find.byType(EditableText)))
+      .performAction(TextInputAction.search);
+  await p.until(() => p.shows(key('place-choices')) || p.shows(key('place-problem')),
+      'an answer to "$text"', seconds: 30);
+  await _look(p, 1);
+  debugPrint('step: PLACES $text: ${p.words()}');
+  await p.shot('$name-found');
+}
+
+Future<void> _places(Phone p) async {
+  final me = await _signIn(p, 'scanner');
+  await p.tab('Scan');
+  await p.see(labelled('Take photo'));
+  await _scan(p);
+  await p.tap(labelled('New dog'));
+  await p.see(labelled('Next, 1 photos'));
+  await _shutter(p);
+  await p.tap(labelled('Next, 2 photos'));
+  await p.type(key('register-name'), 'Pepper');
+  await p.putAwayKeyboard();
+  await p.tap(key('kind-pet'));
+  await _look(p, 4);
+  debugPrint('step: PLACES pet: ${p.words()}');
+  await p.shot('details-pet');
+  await p.tap(key('kind-street'));
+  await _look(p, 4);
+  debugPrint('step: PLACES street: ${p.words()}');
+  await p.shot('details-street');
+  await p.tap(key('location-row'), below: true);
+  await p.see(key('place-search'));
+  await _look(p, 6);
+  await p.shot('map');
+  await _findPlace(p, 'Indiranagar, Bengaluru', 'far');
+  await _findPlace(p, 'zzqx vvkw', 'nonsense');
+  await _findPlace(p, 'Khan Market', 'near');
+  await p.tap(key('place-choice-0'));
+  await p.see(key('place-words'));
+  await _look(p, 5);
+  debugPrint('step: PLACES chosen: ${p.words()}');
+  await p.shot('chosen');
+  await p.tap(key('place-words'));
+  await p.see(key('place-words-area'));
+  await _look(p, 2);
+  await p.shot('words-sheet');
+  await p.type(key('place-words-area'), 'Behind the flower shop');
+  await _look(p, 1);
+  await p.shot('words-typed');
+  await p.tap(key('place-words-save'));
+  await p.gone(key('place-words-save'));
+  await _look(p, 1);
+  await p.shot('words-saved');
+  await p.tap(key('place-done'));
+  await p.gone(key('place-done'));
+  await _look(p, 1);
+  debugPrint('step: PLACES details: ${p.words()}');
+  await p.shot('details-after');
+  await p.tap(key('register-add'), below: true);
+  await _added(p, me, 'Pepper');
+  await p.tap(key('celebration-open'), below: true);
+  await _look(p, 5);
   await p.shot('dog-page');
 }
 

@@ -44,7 +44,7 @@ SCENARIOS: list[tuple[str, ...]] = [
 ]
 START = 90  # seconds until the test inside the app asks what to do
 CRASH = 240  # seconds for macOS to write a crash report
-TIMEOUT = 150  # seconds for one launch; the slowest is well under half of it
+TIMEOUT = 330  # seconds for one launch; the slowest is well under half of it
 
 
 def sim(*args: str, check: bool = True, timeout: int = 60) -> str:
