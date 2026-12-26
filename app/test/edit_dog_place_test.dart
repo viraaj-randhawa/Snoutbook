@@ -58,6 +58,9 @@ class _Dogs implements DogRepository {
 /// The dog's pin, live: [error] is a read that failed. The watch started
 /// after that has no answer yet.
 class _Pins implements MapPinRepository {
+  _Pins({this.onMap = true});
+  final bool onMap;
+
   final _pin = MapPin(
     dogId: 'moti',
     cell: 'tdr1vxyz',
@@ -72,7 +75,9 @@ class _Pins implements MapPinRepository {
   @override
   Stream<MapPin?> watchPin(String dogId) {
     if (_first != null) return StreamController<MapPin?>().stream;
-    return (_first = StreamController<MapPin?>()..add(_pin)).stream;
+    return (_first = StreamController<MapPin?>()
+          ..add(onMap ? _pin : null))
+        .stream;
   }
 
   @override
@@ -116,9 +121,10 @@ void main() {
   late _Pins pins;
   late _Namer namer;
 
-  Future<void> openEdit(WidgetTester tester, {Dog dog = _moti}) async {
+  Future<void> openEdit(WidgetTester tester,
+      {Dog dog = _moti, bool onMap = true}) async {
     dogs = _Dogs();
-    pins = _Pins();
+    pins = _Pins(onMap: onMap);
     namer = _Namer();
     // Tall: every field of the sheet is built.
     tester.view.physicalSize = const Size(800, 2800);
@@ -383,6 +389,16 @@ void main() {
           findsOneWidget);
       final (details, _) = await save(tester);
       expect(details.areaLabel, 'Koramangala');
+    });
+
+    testWidgets('a street dog off the map becomes a pet: only the town, as its '
+        'words may still name the spot', (tester) async {
+      await openEdit(tester, dog: spot, onMap: false);
+      await kind(tester, 'Pet');
+      expect(find.text('The place now reads “Bengaluru”.'), findsOneWidget);
+      final (details, _) = await save(tester);
+      expect(details.areaLabel, 'Bengaluru');
+      expect(details.city, isNull);
     });
 
     testWidgets('words written just now stay', (tester) async {
