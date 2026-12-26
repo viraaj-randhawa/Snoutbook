@@ -452,7 +452,7 @@ void main() {
 
       testWidgets('after a choice the next search works too', (tester) async {
         final search = FakePlaceSearch([market]);
-        final h = await _pump(tester, search: search);
+        final h = await _pump(tester, search: search, namer: _Namer(null));
         await _open(tester);
         await searchAndChoose(tester, 'Khan Market');
         search.places = [bhopal];
