@@ -217,20 +217,20 @@ class _IntroSlide extends StatelessWidget {
   final int index;
   final IntroPage page;
 
-  /// What the highest page, the last, needs with all its examples.
-  static const _wholeHeight = 520.0;
+  /// What the highest page, the last, needs with all its examples: the words,
+  /// which grow with the phone's text size, and the room around them.
+  static const _words = 304.0, _around = 216.0;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final t = context.snout;
+    final whole = _around + _words * MediaQuery.textScalerOf(context).scale(15) / 15;
     return LayoutBuilder(builder: (context, box) => ListView(
       padding: const EdgeInsets.symmetric(horizontal: 28, vertical: AppSpace.m),
       children: [
         const SizedBox(height: AppSpace.s),
-        Center(child: _Illustration(
-            index: index,
-            short: box.maxHeight < MediaQuery.textScalerOf(context).scale(_wholeHeight))),
+        Center(child: _Illustration(index: index, short: box.maxHeight < whole)),
         const SizedBox(height: AppSpace.l),
         Semantics(
           header: true,
