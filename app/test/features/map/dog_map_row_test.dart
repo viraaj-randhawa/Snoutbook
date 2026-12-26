@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -39,11 +41,11 @@ class _NoGps implements MapLocation {
 
 class _Namer implements PlaceNamer {
   @override
-  Future<PlaceName?> nameOf(double lat, double lon) async => (
-        spot: 'Babar Road, Connaught Place',
-        district: 'Connaught Place',
-        city: 'New Delhi'
-      );
+  Future<PlaceName?> nameOf(double lat, double lon) async =>
+      const PlaceName(
+          spot: 'Babar Road, Connaught Place',
+          district: 'Connaught Place',
+          city: 'New Delhi');
 }
 
 class _Placed {
@@ -58,6 +60,7 @@ class _FakePins implements MapPinRepository {
   final removed = <String>[];
   final worded = <(String, String)>[];
   bool wordsFail = false;
+  Completer<void>? removeHold;
 
   @override
   Future<void> place(Dog dog, HomePlace place,
@@ -66,7 +69,10 @@ class _FakePins implements MapPinRepository {
   }
 
   @override
-  Future<void> remove(String dogId) async => removed.add(dogId);
+  Future<void> remove(String dogId) async {
+    await removeHold?.future;
+    removed.add(dogId);
+  }
 
   @override
   Future<void> setWords(String dogId,
@@ -219,7 +225,8 @@ void main() {
       seenAt: DateTime.now(),
     );
 
-    testWidgets('the phone’s words become the neighbourhood', (tester) async {
+    testWidgets('they become the neighbourhood, and the owner is told',
+        (tester) async {
       await pump(
           tester, _moti(area: 'Babar Road, Connaught Place', city: 'New Delhi'),
           pin: pin);
@@ -227,15 +234,48 @@ void main() {
       await tester.pumpAndSettle();
       expect(pins.removed, ['moti']);
       expect(pins.worded, [('Connaught Place', 'New Delhi')]);
+      expect(
+          find.text('Moti’s place now reads “Connaught Place, New Delhi”. You '
+              'can change that in Edit details.'),
+          findsOneWidget);
     });
 
-    testWidgets('a person’s own words stay', (tester) async {
-      await pump(tester, _moti(area: 'Behind the tea stall', city: 'New Delhi'),
+    testWidgets('a neighbourhood stays as it is', (tester) async {
+      await pump(tester, _moti(area: 'Connaught Place', city: 'New Delhi'),
           pin: pin);
       await tester.tap(find.byType(PencilSwitch));
       await tester.pumpAndSettle();
       expect(pins.removed, ['moti']);
       expect(pins.worded, isEmpty);
+      expect(find.byType(SnackBar), findsNothing);
+    });
+
+    testWidgets('a person’s own words too: they may name the spot',
+        (tester) async {
+      await pump(tester, _moti(area: 'Behind the tea stall', city: 'New Delhi'),
+          pin: pin);
+      await tester.tap(find.byType(PencilSwitch));
+      await tester.pumpAndSettle();
+      expect(pins.removed, ['moti']);
+      expect(pins.worded, [('Connaught Place', 'New Delhi')]);
+    });
+
+    testWidgets('also when the page is left while the pin goes',
+        (tester) async {
+      await pump(
+          tester, _moti(area: 'Babar Road, Connaught Place', city: 'New Delhi'),
+          pin: pin);
+      pins.removeHold = Completer();
+      await tester.tap(find.byType(PencilSwitch));
+      await tester.pump();
+      unawaited(tester.state<NavigatorState>(find.byType(Navigator)).pushReplacement(
+          MaterialPageRoute<void>(builder: (_) => const Scaffold())));
+      await tester.pumpAndSettle();
+      expect(find.byType(DogMapRow), findsNothing);
+      pins.removeHold!.complete();
+      await tester.pumpAndSettle();
+      expect(pins.removed, ['moti']);
+      expect(pins.worded, [('Connaught Place', 'New Delhi')]);
     });
 
     testWidgets('when that fails, the owner is told what still shows',

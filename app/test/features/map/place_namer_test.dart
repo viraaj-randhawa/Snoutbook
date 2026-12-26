@@ -112,7 +112,7 @@ void main() {
       expect(
           placeNameOf(
               stops: [stop], subLocality: 'Domlur', locality: 'Bengaluru'),
-          (spot: 'Domlur', district: 'Domlur', city: 'Bengaluru'),
+          const PlaceName(spot: 'Domlur', district: 'Domlur', city: 'Bengaluru'),
           reason: stop);
     }
   });
@@ -122,7 +122,7 @@ void main() {
       expect(
           placeNameOf(
               stops: [stop], subLocality: 'Domlur', locality: 'Bengaluru'),
-          (spot: 'Domlur', district: 'Domlur', city: 'Bengaluru'),
+          const PlaceName(spot: 'Domlur', district: 'Domlur', city: 'Bengaluru'),
           reason: stop);
     }
   });
@@ -141,6 +141,7 @@ void main() {
         address: '12, Park Street, Park Street Area, Kolkata, 700016, '
             'West Bengal, India',
         street: 'Park Street',
+        subLocality: 'Park Street Area',
         locality: 'Kolkata');
     expect(_text(name, exact: false), 'Park Street Area, Kolkata');
   });
@@ -162,32 +163,100 @@ void main() {
     }
   });
 
+  test('nor after a building when Apple has no street', () {
+    for (final address in [
+      'Rose Villa, Ooty, 643001, Tamil Nadu, India',
+      'Flat 4, Rose Apartments, Ooty, 643001, Tamil Nadu, India',
+    ]) {
+      final name = placeNameOf(
+          address: address, locality: 'Ooty', administrativeArea: 'Tamil Nadu');
+      expect(_text(name, exact: false), 'Ooty', reason: address);
+    }
+  });
+
+  test('a building between the small piece and the town is no neighbourhood',
+      () {
+    for (final (between, district) in [
+      ('5th Lane, Pali Hills', 'Pali Hills'),
+      ('Rose Villa', 'Chuim'),
+      ('Kapoor House, Rose Villa', 'Chuim'),
+    ]) {
+      final name = placeNameOf(
+          address: 'Chuim, $between, Mumbai, 400052, Maharashtra, India',
+          street: between == 'Rose Villa' ? 'Rose Villa' : null,
+          subLocality: 'Chuim',
+          locality: 'Mumbai');
+      expect(_text(name, exact: false), '$district, Mumbai', reason: between);
+    }
+  });
+
   group('wider words, for a dog that became a pet or left the map', () {
-    const mandi =
-        (spot: 'Mandi House', district: 'Connaught Place', city: 'New Delhi');
+    const mandi = PlaceName(
+        spot: 'Mandi House', district: 'Connaught Place', city: 'New Delhi');
     const cell = 'ttnfv2u8';
     Future<PlaceWords> wider(PlaceName? name, String area,
             {String? at = cell}) =>
         widerWords(_Fixed(name), cell: at, words: (area: area, city: 'New Delhi'));
 
-    test('the phone’s own words become the neighbourhood', () async {
-      expect(await wider(mandi, 'Mandi House'),
-          (area: 'Connaught Place', city: 'New Delhi'));
-    });
-
-    test('a person’s words and an older neighbourhood stay', () async {
-      for (final area in ['Behind the tea stall', 'Connaught Place', '']) {
-        expect(await wider(mandi, area), (area: area, city: 'New Delhi'));
+    test('the neighbourhood, whoever wrote the words', () async {
+      for (final area in [
+        'Mandi House',
+        'Connaught Place',
+        // Another phone or another day had this name for it.
+        'मंडी हाउस',
+        'Rose Villa gate, Babar Road',
+      ]) {
+        expect(await wider(mandi, area),
+            (area: 'Connaught Place', city: 'New Delhi'),
+            reason: area);
       }
     });
 
-    test('no answer: nothing that could be the exact spot is left', () async {
-      expect(await wider(null, 'Babar Road, Connaught Place'),
-          (area: 'Connaught Place', city: 'New Delhi'));
-      expect(await wider(null, 'Mandi House'), (area: 'New Delhi', city: ''));
-      expect(await wider(mandi, 'Mandi House', at: null),
-          (area: 'New Delhi', city: ''));
+    // Places.swift gives no stops and sights when they take over 4 s.
+    test('also when the stations came too late this time', () async {
+      final places = (jsonDecode(File('test/features/map/apple_places.json')
+              .readAsStringSync()) as List)
+          .cast<Map<String, dynamic>>();
+      final kept = <String>[];
+      for (final p in places) {
+        final parts = (p['parts'] as Map).cast<String, Object?>();
+        final saved = placeNameOfParts(parts)!;
+        final late = placeNameOfParts(
+            {...parts, 'stops': <String>[], 'sights': <String>[]});
+        final words = await widerWords(_Fixed(late),
+            cell: cell, words: saved.words(exact: true));
+        if (saved.spot != saved.district && words.area == saved.spot) {
+          kept.add('${p['place']}: ${words.area}');
+        }
+      }
+      expect(kept, isEmpty, reason: '${kept.length} of ${places.length}');
     });
+
+    test('no answer: only the town is left', () async {
+      for (final area in ['Mandi House', 'Gate 2, Rose Villa']) {
+        expect(await wider(null, area), (area: 'New Delhi', city: ''));
+        expect(await wider(mandi, area, at: null),
+            (area: 'New Delhi', city: ''));
+      }
+    });
+
+    test('no words stay no words', () async {
+      expect(await wider(mandi, ''), (area: '', city: 'New Delhi'));
+    });
+  });
+
+  test('what an older version of the app called a place is known', () {
+    final places = (jsonDecode(
+                File('test/features/map/apple_places.json').readAsStringSync())
+            as List)
+        .cast<Map<String, dynamic>>();
+    for (final p in places) {
+      final name = placeNameOfParts((p['parts'] as Map).cast<String, Object?>())!;
+      final before = '${p['today']}'.split(', ').first;
+      expect(before == name.city || name.isCalled(before), isTrue,
+          reason: '${p['place']}: $before');
+      expect(name.isCalled('Behind the tea stall'), isFalse);
+    }
   });
 
   test('words too long to save are cut between names, not inside one', () {
@@ -227,7 +296,7 @@ void main() {
               subLocality: 'Lajpat Nagar',
               locality: 'New Delhi',
               administrativeArea: 'Delhi'),
-          (
+          const PlaceName(
             spot: 'Lajpat Nagar',
             district: 'Lajpat Nagar',
             city: 'New Delhi'
