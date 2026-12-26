@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawid/core/theme/app_theme.dart';
+import 'package:pawid/core/theme/snout_tokens.dart';
 import 'package:pawid/core/theme/system_bars.dart';
 
 void main() {
@@ -47,15 +48,28 @@ void main() {
     });
   }
 
-  for (final (height, strip) in [(24.0, false), (48.0, true)]) {
-    testWidgets('Android: a navigation bar $height high has a strip: $strip',
-        variant: TargetPlatformVariant.only(TargetPlatform.android), (tester) async {
-      tester.view.viewPadding = FakeViewPadding(bottom: height * tester.view.devicePixelRatio);
-      addTearDown(tester.view.reset);
-      await pump(tester, buildLightTheme(), bar: true);
-      expect(SystemChrome.latestStyle!.systemNavigationBarContrastEnforced, strip);
-    });
-  }
+  testWidgets('Android: paper behind three buttons, in the mode of now, and none behind the gesture bar',
+      variant: TargetPlatformVariant.only(TargetPlatform.android), (tester) async {
+    addTearDown(tester.view.reset);
+    final paper = find.byKey(const Key('navigation-buttons-paper'));
+    void bar(double height) => tester.view.viewPadding =
+        FakeViewPadding(bottom: height * tester.view.devicePixelRatio);
+
+    bar(24);
+    await pump(tester, buildLightTheme(), bar: true);
+    expect(paper, findsNothing);
+    expect(SystemChrome.latestStyle!.systemNavigationBarContrastEnforced, isFalse);
+
+    bar(48);
+    for (final (theme, tokens) in [
+      (buildLightTheme(), SnoutTokens.light),
+      (buildDarkTheme(), SnoutTokens.dark),
+    ]) {
+      await pump(tester, theme, bar: true);
+      expect(tester.getSize(paper).height, 48);
+      expect(tester.widget<ColoredBox>(paper).color, tokens.paper.withValues(alpha: 0.9));
+    }
+  });
 
   testWidgets('iPhone: nothing changes',
       variant: TargetPlatformVariant.only(TargetPlatform.iOS), (tester) async {
@@ -63,6 +77,7 @@ void main() {
     expect(systemBars(Brightness.dark), same(SystemUiOverlayStyle.light));
     await pump(tester, buildLightTheme(), bar: false);
     expect(find.byType(AnnotatedRegion<SystemUiOverlayStyle>), findsNothing);
+    expect(find.byKey(const Key('navigation-buttons-paper')), findsNothing);
     expect(modes, isEmpty);
     await pump(tester, buildLightTheme(), bar: true);
     expect(SystemChrome.latestStyle!.statusBarBrightness, Brightness.light);

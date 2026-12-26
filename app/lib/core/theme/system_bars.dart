@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'snout_tokens.dart';
+
 bool get _android => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
 /// How the phone's status and navigation bars look over our [paper].
@@ -43,14 +45,34 @@ class _AndroidSystemBarsState extends State<AndroidSystemBars> {
   @override
   Widget build(BuildContext context) {
     if (!_android) return widget.child;
-    // Android lays a pale strip under see-through navigation buttons, so they
-    // can be read over what scrolls behind them. Three buttons are 48 high and
-    // keep it; the gesture bar is lower and needs none.
-    final buttons = MediaQuery.viewPaddingOf(context).bottom > 40;
+    // Three navigation buttons are 48 high and need something behind them, or
+    // they can't be read over what scrolls there; the gesture bar is lower and
+    // needs nothing. Android's own strip keeps the colour of the mode the app
+    // was started in, so after a change to dark its buttons vanish: ours is
+    // the page's paper instead.
+    final bar = MediaQuery.viewPaddingOf(context).bottom;
+    final brightness = Theme.of(context).brightness;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: systemBars(Theme.of(context).brightness)
-          .copyWith(systemNavigationBarContrastEnforced: buttons),
-      child: widget.child,
+      value: systemBars(brightness).copyWith(systemNavigationBarContrastEnforced: false),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          widget.child,
+          if (bar > 40)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: bar,
+              child: IgnorePointer(
+                child: ColoredBox(
+                  key: const Key('navigation-buttons-paper'),
+                  color: SnoutTokens.of(brightness).paper.withValues(alpha: 0.9),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
