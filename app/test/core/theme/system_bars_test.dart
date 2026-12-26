@@ -47,6 +47,16 @@ void main() {
     });
   }
 
+  for (final (height, strip) in [(24.0, false), (48.0, true)]) {
+    testWidgets('Android: a navigation bar $height high has a strip: $strip',
+        variant: TargetPlatformVariant.only(TargetPlatform.android), (tester) async {
+      tester.view.viewPadding = FakeViewPadding(bottom: height * tester.view.devicePixelRatio);
+      addTearDown(tester.view.reset);
+      await pump(tester, buildLightTheme(), bar: true);
+      expect(SystemChrome.latestStyle!.systemNavigationBarContrastEnforced, strip);
+    });
+  }
+
   testWidgets('iPhone: nothing changes',
       variant: TargetPlatformVariant.only(TargetPlatform.iOS), (tester) async {
     expect(systemBars(Brightness.light), same(SystemUiOverlayStyle.dark));
@@ -55,6 +65,7 @@ void main() {
     expect(find.byType(AnnotatedRegion<SystemUiOverlayStyle>), findsNothing);
     expect(modes, isEmpty);
     await pump(tester, buildLightTheme(), bar: true);
-    expect(SystemChrome.latestStyle, SystemUiOverlayStyle.dark);
+    expect(SystemChrome.latestStyle!.statusBarBrightness, Brightness.light);
+    expect(SystemChrome.latestStyle!.statusBarColor, isNull);
   });
 }

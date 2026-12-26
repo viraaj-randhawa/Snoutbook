@@ -41,8 +41,16 @@ class _AndroidSystemBarsState extends State<AndroidSystemBars> {
   }
 
   @override
-  Widget build(BuildContext context) => _android
-      ? AnnotatedRegion<SystemUiOverlayStyle>(
-          value: systemBars(Theme.of(context).brightness), child: widget.child)
-      : widget.child;
+  Widget build(BuildContext context) {
+    if (!_android) return widget.child;
+    // Android lays a pale strip under see-through navigation buttons, so they
+    // can be read over what scrolls behind them. Three buttons are 48 high and
+    // keep it; the gesture bar is lower and needs none.
+    final buttons = MediaQuery.viewPaddingOf(context).bottom > 40;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: systemBars(Theme.of(context).brightness)
+          .copyWith(systemNavigationBarContrastEnforced: buttons),
+      child: widget.child,
+    );
+  }
 }
