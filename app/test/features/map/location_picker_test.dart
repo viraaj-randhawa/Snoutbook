@@ -500,6 +500,76 @@ void main() {
         expect(h.last.areaLabel, 'Khan Market');
       });
 
+      for (final slow in [true, false]) {
+        testWidgets('searched after a tap on Use my location'
+            '${slow ? ', which answers late' : ''}: the list stays',
+            (tester) async {
+          final location = _FakeLocation(fix: const PinFix.cell('tdr1wxyp'))
+            ..hold = Completer();
+          final h = await _pump(tester,
+              search: FakePlaceSearch([market]), location: location);
+          await _open(tester);
+          await tester.tap(find.byKey(const Key('place-use-my-location')));
+          await tester.pump();
+          if (!slow) {
+            location.hold!.complete();
+            await tester.pumpAndSettle();
+          }
+          await tester.enterText(
+              find.byKey(const Key('place-search')), 'Khan Market');
+          await tester.testTextInput.receiveAction(TextInputAction.search);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 300));
+          expect(find.byKey(const Key('place-choice-0')), findsOneWidget,
+              reason: 'before the position comes');
+          if (slow) {
+            location.hold!.complete();
+            await tester.pumpAndSettle();
+          }
+          expect(find.byKey(const Key('place-choice-0')), findsOneWidget,
+              reason: 'after it');
+          expect(h.map, isNotNull);
+        });
+      }
+
+      testWidgets('chosen, then the pin nudged 40 m: still called so; further '
+          'away it is another place', (tester) async {
+        for (final (to, area) in [
+          ((lat: 28.6006, lon: 77.2270), 'Khan Market'),
+          ((lat: 28.6100, lon: 77.2270), 'Lajpat Nagar'),
+        ]) {
+          final h = await _pump(tester,
+              search: FakePlaceSearch([market]),
+              namer: _Namer(const PlaceName(
+                  spot: 'Lajpat Nagar',
+                  district: 'Lajpat Nagar',
+                  city: 'New Delhi')));
+          await _open(tester);
+          await searchAndChoose(tester, 'Khan Market');
+          await _moveMap(tester, h, to, 17);
+          await _done(tester);
+          expect(h.last.areaLabel, area);
+          expect(h.last.placeSource, PlaceSource.pinned);
+          await tester.pumpWidget(const SizedBox());
+        }
+      });
+
+      testWidgets('a pet’s place chosen, then nudged: still the neighbourhood',
+          (tester) async {
+        final h = await _pump(tester,
+            kind: DogKind.pet,
+            search: FakePlaceSearch([market]),
+            namer: _Namer(const PlaceName(
+                spot: 'Prithviraj Lane',
+                district: 'Rabindra Nagar',
+                city: 'New Delhi')));
+        await _open(tester);
+        await searchAndChoose(tester, 'Khan Market');
+        await _moveMap(tester, h, (lat: 28.6006, lon: 77.2270), 17);
+        await _done(tester);
+        expect(h.last.areaLabel, 'Rabindra Nagar');
+      });
+
       testWidgets('nothing near: says so before the far ones', (tester) async {
         await _pump(tester,
             search: FakePlaceSearch([bhopal])..nothingNear = true);

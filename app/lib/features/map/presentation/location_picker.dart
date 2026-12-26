@@ -606,6 +606,9 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
   bool _wordsSaved = false;
   Future<PlaceName?>? _savedName;
 
+  /// The place chosen from the list: a nudge of the pin keeps its name.
+  FoundPlace? _chosen;
+
   /// The lookup of the pin's name that is running.
   Future<void>? _nameLookup;
   bool _closing = false;
@@ -694,7 +697,10 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
     final q = query.trim();
     if (q.length < 2) return;
     final token = ++_lookup;
+    // A position still on its way must not close the list and move the pin.
+    _locatings++;
     setState(() {
+      _locating = false;
       _searching = true;
       _problem = null;
       _choices = null;
@@ -733,6 +739,7 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
       _point = place.at;
       _source = PlaceSource.typed;
       _wordsAt = place.at;
+      _chosen = place;
       _wordsByHand = _wordsSaved = false;
       _call(nameOfChosen(place, null));
       _nameLookup = _askName(place.at, _naming, chosen: place);
@@ -778,6 +785,7 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
     final c = decodeGeohash(cell);
     final at = (lat: c.centreLatitude, lon: c.centreLongitude);
     _dropSearch();
+    _chosen = null;
     setState(() {
       _point = at;
       // A street dog's fix is only given within 100 m (MapLocation.pinCell);
@@ -834,7 +842,10 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
         _wordsByHand = _wordsSaved = false;
         _found = null;
       }
-      _nameLookup = _askName(at, _naming);
+      final chosen = _chosen;
+      final near = chosen != null &&
+          placeMetres(chosen.at, at) <= _samePlaceMetres;
+      _nameLookup = _askName(at, _naming, chosen: near ? chosen : null);
     });
   }
 
@@ -866,6 +877,7 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
     if (words == null || !mounted) return;
     setState(() {
       _dropNaming();
+      _chosen = null;
       _found = null;
       _area = words.area;
       _city = words.city;

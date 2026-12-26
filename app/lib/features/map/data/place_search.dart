@@ -59,7 +59,7 @@ abstract class PlaceSearch {
 const kNearMetres = 40000.0;
 
 /// A place of the same name on another continent is only in the way ("Havelock"
-/// in New Zealand): India is about 3,200 km long.
+/// in New Zealand). Not one in India, for somebody whose map is abroad.
 const _farMetres = 3500000.0;
 
 /// With no place to search around: Snoutbook's dogs are in India, and "Salem"
@@ -120,14 +120,18 @@ FoundPlaces foundPlacesOf(List<Map<Object?, Object?>> hits,
     if (!twice) all.add(place);
   }
   bool called(FoundPlace p) => sameName(p.name, name);
-  final there = [
+  final inTown = [
     if (town.isNotEmpty)
       for (final p in all)
-        if (called(p) && p.isIn(town)) p,
+        if (p.isIn(town)) p,
   ];
+  // Apple may only have "Indiranagar Station" there.
+  final there = [...inTown.where(called), ...inTown.where((p) => !called(p))];
+  bool inReach(FoundPlace p) =>
+      (p.metres ?? 0) < _farMetres || placeMetres(p.at, _india) < _indiaReach;
   final rest = [
     for (final p in all)
-      if (!there.contains(p) && (p.metres ?? 0) < _farMetres) p,
+      if (!there.contains(p) && inReach(p)) p,
   ];
   if (near == null) {
     final every = [...there, ...rest];

@@ -89,6 +89,66 @@ void main() {
     expect(found.nothingNear, isFalse);
   });
 
+  test('a town in the text, something of that name near: the place in '
+      'that town is still offered', () {
+    for (final (typed, near, there) in [
+      (
+        'Indiranagar, Bengaluru',
+        _hit('Indira Nagar', 28.62, 77.23),
+        _hit('Indiranagar Station', 12.978, 77.638,
+            locality: 'Bengaluru', address: 'Bengaluru, Karnataka, India')
+      ),
+      (
+        'MG Road, Bengaluru',
+        _hit('MG Road', 28.4797, 77.0800, locality: 'Gurugram'),
+        _hit('MG Road Metro Station', 12.9755, 77.6068,
+            locality: 'Bengaluru', address: 'Bengaluru, Karnataka, India')
+      ),
+      (
+        'Mandi House, Delhi',
+        null,
+        _hit('Mandi House Station', 28.6262, 77.2342,
+            address: 'New Delhi, Delhi, India')
+      ),
+    ]) {
+      final around =
+          near == null ? (lat: 12.9719, lon: 77.6412) : _delhi;
+      final close = near ??
+          _hit('Mandi House', 12.95, 77.60,
+              locality: 'Bengaluru', address: 'Bengaluru, Karnataka, India');
+      final found = foundPlacesOf([there, close], text: typed, near: around);
+      expect([for (final p in found.places) p.name], contains(there['name']),
+          reason: typed);
+    }
+  });
+
+  test('the same without anything near is offered', () {
+    final station = _hit('Indiranagar Station', 12.978, 77.638,
+        locality: 'Bengaluru', address: 'Bengaluru, Karnataka, India');
+    final found = foundPlacesOf([station],
+        text: 'Indiranagar, Bengaluru', near: _delhi);
+    expect(found.places.single.name, 'Indiranagar Station');
+  });
+
+  for (final (where, at) in [
+    ('Cupertino', (lat: 37.33, lon: -122.03)),
+    ('London', (lat: 51.5, lon: -0.12)),
+    ('Singapore', (lat: 1.35, lon: 103.82)),
+  ]) {
+    test('the map stands in $where: a place in India is found', () {
+      final found = foundPlacesOf([khan], text: 'Khan Market', near: at);
+      expect([for (final p in found.places) p.name], ['Khan Market']);
+      expect(found.nothingNear, isTrue);
+    });
+  }
+
+  test('the map stands in Dubai: a place in India is found', () {
+    final found = foundPlacesOf([khan],
+        text: 'Khan Market', near: (lat: 25.2, lon: 55.27));
+    expect(found.places.single.name, 'Khan Market');
+    expect(found.nothingNear, isTrue);
+  });
+
   test('nothing from another continent when there is something near', () {
     final found = foundPlacesOf([
       _hit('Goa Bhavan', 28.60, 77.20),
