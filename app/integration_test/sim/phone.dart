@@ -140,15 +140,22 @@ class Phone {
   /// and it stands still, so the tap lands where it is. One look for all of
   /// it: the keyboard can grow over a button that was free a moment ago (its
   /// Passwords bar did, run 51923558147).
-  Future<void> tap(Finder f, {int seconds = 20}) async {
-    await see(f, seconds: seconds);
+  ///
+  /// [below]: it is further down a page that may still grow above it, which
+  /// takes it out of the list again, so every look scrolls down to it anew.
+  Future<void> tap(Finder f, {int seconds = 20, bool below = false}) async {
+    await (below ? down(f) : see(f, seconds: seconds));
     final free = f.hitTestable();
     Rect? last;
     await until(() async {
       if (free.evaluate().isEmpty) {
         if (last != null) _say('covered again: ${_name(f)}');
         last = null;
-        if (shows(f)) await tester.ensureVisible(f.first);
+        if (shows(f)) {
+          await tester.ensureVisible(f.first);
+        } else if (below) {
+          await down(f);
+        }
         return false;
       }
       final now = tester.getRect(free.first), still = now == last;
