@@ -100,7 +100,7 @@ class _PickViewState extends ConsumerState<_PickView> {
   bool _sendingNone = false;
   bool _quotaUsed = false;
 
-  /// The name sheet is up for a pick.
+  /// A pick waits for the person's name: it is looked up, or its sheet is up.
   bool _naming = false;
 
   /// Counts picks and undos, so a late meet answer is only taken by the
@@ -132,12 +132,13 @@ class _PickViewState extends ConsumerState<_PickView> {
     // second pick once the name was saved (L5).
     if (_naming) return;
     if (ref.read(currentUserProvider) != null) {
-      _naming = true;
+      setState(() => _naming = true);
       final bool named;
       try {
         named = await ensureDisplayName(context, ref);
       } finally {
         _naming = false;
+        if (mounted) setState(() {});
       }
       if (!named) return;
     }
@@ -480,7 +481,7 @@ class _PickViewState extends ConsumerState<_PickView> {
                     retryKey: const Key('pick-retry'),
                     // Off while a pick is on its way: the page it lands on
                     // must still be there.
-                    onRetry: _busy
+                    onRetry: _busy || _naming
                         ? null
                         : ref.read(scanControllerProvider.notifier).readAreaAgain,
                   ),

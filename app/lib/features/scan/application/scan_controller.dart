@@ -172,11 +172,20 @@ class ScanController extends AsyncNotifier<ScanResult?> {
     final answers = _answers;
     final before = state.value?.round;
     if (before == null) return;
+    // As in [analyze], the squares are read without that list too.
+    List<Dog> own;
+    try {
+      own = await _ownDogs();
+    } on Object {
+      own = const [];
+    }
     final PickRound round;
     try {
       round = await ref.read(areaRoundProvider)(
         before.place,
-        await _ownDogs(),
+        // The dogs on the screen are known, so only a pin that can't be read
+        // now can take one of them away.
+        [...before.options, ...own],
         before.ticketLater ?? Future.value(before.offer.ticket),
       );
     } on Object {
@@ -189,8 +198,9 @@ class ScanController extends AsyncNotifier<ScanResult?> {
       return;
     }
     // Another part may have failed now: no dog on the screen goes for that.
-    final ids = {for (final d in round.options) d.id};
-    if (round.someUnread && !before.options.every((d) => ids.contains(d.id))) {
+    // One that was read and made room for nearer dogs does.
+    if (round.someUnread &&
+        !before.options.every((d) => round.offer.area.containsKey(d.id))) {
       return;
     }
     state = AsyncData(ScanResult(outcome: ScanOutcome.noMatch, round: round));
