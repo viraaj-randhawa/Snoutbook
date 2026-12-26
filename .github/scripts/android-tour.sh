@@ -11,18 +11,34 @@ PKG=com.snoutbook.app
 TAG=${TOUR_TAG:-TOUR}
 PHOTOS=${TOUR_PHOTOS:+$PWD/$TOUR_PHOTOS}
 
+# 9:41 on the status bar, as on the App Store pictures.
+clock() {
+  adb shell "date $(date +%m%d)0941; am broadcast -a android.intent.action.TIME_SET" </dev/null >/dev/null
+}
+
 adb shell settings put system screen_off_timeout 1800000 || true
 adb shell cmd uimode night no || true
 # No "isn't responding" / crash dialogs from other apps on the slow emulator.
 adb shell settings put global hide_error_dialogs 1 || true
 if [ -n "$PHOTOS" ]; then
+  # A tidy status bar, as Google Play asks for: full battery, wifi and signal,
+  # no notifications. Android's own demo mode can't: it always adds "3G".
+  adb root; adb wait-for-device
+  adb emu gsm signal-profile 4
+  adb shell "settings put global auto_time 0
+    settings put system time_12_24 12
+    settings put global mobile_data_always_on 1
+    dumpsys battery unplug
+    dumpsys battery set level 100
+    cmd statusbar send-disable-flag notification-icons"
+  clock
   adb push "$PHOTOS" /data/local/tmp/shots-photos >/dev/null
   # The blue dot at Bengali Market, as in the test. One fix before the map is
   # up is lost, so the phone hears where it is every few seconds.
   adb shell "appops set com.android.shell android:mock_location allow
     cmd location set-location-enabled true
     cmd location providers add-test-provider gps
-    cmd location providers set-test-provider-enabled gps true" || true
+    cmd location providers set-test-provider-enabled gps true"
   while sleep 3; do
     adb shell cmd location providers set-test-provider-location gps \
       --location 28.6293,77.2335 --accuracy 10
@@ -30,28 +46,6 @@ if [ -n "$PHOTOS" ]; then
   trap "kill $!" EXIT
 else
   adb emu geo fix 77.6412 12.9716 || true   # longitude first
-fi
-
-# A tidy status bar, as Google Play asks for: full battery, wifi and signal, no
-# notifications.
-if [ -n "$PHOTOS" ] && [ "$TOUR_BAR" = demo ]; then
-  demo="am broadcast -a com.android.systemui.demo -e command"
-  adb shell "settings put global sysui_demo_allowed 1
-    $demo enter
-    $demo clock -e hhmm 0941
-    $demo battery -e level 100 -e plugged false
-    $demo network -e wifi show -e level 4 -e fully true
-    $demo notifications -e visible false" </dev/null >/dev/null
-elif [ -n "$PHOTOS" ]; then
-  adb root; adb wait-for-device
-  adb shell "settings put global auto_time 0
-    settings put system time_12_24 24
-    settings put global mobile_data_always_on 1
-    svc data enable
-    dumpsys battery unplug
-    dumpsys battery set level 100
-    cmd statusbar send-disable-flag notification-icons
-    date $(date +%m%d)0941" </dev/null
 fi
 
 # Grant camera + location as soon as flutter drive has installed the app, so
@@ -123,7 +117,7 @@ timeout --foreground 25m flutter drive --driver=test_driver/android_tour.dart \
     *"$TAG:SHOT "*)
       name=${line##*"$TAG:SHOT "}; name=${name//[^A-Za-z0-9_-]/}
       clear_dialogs
-      [ "${TOUR_BAR:-}" != real ] || { adb shell "date $(date +%m%d)0941; am broadcast -a android.intent.action.TIME_SET" </dev/null >/dev/null; sleep 1; }
+      [ -z "$PHOTOS" ] || { clock; sleep 1; }
       adb exec-out screencap -p </dev/null > "$OUT/$name.png" && echo "tour: shot $name"
       answer "$line" ;;
     *"$TAG:PHOTOS"*)

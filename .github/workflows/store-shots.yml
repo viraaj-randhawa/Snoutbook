@@ -53,13 +53,9 @@ jobs:
 
   # The same setup as android-emulator.yml, which says why each step is there.
   play:
-    name: Android pictures (${{ matrix.bar }} bar)
+    name: Android pictures
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        bar: [demo, real]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -123,7 +119,6 @@ jobs:
         env:
           TOUR_TEST: store_shots_test.dart
           TOUR_TAG: SITE
-          TOUR_BAR: ${{ matrix.bar }}
           TOUR_PHOTOS: tools/fixtures/store-dogs
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
@@ -141,6 +136,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
-          name: snoutbook-play-shots-${{ matrix.bar }}
+          name: snoutbook-play-shots
           path: ${{ runner.temp }}/play-shots
           retention-days: 14
