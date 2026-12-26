@@ -20,8 +20,7 @@ insert into dogs (id, name, sex, age_band, ear_notch, kind, registered_by, area_
   ('d57-dash', 'Sheru', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057c1', 'Mandi House', 'New Delhi');
 insert into map_pins (dog_id, cell, kind, name) values ('d57-spot', 'ttnfv2u8', 'street', 'Hero');
 update dogs set status = 'archived' where id = 'd57-old';
-update dogs set status = 'deleted', deleted_at = now(),
-                deleted_by = '00000000-0000-0000-0000-0000000057a1' where id = 'd57-gone';
+update dogs set status = 'deleted', deleted_at = now() where id = 'd57-gone';
 
 create function pg_temp.words(p text) returns text language sql as $$
   select coalesce(area_label, '-') || '|' || coalesce(city, '-') from dogs where id = p
