@@ -1,0 +1,28 @@
+# THROWAWAY (sb51): the intro in a short window, before and after.
+name: sb51 tests, before and after
+on:
+  push:
+    branches: [ci/sb51-window]
+permissions:
+  contents: read
+jobs:
+  tests:
+    name: tests (${{ matrix.code }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: { code: [before, after] }
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - if: matrix.code == 'before'
+        run: git fetch -q --depth 1 https://github.com/viraaj-randhawa/Snoutbook main && git checkout FETCH_HEAD -- lib
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with: { flutter-version: 3.44.6, channel: stable, cache: true }
+      - run: flutter pub get
+      - run: flutter analyze lib test integration_test test_driver
+        if: matrix.code == 'after'
+      - run: flutter test --reporter expanded test/features/welcome/ test/large_text_test.dart
+        if: always()
