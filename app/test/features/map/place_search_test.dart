@@ -98,6 +98,17 @@ void main() {
     expect([for (final p in found.places) p.at.lon], [77.20, 74.05]);
   });
 
+  test('with no place to search around, the places in India', () {
+    final salem = _hit('Salem', 11.66, 78.15, locality: 'Salem');
+    final oregon = _hit('Salem', 44.94, -123.04, locality: 'Salem');
+    final havelock = _hit('Havelock', 12.03, 93.0, locality: null);
+    FoundPlaces find(List<Map<Object?, Object?>> hits) =>
+        foundPlacesOf(hits, text: 'x');
+    expect(find([oregon, salem]).places.single.at.lon, 78.15);
+    expect(find([havelock, oregon]).places.single.at.lon, 93.0);
+    expect(find([oregon]).places, hasLength(1), reason: 'better than nothing');
+  });
+
   test('a guess of the phone counts only for a typing mistake', () {
     for (final (typed, name, kept) in [
       ('Mandi hose', 'Mandi House Circle', true),

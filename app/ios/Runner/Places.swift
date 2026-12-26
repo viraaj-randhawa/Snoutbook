@@ -129,10 +129,6 @@ final class PlacesPlugin: NSObject, FlutterPlugin {
     }
     let most = args["most"] as? Int ?? 6
     Suggestions.ask(text, around: region) { suggestions, error in
-      if suggestions.isEmpty {
-        Self.guess(text, around: region, most: most, result: result)
-        return
-      }
       var found: [Int: [String: Any]] = [:]
       var failure = error
       let all = DispatchGroup()
@@ -149,16 +145,23 @@ final class PlacesPlugin: NSObject, FlutterPlugin {
         }
       }
       all.notify(queue: .main) {
-        Self.answer(found.sorted { $0.key < $1.key }.map { $0.value }, failure, result)
+        let places = found.sorted { $0.key < $1.key }.map { $0.value }
+        if places.contains(where: { Self.isInside($0, region) }) {
+          result(places)
+        } else {
+          Self.guess(text, around: region, most: most, after: places, failure, result)
+        }
       }
     }
   }
 
-  /// Apple suggests nothing for some typing mistakes, and its plain search still finds the
-  /// place ("Mandi hose"). It also answers nonsense with some place or other, so these are
-  /// marked, and Dart keeps only those called nearly so.
+  /// For some typing mistakes Apple suggests nothing ("Mandi hose"), or only something far
+  /// away ("Khan Markt": shops in Germany), and its plain search still finds the place. That
+  /// one also answers nonsense with some place or other, so these are marked, and Dart keeps
+  /// only those called nearly so.
   private static func guess(
-    _ text: String, around region: MKCoordinateRegion?, most: Int, result: @escaping FlutterResult
+    _ text: String, around region: MKCoordinateRegion?, most: Int,
+    after found: [[String: Any]], _ failure: Error?, _ result: @escaping FlutterResult
   ) {
     let request = MKLocalSearch.Request()
     request.naturalLanguageQuery = text
@@ -169,8 +172,16 @@ final class PlacesPlugin: NSObject, FlutterPlugin {
         guess["guess"] = true
         return guess
       }
-      answer(places, error, result)
+      answer(found + places, error ?? failure, result)
     }
+  }
+
+  private static func isInside(_ place: [String: Any], _ region: MKCoordinateRegion?) -> Bool {
+    guard let region, let lat = place["lat"] as? Double, let lon = place["lon"] as? Double else {
+      return true
+    }
+    return abs(lat - region.center.latitude) <= region.span.latitudeDelta / 2
+      && abs(lon - region.center.longitude) <= region.span.longitudeDelta / 2
   }
 
   private static func answer(
@@ -196,8 +207,9 @@ final class PlacesPlugin: NSObject, FlutterPlugin {
     return place
   }
 
-  /// How long one slow place may keep the others waiting.
-  static let lookSeconds = 4.0
+  /// How long one slow place may keep the others waiting. Suggestions, places and the plain
+  /// search after them have to fit into the 10 s Dart waits.
+  static let lookSeconds = 3.0
 
   /// Runs `search` and gives what it found, or nothing after `seconds`.
   private static func look(
@@ -250,7 +262,7 @@ final class PlacesPlugin: NSObject, FlutterPlugin {
 /// One question to Apple's suggestions. It keeps itself alive until it has answered or
 /// `seconds` are over.
 private final class Suggestions: NSObject, MKLocalSearchCompleterDelegate {
-  private static let seconds = 4.0
+  private static let seconds = 3.0
 
   private let completer = MKLocalSearchCompleter()
   private var done: (([MKLocalSearchCompletion], Error?) -> Void)?

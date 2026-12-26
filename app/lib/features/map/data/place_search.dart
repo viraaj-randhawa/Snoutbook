@@ -62,15 +62,17 @@ const kNearMetres = 40000.0;
 /// in the way: India is about 3,200 km long.
 const _farMetres = 3500000.0;
 
+/// With no place to search around: Snoutbook's dogs are in India, and "Salem"
+/// is also in Oregon. The middle, how much to search, and how far the last
+/// island is.
+const _india = (lat: 22.5, lon: 79.0);
+const _indiaMetres = 3400000.0;
+const _indiaReach = 2400000.0;
+
 class PhonePlaceSearch implements PlaceSearch {
   const PhonePlaceSearch();
 
   static const _timeout = Duration(seconds: 10);
-
-  /// With no place to search around: Snoutbook's dogs are in India, and
-  /// "Salem" is also in Oregon.
-  static const _india = (lat: 22.5, lon: 79.0);
-  static const _indiaMetres = 3400000.0;
 
   @override
   Future<FoundPlaces> find(String text,
@@ -127,7 +129,14 @@ FoundPlaces foundPlacesOf(List<Map<Object?, Object?>> hits,
     for (final p in all)
       if (!there.contains(p)) p,
   ];
-  if (near == null) return (places: [...there, ...rest], nothingNear: false);
+  if (near == null) {
+    final every = [...there, ...rest];
+    final here = [
+      for (final p in every)
+        if (placeMetres(p.at, _india) < _indiaReach) p,
+    ];
+    return (places: here.isEmpty ? every : here, nothingNear: false);
+  }
   final close = [
     for (final p in rest)
       if (p.metres! <= kNearMetres) p,

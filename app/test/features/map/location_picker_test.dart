@@ -447,6 +447,18 @@ void main() {
         }
       });
 
+      testWidgets('after a choice the next search works too', (tester) async {
+        final search = FakePlaceSearch([market]);
+        final h = await _pump(tester, search: search);
+        await _open(tester);
+        await searchAndChoose(tester, 'Khan Market');
+        search.places = [bhopal];
+        await searchAndChoose(tester, 'Khan');
+        await _done(tester);
+        expect(search.asked, ['Khan Market', 'Khan']);
+        expect(h.last.city, 'Bhopal');
+      });
+
       testWidgets('other words while it still searches: the old answer never '
           'shows', (tester) async {
         final search = FakePlaceSearch([market])..hold = Completer();
