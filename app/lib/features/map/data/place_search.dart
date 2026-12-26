@@ -58,8 +58,8 @@ abstract class PlaceSearch {
 /// one side to the other.
 const kNearMetres = 40000.0;
 
-/// With something near, a place of the same name on another continent is only
-/// in the way: India is about 3,200 km long.
+/// A place of the same name on another continent is only in the way ("Havelock"
+/// in New Zealand): India is about 3,200 km long.
 const _farMetres = 3500000.0;
 
 /// With no place to search around: Snoutbook's dogs are in India, and "Salem"
@@ -127,7 +127,7 @@ FoundPlaces foundPlacesOf(List<Map<Object?, Object?>> hits,
   ];
   final rest = [
     for (final p in all)
-      if (!there.contains(p)) p,
+      if (!there.contains(p) && (p.metres ?? 0) < _farMetres) p,
   ];
   if (near == null) {
     final every = [...there, ...rest];
@@ -149,8 +149,7 @@ FoundPlaces foundPlacesOf(List<Map<Object?, Object?>> hits,
       ...there,
       ...close,
       ...rest
-          .where((p) =>
-              p.metres! > kNearMetres && p.metres! < _farMetres && called(p))
+          .where((p) => p.metres! > kNearMetres && called(p))
           .take(2),
     ],
     nothingNear: false,

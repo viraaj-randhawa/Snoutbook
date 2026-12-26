@@ -98,6 +98,15 @@ void main() {
     expect([for (final p in found.places) p.at.lon], [77.20, 74.05]);
   });
 
+  test('nor when there is nothing near: then nothing was found', () {
+    final found = foundPlacesOf([
+      _hit('Havelock', -41.28, 173.77),
+      _hit('Havelock', 34.88, -76.90),
+    ], text: 'Havelock', near: _delhi);
+    expect(found.places, isEmpty);
+    expect(found.nothingNear, isFalse);
+  });
+
   test('with no place to search around, the places in India', () {
     final salem = _hit('Salem', 11.66, 78.15, locality: 'Salem');
     final oregon = _hit('Salem', 44.94, -123.04, locality: 'Salem');
