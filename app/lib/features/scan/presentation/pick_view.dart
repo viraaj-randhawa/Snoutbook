@@ -100,7 +100,7 @@ class _PickViewState extends ConsumerState<_PickView> {
   bool _sendingNone = false;
   bool _quotaUsed = false;
 
-  /// The name sheet is up for a pick.
+  /// A pick waits for the person's name: it is looked up, or its sheet is up.
   bool _naming = false;
 
   /// Counts picks and undos, so a late meet answer is only taken by the
@@ -132,12 +132,13 @@ class _PickViewState extends ConsumerState<_PickView> {
     // second pick once the name was saved (L5).
     if (_naming) return;
     if (ref.read(currentUserProvider) != null) {
-      _naming = true;
+      setState(() => _naming = true);
       final bool named;
       try {
         named = await ensureDisplayName(context, ref);
       } finally {
         _naming = false;
+        if (mounted) setState(() {});
       }
       if (!named) return;
     }
@@ -469,7 +470,24 @@ class _PickViewState extends ConsumerState<_PickView> {
                 'Which dog?',
                 child: Text('Which dog?', style: theme.textTheme.headlineLarge),
               ),
-              const SizedBox(height: AppSpace.m),
+              // Before the dogs: "New dog" for one who has a page makes a
+              // second one.
+              if (_round.someUnread)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpace.xs),
+                  child: NotLoaded(
+                    'We couldn’t load all the dogs around here, so this one '
+                    'may be missing.',
+                    retryKey: const Key('pick-retry'),
+                    // Off while a pick is on its way: the page it lands on
+                    // must still be there.
+                    onRetry: _busy || _naming
+                        ? null
+                        : ref.read(scanControllerProvider.notifier).readAreaAgain,
+                  ),
+                )
+              else
+                const SizedBox(height: AppSpace.m),
               for (var i = 0; i < count; i += 2) ...[
                 IntrinsicHeight(
                   child: Row(
