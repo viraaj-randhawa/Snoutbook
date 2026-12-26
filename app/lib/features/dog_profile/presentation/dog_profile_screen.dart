@@ -1056,8 +1056,11 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
       final pin = await ref
           .read(dogPinProvider(dog.id).future)
           .timeout(const Duration(seconds: 4));
-      if (pin != null) {
-        words = await widerWords(namer, cell: pin.cell, words: saved);
+      // Off the map its words are the neighbourhood already, unless the change
+      // failed then (no signal). Nobody can tell, so a pet's say only the town.
+      if (pin != null ||
+          (dog.kind == DogKind.street && kind == DogKind.pet)) {
+        words = await widerWords(namer, cell: pin?.cell, words: saved);
       }
     } catch (_) {
       // Nobody knows whether it is on the map.
