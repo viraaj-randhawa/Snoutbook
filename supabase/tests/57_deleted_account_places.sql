@@ -3,22 +3,27 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
-select plan(12);
+select plan(16);
 
 insert into auth.users (id) values
   ('00000000-0000-0000-0000-0000000057a1'),  -- deletes the account in the app
   ('00000000-0000-0000-0000-0000000057b1'),  -- stays
   ('00000000-0000-0000-0000-0000000057c1');  -- is deleted in the dashboard
-insert into dogs (id, name, sex, age_band, ear_notch, kind, registered_by, area_label, city) values
-  ('d57-spot', 'Hero', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Mandi House', 'New Delhi'),
-  ('d57-pet', 'Moti', 'male', 'adult', 'no', 'pet', '00000000-0000-0000-0000-0000000057a1', 'Rose Villa', ' '),
-  ('d57-old', 'Kalu', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Block 5, Koramangala', null),
-  ('d57-town', 'Lali', 'female', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Pushkar', null),
-  ('d57-gone', 'Bruno', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Soni House', 'Pune'),
-  ('d57-word', 'Tim', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Babar Road', 'Madarchod Lane'),
-  ('d57-other', 'Rani', 'female', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057b1', 'Mandi House', 'New Delhi'),
-  ('d57-held', 'Bholu', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057b1', 'Mandi House', 'New Delhi'),
-  ('d57-dash', 'Sheru', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057c1', 'Mandi House', 'New Delhi');
+insert into dogs (id, name, sex, age_band, ear_notch, kind, registered_by, area_label, city,
+                  home_source, place_source, place_confidence) values
+  ('d57-spot', 'Hero', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Mandi House', 'New Delhi', 'pin', 'pinned', 'high'),
+  ('d57-pet', 'Moti', 'male', 'adult', 'no', 'pet', '00000000-0000-0000-0000-0000000057a1', 'Rose Villa', ' ', 'pin', 'pinned', 'high'),
+  ('d57-old', 'Kalu', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Block 5, Koramangala', null, 'pin', 'pinned', 'high'),
+  ('d57-town', 'Lali', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Pushkar', null, 'pin', 'pinned', 'high'),
+  ('d57-gone', 'Bruno', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Soni House', 'Pune', 'pin', 'pinned', 'high'),
+  ('d57-word', 'Tim', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Babar Road', 'Madarchod Lane', 'pin', 'pinned', 'high'),
+  ('d57-typed', 'Golu', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Rose Villa', 'Babar Road, Mandi House, New Delhi', 'area', 'typed', 'medium'),
+  ('d57-gate', 'Chiku', 'male', 'adult', 'no', 'pet', '00000000-0000-0000-0000-0000000057a1', 'Gate 2', 'Rose Villa', 'area', 'typed', 'medium'),
+  ('d57-before', 'Raja', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Rose Villa', 'Babar Road, New Delhi', null, null, null),
+  ('d57-moved', 'Pinky', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Rose Villa', 'Babar Road, Mandi House, New Delhi', 'pin', 'pinned', 'high'),
+  ('d57-other', 'Rani', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057b1', 'Mandi House', 'New Delhi', 'pin', 'pinned', 'high'),
+  ('d57-held', 'Bholu', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057b1', 'Mandi House', 'New Delhi', 'pin', 'pinned', 'high'),
+  ('d57-dash', 'Sheru', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057c1', 'Mandi House', 'New Delhi', 'here', 'here', 'high');
 insert into map_pins (dog_id, cell, kind, name) values ('d57-spot', 'ttnfv2u8', 'street', 'Hero');
 update dogs set status = 'archived' where id = 'd57-old';
 update dogs set status = 'deleted', deleted_at = now() where id = 'd57-gone';
@@ -41,6 +46,10 @@ select is(pg_temp.words('d57-old'), '-|-', 'an archived dog too');
 select is(pg_temp.words('d57-town'), '-|-', 'a name without a city goes: nobody can tell a town from a spot');
 select is(pg_temp.words('d57-gone'), 'Pune|-', 'a removed dog too');
 select is(pg_temp.words('d57-word'), 'Madarchod Lane|-', 'the town is not checked again');
+select is(pg_temp.words('d57-typed'), '-|-', 'a searched place: its city is typed text, nothing stays');
+select is(pg_temp.words('d57-gate'), '-|-', 'also when that text has no comma');
+select is(pg_temp.words('d57-before'), '-|-', 'an older dog doesn''t say how its place was set: nothing stays');
+select is(pg_temp.words('d57-moved'), 'New Delhi|-', 'a searched place that was moved by hand: only the last part');
 select is(pg_temp.words('d57-other'), 'Mandi House|New Delhi', 'another account''s dog keeps its words');
 
 delete from auth.users where id = '00000000-0000-0000-0000-0000000057c1';
