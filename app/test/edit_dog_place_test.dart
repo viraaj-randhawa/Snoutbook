@@ -13,11 +13,13 @@ import 'package:pawid/data/map/map_pin.dart';
 import 'package:pawid/data/map/map_pin_repository.dart';
 import 'package:pawid/features/dog_profile/presentation/dog_profile_screen.dart'
     show showEditDogSheet;
-import 'package:pawid/features/map/data/area_geocoder.dart';
 import 'package:pawid/features/map/data/map_location.dart';
 import 'package:pawid/features/map/data/place_namer.dart';
+import 'package:pawid/features/map/data/place_search.dart';
 import 'package:pawid/features/map/presentation/location_picker.dart';
 import 'package:pawid/features/map/presentation/picker_map_view.dart' show LatLon;
+
+import 'fakes/place_search.dart';
 
 // Edit dog: the place picked there is the one the row shows and Save stores,
 // whatever happens in between (sb49).
@@ -86,11 +88,6 @@ class _Pins implements MapPinRepository {
       throw UnimplementedError(invocation.memberName.toString());
 }
 
-class _Geocoder implements AreaGeocoder {
-  @override
-  Future<LatLon?> find(String area) async => (lat: 12.9719, lon: 77.6412);
-}
-
 class _Namer implements PlaceNamer {
   PlaceName? name = const PlaceName(
     spot: 'Jyoti Nivas College',
@@ -137,7 +134,7 @@ void main() {
             initialUser: const AppUser(uid: 'me', displayName: 'Asha'))),
         dogRepositoryProvider.overrideWithValue(dogs),
         mapPinRepositoryProvider.overrideWithValue(pins),
-        areaGeocoderProvider.overrideWithValue(_Geocoder()),
+        placeSearchProvider.overrideWithValue(FakePlaceSearch()),
         mapLocationProvider.overrideWithValue(_NoGps()),
         placeNamerProvider.overrideWithValue(namer),
         pickerMapBuilderProvider
@@ -165,10 +162,12 @@ void main() {
   Future<void> search(WidgetTester tester) async {
     await tester.tap(find.byKey(const Key('location-row')));
     await tester.pumpAndSettle();
-    await tester.enterText(
-        find.byKey(const Key('place-search')), 'Indiranagar, Bengaluru');
-    await tester.testTextInput.receiveAction(TextInputAction.search);
-    await tester.pumpAndSettle();
+    namer.name = const PlaceName(
+      spot: '12th Main Road',
+      district: 'Indiranagar',
+      city: 'Bengaluru',
+    );
+    await searchAndChoose(tester, 'Indiranagar, Bengaluru');
   }
 
   Future<void> done(WidgetTester tester) async {
