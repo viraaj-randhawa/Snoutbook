@@ -16,8 +16,18 @@ adb shell cmd uimode night no || true
 # No "isn't responding" / crash dialogs from other apps on the slow emulator.
 adb shell settings put global hide_error_dialogs 1 || true
 if [ -n "$PHOTOS" ]; then
-  adb emu geo fix 77.2335 28.6293 || true   # Bengali Market, as in the test
   adb push "$PHOTOS" /data/local/tmp/shots-photos >/dev/null
+  # The blue dot at Bengali Market, as in the test. One fix before the map is
+  # up is lost, so the phone hears where it is every few seconds.
+  adb shell "appops set com.android.shell android:mock_location allow
+    cmd location set-location-enabled true
+    cmd location providers add-test-provider gps
+    cmd location providers set-test-provider-enabled gps true" || true
+  while sleep 3; do
+    adb shell cmd location providers set-test-provider-location gps \
+      --location 28.6293,77.2335 --accuracy 10
+  done </dev/null >/dev/null 2>&1 &
+  trap "kill $!" EXIT
 else
   adb emu geo fix 77.6412 12.9716 || true   # longitude first
 fi
@@ -33,11 +43,6 @@ tidy_bar() {
     $demo network -e wifi show -e level 4 -e fully true
     $demo network -e mobile show -e datatype none -e level 4 -e fully true
     $demo notifications -e visible false" </dev/null >/dev/null
-  # TEMP: which data type shows no "3G"
-  for t in not dis 4g 5g lte; do
-    adb shell "$demo network -e mobile show -e datatype $t -e level 4 -e fully true" </dev/null >/dev/null
-    sleep 2; adb exec-out screencap -p </dev/null > "$OUT/probe-$t.png"
-  done
 }
 
 # Grant camera + location as soon as flutter drive has installed the app, so
@@ -109,13 +114,13 @@ timeout --foreground 25m flutter drive --driver=test_driver/android_tour.dart \
     *"$TAG:SHOT "*)
       name=${line##*"$TAG:SHOT "}; name=${name//[^A-Za-z0-9_-]/}
       clear_dialogs
+      [ -z "$PHOTOS" ] || { tidy_bar; sleep 2; }
       adb exec-out screencap -p </dev/null > "$OUT/$name.png" && echo "tour: shot $name"
       answer "$line" ;;
     *"$TAG:PHOTOS"*)
       adb shell "run-as $PKG mkdir -p cache/shots-photos && cd /data/local/tmp/shots-photos &&
         tar -c *.jpg | run-as $PKG tar -x -C cache/shots-photos" </dev/null ||
         echo "::error::could not give the app its photos"
-      tidy_bar
       answer "$line" ;;
     *"$TAG:GRANT location"*) answer "$line" ;;   # granted above
     *"$TAG:NIGHT on"*) adb shell cmd uimode night yes </dev/null; answer "$line" ;;
