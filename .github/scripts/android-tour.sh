@@ -32,18 +32,27 @@ else
   adb emu geo fix 77.6412 12.9716 || true   # longitude first
 fi
 
-# Android's own demo mode: a full battery, wifi and signal, no notifications,
-# as Google Play asks for in store pictures.
-tidy_bar() {
-  local demo="am broadcast -a com.android.systemui.demo -e command"
+# A tidy status bar, as Google Play asks for: full battery, wifi and signal, no
+# notifications.
+if [ -n "$PHOTOS" ] && [ "$TOUR_BAR" = demo ]; then
+  demo="am broadcast -a com.android.systemui.demo -e command"
   adb shell "settings put global sysui_demo_allowed 1
     $demo enter
     $demo clock -e hhmm 0941
     $demo battery -e level 100 -e plugged false
     $demo network -e wifi show -e level 4 -e fully true
-    $demo network -e mobile show -e datatype none -e level 4 -e fully true
     $demo notifications -e visible false" </dev/null >/dev/null
-}
+elif [ -n "$PHOTOS" ]; then
+  adb root; adb wait-for-device
+  adb shell "settings put global auto_time 0
+    settings put system time_12_24 24
+    settings put global mobile_data_always_on 1
+    svc data enable
+    dumpsys battery unplug
+    dumpsys battery set level 100
+    cmd statusbar send-disable-flag notification-icons
+    date $(date +%m%d)0941" </dev/null
+fi
 
 # Grant camera + location as soon as flutter drive has installed the app, so
 # the tour shows the screens and not the permission prompts.
@@ -114,7 +123,7 @@ timeout --foreground 25m flutter drive --driver=test_driver/android_tour.dart \
     *"$TAG:SHOT "*)
       name=${line##*"$TAG:SHOT "}; name=${name//[^A-Za-z0-9_-]/}
       clear_dialogs
-      [ -z "$PHOTOS" ] || { tidy_bar; sleep 2; }
+      [ "${TOUR_BAR:-}" != real ] || { adb shell "date $(date +%m%d)0941; am broadcast -a android.intent.action.TIME_SET" </dev/null >/dev/null; sleep 1; }
       adb exec-out screencap -p </dev/null > "$OUT/$name.png" && echo "tour: shot $name"
       answer "$line" ;;
     *"$TAG:PHOTOS"*)
