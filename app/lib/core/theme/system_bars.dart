@@ -45,15 +45,13 @@ class _AndroidSystemBarsState extends State<AndroidSystemBars> {
   @override
   Widget build(BuildContext context) {
     if (!_android) return widget.child;
-    // Three navigation buttons are 48 high and need something behind them, or
-    // they can't be read over what scrolls there; the gesture bar is lower and
-    // needs nothing. Android's own strip keeps the colour of the mode the app
-    // was started in, so after a change to dark its buttons vanish: ours is
-    // the page's paper instead.
+    // Three navigation buttons are 48 high and need paper behind them, or they
+    // can't be read over what scrolls there; the gesture bar is lower and needs
+    // nothing. Android's own strip: see MainActivity.kt.
     final bar = MediaQuery.viewPaddingOf(context).bottom;
     final brightness = Theme.of(context).brightness;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: systemBars(brightness).copyWith(systemNavigationBarContrastEnforced: false),
+      value: systemBars(brightness),
       child: Stack(
         fit: StackFit.expand,
         children: [
