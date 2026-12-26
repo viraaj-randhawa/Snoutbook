@@ -1,7 +1,8 @@
 -- A deleted account's dogs stay, without their owner's name and without their pin
 -- (tg_dog_pin). The words for their place stayed too, and a street dog's name its spot:
 -- "Mandi House", where the pin was. Now only the town is left. The neighbourhood can't be
--- known here: the phone's map names places, the database doesn't.
+-- known here: the phone's map names places, the database doesn't. A dog with one name and no
+-- city beside it is left without words: that name may be a town ("Pushkar") or the spot.
 --
 -- Only when the account itself is gone, in the app (delete_my_account) or in the dashboard:
 -- the dog eraser takes the owner off a dog too, when a report still needs the dog as it is.

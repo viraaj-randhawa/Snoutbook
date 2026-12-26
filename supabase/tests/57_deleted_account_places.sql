@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
-select plan(11);
+select plan(12);
 
 insert into auth.users (id) values
   ('00000000-0000-0000-0000-0000000057a1'),  -- deletes the account in the app
@@ -13,6 +13,7 @@ insert into dogs (id, name, sex, age_band, ear_notch, kind, registered_by, area_
   ('d57-spot', 'Hero', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Mandi House', 'New Delhi'),
   ('d57-pet', 'Moti', 'male', 'adult', 'no', 'pet', '00000000-0000-0000-0000-0000000057a1', 'Rose Villa', ' '),
   ('d57-old', 'Kalu', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Block 5, Koramangala', null),
+  ('d57-town', 'Lali', 'female', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Pushkar', null),
   ('d57-gone', 'Bruno', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Soni House', 'Pune'),
   ('d57-word', 'Tim', 'male', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057a1', 'Babar Road', 'Madarchod Lane'),
   ('d57-other', 'Rani', 'female', 'adult', 'no', 'street', '00000000-0000-0000-0000-0000000057b1', 'Mandi House', 'New Delhi'),
@@ -37,6 +38,7 @@ select is((select count(*)::int from map_pins where dog_id = 'd57-spot'), 0, 'th
 select is(pg_temp.words('d57-spot'), 'New Delhi|-', 'the spot is gone from the words, the town stays');
 select is(pg_temp.words('d57-pet'), '-|-', 'no town: no words');
 select is(pg_temp.words('d57-old'), '-|-', 'an archived dog too');
+select is(pg_temp.words('d57-town'), '-|-', 'a name without a city goes: nobody can tell a town from a spot');
 select is(pg_temp.words('d57-gone'), 'Pune|-', 'a removed dog too');
 select is(pg_temp.words('d57-word'), 'Madarchod Lane|-', 'the town is not checked again');
 select is(pg_temp.words('d57-other'), 'Mandi House|New Delhi', 'another account''s dog keeps its words');
