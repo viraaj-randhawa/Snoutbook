@@ -2,7 +2,6 @@ package com.snoutbook.app
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
@@ -11,19 +10,6 @@ class MainActivity : FlutterActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         createNotificationChannels()
-        // The strip behind the three navigation buttons. Android 10 to 14 can
-        // only make it white or black, so the app draws its own
-        // (system_bars.dart). Android 15 takes the window's colour, and without
-        // its strip the buttons don't change with light and dark.
-        if (Build.VERSION.SDK_INT in Build.VERSION_CODES.Q..34) {
-            window.isNavigationBarContrastEnforced = false
-        }
-    }
-
-    /** The phone went light or dark: the activity stays, so its colour is set again. */
-    override fun onConfigurationChanged(newConfig: Configuration) {
-        super.onConfigurationChanged(newConfig)
-        window.setBackgroundDrawableResource(R.color.paper)
     }
 
     /**

@@ -58,6 +58,7 @@ void main() {
     bar(24);
     await pump(tester, buildLightTheme(), bar: true);
     expect(paper, findsNothing);
+    expect(SystemChrome.latestStyle!.systemNavigationBarContrastEnforced, isFalse);
 
     bar(48);
     for (final (theme, tokens) in [
