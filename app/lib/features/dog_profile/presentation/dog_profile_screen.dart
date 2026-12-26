@@ -1060,11 +1060,13 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
       // failed then (no signal). Nobody can tell, so a pet's say only the town.
       if (pin != null ||
           (dog.kind == DogKind.street && kind == DogKind.pet)) {
-        words = await widerWords(namer, cell: pin?.cell, words: saved);
+        words = await widerWords(namer,
+            cell: pin?.cell, area: dog.approxGeohash, words: saved);
       }
     } catch (_) {
       // Nobody knows whether it is on the map.
-      words = await widerWords(namer, cell: null, words: saved);
+      words = await widerWords(namer,
+          cell: null, area: dog.approxGeohash, words: saved);
     }
     if (!mounted || token != _rewordings) return;
     setState(() {

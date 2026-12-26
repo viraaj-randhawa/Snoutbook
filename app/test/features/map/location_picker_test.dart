@@ -304,6 +304,17 @@ void main() {
       expect(_chip(PlaceSource.typed), findsOneWidget);
     });
 
+    testWidgets('what a typed address is saved as',
+        (tester) async {
+      final h = await _pump(tester,
+          geocoder: _FakeGeocoder({'rose villa': _indiranagar}));
+      await _open(tester);
+      await _search(tester, 'Rose Villa, Babar Road, Mandi House, New Delhi');
+      await _done(tester);
+      expect(h.last.areaLabel, 'Rose Villa');
+      expect(h.last.city, 'Babar Road, Mandi House, New Delhi');
+    });
+
     testWidgets('a search that failed names the connection, and works again '
         '(sb47)', (tester) async {
       final geocoder = _FakeGeocoder({'indiranagar': _indiranagar})

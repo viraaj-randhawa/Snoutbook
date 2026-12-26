@@ -40,12 +40,16 @@ class _NoGps implements MapLocation {
 }
 
 class _Namer implements PlaceNamer {
+  const _Namer([
+    this.name = const PlaceName(
+        spot: 'Babar Road, Connaught Place',
+        district: 'Connaught Place',
+        city: 'New Delhi'),
+  ]);
+  final PlaceName? name;
+
   @override
-  Future<PlaceName?> nameOf(double lat, double lon) async =>
-      const PlaceName(
-          spot: 'Babar Road, Connaught Place',
-          district: 'Connaught Place',
-          city: 'New Delhi');
+  Future<PlaceName?> nameOf(double lat, double lon) async => name;
 }
 
 class _Placed {
@@ -105,7 +109,8 @@ Dog _moti({String? area, String? city, String? homeSource}) => Dog(
 void main() {
   late _FakePins pins;
 
-  Future<void> pump(WidgetTester tester, Dog dog, {MapPin? pin}) async {
+  Future<void> pump(WidgetTester tester, Dog dog,
+      {MapPin? pin, PlaceNamer namer = const _Namer()}) async {
     pins = _FakePins();
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1;
@@ -116,7 +121,7 @@ void main() {
         dogPinProvider.overrideWith((ref, id) => Stream.value(pin)),
         areaGeocoderProvider.overrideWithValue(_FakeGeocoder()),
         mapLocationProvider.overrideWithValue(_NoGps()),
-        placeNamerProvider.overrideWithValue(_Namer()),
+        placeNamerProvider.overrideWithValue(namer),
         pickerMapBuilderProvider
             .overrideWithValue((props) => const SizedBox.expand()),
       ],
@@ -276,6 +281,20 @@ void main() {
       await tester.pumpAndSettle();
       expect(pins.removed, ['moti']);
       expect(pins.worded, [('Connaught Place', 'New Delhi')]);
+    });
+
+    testWidgets('no answer from the phone: no words are left, whatever was '
+        'typed as the town', (tester) async {
+      await pump(tester, _moti(area: 'Gate 2', city: 'Rose Villa'),
+          pin: pin, namer: const _Namer(null));
+      await tester.tap(find.byType(PencilSwitch));
+      await tester.pumpAndSettle();
+      expect(pins.removed, ['moti']);
+      expect(pins.worded, [('', '')]);
+      expect(
+          find.text('Moti’s place no longer has a name. You can give it one in '
+              'Edit details.'),
+          findsOneWidget);
     });
 
     testWidgets('when that fails, the owner is told what still shows',
