@@ -11,8 +11,10 @@ PKG=com.snoutbook.app
 TAG=${TOUR_TAG:-TOUR}
 PHOTOS=${TOUR_PHOTOS:+$PWD/$TOUR_PHOTOS}
 
-# 9:41 on the status bar, as on the App Store pictures.
-clock() {
+# 9:41 and full signal on the status bar, as on the App Store pictures. Both
+# drift, so they are set again before each picture.
+clock_and_signal() {
+  adb emu gsm signal-profile 4 </dev/null >/dev/null
   adb shell "date $(date +%m%d)0941; am broadcast -a android.intent.action.TIME_SET" </dev/null >/dev/null
 }
 
@@ -24,14 +26,13 @@ if [ -n "$PHOTOS" ]; then
   # A tidy status bar, as Google Play asks for: full battery, wifi and signal,
   # no notifications. Android's own demo mode can't: it always adds "3G".
   adb root; adb wait-for-device
-  adb emu gsm signal-profile 4
   adb shell "settings put global auto_time 0
     settings put system time_12_24 12
     settings put global mobile_data_always_on 1
     dumpsys battery unplug
     dumpsys battery set level 100
     cmd statusbar send-disable-flag notification-icons"
-  clock
+  clock_and_signal
   adb push "$PHOTOS" /data/local/tmp/shots-photos >/dev/null
   # The blue dot at Bengali Market, as in the test. One fix before the map is
   # up is lost, so the phone hears where it is every few seconds.
@@ -117,7 +118,7 @@ timeout --foreground 25m flutter drive --driver=test_driver/android_tour.dart \
     *"$TAG:SHOT "*)
       name=${line##*"$TAG:SHOT "}; name=${name//[^A-Za-z0-9_-]/}
       clear_dialogs
-      [ -z "$PHOTOS" ] || { clock; sleep 1; }
+      [ -z "$PHOTOS" ] || { clock_and_signal; sleep 3; }
       adb exec-out screencap -p </dev/null > "$OUT/$name.png" && echo "tour: shot $name"
       answer "$line" ;;
     *"$TAG:PHOTOS"*)

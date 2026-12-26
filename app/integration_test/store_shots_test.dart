@@ -1,5 +1,5 @@
-// The App Store pictures of the app, taken on a 6.9" iPhone simulator by
-// store-shots.yml. The screens are the app's own; captions are added later
+// The store pictures of the app, taken on a 6.9" iPhone simulator and an
+// Android emulator by store-shots.yml. The screens are the app's own; captions are added later
 // (tools/store_shots/).
 //
 // Every repository is a fake, so the run neither reads nor writes real data.
@@ -7,7 +7,8 @@
 // (tools/fixtures/store-dogs/README.md). People, names, places and comments
 // are made up (App Review guideline 2.3.9).
 //
-// The runner takes the pictures (.github/scripts/site-shots.sh): the test
+// The runner takes the pictures (site-shots.sh and android-tour.sh in
+// .github/scripts): the test
 // prints `SITE:SHOT <name>` and waits for the answer file.
 
 import 'dart:async';
