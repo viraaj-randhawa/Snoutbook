@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
-import '../../../core/location/place_trust.dart' show PlaceSource;
 import '../../../core/theme/snout_tokens.dart';
 import '../../../data/ai_client/ai_client.dart' show PhotoNotAllowedException;
 import '../../../data/dogs/dog.dart';
@@ -38,15 +37,11 @@ class _DogMapRowState extends ConsumerState<DogMapRow> {
 
   Dog get _dog => widget.dog;
 
-  void _say(String text) {
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
-  }
-
   /// Whether [action] went through.
   Future<bool> _run(Future<void> Function() action, {bool off = false}) async {
     // Read before the await: this page may be closed by its end.
     final map = ref.read(pinCacheProvider);
+    final messenger = ScaffoldMessenger.maybeOf(context);
     final dogId = _dog.id;
     setState(() => _busy = true);
     try {
@@ -54,23 +49,25 @@ class _DogMapRowState extends ConsumerState<DogMapRow> {
       map.changed(dogId, off: off);
       return true;
     } on PhotoNotAllowedException catch (e) {
-      _say(e.message);
+      messenger?.showSnackBar(SnackBar(content: Text(e.message)));
     } catch (_) {
-      _say('Sorry, that didn’t go through. Check your connection and try '
-          'again.');
+      messenger?.showSnackBar(const SnackBar(
+        content: Text('Sorry, that didn’t go through. Check your connection '
+            'and try again.'),
+      ));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
     return false;
   }
 
-  /// Off the map, the dog's words must not say where it is either: "Babar
-  /// Road, Connaught Place" becomes "Connaught Place". [cell] is where its pin
-  /// was. A pet's words are the neighbourhood already.
-  Future<void> _widen(String cell) async {
+  /// Takes the dog off the map. Its words must not say where it is then
+  /// either: "Babar Road, Connaught Place" becomes "Connaught Place". A pet's
+  /// words are the neighbourhood already.
+  Future<void> _takeOff() async {
+    // Read before the first await: the page may be closed long before the pin
+    // is gone, and the words must change all the same.
     final dog = _dog;
-    if (dog.kind == DogKind.pet) return;
-    // Read before the await: the page may be closed by its end.
     final app = ProviderScope.containerOf(context, listen: false);
     final messenger = ScaffoldMessenger.maybeOf(context);
     final pins = app.read(mapPinRepositoryProvider);
@@ -78,20 +75,34 @@ class _DogMapRowState extends ConsumerState<DogMapRow> {
       area: (dog.areaLabel ?? '').trim(),
       city: (dog.city ?? '').trim(),
     );
-    final words = await widerWords(app.read(placeNamerProvider),
-        cell: cell,
-        words: saved,
-        searched: dog.placeSource == PlaceSource.typed);
+    // Asked for now, so that the words change right after the pin is gone.
+    final wider = dog.kind == DogKind.pet
+        ? Future.value(saved)
+        : widerWords(app.read(placeNamerProvider),
+            cell: app.read(dogPinProvider(dog.id)).value?.cell, words: saved);
+    final off = await _run(() async {
+      await pins.remove(dog.id);
+      // No DELETE reaches the dog-filtered watch: read it again, or the
+      // switch stays on.
+      if (mounted) ref.invalidate(dogPinProvider(dog.id));
+    }, off: true);
+    if (!off) return;
+    final words = await wider;
     if (words == saved) return;
+    String text;
     try {
       await pins.setWords(dog.id, areaLabel: words.area, city: words.city);
       app.invalidate(dogByIdProvider(dog.id));
+      text = words.area.isEmpty
+          ? '${dog.name}’s place no longer has a name. You can give it one in '
+              'Edit details.'
+          : '${dog.name}’s place now reads “${placeText(words.area, words.city)}”. '
+              'You can change that in Edit details.';
     } catch (_) {
-      messenger?.showSnackBar(SnackBar(
-        content: Text('${dog.name} is off the map, but their page still says '
-            '“${saved.area}”. You can change that in Edit details.'),
-      ));
+      text = '${dog.name} is off the map, but their page still says '
+          '“${saved.area}”. You can change that in Edit details.';
     }
+    messenger?.showSnackBar(SnackBar(content: Text(text)));
   }
 
   Future<void> _place({String? pinCell}) async {
@@ -112,17 +123,7 @@ class _DogMapRowState extends ConsumerState<DogMapRow> {
   }
 
   Future<void> _toggle(bool on) async {
-    if (!on) {
-      final cell = ref.read(dogPinProvider(_dog.id)).value?.cell;
-      final off = await _run(() async {
-        await ref.read(mapPinRepositoryProvider).remove(_dog.id);
-        // No DELETE reaches the dog-filtered watch: read it again, or the
-        // switch stays on.
-        if (mounted) ref.invalidate(dogPinProvider(_dog.id));
-      }, off: true);
-      if (off && cell != null && mounted) await _widen(cell);
-      return;
-    }
+    if (!on) return _takeOff();
     if (_dog.kind == DogKind.pet && !await confirmPetOnMap(context)) return;
     await _place();
   }

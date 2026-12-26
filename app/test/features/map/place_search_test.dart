@@ -190,7 +190,7 @@ void main() {
       at: _delhi,
       city: 'New Delhi',
     );
-    const named = (
+    const named = PlaceName(
       spot: 'Khan Market, Rabindra Nagar',
       district: 'Rabindra Nagar',
       city: 'New Delhi'

@@ -83,7 +83,7 @@ class _Pins implements MapPinRepository {
 }
 
 class _Namer implements PlaceNamer {
-  PlaceName? name = (
+  PlaceName? name = const PlaceName(
     spot: 'Jyoti Nivas College',
     district: 'Koramangala',
     city: 'Bengaluru',
@@ -155,7 +155,7 @@ void main() {
   Future<void> search(WidgetTester tester) async {
     await tester.tap(find.byKey(const Key('location-row')));
     await tester.pumpAndSettle();
-    namer.name = (
+    namer.name = const PlaceName(
       spot: '12th Main Road',
       district: 'Indiranagar',
       city: 'Bengaluru',
@@ -252,20 +252,21 @@ void main() {
   // A street dog on the map is named by its spot. As a pet, or once it is off
   // the map, everybody may read only the neighbourhood.
   group('another kind changes the words of the place (sb50):', () {
-    const spot = Dog(
-      id: 'moti',
-      name: 'Moti',
-      status: 'active',
-      sex: 'unknown',
-      ageBand: 'adult',
-      earNotch: 'unsure',
-      collar: 'unsure',
-      temperamentTags: [],
-      registeredBy: 'me',
-      kind: DogKind.street,
-      areaLabel: 'Jyoti Nivas College',
-      city: 'Bengaluru',
-    );
+    Dog called(String area) => Dog(
+          id: 'moti',
+          name: 'Moti',
+          status: 'active',
+          sex: 'unknown',
+          ageBand: 'adult',
+          earNotch: 'unsure',
+          collar: 'unsure',
+          temperamentTags: const [],
+          registeredBy: 'me',
+          kind: DogKind.street,
+          areaLabel: area,
+          city: 'Bengaluru',
+        );
+    final spot = called('Jyoti Nivas College');
 
     Future<void> kind(WidgetTester tester, String label) async {
       await tester.tap(find.text(label));
@@ -291,6 +292,52 @@ void main() {
       expect(details.areaLabel, 'Koramangala');
       expect(details.city, 'Bengaluru');
       expect(place, isNull, reason: 'the place itself was not set anew');
+    });
+
+    testWidgets('the map opened and closed with Done, then Pet: the '
+        'spot goes all the same', (tester) async {
+      await openEdit(tester, dog: spot);
+      await tester.tap(find.byKey(const Key('location-row')));
+      await tester.pumpAndSettle();
+      await done(tester);
+      await kind(tester, 'Pet');
+      final (details, _) = await save(tester);
+      expect(details.kind, DogKind.pet);
+      expect(details.areaLabel, 'Koramangala');
+    });
+
+    testWidgets('Pet, and the map opened and closed with Done while '
+        'the new words are looked up: the spot goes', (tester) async {
+      await openEdit(tester, dog: spot);
+      namer.hold = Completer();
+      await tester.tap(find.text('Pet'));
+      await tester.pump();
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('location-row')));
+      await tester.pumpAndSettle();
+      await done(tester);
+      namer.hold!.complete();
+      await tester.pumpAndSettle();
+      final (details, _) = await save(tester);
+      expect(details.kind, DogKind.pet);
+      expect(details.areaLabel, 'Koramangala');
+    });
+
+    testWidgets('Pet, and the new words come while the map is open: Done does '
+        'not bring the old ones back', (tester) async {
+      await openEdit(tester, dog: spot);
+      namer.hold = Completer();
+      await tester.tap(find.text('Pet'));
+      await tester.pump();
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('location-row')));
+      await tester.pumpAndSettle();
+      namer.hold!.complete();
+      await tester.pumpAndSettle();
+      await done(tester);
+      expect(row('Koramangala, Bengaluru'), findsOneWidget);
+      final (details, _) = await save(tester);
+      expect(details.areaLabel, 'Koramangala');
     });
 
     testWidgets('and back again: the old words are there', (tester) async {
@@ -327,7 +374,33 @@ void main() {
       expect(details.city, isNull);
     });
 
-    testWidgets('a person’s own words stay', (tester) async {
+    testWidgets('a person’s saved words go too: they may name the spot',
+        (tester) async {
+      await openEdit(tester, dog: called('Behind the tea stall'));
+      await kind(tester, 'Pet');
+      expect(find.text('The place now reads “Koramangala, Bengaluru”.'),
+          findsOneWidget);
+      final (details, _) = await save(tester);
+      expect(details.areaLabel, 'Koramangala');
+    });
+
+    testWidgets('words written just now stay', (tester) async {
+      await openEdit(tester, dog: spot);
+      await tester.tap(find.byKey(const Key('location-row')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('place-words')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+          find.byKey(const Key('place-words-area')), 'Near the lake');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('place-words-save')));
+      await tester.pumpAndSettle();
+      await done(tester);
+      await kind(tester, 'Pet');
+      expect(row('Near the lake, Bengaluru'), findsOneWidget);
+    });
+
+    testWidgets('a neighbourhood stays as it is', (tester) async {
       await openEdit(tester);
       await kind(tester, 'Pet');
       expect(find.byKey(const Key('kind-place-words')), findsNothing);

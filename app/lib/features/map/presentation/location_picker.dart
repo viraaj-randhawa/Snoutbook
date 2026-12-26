@@ -24,7 +24,7 @@ import 'picker_map_view.dart';
 import 'place_choices.dart';
 import 'place_words_sheet.dart';
 
-/// Whether a dog's words may name its spot ([PlaceNameWords.words]).
+/// Whether a dog's words may name its spot ([PlaceName.words]).
 bool namesSpot(DogKind? kind, bool onMap) => kind != DogKind.pet && onMap;
 
 /// Where the picker stands.
@@ -601,6 +601,11 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
   /// The person wrote the words: a nudge of the pin keeps them.
   bool _wordsByHand = false;
 
+  /// The words were saved another day, by the phone or by a person. A nudge
+  /// keeps them unless the phone calls the dog's old place that.
+  bool _wordsSaved = false;
+  Future<PlaceName?>? _savedName;
+
   /// The lookup of the pin's name that is running.
   Future<void>? _nameLookup;
   bool _closing = false;
@@ -636,6 +641,7 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
       _wordsAt = _point;
       _found = widget.startFound;
       _wordsByHand = widget.startByHand;
+      _wordsSaved = _area.isNotEmpty && _found == null && !_wordsByHand;
       _start = _point!;
       _startZoom = _zoom = _pinZoom;
     } else {
@@ -727,7 +733,7 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
       _point = place.at;
       _source = PlaceSource.typed;
       _wordsAt = place.at;
-      _wordsByHand = false;
+      _wordsByHand = _wordsSaved = false;
       _call(nameOfChosen(place, null));
       _nameLookup = _askName(place.at, _naming, chosen: place);
     });
@@ -825,7 +831,7 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
       if (moved) {
         _area = _city = '';
         _wordsAt = null;
-        _wordsByHand = false;
+        _wordsByHand = _wordsSaved = false;
         _found = null;
       }
       _nameLookup = _askName(at, _naming);
@@ -833,11 +839,19 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
   }
 
   Future<void> _askName(LatLon at, int token, {FoundPlace? chosen}) async {
-    final name = await ref.read(placeNamerProvider).nameOf(at.lat, at.lon);
+    final namer = ref.read(placeNamerProvider);
+    final from = _wordsAt;
+    if (_wordsSaved && from != null) {
+      _savedName ??= namer.nameOf(from.lat, from.lon);
+    }
+    final name = await namer.nameOf(at.lat, at.lon);
+    final before = await _savedName;
     if (!mounted || token != _naming) return;
     setState(() {
       _nameLookup = null;
       if (name == null) return;
+      if (_wordsSaved && !(before?.isCalled(_area) ?? false)) return;
+      _wordsSaved = false;
       _call(chosen == null ? name : nameOfChosen(chosen, name));
       _wordsAt = at;
     });
@@ -857,6 +871,7 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
       _city = words.city;
       _wordsAt = at;
       _wordsByHand = true;
+      _wordsSaved = false;
     });
   }
 
@@ -1284,7 +1299,8 @@ class _LocationPickerState extends ConsumerState<LocationPicker> {
   }
 
   Future<void> _open() async {
-    final picked = await showPlaceSheet(
+    final before = (area: _area, city: _city);
+    var picked = await showPlaceSheet(
       context,
       kind: widget.kind,
       dogName: widget.dogName,
@@ -1299,16 +1315,24 @@ class _LocationPickerState extends ConsumerState<LocationPicker> {
       mapBuilder: widget.mapBuilder,
     );
     if (picked == null || !mounted) return;
+    if (picked.found == null &&
+        !picked.wordsByHand &&
+        (area: picked.areaLabel, city: picked.city) == before) {
+      // The words were left alone. The parent may have changed them while the
+      // map was open: the old ones don't come back.
+      picked = picked.withWords((area: _area, city: _city));
+    }
+    final place = picked;
     setState(() {
-      _picked = picked;
-      _area = picked.areaLabel;
-      _city = picked.city;
-      _cell = picked.cell;
-      _source = picked.placeSource;
-      _found = picked.found;
-      _byHand = picked.wordsByHand;
+      _picked = place;
+      _area = place.areaLabel;
+      _city = place.city;
+      _cell = place.cell;
+      _source = place.placeSource;
+      _found = place.found;
+      _byHand = place.wordsByHand;
     });
-    widget.onChanged(picked);
+    widget.onChanged(place);
   }
 
   @override

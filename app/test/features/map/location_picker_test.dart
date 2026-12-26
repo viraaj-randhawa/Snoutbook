@@ -55,8 +55,11 @@ class _FakeLocation implements MapLocation {
 class _Namer implements PlaceNamer {
   _Namer([this.name = _domlur]);
 
-  static const _domlur =
-      (spot: 'Domlur Layout', district: 'Domlur', city: 'Bengaluru');
+  static const _domlur = PlaceName(
+      spot: 'Domlur Layout',
+      district: 'Domlur',
+      city: 'Bengaluru',
+      piece: '2nd Stage');
 
   PlaceName? name;
 
@@ -423,7 +426,7 @@ void main() {
           (tester) async {
         for (final (named, area, city) in [
           (
-            (
+            const PlaceName(
               spot: 'Khan Market',
               district: 'Rabindra Nagar',
               city: 'New Delhi'
@@ -764,6 +767,35 @@ void main() {
       expect(find.text('Mandi House, New Delhi'), findsOneWidget);
       await _moveMap(tester, h, far, 16);
       expect(find.text('Domlur Layout, Bengaluru'), findsOneWidget);
+    });
+
+    testWidgets('a nudge keeps the words a person wrote and saved another day',
+        (tester) async {
+      final h = await saved(tester, area: 'Behind the tea stall');
+      await _open(tester);
+      final at = _centreOf(cell);
+      for (final north in [0.001, 0.0015]) {
+        await _moveMap(tester, h, (lat: at.lat + north, lon: at.lon), 16);
+        expect(find.text('Behind the tea stall, New Delhi'), findsOneWidget);
+      }
+      await _done(tester);
+      expect(h.last.areaLabel, 'Behind the tea stall');
+      expect(h.last.found, isNull);
+      expect(h.last.wordsByHand, isFalse, reason: 'nobody knows for sure');
+    });
+
+    testWidgets('a nudge renews what the phone called it, today or before',
+        (tester) async {
+      for (final area in ['Domlur', '2nd Stage']) {
+        final h = await saved(tester, area: area);
+        await _open(tester);
+        final at = _centreOf(cell);
+        await _moveMap(tester, h, (lat: at.lat + 0.001, lon: at.lon), 16);
+        await _done(tester);
+        expect(h.last.areaLabel, 'Domlur Layout', reason: area);
+        expect(h.last.found, isNotNull);
+        await tester.pumpWidget(const SizedBox());
+      }
     });
 
     testWidgets('a pin moved away with no signal keeps no old words',

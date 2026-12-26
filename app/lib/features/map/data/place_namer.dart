@@ -11,12 +11,30 @@ import '../../../core/location/geohash.dart';
 /// The words shown for a place: "Mandi House" and "New Delhi".
 typedef PlaceWords = ({String area, String city});
 
-/// What a place is called, twice. `spot` is what somebody standing there says
-/// ("Mandi House", "Babar Road, Connaught Place"), `district` only the
-/// neighbourhood ("Koramangala"), and `city` the town, '' when there is none.
-typedef PlaceName = ({String spot, String district, String city});
+/// What a place is called, twice.
+@immutable
+class PlaceName {
+  const PlaceName({
+    required this.spot,
+    required this.district,
+    required this.city,
+    this.piece,
+  });
 
-extension PlaceNameWords on PlaceName {
+  /// What somebody standing there says: "Mandi House", "Babar Road, Connaught
+  /// Place".
+  final String spot;
+
+  /// Only the neighbourhood: "Koramangala".
+  final String district;
+
+  /// The town, '' when there is none.
+  final String city;
+
+  /// The small piece of the neighbourhood, "Block 5", when that is neither of
+  /// the two. The app called every place by it until December 2026.
+  final String? piece;
+
   /// The words to show. Only a street dog that is on the map is named by its
   /// [exact] spot, which its pin shows anyway. A pet may live in somebody's
   /// home, and a dog kept off the map must not be found by its words.
@@ -26,6 +44,24 @@ extension PlaceNameWords on PlaceName {
         ? (area: city, city: '')
         : (area: area, city: city);
   }
+
+  /// Whether the app, today's or an older one, would call the place [area].
+  bool isCalled(String area) =>
+      [spot, district, ?piece].any((n) => _bare(n) == _bare(area));
+
+  @override
+  bool operator ==(Object other) =>
+      other is PlaceName &&
+      other.spot == spot &&
+      other.district == district &&
+      other.city == city &&
+      other.piece == piece;
+
+  @override
+  int get hashCode => Object.hash(spot, district, city, piece);
+
+  @override
+  String toString() => 'PlaceName($spot; $district; $city)';
 }
 
 /// Names a point ("Mandi House", "New Delhi") with the phone's own geocoder
@@ -53,7 +89,7 @@ class PhonePlaceNamer implements PlaceNamer {
   @override
   Future<PlaceName?> nameOf(double lat, double lon) async {
     // The middle of the pin's cell: a saved pin asked for later gets the same
-    // answer, which [widerWords] compares with.
+    // answer.
     final cell = decodeGeohash(encodeGeohash(lat, lon, precision: kPinPrecision));
     lat = cell.centreLatitude;
     lon = cell.centreLongitude;
@@ -87,29 +123,19 @@ class PhonePlaceNamer implements PlaceNamer {
 }
 
 /// The words a saved place gets when its exact spot may no longer be named:
-/// the dog became a pet, or is off the map. Words a person wrote stay; asking
-/// for the name at the pin's [cell] again tells them apart. A [searched] place
-/// has the name of what was chosen in the list ("Khan Market"), which that
-/// can't tell, so its words always go. With no answer (or no [cell]) they could
-/// be the exact spot, so only the part after the comma or the town is left.
+/// the dog became a pet, or is off the map. Always the neighbourhood of its
+/// pin's [cell], in place of a person's words too: they may name the spot as
+/// well, and nobody can tell them from the phone's for sure (another phone, a
+/// slow answer or another day gives other names). With no answer, or no
+/// [cell], only the town is left.
 Future<PlaceWords> widerWords(PlaceNamer namer,
-    {required String? cell,
-    required PlaceWords words,
-    bool searched = false}) async {
+    {required String? cell, required PlaceWords words}) async {
   if (words.area.isEmpty) return words;
   final at = cell == null ? null : decodeGeohash(cell);
   final name = at == null
       ? null
       : await namer.nameOf(at.centreLatitude, at.centreLongitude);
-  if (name != null) {
-    return searched || words.area == name.words(exact: true).area
-        ? name.words(exact: false)
-        : words;
-  }
-  final cut = words.area.lastIndexOf(', ');
-  return cut < 0
-      ? (area: words.city, city: '')
-      : (area: words.area.substring(cut + 2), city: words.city);
+  return name?.words(exact: false) ?? (area: words.city, city: '');
 }
 
 /// [placeNameOf] for what ios/Runner/Places.swift answers.
@@ -198,9 +224,11 @@ String? _join(String? fine, String? wide) {
 /// …" gives "Koramangala"). [subLocality] has only the smaller piece,
 /// "Block 5".
 ///
-/// A pet is called after it, so it must never be the street or the building:
-/// where the address has no neighbourhood, those stand before the town.
-String? _neighbourhood(List<String> address, String? locality,
+/// Where the address has no neighbourhood, the street or the building stands
+/// there. A pet is called after it, so it is only `sure` as [subLocality] or
+/// right after it, with no more than streets between.
+({String part, bool sure})? _neighbourhood(
+    List<String> address, String? locality,
     {required String? subLocality,
     required String? street,
     required List<String> landmarks}) {
@@ -218,12 +246,22 @@ String? _neighbourhood(List<String> address, String? locality,
   }
   if (town < 0) return null;
   final part = address[town - 1];
-  if (part == subLocality) return part;
-  final other = part == locality ||
-      _streetLine.hasMatch(part) ||
-      [?street, ...landmarks].any((s) => _bare(s) == _bare(part)) ||
-      !RegExp(r'\p{L}{3}', unicode: true).hasMatch(part);
-  return other ? null : part;
+  if (part == subLocality) return (part: part, sure: true);
+  bool isStreet(String s) =>
+      _streetLine.hasMatch(s) || (street != null && _bare(s) == _bare(street));
+  if (part == locality ||
+      isStreet(part) ||
+      landmarks.any((l) => _bare(l) == _bare(part)) ||
+      !RegExp(r'\p{L}{3}', unicode: true).hasMatch(part)) {
+    return null;
+  }
+  final small = subLocality == null ? -1 : address.indexOf(subLocality);
+  return (
+    part: part,
+    sure: small >= 0 &&
+        small < town &&
+        address.sublist(small + 1, town - 1).every(isStreet),
+  );
 }
 
 /// What people call a place, from what the phone's map knows of it. Null when
@@ -257,9 +295,10 @@ PlaceName? placeNameOf({
   // of the address. An address in another script than the parts says nothing.
   final readable = [town, road, ...landmarks].any(parts.contains);
   if (small == city || (readable && !parts.contains(small))) small = null;
-  final wide = _neighbourhood(parts, town,
-          subLocality: small, street: road, landmarks: landmarks) ??
-      small;
+  final before = _neighbourhood(parts, town,
+      subLocality: small, street: road, landmarks: landmarks);
+  final wide = before?.part ?? small;
+  final district = (before?.sure ?? false) ? wide : small;
 
   String? station;
   for (final s in stops) {
@@ -296,11 +335,15 @@ PlaceName? placeNameOf({
     spot = _join(small, wide);
   }
   if (spot == null && city == null) return null;
-  return (
+  final name = PlaceName(
     spot: clampRunes(spot ?? city!, kMaxPlaceLength),
-    district: clampRunes(wide ?? city ?? '', kMaxPlaceLength),
+    district: clampRunes(district ?? city ?? '', kMaxPlaceLength),
     city: city ?? '',
   );
+  final piece = _clean(subLocality);
+  if (piece == null || name.isCalled(piece)) return name;
+  return PlaceName(
+      spot: name.spot, district: name.district, city: name.city, piece: piece);
 }
 
 /// Overridden in tests with a fake.

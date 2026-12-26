@@ -16,7 +16,6 @@ import '../../../core/motion/haptics.dart';
 import '../../../core/motion/springs.dart';
 import '../../../core/state/keep_for.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/location/place_trust.dart' show PlaceSource;
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/announced.dart';
 import '../../../core/widgets/breed_field.dart';
@@ -989,6 +988,10 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
   bool _rewording = false;
   int _rewordings = 0;
 
+  /// The place's words are the saved ones, or what another kind made of them.
+  /// Opening the map without changing them leaves them that.
+  bool _savedWords = true;
+
   /// Why the last Save failed, shown in the sheet itself: a snackbar sat
   /// behind it, under the 85% sheet (M5).
   String? _error;
@@ -1038,9 +1041,8 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
         _picked = picked!.withWords(words);
         _area = words.area;
         _city = words.city;
-      } else if (picked == null) {
-        _area = saved.area;
-        _city = saved.city;
+      } else if (_savedWords) {
+        _setWords(saved);
         // A pet's words are the neighbourhood already.
         _rewording = kind != dog.kind &&
             dog.kind != DogKind.pet &&
@@ -1055,10 +1057,7 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
           .read(dogPinProvider(dog.id).future)
           .timeout(const Duration(seconds: 4));
       if (pin != null) {
-        words = await widerWords(namer,
-            cell: pin.cell,
-            words: saved,
-            searched: dog.placeSource == PlaceSource.typed);
+        words = await widerWords(namer, cell: pin.cell, words: saved);
       }
     } catch (_) {
       // Nobody knows whether it is on the map.
@@ -1067,14 +1066,38 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
     if (!mounted || token != _rewordings) return;
     setState(() {
       _rewording = false;
-      _area = words.area;
-      _city = words.city;
+      _setWords(words);
+    });
+  }
+
+  void _setWords(PlaceWords words) {
+    _area = words.area;
+    _city = words.city;
+    _picked = _picked?.withWords(words);
+  }
+
+  void _setPlace(PickedLocation p) {
+    setState(() {
+      if (p.found != null ||
+          p.wordsByHand ||
+          p.areaLabel != _area.trim() ||
+          p.city != _city.trim()) {
+        // Other words: what another kind makes of the saved ones is too late.
+        _savedWords = _rewording = false;
+        _rewordings++;
+      }
+      _picked = p;
+      _area = p.areaLabel;
+      _city = p.city;
+      _cell = p.cell;
+      _source = p.source;
+      _placeReady = p.ready || (p.source == null && !p.busy);
     });
   }
 
   /// Under the kind: what happened to the place's words, if anything.
   String? get _newWords {
-    if (_kind == widget.dog.kind || _picked != null) return null;
+    if (_kind == widget.dog.kind || !_savedWords) return null;
     if (_rewording) return 'Finding the neighbourhood’s name…';
     final area = _area.trim(), city = _city.trim();
     if (area == (widget.dog.areaLabel ?? '').trim()) return null;
@@ -1331,16 +1354,7 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
               kind: _kind!,
               words: (area: _area, city: _city),
               picked: _picked,
-              onChanged: (p) => setState(() {
-                _rewordings++;
-                _rewording = false;
-                _picked = p;
-                _area = p.areaLabel;
-                _city = p.city;
-                _cell = p.cell;
-                _source = p.source;
-                _placeReady = p.ready || (p.source == null && !p.busy);
-              }),
+              onChanged: _setPlace,
             ),
           const SizedBox(height: AppSpace.m),
           TextFormField(

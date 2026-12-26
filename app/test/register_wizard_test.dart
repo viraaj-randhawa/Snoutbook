@@ -99,8 +99,10 @@ class _Namer implements PlaceNamer {
 
   @override
   Future<PlaceName?> nameOf(double lat, double lon) async => lat < 20
-      ? (spot: 'Havelock Island', district: 'Port Blair', city: '')
-      : (spot: 'Lajpat Nagar', district: 'South Delhi', city: 'Delhi');
+      ? const PlaceName(
+          spot: 'Havelock Island', district: 'Port Blair', city: '')
+      : const PlaceName(
+          spot: 'Lajpat Nagar', district: 'South Delhi', city: 'Delhi');
 }
 
 /// A device that will not give a location — the common real case (permission

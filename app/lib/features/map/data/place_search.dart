@@ -255,7 +255,7 @@ FoundPlace? _placeOf(Map<String, Object?> h, ({double lat, double lon})? near) {
 /// the phone calls that point. A pet, or a dog off the map, gets the
 /// neighbourhood from there and never the building that was searched for. With
 /// no [named], only the town is safe for them.
-PlaceName nameOfChosen(FoundPlace place, PlaceName? named) => (
+PlaceName nameOfChosen(FoundPlace place, PlaceName? named) => PlaceName(
       // A phone in Hindi searches in Hindi, but everybody reads these words.
       spot: named != null && !RegExp('[A-Za-z]').hasMatch(place.name)
           ? named.spot
