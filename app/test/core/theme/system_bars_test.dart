@@ -48,27 +48,51 @@ void main() {
     });
   }
 
-  testWidgets('Android: paper behind three buttons, in the mode of now, and none behind the gesture bar',
+  testWidgets('Android: the app ends above three buttons, on paper, and runs on behind the gesture bar',
       variant: TargetPlatformVariant.only(TargetPlatform.android), (tester) async {
     addTearDown(tester.view.reset);
-    final paper = find.byKey(const Key('navigation-buttons-paper'));
-    void bar(double height) => tester.view.viewPadding =
-        FakeViewPadding(bottom: height * tester.view.devicePixelRatio);
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(400, 800);
+    final page = find.byType(Scaffold);
+    MediaQueryData media() => MediaQuery.of(tester.element(page));
+    void bar(FakeViewPadding edges) => tester.view
+      ..padding = edges
+      ..viewPadding = edges;
 
-    bar(24);
+    bar(const FakeViewPadding(top: 30, bottom: 24));
     await pump(tester, buildLightTheme(), bar: true);
-    expect(paper, findsNothing);
+    expect(tester.getRect(page), const Rect.fromLTWH(0, 0, 400, 800));
+    expect(media().padding, const EdgeInsets.only(top: 30, bottom: 24));
     expect(SystemChrome.latestStyle!.systemNavigationBarContrastEnforced, isFalse);
 
-    bar(48);
+    // Same page, not a new one: what somebody typed stays.
+    final state = tester.state(page);
+    bar(const FakeViewPadding(top: 30, bottom: 48));
     for (final (theme, tokens) in [
       (buildLightTheme(), SnoutTokens.light),
       (buildDarkTheme(), SnoutTokens.dark),
     ]) {
       await pump(tester, theme, bar: true);
-      expect(tester.getSize(paper).height, 48);
-      expect(tester.widget<ColoredBox>(paper).color, tokens.paper.withValues(alpha: 0.9));
+      expect(tester.getRect(page), const Rect.fromLTWH(0, 0, 400, 752));
+      expect(media().size, const Size(400, 752));
+      expect(media().padding, const EdgeInsets.only(top: 30));
+      final paper = find.descendant(
+          of: find.byType(AndroidSystemBars), matching: find.byType(ColoredBox));
+      expect(tester.widget<ColoredBox>(paper.first).color, tokens.paper);
     }
+    expect(tester.state(page), same(state));
+
+    // The keyboard, 300 high from the bottom of the screen, buttons included.
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await tester.pump();
+    expect(media().viewInsets.bottom, 252);
+    tester.view.viewInsets = FakeViewPadding.zero;
+
+    // Landscape: the buttons are at the side.
+    tester.view.physicalSize = const Size(800, 400);
+    bar(const FakeViewPadding(top: 30, right: 48));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(page), const Rect.fromLTWH(0, 0, 752, 400));
   });
 
   testWidgets('iPhone: nothing changes',
@@ -77,7 +101,9 @@ void main() {
     expect(systemBars(Brightness.dark), same(SystemUiOverlayStyle.light));
     await pump(tester, buildLightTheme(), bar: false);
     expect(find.byType(AnnotatedRegion<SystemUiOverlayStyle>), findsNothing);
-    expect(find.byKey(const Key('navigation-buttons-paper')), findsNothing);
+    expect(tester.widget<AndroidSystemBars>(find.byType(AndroidSystemBars)).child,
+        same(tester.firstWidget(find.descendant(
+            of: find.byType(AndroidSystemBars), matching: find.byWidgetPredicate((_) => true)))));
     expect(modes, isEmpty);
     await pump(tester, buildLightTheme(), bar: true);
     expect(SystemChrome.latestStyle!.statusBarBrightness, Brightness.light);

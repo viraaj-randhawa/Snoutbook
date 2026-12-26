@@ -45,33 +45,36 @@ class _AndroidSystemBarsState extends State<AndroidSystemBars> {
   @override
   Widget build(BuildContext context) {
     if (!_android) return widget.child;
-    // Three navigation buttons are 48 high and need something behind them, or
-    // they can't be read over what scrolls there; the gesture bar is lower and
-    // needs nothing. Android's own strip keeps the colour of the mode the app
-    // was started in, so after a change to dark its buttons vanish: ours is
-    // the page's paper instead.
-    final bar = MediaQuery.viewPaddingOf(context).bottom;
-    final brightness = Theme.of(context).brightness;
+    // Three navigation buttons take 48 at the bottom, or at a side in
+    // landscape. The app ends there and paper lies behind them, so no screen
+    // has to keep its last row clear. The gesture bar is lower: the app runs on
+    // behind it. Android's own strip is off: it keeps the colour of the mode
+    // the app was started in, so after a change to dark its buttons vanish.
+    final media = MediaQuery.of(context);
+    double buttons(double edge) => edge > 40 ? edge : 0;
+    final bars = EdgeInsets.fromLTRB(buttons(media.viewPadding.left), 0,
+        buttons(media.viewPadding.right), buttons(media.viewPadding.bottom));
+    EdgeInsets less(EdgeInsets e) =>
+        (e - bars).clamp(EdgeInsets.zero, EdgeInsetsGeometry.infinity) as EdgeInsets;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: systemBars(brightness).copyWith(systemNavigationBarContrastEnforced: false),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          widget.child,
-          if (bar > 40)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: bar,
-              child: IgnorePointer(
-                child: ColoredBox(
-                  key: const Key('navigation-buttons-paper'),
-                  color: SnoutTokens.of(brightness).paper.withValues(alpha: 0.9),
-                ),
-              ),
+      value: systemBars(Theme.of(context).brightness)
+          .copyWith(systemNavigationBarContrastEnforced: false),
+      child: ColoredBox(
+        color: context.snout.paper,
+        child: Padding(
+          padding: bars,
+          // As if the screen were that much smaller; the keyboard's height
+          // counts from the bottom of the real one.
+          child: MediaQuery(
+            data: media.copyWith(
+              size: bars.deflateSize(media.size),
+              padding: less(media.padding),
+              viewPadding: less(media.viewPadding),
+              viewInsets: less(media.viewInsets),
             ),
-        ],
+            child: widget.child,
+          ),
+        ),
       ),
     );
   }
