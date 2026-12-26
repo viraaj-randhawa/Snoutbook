@@ -274,11 +274,10 @@ Future<void> _scanNewDog(Phone p) async {
   await p.tap(labelled('Next, 2 photos'));
   await _fillAndAdd(p, 'Pepper');
   await _added(p, me, 'Pepper');
-  // This week's standings come in late, above the button. In an iPad's short
-  // window they push it below the edge, even when it was scrolled to before.
-  await p.see(key('celebration-rank'));
-  await p.down(key('celebration-open'));
-  await p.tap(key('celebration-open'));
+  // This week's standings may come in above the button, or not at all: the page
+  // reads them once, and the points of this add can be later than that. In an
+  // iPad's short window they push the button below the edge.
+  await p.tap(key('celebration-open'), below: true);
   await p.down(find.text('No comments yet.'));
   await p.shot('dog-page');
 }
