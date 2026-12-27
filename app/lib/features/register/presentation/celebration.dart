@@ -143,9 +143,6 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
   bool _swapped = false;
   BoardStrip? _strip;
 
-  /// Reads of the board can overlap: only the newest one asked may land.
-  int _stripAsked = 0;
-
   DateTime get _now => (widget.now ?? DateTime.now)();
 
   @override
@@ -185,21 +182,7 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
     }));
   }
 
-  /// The service counts an add only once its photo is in search, often after
-  /// this page has read the board. My score says when: then the board is read
-  /// again, or its rows would be missing, or be those from before the add.
-  void _onScore(String uid, Score? score) {
-    final points = score?.value(
-            BoardPeriod.week, BoardMetric.points, weekKeyOf(_now)) ??
-        0;
-    if (points == 0) return;
-    final shown =
-        _strip?.rows.any((r) => r.uid == uid && r.points == points) ?? false;
-    if (!shown) unawaited(_loadStrip());
-  }
-
   Future<void> _loadStrip() async {
-    final asked = ++_stripAsked;
     final week = weekKeyOf(_now);
     try {
       // Signed in long before this page; the first frame may still be loading.
@@ -209,7 +192,7 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
       final rows = await ref
           .read(boardRepositoryProvider)
           .top(BoardPeriod.week, BoardMetric.points, week: week);
-      if (!mounted || asked != _stripAsked) return;
+      if (!mounted) return;
       setState(() => _strip = boardStripFor(rows,
           uid: user.uid, myName: name, gained: widget.points, week: week));
     } on Object {
@@ -238,11 +221,6 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
     final mine = user == null
         ? const Score()
         : ref.watch(myScoreProvider(user.uid)).value ?? const Score();
-    if (user != null) {
-      ref.listen(myScoreProvider(user.uid), (_, now) {
-        if (now.hasValue) _onScore(user.uid, now.value);
-      });
-    }
     final page = Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
