@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -80,6 +82,24 @@ final _board = FakeBoardRepository(
     _r('kiran', 20, name: 'Kiran'),
   ],
 );
+
+/// A board that counts the add only when the test says so, as the service does
+/// once the photo is in search.
+class _LateBoard extends FakeBoardRepository {
+  _LateBoard({required super.rows});
+
+  final _scores = StreamController<Score?>();
+
+  @override
+  Stream<Score?> watchScore(String uid) => _scores.stream;
+
+  void count(BoardRow me) {
+    rows
+      ..removeWhere((r) => r.uid == me.uid)
+      ..add(me);
+    _scores.add(me.score);
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -182,6 +202,54 @@ void main() {
     await tester.tap(find.byKey(const Key('celebration-done')));
     expect(taps, ['open', 'another', 'done']);
     expect(find.text('Open Bruno’s page'), findsOneWidget);
+  });
+
+  testWidgets('the add is counted after the page opened: the board comes then',
+      (tester) async {
+    final board = _LateBoard(rows: [_r('asha', 90, name: 'Asha')]);
+    await tester.pumpWidget(_app(board));
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('THIS WEEK'), findsNothing);
+
+    board.count(_r('me', 10, name: 'Viraaj'));
+    await tester.pumpAndSettle();
+    expect(find.text('#2 THIS WEEK'), findsOneWidget);
+    expect(find.text('Asha'), findsOneWidget);
+  });
+
+  testWidgets('the rows from before the add make way for the new ones',
+      (tester) async {
+    final board = _LateBoard(rows: [
+      _r('asha', 57, name: 'Asha'),
+      _r('me', 50, name: 'Viraaj'),
+    ]);
+    await tester.pumpWidget(_app(board));
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('#2 THIS WEEK'), findsOneWidget);
+
+    board.count(_r('me', 60, name: 'Viraaj'));
+    await tester.pumpAndSettle();
+    expect(find.text('#1 THIS WEEK'), findsOneWidget);
+  });
+
+  testWidgets('a slow first read never takes the board away again',
+      (tester) async {
+    final slow = Completer<void>();
+    final board = _LateBoard(rows: [_r('asha', 90, name: 'Asha')])..hold = slow;
+    await tester.pumpWidget(_app(board));
+    await tester.pump(const Duration(seconds: 2));
+
+    board
+      ..hold = null
+      ..count(_r('me', 10, name: 'Viraaj'));
+    await tester.pumpAndSettle();
+    expect(find.text('#2 THIS WEEK'), findsOneWidget);
+
+    slow.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('#2 THIS WEEK'), findsOneWidget);
   });
 
   testWidgets('a 40-character name shows whole on the strip, its row grows',
