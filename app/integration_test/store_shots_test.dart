@@ -1,5 +1,5 @@
-// The App Store pictures of the app, taken on a 6.9" iPhone simulator by
-// store-shots.yml. The screens are the app's own; captions are added later
+// The store pictures of the app, taken on a 6.9" iPhone simulator and an
+// Android emulator by store-shots.yml. The screens are the app's own; captions are added later
 // (tools/store_shots/).
 //
 // Every repository is a fake, so the run neither reads nor writes real data.
@@ -7,7 +7,8 @@
 // (tools/fixtures/store-dogs/README.md). People, names, places and comments
 // are made up (App Review guideline 2.3.9).
 //
-// The runner takes the pictures (.github/scripts/site-shots.sh): the test
+// The runner takes the pictures (site-shots.sh and android-tour.sh in
+// .github/scripts): the test
 // prints `SITE:SHOT <name>` and waits for the answer file.
 
 import 'dart:async';
@@ -540,9 +541,11 @@ void main() {
       await wait(800);
     });
 
+    // The Android emulator draws its map in software, so it takes far longer.
+    final slow = Platform.isAndroid ? 30000 : 0;
     await section('map', () async {
       router().go('/map');
-      await shot('3-map', settle: 15000);
+      await shot('3-map', settle: 15000 + slow);
     });
     await section('walk', () async {
       // The pins are drawn by the phone's own map, which a test can't tap.
@@ -559,7 +562,7 @@ void main() {
       await tester.tap(find.byTooltip('Close').last);
       await wait(1200);
       await tester.tap(find.text('Plan the walk'));
-      await shot('5-walk', settle: 6000);
+      await shot('5-walk', settle: 6000 + slow);
     });
 
     await section('board', () async {

@@ -2,15 +2,52 @@
 # Runs integration_test/android_tour_test.dart on the running emulator and
 # takes a screencap each time the test prints `TOUR:SHOT <name>`.
 # Usage: android-tour.sh <out-dir>   (run from the repo root, emulator booted)
+# store-shots.yml runs it for the Google Play pictures: TOUR_TEST names the
+# test, TOUR_TAG=SITE is the word that test prints, and TOUR_PHOTOS is a folder
+# of dog photos it asks for with `SITE:PHOTOS`. The status bar is then tidied.
 set -uo pipefail
 OUT=$(realpath -m "$1"); mkdir -p "$OUT"
 PKG=com.snoutbook.app
+TAG=${TOUR_TAG:-TOUR}
+PHOTOS=${TOUR_PHOTOS:+$PWD/$TOUR_PHOTOS}
+
+# 9:41 and full signal on the status bar, as on the App Store pictures. Both
+# drift, so they are set again before each picture.
+clock_and_signal() {
+  adb emu gsm signal-profile 4 </dev/null >/dev/null
+  adb shell "date $(date +%m%d)0941; am broadcast -a android.intent.action.TIME_SET" </dev/null >/dev/null
+}
 
 adb shell settings put system screen_off_timeout 1800000 || true
 adb shell cmd uimode night no || true
 # No "isn't responding" / crash dialogs from other apps on the slow emulator.
 adb shell settings put global hide_error_dialogs 1 || true
-adb emu geo fix 77.6412 12.9716 || true   # longitude first
+if [ -n "$PHOTOS" ]; then
+  # A tidy status bar, as Google Play asks for: full battery, wifi and signal,
+  # no notifications. Android's own demo mode can't: it always adds "3G".
+  adb root; adb wait-for-device
+  adb shell "settings put global auto_time 0
+    settings put system time_12_24 12
+    settings put global mobile_data_always_on 1
+    dumpsys battery unplug
+    dumpsys battery set level 100
+    cmd statusbar send-disable-flag notification-icons"
+  clock_and_signal
+  adb push "$PHOTOS" /data/local/tmp/shots-photos >/dev/null
+  # The blue dot at Bengali Market, as in the test. One fix before the map is
+  # up is lost, so the phone hears where it is every few seconds.
+  adb shell "appops set com.android.shell android:mock_location allow
+    cmd location set-location-enabled true
+    cmd location providers add-test-provider gps
+    cmd location providers set-test-provider-enabled gps true"
+  while sleep 3; do
+    adb shell cmd location providers set-test-provider-location gps \
+      --location 28.6293,77.2335 --accuracy 10
+  done </dev/null >/dev/null 2>&1 &
+  trap "kill $!" EXIT
+else
+  adb emu geo fix 77.6412 12.9716 || true   # longitude first
+fi
 
 # Grant camera + location as soon as flutter drive has installed the app, so
 # the tour shows the screens and not the permission prompts.
@@ -63,10 +100,10 @@ clear_dialogs() {
 
 # Tells the app that what it asked for is done (it waits for this file).
 answer() {
-  local key=${1##*TOUR:}
+  local key=${1##*"$TAG":}
   key=${key//$'\r'/}
   key=${key//[^A-Za-z0-9_-]/_}
-  adb shell "run-as $PKG sh -c 'mkdir -p cache && touch cache/tour-$key'" </dev/null ||
+  adb shell "run-as $PKG sh -c 'mkdir -p cache && touch cache/${TAG,,}-$key'" </dev/null ||
     echo "tour: could not answer $key"
 }
 
@@ -75,17 +112,24 @@ flutter pub get >/dev/null
 # The tour itself takes a few minutes. Cap the run so a hang ends with the
 # log, logcat and pictures uploaded rather than the job timing out silently.
 timeout --foreground 25m flutter drive --driver=test_driver/android_tour.dart \
-  --target=integration_test/android_tour_test.dart \
+  --target="integration_test/${TOUR_TEST:-android_tour_test.dart}" \
   --use-application-binary=build/app/outputs/flutter-apk/app-debug.apk 2>&1 | tee "$OUT/drive.log" | while IFS= read -r line; do
   case "$line" in
-    *"TOUR:SHOT "*)
-      name=${line##*TOUR:SHOT }; name=${name//[^A-Za-z0-9_-]/}
+    *"$TAG:SHOT "*)
+      name=${line##*"$TAG:SHOT "}; name=${name//[^A-Za-z0-9_-]/}
       clear_dialogs
+      [ -z "$PHOTOS" ] || { clock_and_signal; sleep 3; }
       adb exec-out screencap -p </dev/null > "$OUT/$name.png" && echo "tour: shot $name"
       answer "$line" ;;
-    *"TOUR:NIGHT on"*) adb shell cmd uimode night yes </dev/null; answer "$line" ;;
-    *"TOUR:NIGHT off"*) adb shell cmd uimode night no </dev/null; answer "$line" ;;
-    *"TOUR:BACK"*)
+    *"$TAG:PHOTOS"*)
+      adb shell "run-as $PKG mkdir -p cache/shots-photos && cd /data/local/tmp/shots-photos &&
+        tar -c *.jpg | run-as $PKG tar -x -C cache/shots-photos" </dev/null ||
+        echo "::error::could not give the app its photos"
+      answer "$line" ;;
+    *"$TAG:GRANT location"*) answer "$line" ;;   # granted above
+    *"$TAG:NIGHT on"*) adb shell cmd uimode night yes </dev/null; answer "$line" ;;
+    *"$TAG:NIGHT off"*) adb shell cmd uimode night no </dev/null; answer "$line" ;;
+    *"$TAG:BACK"*)
       clear_dialogs
       echo "tour: BACK to $(focus)"
       adb shell input keyevent 4 </dev/null; answer "$line" ;;
@@ -96,9 +140,9 @@ rc=${PIPESTATUS[0]}
 # a swallowed request looks like a pass.
 missing=
 while IFS= read -r line; do
-  name=${line##*TOUR:SHOT }; name=${name//[^A-Za-z0-9_-]/}
+  name=${line##*"$TAG:SHOT "}; name=${name//[^A-Za-z0-9_-]/}
   [ -s "$OUT/$name.png" ] || missing="$missing $name"
-done < <(grep -a 'TOUR:SHOT ' "$OUT/drive.log")
+done < <(grep -a "$TAG:SHOT " "$OUT/drive.log")
 if [ -n "$missing" ]; then
   echo "::error::tour pictures missing or empty:$missing"
   [ "$rc" -ne 0 ] || rc=1
