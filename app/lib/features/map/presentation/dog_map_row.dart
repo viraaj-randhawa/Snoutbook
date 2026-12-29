@@ -8,7 +8,10 @@ import '../../../data/dogs/dog.dart';
 import '../../../data/dogs/dog_repository.dart' show HomePlace;
 import '../../../data/map/map_pin.dart';
 import '../../../data/map/map_pin_repository.dart';
+import '../../dog_profile/presentation/dog_profile_screen.dart'
+    show dogByIdProvider;
 import '../data/pin_cache.dart';
+import '../data/place_namer.dart';
 import 'location_picker.dart';
 import 'map_share.dart';
 
@@ -34,27 +37,74 @@ class _DogMapRowState extends ConsumerState<DogMapRow> {
 
   Dog get _dog => widget.dog;
 
-  void _say(String text) {
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
-  }
-
-  Future<void> _run(Future<void> Function() action, {bool off = false}) async {
+  /// Whether [action] went through.
+  Future<bool> _run(Future<void> Function() action, {bool off = false}) async {
     // Read before the await: this page may be closed by its end.
     final map = ref.read(pinCacheProvider);
+    final messenger = ScaffoldMessenger.maybeOf(context);
     final dogId = _dog.id;
     setState(() => _busy = true);
     try {
       await action();
       map.changed(dogId, off: off);
+      return true;
     } on PhotoNotAllowedException catch (e) {
-      _say(e.message);
+      messenger?.showSnackBar(SnackBar(content: Text(e.message)));
     } catch (_) {
-      _say('Sorry, that didn’t go through. Check your connection and try '
-          'again.');
+      messenger?.showSnackBar(const SnackBar(
+        content: Text('Sorry, that didn’t go through. Check your connection '
+            'and try again.'),
+      ));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+    return false;
+  }
+
+  /// Takes the dog off the map. Its words must not say where it is then
+  /// either: "Babar Road, Connaught Place" becomes "Connaught Place". A pet's
+  /// words are the neighbourhood already.
+  Future<void> _takeOff() async {
+    // Read before the first await: the page may be closed long before the pin
+    // is gone, and the words must change all the same.
+    final dog = _dog;
+    final app = ProviderScope.containerOf(context, listen: false);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final pins = app.read(mapPinRepositoryProvider);
+    final saved = (
+      area: (dog.areaLabel ?? '').trim(),
+      city: (dog.city ?? '').trim(),
+    );
+    // Asked for now, so that the words change right after the pin is gone.
+    final wider = dog.kind == DogKind.pet
+        ? Future.value(saved)
+        : widerWords(app.read(placeNamerProvider),
+            cell: app.read(dogPinProvider(dog.id)).value?.cell,
+            area: dog.approxGeohash,
+            words: saved);
+    final off = await _run(() async {
+      await pins.remove(dog.id);
+      // No DELETE reaches the dog-filtered watch: read it again, or the
+      // switch stays on.
+      if (mounted) ref.invalidate(dogPinProvider(dog.id));
+    }, off: true);
+    if (!off) return;
+    final words = await wider;
+    if (words == saved) return;
+    String text;
+    try {
+      await pins.setWords(dog.id, areaLabel: words.area, city: words.city);
+      app.invalidate(dogByIdProvider(dog.id));
+      text = words.area.isEmpty
+          ? '${dog.name}’s place no longer has a name. You can give it one in '
+              'Edit details.'
+          : '${dog.name}’s place now reads “${placeText(words.area, words.city)}”. '
+              'You can change that in Edit details.';
+    } catch (_) {
+      text = '${dog.name} is off the map, but their page still says '
+          '“${saved.area}”. You can change that in Edit details.';
+    }
+    messenger?.showSnackBar(SnackBar(content: Text(text)));
   }
 
   Future<void> _place({String? pinCell}) async {
@@ -75,15 +125,7 @@ class _DogMapRowState extends ConsumerState<DogMapRow> {
   }
 
   Future<void> _toggle(bool on) async {
-    if (!on) {
-      await _run(() async {
-        await ref.read(mapPinRepositoryProvider).remove(_dog.id);
-        // No DELETE reaches the dog-filtered watch: read it again, or the
-        // switch stays on.
-        if (mounted) ref.invalidate(dogPinProvider(_dog.id));
-      }, off: true);
-      return;
-    }
+    if (!on) return _takeOff();
     if (_dog.kind == DogKind.pet && !await confirmPetOnMap(context)) return;
     await _place();
   }

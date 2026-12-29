@@ -217,15 +217,20 @@ class _IntroSlide extends StatelessWidget {
   final int index;
   final IntroPage page;
 
+  /// What the highest page, the last, needs with all its examples: the words,
+  /// which grow with the phone's text size, and the room around them.
+  static const _words = 304.0, _around = 216.0;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final t = context.snout;
-    return ListView(
+    final whole = _around + _words * MediaQuery.textScalerOf(context).scale(15) / 15;
+    return LayoutBuilder(builder: (context, box) => ListView(
       padding: const EdgeInsets.symmetric(horizontal: 28, vertical: AppSpace.m),
       children: [
         const SizedBox(height: AppSpace.s),
-        Center(child: _Illustration(index: index)),
+        Center(child: _Illustration(index: index, short: box.maxHeight < whole)),
         const SizedBox(height: AppSpace.l),
         Semantics(
           header: true,
@@ -246,14 +251,18 @@ class _IntroSlide extends StatelessWidget {
           ),
         ],
       ],
-    );
+    ));
   }
 }
 
 class _Illustration extends StatelessWidget {
-  const _Illustration({required this.index});
+  const _Illustration({required this.index, required this.short});
 
   final int index;
+
+  /// The page is too short for the whole picture: an iPhone SE, or the window
+  /// an iPad gives an iPhone app.
+  final bool short;
 
   @override
   Widget build(BuildContext context) => switch (index) {
@@ -263,7 +272,7 @@ class _Illustration extends StatelessWidget {
         1 => MediaQuery.withClampedTextScaling(
             maxScaleFactor: 2, child: const _ScanPreview()),
         2 => const _MapPreview(),
-        _ => const _DogUpdatesPreview(),
+        _ => _DogUpdatesPreview(short: short),
       };
 }
 
@@ -546,7 +555,10 @@ class _MapPreview extends StatelessWidget {
 }
 
 class _DogUpdatesPreview extends StatelessWidget {
-  const _DogUpdatesPreview();
+  const _DogUpdatesPreview({required this.short});
+
+  /// Leaves out an example, so the words under the picture aren't cut off.
+  final bool short;
 
   @override
   Widget build(BuildContext context) {
@@ -608,12 +620,14 @@ class _DogUpdatesPreview extends StatelessWidget {
             const SizedBox(height: 10),
             row(t.tomato, 'New dog on 12th Main',
                 'Someone added Biscuit near your usual area.', '2m'),
-            const SizedBox(height: 8),
-            row(t.mint, 'Update on Kalu',
-                '“Fed and asleep outside the metro gate.”', '1h'),
+            if (!short) ...[
+              const SizedBox(height: 8),
+              row(t.mint, 'Update on Kalu',
+                  '“Fed and asleep outside the metro gate.”', '1h'),
+            ],
             const SizedBox(height: 8),
             row(t.highlighter, 'Weekly pack recap',
-                '3 dogs spotted in Indiranagar this week.', 'Mon'),
+                '3 dogs spotted near Indiranagar this week.', 'Mon'),
           ],
         ),
       ),

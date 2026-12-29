@@ -274,8 +274,10 @@ Future<void> _scanNewDog(Phone p) async {
   await p.tap(labelled('Next, 2 photos'));
   await _fillAndAdd(p, 'Pepper');
   await _added(p, me, 'Pepper');
-  await p.down(key('celebration-open')); // below an iPad's short window
-  await p.tap(key('celebration-open'));
+  // This week's standings may come in above the button, or not at all: the page
+  // reads them once, and the points of this add can be later than that. In an
+  // iPad's short window they push the button below the edge.
+  await p.tap(key('celebration-open'), below: true);
   await p.down(find.text('No comments yet.'));
   await p.shot('dog-page');
 }
@@ -396,7 +398,8 @@ Future<void> _noSignal(Phone p) async {
   await p.type(find.widgetWithText(TextField, 'Add a comment'), 'Written with no signal.');
   await p.tap(key('comment-post'));
   await p.tap(find.text('I agree'));
-  await p.see(find.text('Sorry, your comment didn’t go through. Try again.'), seconds: 40);
+  // In sight, not only there: it comes while the rules are still sliding away.
+  await p.see(find.text('Sorry, your comment didn’t go through. Try again.').hitTestable(), seconds: 40);
   await p.shot('comment-not-sent');
   // What was typed is kept, and in reach once the message over it is gone.
   await p.see(find.text('Written with no signal.').hitTestable());
