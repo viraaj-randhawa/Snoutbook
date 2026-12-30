@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/decode_width.dart';
@@ -39,21 +40,21 @@ class ScanWaitView extends StatefulWidget {
 
   /// The status lines and when each one starts: what this build really does
   /// while it waits (L8). Round 7 matches nothing; it finds the dogs around.
-  static const steps = kAiMatching ? _matching : _round7;
+  static List<(Duration, String)> get steps => kAiMatching ? _matching : _round7;
 
-  static const _round7 = <(Duration, String)>[
-    (Duration.zero, 'Looking for the dog…'),
-    (Duration(seconds: 2), 'Finding the dogs around here…'),
-    (Duration(seconds: 10), 'Still checking…'),
+  static List<(Duration, String)> get _round7 => [
+    (Duration.zero, l10n.waitLooking),
+    (Duration(seconds: 2), l10n.waitAround),
+    (Duration(seconds: 10), l10n.waitStill),
     (slowAfter, slowLine),
   ];
 
-  static const _matching = <(Duration, String)>[
-    (Duration.zero, 'Looking for the dog…'),
-    (Duration(seconds: 2), 'Reading their face and coat…'),
+  static List<(Duration, String)> get _matching => [
+    (Duration.zero, l10n.waitLooking),
+    (Duration(seconds: 2), l10n.waitReading),
     (coldAfter, coldLine),
-    (Duration(seconds: 10), 'Comparing with dogs we know…'),
-    (Duration(seconds: 16), 'Still checking…'),
+    (Duration(seconds: 10), l10n.waitComparing),
+    (Duration(seconds: 16), l10n.waitStill),
     (slowAfter, slowLine),
   ];
 
@@ -63,8 +64,8 @@ class ScanWaitView extends StatefulWidget {
   /// When the line admits it is taking longer than usual.
   static const slowAfter = Duration(seconds: 25);
 
-  static const coldLine = 'Waking up the matcher…';
-  static const slowLine = 'Taking longer than usual…';
+  static String get coldLine => l10n.waitWaking;
+  static String get slowLine => l10n.waitSlow;
 
   /// The lines that tick off once passed. "Still checking…" and [slowLine]
   /// are about the wait, not steps, so they never get a tick.
@@ -119,13 +120,11 @@ class _ScanWaitViewState extends State<ScanWaitView>
     final t = context.snout;
     final theme = Theme.of(context);
     final reduce = MediaQuery.disableAnimationsOf(context);
-    final line = ScanWaitView.steps
-        .lastWhere((step) => _elapsed >= step.$1)
-        .$2;
-
-    final now = ScanWaitView.steps.indexWhere((step) => step.$2 == line);
+    final steps = ScanWaitView.steps;
+    final now = steps.lastIndexWhere((step) => _elapsed >= step.$1);
+    final line = steps[now].$2;
     final done = [
-      for (var i = 0; i < math.min(now, ScanWaitView._ticked); i++) ScanWaitView.steps[i].$2,
+      for (var i = 0; i < math.min(now, ScanWaitView._ticked); i++) steps[i].$2,
     ];
     final mono = theme.textTheme.labelSmall ?? const TextStyle();
 
@@ -142,7 +141,7 @@ class _ScanWaitViewState extends State<ScanWaitView>
               cacheWidth: decodeWidth(context, 230),
               fit: BoxFit.cover,
               gaplessPlayback: true,
-              semanticLabel: 'The photo you just took',
+              semanticLabel: l10n.scanYourPhoto,
               errorBuilder: (_, _, _) => ColoredBox(
                 color: t.raised,
                 child: const SizedBox(width: 230, height: 270),
@@ -187,7 +186,7 @@ class _ScanWaitViewState extends State<ScanWaitView>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (final said in done)
+                for (final (i, said) in done.indexed)
                   ConstrainedBox(
                     constraints: const BoxConstraints(minHeight: 28),
                     child: Row(
@@ -195,7 +194,7 @@ class _ScanWaitViewState extends State<ScanWaitView>
                       children: [
                         CustomPaint(
                           size: const Size.square(16),
-                          painter: _TickPainter(color: t.ink, seed: said),
+                          painter: _TickPainter(color: t.ink, seed: 'step-$i'),
                         ),
                         const SizedBox(width: 6),
                         Flexible(
