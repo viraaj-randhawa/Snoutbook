@@ -90,7 +90,6 @@ String _textOf(StringLiteral node) => switch (node) {
       SimpleStringLiteral(:final value) => value,
       StringInterpolation(:final elements) =>
         elements.map((e) => e is InterpolationString ? e.value : hole).join(),
-      _ => '',
     };
 
 Iterable<Expression> _holesOf(StringLiteral node) => switch (node) {
