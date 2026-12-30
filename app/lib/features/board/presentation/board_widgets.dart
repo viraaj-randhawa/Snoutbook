@@ -342,13 +342,17 @@ class InitialDisc extends StatelessWidget {
         border: fill == null && border ? Border.all(color: t.rule) : null,
       ),
       child: ExcludeSemantics(
-        child: Text(
-          initial,
-          style: Theme.of(context)
-              .textTheme
-              .headlineSmall
-              ?.headAt(size * 0.44, height: 1)
-              .copyWith(color: fill == null ? t.ink : t.onHighlighter),
+        // Large text, or a script's taller line, stays in the middle.
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            initial,
+            style: Theme.of(context)
+                .textTheme
+                .headlineSmall
+                ?.headAt(size * 0.44, height: 1)
+                .copyWith(color: fill == null ? t.ink : t.onHighlighter),
+          ),
         ),
       ),
     );
