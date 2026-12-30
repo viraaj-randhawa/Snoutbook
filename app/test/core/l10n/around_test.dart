@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:snoutbook/core/l10n/around.dart';
-import 'package:snoutbook/core/l10n/l10n.dart';
+import 'package:pawid/core/l10n/around.dart';
+import 'package:pawid/core/l10n/l10n.dart';
 
 void main() {
   test('a hole at the end, in the middle and at the start', () {

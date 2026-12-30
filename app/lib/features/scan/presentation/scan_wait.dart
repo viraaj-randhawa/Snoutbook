@@ -44,17 +44,17 @@ class ScanWaitView extends StatefulWidget {
 
   static List<(Duration, String)> get _round7 => [
     (Duration.zero, l10n.waitLooking),
-    (Duration(seconds: 2), l10n.waitAround),
-    (Duration(seconds: 10), l10n.waitStill),
+    (const Duration(seconds: 2), l10n.waitAround),
+    (const Duration(seconds: 10), l10n.waitStill),
     (slowAfter, slowLine),
   ];
 
   static List<(Duration, String)> get _matching => [
     (Duration.zero, l10n.waitLooking),
-    (Duration(seconds: 2), l10n.waitReading),
+    (const Duration(seconds: 2), l10n.waitReading),
     (coldAfter, coldLine),
-    (Duration(seconds: 10), l10n.waitComparing),
-    (Duration(seconds: 16), l10n.waitStill),
+    (const Duration(seconds: 10), l10n.waitComparing),
+    (const Duration(seconds: 16), l10n.waitStill),
     (slowAfter, slowLine),
   ];
 
