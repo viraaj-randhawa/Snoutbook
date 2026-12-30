@@ -889,5 +889,9 @@
   "commonCheckConnection": "Check your connection and try again.",
   "@commonCheckConnection": {
     "description": "Under a heading that says what could not be loaded, for example \"You appear to be offline\"."
+  },
+  "signInOr": "or",
+  "@signInOr": {
+    "description": "Between two lines: above it the buttons for Apple and Google, below it email and password."
   }
 }

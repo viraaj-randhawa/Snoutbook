@@ -223,7 +223,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       const Expanded(child: PencilSeparator(seed: 'or-left')),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Text('or',
+                        child: Text(l10n.signInOr,
                             style: theme.textTheme.bodySmall
                                 ?.copyWith(color: context.snout.inkMuted)),
                       ),
