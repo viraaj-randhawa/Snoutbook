@@ -75,13 +75,18 @@ void main() {
             final g = 'नमस्ते';
             final h = Text('Hello ${known ? 'dear friend' : ''}');
             final i = who == 'A stranger';
+            final j = Pill('CHECK', 'Food-loving', 'Add 2 photos', '24 hours');
+            final k = Dog(name: 'A dog');
+            final l = Text('$n ${n == 1 ? 'puppy' : 'puppies'}');
+            final m = Menu(labels: [if (ok) 'open']);
             void log() => debugPrint('not in a log');
             @override
             String toString() => 'Not for logs $a';
           }'''),
         {
           'Two words', 'It’s {} o’clock', 'or', 'close', 'Sent', 'yes', 'नमस्ते',
-          'Hello {}', 'dear friend',
+          'Hello {}', 'dear friend', 'CHECK', 'Food-loving', 'Add 2 photos', '24 hours',
+          'A dog', 'puppy', 'puppies', 'open',
         });
   });
 
