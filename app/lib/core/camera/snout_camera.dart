@@ -145,7 +145,7 @@ class SnoutCamera extends ConsumerStatefulWidget {
     this.onCancel,
     this.onChanged,
     this.confirmDiscard = true,
-    this.cancelLabel = CameraWords.cancel,
+    this.cancelLabel,
     super.key,
   });
 
@@ -175,7 +175,7 @@ class SnoutCamera extends ConsumerStatefulWidget {
 
   /// Add mode: the words on X ([CameraWords.back] when leaving keeps the
   /// photos).
-  final String cancelLabel;
+  final String? cancelLabel;
 
   @override
   ConsumerState<SnoutCamera> createState() => _SnoutCameraState();
@@ -579,7 +579,7 @@ class _SnoutCameraState extends ConsumerState<SnoutCamera>
                 minimumSize: const Size(44, 44),
                 padding: const EdgeInsets.symmetric(horizontal: AppSpace.m),
               ),
-              child: Text(widget.cancelLabel),
+              child: Text(widget.cancelLabel ?? CameraWords.cancel),
             ),
           ),
           title: Text(CameraWords.newDog),

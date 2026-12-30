@@ -2539,5 +2539,9 @@
   "commonNotRemoved": "Couldn’t remove that.",
   "@commonNotRemoved": {
     "description": "Short message: removing failed."
+  },
+  "signInOr": "or",
+  "@signInOr": {
+    "description": "Between two lines: above it the buttons for Apple and Google, below it email and password."
   }
 }

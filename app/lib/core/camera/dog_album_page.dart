@@ -528,7 +528,7 @@ class _PhotoTile extends StatelessWidget {
       return Semantics(
         button: true,
         selected: selected,
-        label: selected ? l10n.photoPicked(photo: label, number: number) : label,
+        label: selected ? l10n.photoPicked(photo: label, number: number!) : label,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
