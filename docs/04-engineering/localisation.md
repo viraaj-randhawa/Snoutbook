@@ -1,7 +1,7 @@
 # Localisation
 
 > **Purpose:** How the app's texts are kept, so it can speak more than English. Read it before you write a text people see.
-> **Class:** Canonical · **Status:** Active
+> **Class:** Stable · **Status:** Active
 > **Up:** [Index](../INDEX.md) · **Related:** [Coding Standards](coding-standards.md) · [Testing Strategy](testing-strategy.md) · [Dependencies](dependencies.md)
 
 The app is in English. Hindi, Bengali, Marathi and Telugu are being prepared on `next/l10n` (since 2026-12-30).
