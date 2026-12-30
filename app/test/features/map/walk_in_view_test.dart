@@ -216,6 +216,9 @@ void main() {
         await tester.tap(find.text('Plan the walk'));
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('walk-summary')), findsOneWidget);
+        // The stop numbers keep their size in their dots.
+        final first = find.text('1');
+        expect(tester.getRect(first).height, closeTo(tester.getSize(first).height, .01));
 
         // The iPhone's map drops the margins of newLatLngBounds, or, given a
         // duration, keeps them until the next move and then jumps
