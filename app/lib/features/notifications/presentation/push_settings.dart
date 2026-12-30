@@ -4,6 +4,7 @@ import 'package:app_settings/app_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/inset_group.dart';
@@ -17,8 +18,8 @@ import '../application/push_service.dart';
 import '../../../core/widgets/busy.dart';
 
 /// What to say when the phone has notifications off for Snoutbook.
-const kPushRefused =
-    'Notifications are off for Snoutbook in your phone’s settings.';
+String get kPushRefused =>
+    l10n.pushRefused;
 
 /// Opens the phone's notification settings for Snoutbook (a provider so
 /// tests can see it called).
@@ -82,18 +83,18 @@ class _PushSettingsSectionState extends ConsumerState<PushSettingsSection> {
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(
-        content: const Text(kPushRefused),
+        content: Text(kPushRefused),
         persist: messageStays(messenger),
         action: SnackBarAction(
-          label: 'Settings',
+          label: l10n.commonSettings,
           onPressed: () => unawaited(ref.read(openNotificationSettingsProvider)()),
         ),
       ));
     } else if (saved == null) {
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(
-          content: Text('Couldn’t save that. Try again.')));
+        ..showSnackBar(SnackBar(
+          content: Text(l10n.commonNotSaved)));
     }
   }
 
@@ -114,10 +115,10 @@ class _PushSettingsSectionState extends ConsumerState<PushSettingsSection> {
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(
-          content: const Text(kPushRefused),
+          content: Text(kPushRefused),
           persist: messageStays(messenger),
           action: SnackBarAction(
-            label: 'Settings',
+            label: l10n.commonSettings,
             onPressed: () =>
                 unawaited(ref.read(openNotificationSettingsProvider)()),
           ),
@@ -125,8 +126,8 @@ class _PushSettingsSectionState extends ConsumerState<PushSettingsSection> {
     } else if (saved == null) {
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(
-          content: Text('Couldn’t save that. Try again.')));
+        ..showSnackBar(SnackBar(
+          content: Text(l10n.commonNotSaved)));
     }
   }
 
@@ -172,7 +173,7 @@ class _PushSettingsSectionState extends ConsumerState<PushSettingsSection> {
         ],
         ToggleRow(
           switchKey: const Key('push-nearNew'),
-          label: 'New dogs near you',
+          label: l10n.pushNearNew,
           value: k.nearNew,
           busy: busy,
           onChanged: canChange
@@ -182,7 +183,7 @@ class _PushSettingsSectionState extends ConsumerState<PushSettingsSection> {
         ),
         ToggleRow(
           switchKey: const Key('push-nearSeen'),
-          label: 'Dogs seen near you',
+          label: l10n.pushNearSeen,
           value: k.nearSeen,
           busy: busy,
           onChanged: canChange
@@ -192,7 +193,7 @@ class _PushSettingsSectionState extends ConsumerState<PushSettingsSection> {
         ),
         ToggleRow(
           switchKey: const Key('push-dogScanned'),
-          label: 'Your dog was scanned',
+          label: l10n.pushDogScanned,
           value: k.dogScanned,
           busy: busy,
           onChanged: canChange
@@ -203,7 +204,7 @@ class _PushSettingsSectionState extends ConsumerState<PushSettingsSection> {
         if (push.extras) ...[
           ToggleRow(
             switchKey: const Key('push-comments'),
-            label: 'Notes and replies',
+            label: l10n.pushComments,
             value: e.comments,
             busy: busy,
             onChanged: canChange
@@ -212,7 +213,7 @@ class _PushSettingsSectionState extends ConsumerState<PushSettingsSection> {
           ),
           ToggleRow(
             switchKey: const Key('push-weekly'),
-            label: 'Weekly recap and check-ins',
+            label: l10n.pushWeekly,
             value: e.weekly,
             busy: busy,
             onChanged: canChange
@@ -232,7 +233,7 @@ class NotificationsSettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LargeTitleScaffold(
-      title: 'Dog updates',
+      title: l10n.settingsDogUpdates,
       slivers: [
         SliverList.list(
           children: const [
@@ -269,7 +270,7 @@ class _AllowButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           shape: const StadiumBorder(),
         ),
-        child: const Text('Allow notifications'),
+        child: Text(l10n.pushAllow),
       ),
     );
   }
@@ -307,7 +308,7 @@ class _PushOptInCardState extends ConsumerState<PushOptInCard> {
     setState(() => _busy = false);
     if (yes && !ok) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text(kPushRefused)));
+          .showSnackBar(SnackBar(content: Text(kPushRefused)));
     }
   }
 
@@ -354,15 +355,14 @@ class _PushOptInCardState extends ConsumerState<PushOptInCard> {
                     const PencilPaw(size: 32, seed: 'push-ask'),
                     const SizedBox(width: AppSpace.s),
                     Expanded(
-                      child: Text('Hear about dogs near you?',
+                      child: Text(l10n.pushAskTitle,
                           style: text.titleMedium),
                     ),
                   ],
                 ),
                 const SizedBox(height: AppSpace.xs),
                 Text(
-                  'We’ll tell you when a dog is added or seen near you, and '
-                  'when someone spots yours. Change it any time in Settings.',
+                  l10n.pushAskBody,
                   style: text.bodyMedium?.copyWith(color: t.inkMuted),
                 ),
                 Row(
@@ -371,12 +371,12 @@ class _PushOptInCardState extends ConsumerState<PushOptInCard> {
                     TextButton(
                       key: const Key('push-opt-in-no'),
                       onPressed: _busy ? null : () => _answer(uid, yes: false),
-                      child: const Text('Not now'),
+                      child: Text(l10n.commonNotNow),
                     ),
                     AsyncButton.filled(
                       buttonKey: const Key('push-opt-in-yes'),
                       onPressed: _busy ? null : () => _answer(uid, yes: true),
-                      child: const Text('Turn on'),
+                      child: Text(l10n.pushAskYes),
                     ),
                   ],
                 ),

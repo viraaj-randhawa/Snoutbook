@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/announced.dart';
@@ -52,10 +53,10 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Delete account')),
+      appBar: AppBar(title: Text(l10n.deleteTitle)),
       body: switch (state) {
         DeletionRunning(:final step) => _Busy(message: step.label),
-        DeletionDone() => const _Busy(message: 'Done. Signing you out…'),
+        DeletionDone() => _Busy(message: l10n.deleteDone),
         DeletionNeedsReauth() => _Reauth(
             password: _password,
             onConfirm: () => ref
@@ -65,40 +66,32 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
         _ => ListView(
             padding: const EdgeInsets.all(AppSpace.l),
             children: [
-              Text('You can’t undo this.', style: text.titleMedium),
+              Text(l10n.deleteNoUndo, style: text.titleMedium),
               const SizedBox(height: AppSpace.m),
-              Text('What gets deleted', style: text.labelLarge),
+              Text(l10n.deleteWhatGoes, style: text.labelLarge),
               const SizedBox(height: AppSpace.xs),
-              const _Bullets([
-                'Your sign-in. You won’t be able to sign in to this account '
-                    'again.',
-                'Your display name, block list and 18+ confirmation.',
-                'Your map pins.',
-                'Your comments. The dog’s page shows “Comment deleted.”',
-                'Your pack board score, and the list of dogs you met and '
-                    'added.',
-                'Your answers about scans, and the pictures kept with them.',
-                'If you used Sign in with Apple, we also ask Apple to cut the '
-                    'link. If that fails, remove Snoutbook in your Apple '
-                    'Account settings.',
+              _Bullets([
+                l10n.deleteGoesSignIn,
+                l10n.deleteGoesProfile,
+                l10n.deleteGoesPins,
+                l10n.deleteGoesComments,
+                l10n.deleteGoesBoard,
+                l10n.deleteGoesAnswers,
+                l10n.deleteGoesApple,
               ]),
               const SizedBox(height: AppSpace.m),
-              Text('What stays', style: text.labelLarge),
+              Text(l10n.deleteWhatStays, style: text.labelLarge),
               const SizedBox(height: AppSpace.xs),
-              const _Bullets([
-                'The dogs you registered stay with their photos, so people '
-                    'can still find them. Your name comes off and they’ll show '
-                    '“Registered by a neighbor”.',
-                'After that, nobody can edit them. If you don’t want a dog to '
-                    'stay, archive or delete it first.',
-                'Records of your last scans. Each is kept for 24 hours after '
-                    'its scan and deleted within about a day after that.',
-                'An open report that involves you, until it’s settled.',
+              _Bullets([
+                l10n.deleteStaysDogs,
+                l10n.deleteStaysNoEdit,
+                l10n.deleteStaysScans,
+                l10n.deleteStaysReport,
               ]),
               const SizedBox(height: AppSpace.l),
-              Text('Type $_phrase to confirm', style: text.labelLarge),
+              Text(l10n.deleteTypeToConfirm(word: _phrase), style: text.labelLarge),
               const SizedBox(height: AppSpace.xs),
-              FieldName('Type $_phrase to confirm', child: TextField(
+              FieldName(l10n.deleteTypeToConfirm(word: _phrase), child: TextField(
                 controller: _confirm,
                 autocorrect: false,
                 enableSuggestions: false,
@@ -120,12 +113,12 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
                   backgroundColor: scheme.error,
                   foregroundColor: scheme.onError,
                 ),
-                child: const Text('Delete my account'),
+                child: Text(l10n.settingsDeleteAccount),
               ),
               const SizedBox(height: AppSpace.s),
               TextButton(
                 onPressed: () => Navigator.of(context).pop(),
-                child: const Text('Keep my account'),
+                child: Text(l10n.deleteKeep),
               ),
             ],
           ),
@@ -208,24 +201,24 @@ class _Reauth extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(AppSpace.l),
       children: [
-        Text('One last check', style: text.titleMedium),
+        Text(l10n.deleteLastCheck, style: text.titleMedium),
         const SizedBox(height: AppSpace.s),
         Text(
-          'Your data is deleted. Confirm it’s you and we’ll close your account.',
+          l10n.deleteLastCheckNote,
           style: text.bodyMedium?.copyWith(color: context.snout.inkMuted),
         ),
         const SizedBox(height: AppSpace.m),
         TextField(
           controller: password,
           obscureText: true,
-          decoration: const InputDecoration(
-            labelText: 'Password',
-            helperText: 'Leave blank if you signed in with Google or Apple.',
+          decoration: InputDecoration(
+            labelText: l10n.commonPassword,
+            helperText: l10n.deletePasswordHelp,
           ),
         ),
         const SizedBox(height: AppSpace.m),
         AsyncButton.filled(
-            onPressed: onConfirm, child: const Text('Confirm and finish')),
+            onPressed: onConfirm, child: Text(l10n.deleteConfirm)),
       ],
     );
   }

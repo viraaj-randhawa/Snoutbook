@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/env/app_env.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/legal/legal_links.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/inset_group.dart';
@@ -56,7 +57,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         unawaited(context.push('/settings/about/${topic.slug}'));
 
     return LargeTitleScaffold(
-      title: 'Settings',
+      title: l10n.commonSettings,
       slivers: [
         SliverList.list(
           children: [
@@ -68,7 +69,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 if (visitor)
                   InsetRow(
                     key: const Key('settings-sign-up'),
-                    label: 'Create an account or sign in',
+                    label: l10n.settingsSignUp,
                     onTap: () => requireAccount(context, 'use all of Snoutbook'),
                   )
                 else ...[
@@ -84,8 +85,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 else
                   InsetRow(
                     key: const Key('settings-name'),
-                    label: 'Name',
-                    detail: user?.name ?? 'Not set',
+                    label: l10n.settingsName,
+                    detail: user?.name ?? l10n.settingsNameNotSet,
                     onTap: user == null
                         ? null
                         : () => setState(() => _editingName = true),
@@ -104,7 +105,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   children: [
                     InsetRow(
                       key: const Key('settings-notifications'),
-                      label: 'Dog updates',
+                      label: l10n.settingsDogUpdates,
                       onTap: () =>
                           unawaited(context.push('/settings/notifications')),
                     ),
@@ -117,15 +118,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ),
             ],
             InsetGroup(
-              header: 'About',
+              // The pencil line keeps its wobble in every language.
+              seed: 'About',
+              header: l10n.settingsAboutHeader,
               children: [
                 InsetRow(
-                  label: 'Privacy Policy',
+                  label: l10n.commonPrivacyPolicy,
                   onTap: () => openLink(context, ref, kPrivacyPolicyUrl,
                       fallback: kPrivacyPolicyUrl.toString()),
                 ),
                 InsetRow(
-                  label: 'Terms of Service',
+                  label: l10n.commonTermsOfService,
                   onTap: () => openLink(context, ref, kTermsUrl,
                       fallback: kTermsUrl.toString()),
                 ),
@@ -136,18 +139,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     onTap: () => about(topic),
                   ),
                 InsetRow(
-                  label: 'Grievance contact',
+                  label: l10n.settingsGrievanceContact,
                   detail: kGrievanceEmail,
                   detailBelow: true,
                   onTap: () => openLink(context, ref, kGrievanceMailUri,
-                      fallback: 'Write to $kGrievanceEmail'),
+                      fallback: l10n.settingsWriteTo(email: kGrievanceEmail)),
                 ),
                 InsetRow(
-                  label: 'Contact support',
+                  label: l10n.settingsContactSupport,
                   detail: kSupportEmail,
                   detailBelow: true,
                   onTap: () => openLink(context, ref, kSupportMailUri,
-                      fallback: 'Write to $kSupportEmail'),
+                      fallback: l10n.settingsWriteTo(email: kSupportEmail)),
                 ),
               ],
             ),
@@ -157,7 +160,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 children: [
                   InsetRow(
                     key: const Key('settings-delete'),
-                    label: 'Delete my account',
+                    label: l10n.settingsDeleteAccount,
                     destructive: true,
                     onTap: () =>
                         unawaited(context.push('/settings/delete-account')),
@@ -170,7 +173,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               children: [
                 InsetRow(
                   key: const Key('settings-sign-out'),
-                  label: 'Sign out',
+                  label: l10n.commonSignOut,
                   caret: false,
                   onTap: () =>
                       ref.read(authControllerProvider.notifier).signOut(),
@@ -180,7 +183,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 22, 16, 40),
               child: Text(
-                'SNOUTBOOK $kAppVersion',
+                l10n.settingsVersion(version: kAppVersion),
                 textAlign: TextAlign.center,
                 style: Theme.of(context)
                     .textTheme
@@ -208,11 +211,11 @@ class _UsernameRow extends ConsumerWidget {
     final mine = read.value;
     return InsetRow(
       key: const Key('settings-username'),
-      label: 'Username',
+      label: l10n.usernameLabel,
       detail: switch (mine) {
         MyUsername(:final username?) => '@$username',
-        MyUsername() => 'Pick one',
-        null => read.isLoading ? null : 'Couldn’t load',
+        MyUsername() => l10n.settingsUsernamePickOne,
+        null => read.isLoading ? null : l10n.settingsUsernameNotLoaded,
       },
       onTap: mine == null
           ? () => ref.invalidate(myUsernameProvider)

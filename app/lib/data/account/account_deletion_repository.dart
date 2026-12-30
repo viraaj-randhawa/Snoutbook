@@ -3,6 +3,7 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../ai_client/ai_client.dart';
 import '../auth/auth_repository.dart';
 import '../dogs/dog_repository.dart' show firestoreProvider, storageProvider;
@@ -41,11 +42,11 @@ enum DeletionStep {
 extension DeletionStepCopy on DeletionStep {
   /// What the progress UI says while this step runs.
   String get label => switch (this) {
-        DeletionStep.scans => 'Deleting your data…',
-        DeletionStep.dogs => 'Removing your map pins, and your name from your dogs…',
-        DeletionStep.comments => 'Deleting your comments…',
-        DeletionStep.profile => 'Deleting your profile, points and scan answers…',
-        DeletionStep.authRecord => 'Closing your account…',
+        DeletionStep.scans => l10n.deleteStepData,
+        DeletionStep.dogs => l10n.deleteStepDogs,
+        DeletionStep.comments => l10n.deleteStepComments,
+        DeletionStep.profile => l10n.deleteStepProfile,
+        DeletionStep.authRecord => l10n.deleteStepAccount,
       };
 }
 
