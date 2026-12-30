@@ -1,7 +1,7 @@
-/// A temperament tag's words (spec §3.4). The tag itself is stored; one this
-/// build doesn't know is shown as it is written there.
 import '../l10n/l10n.dart';
 
+/// A temperament tag's words (spec §3.4). The tag itself is stored; one this
+/// build doesn't know is shown as it is written there.
 String tagLabel(String tag) => switch (tag) {
       'friendly' => l10n.tagFriendly,
       'shy' => l10n.tagShy,
