@@ -277,7 +277,7 @@ class _CommentTile extends ConsumerWidget {
 
   /// The name of a deleted account is stored as "a neighbor", in English.
   String get _name => switch (comment.authorName) {
-        null || AccountDeletionRepository.deletedAttribution => l10n.neighborName,
+        null || FirestoreAccountDeletionRepository.deletedAttribution => l10n.neighborName,
         final name => name,
       };
 

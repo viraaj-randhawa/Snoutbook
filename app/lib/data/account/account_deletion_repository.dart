@@ -81,8 +81,8 @@ class FirestoreAccountDeletionRepository implements AccountDeletionRepository {
   /// How long account deletion spends on [_unlinkPhotos].
   static const _photosBudget = Duration(seconds: 20);
 
-  /// What a de-attributed dog or comment shows instead of a name. The dog
-  /// profile and comments UIs render this; it is not a magic value they parse.
+  /// What a de-attributed dog or comment stores instead of a name, in English
+  /// for everyone. The comments show it in the app's language.
   /// Mirrored in `firestore.rules` (validDeattribution on comments).
   static const deletedAttribution = 'a neighbor';
 
