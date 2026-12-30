@@ -3276,6 +3276,10 @@
   "@guideDo": {
     "description": "Heading above tips on how to behave around the dog: what to do."
   },
+  "guideDont": "Don’t",
+  "@guideDont": {
+    "description": "Heading above tips on how to behave around the dog: what not to do. The opposite of guideDo."
+  },
   "guideBackAway": "Back away if you see",
   "@guideBackAway": {
     "description": "SAFETY: heading above a list of warning signs, for example \"Stiff body\". The list goes on from this heading."

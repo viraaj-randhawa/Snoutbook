@@ -38,3 +38,4 @@ lib/features/comments/application/comment_filter.dart | kill yourself
 lib/features/comments/application/comment_filter.dart | kill urself
 lib/features/comments/application/comment_filter.dart | hope you die
 lib/features/register/application/photo_upload_queue.dart | no photo landed
+lib/features/map/data/place_search.dart | Unnamed Road
