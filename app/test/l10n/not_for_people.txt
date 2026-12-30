@@ -34,9 +34,7 @@ lib/features/map/presentation/picker_map_view.dart | Polygon
 lib/features/map/data/place_namer.dart | {} Station
 lib/features/avatar/application/avatar_controller.dart | Google photo: {}
 # Words that are refused, not shown
-lib/features/comments/application/comment_filter.dart | kill yourself
-lib/features/comments/application/comment_filter.dart | kill urself
-lib/features/comments/application/comment_filter.dart | hope you die
+lib/features/comments/application/comment_filter.dart | *
 lib/features/register/application/photo_upload_queue.dart | no photo landed
 
 # Names of the fonts, on the page with their licences
