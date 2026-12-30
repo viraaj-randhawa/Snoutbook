@@ -1188,7 +1188,7 @@ class _PlaceWordsRow extends StatelessWidget {
         words ?? (looking ? l10n.placeFindingName : l10n.placeGiveName);
     return Semantics(
       button: true,
-      label: words == null ? shown : l10n.placeCalled(place: words),
+      label: words == null ? shown : l10n.placeCalled(place: words!),
       hint: l10n.placeCalledHint,
       onTap: onTap,
       excludeSemantics: true,
