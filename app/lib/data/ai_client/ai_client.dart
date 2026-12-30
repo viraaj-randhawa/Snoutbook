@@ -20,23 +20,27 @@ typedef DogLookup = Future<Dog?> Function(String dogId);
 /// auth, unconfigured endpoint) — distinct from a well-formed low-confidence
 /// result, which is a normal [ScanResult], never an exception.
 class AiClientException implements Exception {
-  const AiClientException(this.message, {this.network = false});
+  const AiClientException(this.message, {this.network = false, this.code});
 
+  /// For the person: in their language when a screen shows it.
   final String message;
+
+  /// The same for error reports, which we read in English.
+  final String? code;
 
   /// The request never got an answer: offline, a dropped connection, or a
   /// token that couldn't be renewed for want of one.
   final bool network;
 
   @override
-  String toString() => 'AiClientException($message)';
+  String toString() => 'AiClientException(${code ?? message})';
 }
 
 /// Too many scans (429). The service answers with a sentence in English: only
 /// it knows whether a minute or a day is meant. In another language [message]
 /// is the app's own sentence for the one it means.
 class ScanLimitException extends AiClientException {
-  const ScanLimitException(super.message);
+  const ScanLimitException(String said) : super(said, code: said);
 
   @override
   String get message {
@@ -135,6 +139,7 @@ class AiClient {
       throw AiClientException(
         l10n.commonCouldNotConnect,
         network: true,
+        code: 'token-offline',
       );
     }
   }
@@ -256,7 +261,7 @@ class AiClient {
   }) async {
     final token = await _token(forceRefresh: forceRefreshToken);
     if (token == null) {
-      throw AiClientException(l10n.scanSignedOut);
+      throw AiClientException(l10n.scanSignedOut, code: 'signed-out');
     }
 
     final uri = Uri.parse('${_envConfig.aiBaseUrl}/v1/analyze');
@@ -288,6 +293,7 @@ class AiClient {
       throw AiClientException(
         '${l10n.commonCouldNotConnect} (${e.runtimeType})',
         network: true,
+        code: 'offline:${e.runtimeType}',
       );
     }
     final response = await http.Response.fromStream(streamed);
@@ -301,7 +307,7 @@ class AiClient {
       try {
         body = jsonDecode(response.body) as Map<String, dynamic>;
       } on Object {
-        throw AiClientException(l10n.scanBadReply);
+        throw AiClientException(l10n.scanBadReply, code: 'unreadable-reply');
       }
       return _toScanResult(body, await _withRanked(body, candidates, lookup));
     }
@@ -347,10 +353,8 @@ class AiClient {
     }
 
     _throwIfLimited(response);
-    throw AiClientException(
-      l10n.scanOurSide(
-          code: [response.statusCode, if (error != null) error.code].join(' ')),
-    );
+    final code = [response.statusCode, if (error != null) error.code].join(' ');
+    throw AiClientException(l10n.scanOurSide(code: code), code: code);
   }
 
   /// The label-only scan of round 7 (`pick=2`): no ranking, no scores, no

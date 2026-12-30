@@ -85,6 +85,21 @@ void main() {
         });
   });
 
+  test('no variable keeps a text when the language changes', () {
+    expect(frozenTexts(r'''
+          final a = l10n.commonSave;
+          final b = () => l10n.commonSave;
+          String get c => l10n.commonSave;
+          class D {
+            static final e = [l10n.commonSave];
+            late final f = l10n.commonNext;
+            void g() { final h = l10n.commonSave; }
+          }'''), {'a', 'e', 'f'});
+    sources.forEach((path, source) {
+      expect(frozenTexts(source), isEmpty, reason: '$path: use a getter');
+    });
+  });
+
   test('every message in app_en.arb is used, and every one used is there', () {
     final used = {
       for (final source in sources.values)
