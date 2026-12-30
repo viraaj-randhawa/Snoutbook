@@ -5,6 +5,7 @@ import 'package:http/http.dart' show ClientException;
 import 'package:supabase_flutter/supabase_flutter.dart'
     show AuthRetryableFetchException;
 
+import '../../../core/l10n/l10n.dart';
 import '../../../data/account/account_deletion_repository.dart';
 import '../../../data/auth/auth_repository.dart';
 import '../../auth/application/auth_controller.dart';
@@ -65,8 +66,7 @@ class AccountDeletionController extends Notifier<DeletionState> {
 
   /// No answer from the server. The deletion is one step there, so it either
   /// happened or it didn't, and trying again is safe both ways.
-  static const _noAnswer = DeletionFailed(
-      'Sorry, we couldn’t connect. Check your connection and try again.');
+  static DeletionFailed get _noAnswer => DeletionFailed(l10n.commonCouldNotConnect);
 
   /// How long the sign-out waits for push to be taken off the phone.
   static const _pushLimit = Duration(seconds: 5);
@@ -74,7 +74,7 @@ class AccountDeletionController extends Notifier<DeletionState> {
   Future<void> _delete() async {
     final user = ref.read(authControllerProvider).value;
     if (user == null) {
-      state = const DeletionFailed('You’re not signed in.');
+      state = DeletionFailed(l10n.deleteNotSignedIn);
       return;
     }
     final auth = ref.read(authControllerProvider.notifier)..endingSession = true;
@@ -98,16 +98,14 @@ class AccountDeletionController extends Notifier<DeletionState> {
       state = switch (e.kind) {
         AuthFailureKind.requiresRecentLogin => const DeletionNeedsReauth(),
         // Backed out of Apple's confirmation, before anything was deleted.
-        AuthFailureKind.cancelled => const DeletionFailed(
-            'You closed Apple’s confirmation. Your account hasn’t been deleted.',
+        AuthFailureKind.cancelled => DeletionFailed(
+            l10n.deleteAppleClosed,
           ),
-        AuthFailureKind.network => const DeletionFailed(
-            'Sorry, we couldn’t connect. Your account hasn’t been deleted. Check your '
-            'connection and try again.',
+        AuthFailureKind.network => DeletionFailed(
+            l10n.deleteOffline,
           ),
-        _ => const DeletionFailed(
-            'Sorry, something went wrong. Your account isn’t fully deleted yet. Try '
-            'again.',
+        _ => DeletionFailed(
+            l10n.deleteNotFinished,
           ),
       };
     } on ClientException {
@@ -121,9 +119,8 @@ class AccountDeletionController extends Notifier<DeletionState> {
       // A Firestore/Storage failure mid-sequence. Saying "not fully deleted" is
       // the honest phrasing: some steps may have succeeded, and retrying is
       // both safe and the right move.
-      state = const DeletionFailed(
-        'Sorry, something went wrong. Your account isn’t fully deleted yet. Try '
-        'again and it will continue where it stopped.',
+      state = DeletionFailed(
+        l10n.deleteNotFinishedContinue,
       );
     } finally {
       auth.endingSession = false;
@@ -145,8 +142,8 @@ class AccountDeletionController extends Notifier<DeletionState> {
     try {
       await ref.read(authRepositoryProvider).reauthenticate(password: password);
     } on AuthFailure {
-      state = const DeletionFailed(
-        'That didn’t match. Your account hasn’t been deleted.',
+      state = DeletionFailed(
+        l10n.deleteNoMatch,
       );
       return;
     }

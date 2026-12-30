@@ -19,7 +19,6 @@ lib/core/widgets/not_loaded.dart
 lib/core/widgets/points_pop.dart
 lib/core/widgets/segmented_control.dart
 lib/core/widgets/spring_sheet.dart
-lib/data/account/account_deletion_repository.dart
 lib/data/ai_client/ai_client.dart
 lib/data/auth/app_user.dart
 lib/data/auth/auth_repository.dart
@@ -80,7 +79,6 @@ lib/features/map/presentation/place_words_sheet.dart
 lib/features/my_dogs/presentation/check_home.dart
 lib/features/my_dogs/presentation/my_dogs_screen.dart
 lib/features/near_you/presentation/near_you_screen.dart
-lib/features/notifications/presentation/push_settings.dart
 lib/features/register/application/photo_upload_queue.dart
 lib/features/register/application/register_controller.dart
 lib/features/register/presentation/add_dog_photos_page.dart
@@ -91,9 +89,6 @@ lib/features/scan/presentation/pick_view.dart
 lib/features/scan/presentation/scan_result_view.dart
 lib/features/scan/presentation/scan_screen.dart
 lib/features/scan/presentation/scan_wait.dart
-lib/features/settings/application/account_deletion_controller.dart
-lib/features/settings/presentation/about_page.dart
-lib/features/settings/presentation/delete_account_screen.dart
 lib/features/settings/presentation/settings_screen.dart
 lib/features/shell/application/policy_notice.dart
 lib/features/shell/application/tab_reset.dart

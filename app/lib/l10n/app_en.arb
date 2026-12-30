@@ -129,5 +129,347 @@
         "example": "priya_k"
       }
     }
+  },
+  "commonSettings": "Settings",
+  "@commonSettings": {
+    "description": "Title of the Settings page, and the button on a message that opens the phone’s settings."
+  },
+  "commonNotSaved": "Couldn’t save that. Try again.",
+  "@commonNotSaved": {
+    "description": "Short message at the bottom of the screen when a change could not be saved."
+  },
+  "commonPassword": "Password",
+  "@commonPassword": {
+    "description": "Name of a password field."
+  },
+  "commonSignOut": "Sign out",
+  "@commonSignOut": {
+    "description": "Button: leave the account on this phone."
+  },
+  "commonPrivacyPolicy": "Privacy Policy",
+  "@commonPrivacyPolicy": {
+    "description": "Name of the legal document, as a link. The document itself is in English."
+  },
+  "commonTermsOfService": "Terms of Service",
+  "@commonTermsOfService": {
+    "description": "Name of the legal document, as a link. The document itself is in English."
+  },
+  "settingsSignUp": "Create an account or sign in",
+  "@settingsSignUp": {
+    "description": "First row in Settings for a person who looks around without an account."
+  },
+  "settingsName": "Name",
+  "@settingsName": {
+    "description": "Row in Settings: the name other people see. Next to it stands the name itself."
+  },
+  "settingsNameNotSet": "Not set",
+  "@settingsNameNotSet": {
+    "description": "Next to \"Name\" in Settings when the person has not given a name yet."
+  },
+  "settingsUsernamePickOne": "Pick one",
+  "@settingsUsernamePickOne": {
+    "description": "Next to \"Username\" in Settings when the person has none yet: tap to choose a username."
+  },
+  "settingsUsernameNotLoaded": "Couldn’t load",
+  "@settingsUsernameNotLoaded": {
+    "description": "Next to \"Username\" in Settings when it could not be fetched; tapping tries again."
+  },
+  "settingsDogUpdates": "Dog updates",
+  "@settingsDogUpdates": {
+    "description": "Row in Settings and title of its page: the notifications about dogs."
+  },
+  "settingsAboutHeader": "ABOUT",
+  "@settingsAboutHeader": {
+    "description": "Small heading in Settings above the rows about Snoutbook itself (policy, how things work, contact). In a script with capitals it is written in capitals."
+  },
+  "settingsGrievanceContact": "Grievance contact",
+  "@settingsGrievanceContact": {
+    "description": "Row in Settings: the person to write to with a formal complaint, as Indian law (IT Rules 2021) requires. The email address stands under it."
+  },
+  "settingsContactSupport": "Contact support",
+  "@settingsContactSupport": {
+    "description": "Row in Settings: write to us for help. The email address stands under it."
+  },
+  "settingsWriteTo": "Write to {email}",
+  "@settingsWriteTo": {
+    "description": "Shown when the phone has no mail app to open: the address to write to.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "support@example.com"
+      }
+    }
+  },
+  "settingsDeleteAccount": "Delete my account",
+  "@settingsDeleteAccount": {
+    "description": "Red row in Settings, and the red button on its page."
+  },
+  "settingsVersion": "SNOUTBOOK {version}",
+  "@settingsVersion": {
+    "description": "Last line in Settings: the name of the app and its version. \"Snoutbook\" is never translated.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "aboutTitle": "About",
+  "@aboutTitle": {
+    "description": "Title of an About page that no longer exists (an old link)."
+  },
+  "aboutNothing": "Nothing here.",
+  "@aboutNothing": {
+    "description": "On an About page that no longer exists (an old link)."
+  },
+  "aboutMapTitle": "How the map works",
+  "@aboutMapTitle": {
+    "description": "Row in Settings and title of its page."
+  },
+  "aboutMapBody": "On the map, a dog shows at the spot its person picks, with a 100 m circle around it (a pet only if you choose; you can pin a park instead). Photos lose their location data on your phone before upload.",
+  "@aboutMapBody": {
+    "description": "The page \"How the map works\". \"Its person\": whoever added the dog. The circle shows that the spot is not exact. \"Location data\": the place a phone saves inside a photo. Must stay exact: it is a promise about privacy."
+  },
+  "aboutPointsTitle": "How points work",
+  "@aboutPointsTitle": {
+    "description": "Row in Settings and title of its page."
+  },
+  "aboutPointsBody": "Add a dog: 10 points, for up to 20 dogs a day. Meet a dog someone else added: 5 points, and 10 more if you’re the first person to meet it. Someone new meets a dog you added: 3 points for you. Each dog counts once per person.",
+  "@aboutPointsBody": {
+    "description": "The page \"How points work\". \"Meet a dog\": see it on the street and pick it in the app after a scan. The numbers must stay the same."
+  },
+  "aboutPointsReset": "Resets Monday.",
+  "@aboutPointsReset": {
+    "description": "The page \"How points work\": the points of the week start at zero again every Monday."
+  },
+  "aboutPointsDogBoard": "The dog board counts scans. Each person counts once a day per dog.",
+  "@aboutPointsDogBoard": {
+    "description": "The page \"How points work\". The dog board is the list of dogs that were scanned most."
+  },
+  "aboutLevels": "Levels: {levels} points.",
+  "@aboutLevels": {
+    "description": "The page \"How points work\". {levels} is a list of the ranks, each written as in aboutLevelFrom, with commas between them.",
+    "placeholders": {
+      "levels": {
+        "type": "String",
+        "example": "Pup from 0, Sniffer from 50"
+      }
+    }
+  },
+  "aboutLevelFrom": "{level} from {points}",
+  "@aboutLevelFrom": {
+    "description": "One rank in the list of aboutLevels: the rank’s name and the points it starts at.",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "Sniffer"
+      },
+      "points": {
+        "type": "int",
+        "example": "50"
+      }
+    }
+  },
+  "aboutPhotosTitle": "Scans and your photos",
+  "@aboutPhotosTitle": {
+    "description": "Row in Settings and title of its page."
+  },
+  "aboutPhotosBody": "We never keep your exact location. A scan sends only a rough 5 km area, which isn’t stored. To check your pick, a record of the dogs the scan offered is kept for 24 hours and deleted within about a day after that. It shows roughly where you scanned, and no other user sees it. While notifications about dogs near you are on, we also store the rough areas around you. We delete them when you turn those notifications off in Snoutbook. The scan photo isn’t kept unless you pick a dog: then the part with the dog is kept until the pick is checked, and a checked photo stays to teach Snoutbook to recognise dogs (Privacy Policy, sections 5 and 7).",
+  "@aboutPhotosBody": {
+    "description": "The page \"Scans and your photos\". Every sentence is a promise about privacy and must say exactly the same: what is kept, how long, who sees it. \"Your pick\": the dog the person chose after a scan."
+  },
+  "aboutPhotosPick": "We keep your pick, and this crop of the dog until Snoutbook has checked it. A checked photo then stays to teach Snoutbook to recognise dogs. The dog’s owner never sees who picked. It’s never sold or used for ads.",
+  "@aboutPhotosPick": {
+    "description": "The page \"Scans and your photos\", second part. \"Crop\": the part of the photo with the dog in it. A promise about privacy: must say exactly the same."
+  },
+  "aboutSafetyTitle": "Safety tips",
+  "@aboutSafetyTitle": {
+    "description": "Row in Settings and title of its page: how to be safe around dogs."
+  },
+  "aboutSafetyBody": "The tips in Snoutbook are general guidance, not veterinary or medical advice. Please give a dog space if they’re eating, sleeping, hurt or with puppies. If you’re bitten or scratched, wash the wound well and go to an anti-rabies clinic or a doctor straight away.",
+  "@aboutSafetyBody": {
+    "description": "The page \"Safety tips\". SAFETY: a wrong word can hurt somebody. \"They\" is the dog. \"Straight away\": at once, the same day, without waiting."
+  },
+  "deleteTitle": "Delete account",
+  "@deleteTitle": {
+    "description": "Title of the page where a person deletes their account."
+  },
+  "deleteNoUndo": "You can’t undo this.",
+  "@deleteNoUndo": {
+    "description": "First line of the page \"Delete account\"."
+  },
+  "deleteWhatGoes": "What gets deleted",
+  "@deleteWhatGoes": {
+    "description": "Heading above a list on the page \"Delete account\"."
+  },
+  "deleteGoesSignIn": "Your sign-in. You won’t be able to sign in to this account again.",
+  "@deleteGoesSignIn": {
+    "description": "In the list \"What gets deleted\"."
+  },
+  "deleteGoesProfile": "Your display name, block list and 18+ confirmation.",
+  "@deleteGoesProfile": {
+    "description": "In the list \"What gets deleted\". Block list: the people this person blocked. 18+ confirmation: that they said they are 18 or older."
+  },
+  "deleteGoesPins": "Your map pins.",
+  "@deleteGoesPins": {
+    "description": "In the list \"What gets deleted\": the marks on the map for this person’s dogs."
+  },
+  "deleteGoesComments": "Your comments. The dog’s page shows “Comment deleted.”",
+  "@deleteGoesComments": {
+    "description": "In the list \"What gets deleted\". The words in quotes are the message commentsDeleted and must be the same."
+  },
+  "deleteGoesBoard": "Your pack board score, and the list of dogs you met and added.",
+  "@deleteGoesBoard": {
+    "description": "In the list \"What gets deleted\". The pack board is the list of people with the most points."
+  },
+  "deleteGoesAnswers": "Your answers about scans, and the pictures kept with them.",
+  "@deleteGoesAnswers": {
+    "description": "In the list \"What gets deleted\"."
+  },
+  "deleteGoesApple": "If you used Sign in with Apple, we also ask Apple to cut the link. If that fails, remove Snoutbook in your Apple Account settings.",
+  "@deleteGoesApple": {
+    "description": "In the list \"What gets deleted\". \"Sign in with Apple\" is Apple’s name for its button. The link: the connection between the Apple Account and Snoutbook."
+  },
+  "deleteWhatStays": "What stays",
+  "@deleteWhatStays": {
+    "description": "Heading above the second list on the page \"Delete account\"."
+  },
+  "deleteStaysDogs": "The dogs you registered stay with their photos, so people can still find them. Your name comes off and they’ll show “Registered by a neighbor”.",
+  "@deleteStaysDogs": {
+    "description": "In the list \"What stays\". The words in quotes are what the dog’s page then says and must be the same as there."
+  },
+  "deleteStaysNoEdit": "After that, nobody can edit them. If you don’t want a dog to stay, archive or delete it first.",
+  "@deleteStaysNoEdit": {
+    "description": "In the list \"What stays\". \"Them\": the dogs from the line above."
+  },
+  "deleteStaysScans": "Records of your last scans. Each is kept for 24 hours after its scan and deleted within about a day after that.",
+  "@deleteStaysScans": {
+    "description": "In the list \"What stays\". A promise about privacy: the times must stay the same."
+  },
+  "deleteStaysReport": "An open report that involves you, until it’s settled.",
+  "@deleteStaysReport": {
+    "description": "In the list \"What stays\": a report somebody made about this person, or that they made."
+  },
+  "deleteTypeToConfirm": "Type {word} to confirm",
+  "@deleteTypeToConfirm": {
+    "description": "Above a text field. {word} is DELETE, always in these Latin letters: the person must type exactly that.",
+    "placeholders": {
+      "word": {
+        "type": "String",
+        "example": "DELETE"
+      }
+    }
+  },
+  "deleteKeep": "Keep my account",
+  "@deleteKeep": {
+    "description": "Button on the page \"Delete account\": go back, nothing is deleted."
+  },
+  "deleteLastCheck": "One last check",
+  "@deleteLastCheck": {
+    "description": "Title when the person must sign in once more before the account is closed."
+  },
+  "deleteLastCheckNote": "Your data is deleted. Confirm it’s you and we’ll close your account.",
+  "@deleteLastCheckNote": {
+    "description": "Under \"One last check\". Everything but the sign-in is already deleted."
+  },
+  "deletePasswordHelp": "Leave blank if you signed in with Google or Apple.",
+  "@deletePasswordHelp": {
+    "description": "Under the password field of \"One last check\"."
+  },
+  "deleteConfirm": "Confirm and finish",
+  "@deleteConfirm": {
+    "description": "Button of \"One last check\": closes the account for good."
+  },
+  "deleteDone": "Done. Signing you out…",
+  "@deleteDone": {
+    "description": "While the app signs out after the account was deleted."
+  },
+  "deleteStepData": "Deleting your data…",
+  "@deleteStepData": {
+    "description": "Progress while the account is being deleted, first step."
+  },
+  "deleteStepDogs": "Removing your map pins, and your name from your dogs…",
+  "@deleteStepDogs": {
+    "description": "Progress while the account is being deleted."
+  },
+  "deleteStepComments": "Deleting your comments…",
+  "@deleteStepComments": {
+    "description": "Progress while the account is being deleted."
+  },
+  "deleteStepProfile": "Deleting your profile, points and scan answers…",
+  "@deleteStepProfile": {
+    "description": "Progress while the account is being deleted."
+  },
+  "deleteStepAccount": "Closing your account…",
+  "@deleteStepAccount": {
+    "description": "Progress while the account is being deleted, last step."
+  },
+  "commonCouldNotConnect": "Sorry, we couldn’t connect. Check your connection and try again.",
+  "@commonCouldNotConnect": {
+    "description": "When the server could not be reached. \"Connection\": the internet connection."
+  },
+  "deleteNotSignedIn": "You’re not signed in.",
+  "@deleteNotSignedIn": {
+    "description": "On the page \"Delete account\" when the session has ended meanwhile."
+  },
+  "deleteAppleClosed": "You closed Apple’s confirmation. Your account hasn’t been deleted.",
+  "@deleteAppleClosed": {
+    "description": "The person closed Apple’s own window that asks them to confirm. Nothing was deleted."
+  },
+  "deleteOffline": "Sorry, we couldn’t connect. Your account hasn’t been deleted. Check your connection and try again.",
+  "@deleteOffline": {
+    "description": "Deleting the account failed before anything was deleted."
+  },
+  "deleteNotFinished": "Sorry, something went wrong. Your account isn’t fully deleted yet. Try again.",
+  "@deleteNotFinished": {
+    "description": "Deleting the account stopped half way."
+  },
+  "deleteNotFinishedContinue": "Sorry, something went wrong. Your account isn’t fully deleted yet. Try again and it will continue where it stopped.",
+  "@deleteNotFinishedContinue": {
+    "description": "Deleting the account stopped half way; trying again goes on from there."
+  },
+  "deleteNoMatch": "That didn’t match. Your account hasn’t been deleted.",
+  "@deleteNoMatch": {
+    "description": "The password or the account given in \"One last check\" was not the right one."
+  },
+  "pushRefused": "Notifications are off for Snoutbook in your phone’s settings.",
+  "@pushRefused": {
+    "description": "The person turned a notification on, but the phone blocks them. Next to it a \"Settings\" button."
+  },
+  "pushNearNew": "New dogs near you",
+  "@pushNearNew": {
+    "description": "Switch: a notification when somebody adds a dog near this person."
+  },
+  "pushNearSeen": "Dogs seen near you",
+  "@pushNearSeen": {
+    "description": "Switch: a notification when a dog near this person was seen."
+  },
+  "pushDogScanned": "Your dog was scanned",
+  "@pushDogScanned": {
+    "description": "Switch: a notification when somebody scans a dog this person added."
+  },
+  "pushComments": "Notes and replies",
+  "@pushComments": {
+    "description": "Switch: a notification when somebody writes a comment on this person’s dog, or after theirs."
+  },
+  "pushWeekly": "Weekly recap and check-ins",
+  "@pushWeekly": {
+    "description": "Switch: a summary once a week, and a question how a dog is doing when nobody has seen it for two weeks."
+  },
+  "pushAllow": "Allow notifications",
+  "@pushAllow": {
+    "description": "Button above the switches when the phone does not allow notifications yet."
+  },
+  "pushAskTitle": "Hear about dogs near you?",
+  "@pushAskTitle": {
+    "description": "Title of a card that asks once whether to turn notifications on."
+  },
+  "pushAskBody": "We’ll tell you when a dog is added or seen near you, and when someone spots yours. Change it any time in Settings.",
+  "@pushAskBody": {
+    "description": "On the card \"Hear about dogs near you?\". \"Yours\": a dog this person added."
+  },
+  "pushAskYes": "Turn on",
+  "@pushAskYes": {
+    "description": "Button on the card \"Hear about dogs near you?\"."
   }
 }

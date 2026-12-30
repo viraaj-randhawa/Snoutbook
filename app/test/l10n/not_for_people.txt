@@ -1,3 +1,6 @@
 # Texts in the code that nobody reads in the app, so nobody translates them:
 #   lib/path/file.dart | the text, with {} for its holes
 #   lib/path/file.dart | *      (the whole file)
+
+# Stored in the database in English, and recognised there
+lib/data/account/account_deletion_repository.dart | a neighbor
