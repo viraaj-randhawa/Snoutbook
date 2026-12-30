@@ -1,0 +1,26 @@
+# Localisation
+
+> **Purpose:** How the app's texts are kept, so it can speak more than English. Read it before you write a text people see.
+> **Class:** Canonical · **Status:** Active
+> **Up:** [Index](../INDEX.md) · **Related:** [Coding Standards](coding-standards.md) · [Testing Strategy](testing-strategy.md) · [Dependencies](dependencies.md)
+
+The app is in English. Hindi, Bengali, Marathi and Telugu are being prepared on `next/l10n` (since 2026-12-30).
+
+## Adding or changing a text
+
+1. Put it in `app/lib/l10n/app_en.arb`: a key named after its feature (`usernameTaken`; `common…` for words many screens share), the text, and a **description** for a translator who can't see the screen: where it stands, what "it" is, what a word means when it could mean two things. A message without a description fails the build.
+2. Use it as `l10n.usernameTaken`, or `l10n.usernameTooLong(max: 20)` with a hole. `l10n` (`app/lib/core/l10n/l10n.dart`) works everywhere, also in controllers and exceptions; no `BuildContext` needed.
+3. `flutter pub get` writes the Dart classes to `app/lib/l10n/gen/`. They are not committed.
+
+## Rules
+
+- **Never build a sentence from pieces.** Word order differs per language: a whole message per case, with ICU `plural` or `select` where the words depend on a value.
+- **Capitals are part of the text**, not `toUpperCase()`: Indic scripts have none.
+- **Dates** go through `intl` (`app/lib/core/format/dates.dart`).
+- **A text that is also data stays as it is.** Stored and sent values (`puppy`, `keeps-distance`, `german-shepherd`, `a neighbor`) are English forever; only what is shown is translated.
+- **What people write is never translated**: names, notes, comments, places.
+- The Privacy Policy and the Terms are in English only.
+
+## The checks (`app/test/l10n/`)
+
+`l10n_test.dart` runs with the other tests. It fails when a text people see is written in the Dart code, when a message is unused, or when a language misses a message or one of its holes. `not_for_people.txt` lists the texts in the code that nobody sees; `not_moved.txt` lists the files whose texts still have to move, and only gets shorter.

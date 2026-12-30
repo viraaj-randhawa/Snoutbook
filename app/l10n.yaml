@@ -1,0 +1,11 @@
+# Flutter's gen-l10n. `flutter pub get` writes the Dart classes to
+# lib/l10n/gen (not committed). How to add a text: docs/04-engineering/localisation.md
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-dir: lib/l10n/gen
+output-class: AppL10n
+output-localization-file: app_l10n.dart
+nullable-getter: false
+# A message without a description for the translator fails the build.
+required-resource-attributes: true
+use-named-parameters: true

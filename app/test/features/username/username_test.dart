@@ -11,6 +11,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pawid/core/format/dates.dart';
 import 'package:pawid/core/images/image_pipeline.dart';
 import 'package:pawid/core/theme/app_theme.dart';
 import 'package:pawid/data/auth/app_user.dart';
@@ -906,7 +907,7 @@ void main() {
   // An iPhone SE with the keyboard up and the largest ordinary text size:
   // neither sheet may push Save out of reach (the name sheet can't be closed).
   for (final (name, sheet, save) in [
-    ('name', const NameSheet(uid: 'me', askUsername: true, note: kUsernameSheetNote), 'name-sheet-save'),
+    ('name', NameSheet(uid: 'me', askUsername: true, note: kUsernameSheetNote), 'name-sheet-save'),
     ('username', const UsernameSheet(uid: 'me', optional: true), 'username-sheet-save'),
   ]) {
     testWidgets('small phone, large text, keyboard: Save on the $name sheet can be reached (sb43)',

@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/format/dates.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../data/users/username_repository.dart';
 import '../../auth/application/auth_controller.dart';
 
@@ -15,13 +17,13 @@ String? usernameShapeHint(String raw) {
   final v = raw.trim();
   if (v.isEmpty) return null;
   if (v.runes.any((r) => r > 0x7f) || RegExp(r'[^A-Za-z0-9_.]').hasMatch(v)) {
-    return 'Use only a–z, 0–9, _ and .';
+    return l10n.usernameOnlyTheseCharacters;
   }
-  if (!RegExp('^[A-Za-z]').hasMatch(v)) return 'Start with a letter.';
-  if (v.length < 3) return 'At least 3 characters.';
-  if (v.length > kMaxUsernameLength) return 'At most $kMaxUsernameLength characters.';
-  if (v.contains('..')) return 'No two dots in a row.';
-  if (v.endsWith('.')) return "It can't end with a dot.";
+  if (!RegExp('^[A-Za-z]').hasMatch(v)) return l10n.usernameStartWithLetter;
+  if (v.length < 3) return l10n.usernameTooShort;
+  if (v.length > kMaxUsernameLength) return l10n.usernameTooLong(max: kMaxUsernameLength);
+  if (v.contains('..')) return l10n.usernameTwoDots;
+  if (v.endsWith('.')) return l10n.usernameEndsWithDot;
   return null;
 }
 
@@ -44,22 +46,17 @@ String suggestUsername(String? displayName) {
 
 /// What to tell someone about a status from the server.
 String usernameStatusText(UsernameStatus s, {DateTime? nextChange}) => switch (s) {
-      UsernameStatus.available => 'Free to use.',
-      UsernameStatus.yours || UsernameStatus.ok => 'This one is yours.',
-      UsernameStatus.taken => 'Someone already has that one.',
-      UsernameStatus.invalid => 'Use 3 to 20 of a–z, 0–9, _ and ., starting with a letter.',
-      UsernameStatus.reserved => "That one can't be used. Try another.",
+      UsernameStatus.available => l10n.usernameFree,
+      UsernameStatus.yours || UsernameStatus.ok => l10n.usernameYours,
+      UsernameStatus.taken => l10n.usernameTaken,
+      UsernameStatus.invalid => l10n.usernameInvalid,
+      UsernameStatus.reserved => l10n.usernameReserved,
       UsernameStatus.tooSoon => nextChange == null
-          ? 'You can change your username once every 30 days.'
-          : 'You can change it again on ${shortDate(nextChange)}.',
-      UsernameStatus.rateLimited => 'Too many tries. Wait a minute and try again.',
-      UsernameStatus.unknown => "Couldn't check. Try again.",
+          ? l10n.usernameTooSoon
+          : l10n.usernameTooSoonUntil(date: shortDate(nextChange)),
+      UsernameStatus.rateLimited => l10n.usernameRateLimited,
+      UsernameStatus.unknown => l10n.usernameCheckFailed,
     };
-
-String shortDate(DateTime d) {
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return '${d.day} ${months[d.month - 1]}';
-}
 
 /// The signed-in person's username. Null signed out, offline, or where
 /// usernames don't exist (Firebase): then nothing about usernames shows.

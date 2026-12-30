@@ -1,0 +1,111 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'visible_texts.dart';
+
+// Keeps every text people see in lib/l10n/*.arb, where it can be translated
+// (docs/04-engineering/localisation.md).
+
+/// Lines of a list in this folder; `#` starts a comment.
+List<String> _list(String name) => [
+      for (final line in File('test/l10n/$name').readAsLinesSync())
+        if (line.trim().isNotEmpty && !line.startsWith('#')) line,
+    ];
+
+Map<String, dynamic> _arb(File f) => jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+
+Set<String> _keys(Map<String, dynamic> arb) => {...arb.keys.where((k) => !k.startsWith('@'))};
+
+void main() {
+  final sources = {
+    for (final f in Directory('lib').listSync(recursive: true).whereType<File>())
+      if (f.path.endsWith('.dart') && !f.path.startsWith('lib/l10n/')) f.path: f.readAsStringSync(),
+  };
+  final english = _arb(File('lib/l10n/app_en.arb'));
+
+  test('every text people see comes from the .arb files', () {
+    final notMoved = _list('not_moved.txt').toSet();
+    final notForPeople = _list('not_for_people.txt').toSet();
+    final found = <String>[];
+    final used = <String>{};
+    final stillThere = <String>{};
+    sources.forEach((path, source) {
+      for (final text in visibleTexts(source)) {
+        final line = '$path | ${text.replaceAll('\n', r'\n')}';
+        if (notForPeople.contains(line)) {
+          used.add(line);
+        } else if (notForPeople.contains('$path | *')) {
+          used.add('$path | *');
+        } else if (notMoved.contains(path)) {
+          stillThere.add(path);
+        } else {
+          found.add(line);
+        }
+      }
+    });
+    expect(found, isEmpty,
+        reason: 'Put these in lib/l10n/app_en.arb and use l10n.<key>. A text that people '
+            'never see goes in test/l10n/not_for_people.txt.\n${found.join('\n')}\n');
+    final moved = notMoved.difference(stillThere);
+    expect(moved, isEmpty,
+        reason: 'Nothing left to move: take these out of not_moved.txt.\n${moved.join('\n')}\n');
+    final gone = notForPeople.difference(used);
+    expect(gone, isEmpty,
+        reason: 'No longer in the code: take these out of not_for_people.txt.\n${gone.join('\n')}\n');
+  });
+
+  test('the check finds a text outside the .arb files', () {
+    expect(
+        visibleTexts(r'''
+          import 'package:a/Some thing.dart';
+          class A {
+            String get a => ok ? 'Two words' : "It’s $count o’clock";
+            final b = Text('or', key: const Key('Not this one'));
+            final c = const Row(tooltip: 'close', seed: 'not this seed');
+            final d = switch (x) { 'Not that' => 'Sent', _ => 'raw-value' };
+            final e = Menu(labels: const {1: 'yes', 2: '?'}, on: m['Not me either']);
+            final f = '$one $two';
+            final g = 'नमस्ते';
+            final h = Text('Hello ${known ? 'dear friend' : ''}');
+            final i = who == 'A stranger';
+            void log() => debugPrint('not in a log');
+            @override
+            String toString() => 'Not for logs $a';
+          }'''),
+        {
+          'Two words', 'It’s {} o’clock', 'or', 'close', 'Sent', 'yes', 'नमस्ते',
+          'Hello {}', 'dear friend',
+        });
+  });
+
+  test('every message in app_en.arb is used, and every one used is there', () {
+    final used = {
+      for (final source in sources.values)
+        for (final m in RegExp(r'\bl10n\.([a-z]\w*)').allMatches(source)) m[1]!,
+    }..removeAll({'localeName', 'dart'});
+    expect(_keys(english).difference(used), isEmpty, reason: 'not used');
+    expect(used.difference(_keys(english)), isEmpty, reason: 'missing');
+  });
+
+  for (final f in Directory('lib/l10n').listSync().whereType<File>()) {
+    if (!f.path.endsWith('.arb')) continue;
+    test('${f.uri.pathSegments.last} has every message, with its holes', () {
+      final arb = _arb(f);
+      expect(_keys(english).difference(_keys(arb)), isEmpty, reason: 'missing');
+      expect(_keys(arb).difference(_keys(english)), isEmpty, reason: 'not in English');
+      for (final key in _keys(english)) {
+        final text = arb[key] as String;
+        expect(text.trim(), isNotEmpty, reason: key);
+        // `{count` of `{count, plural, one{…}}`, but not `one{`.
+        final holes = {
+          for (final m in RegExp(r'(?<!\w)\{\s*(\w+)\s*[,}]').allMatches(text)) m[1]!,
+        };
+        final about = english['@$key'] as Map<String, dynamic>;
+        final declared = (about['placeholders'] as Map<String, dynamic>? ?? const {}).keys.toSet();
+        expect(holes, declared, reason: '$key: $text');
+      }
+    });
+  }
+}

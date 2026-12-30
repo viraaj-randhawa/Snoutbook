@@ -1,0 +1,133 @@
+{
+  "@@locale": "en",
+  "commonSave": "Save",
+  "@commonSave": {
+    "description": "Button that saves what was typed or changed. Used in several sheets."
+  },
+  "commonNotNow": "Not now",
+  "@commonNotNow": {
+    "description": "Button that closes a question without doing it; the app may ask again or it can be done later in Settings."
+  },
+  "usernamePick": "Pick a username",
+  "@usernamePick": {
+    "description": "Title of the sheet where a person chooses their username, and the link under their name on the You tab when they have none yet."
+  },
+  "usernameLabel": "Username",
+  "@usernameLabel": {
+    "description": "Name of the field where a username is typed. A username is unique, written like @priya_k; it is not the person’s display name."
+  },
+  "usernameExample": "e.g. priya_k",
+  "@usernameExample": {
+    "description": "Grey example inside the empty username field. The example itself must stay in a–z letters, because only those are allowed."
+  },
+  "usernameRules": "a–z, 0–9, _ and . · only yours",
+  "@usernameRules": {
+    "description": "Small line under the empty username field: the characters that are allowed, and that nobody else can have the same username."
+  },
+  "usernameChecking": "Checking…",
+  "@usernameChecking": {
+    "description": "Under the username field while the app asks the server whether the name is free."
+  },
+  "usernameFree": "Free to use.",
+  "@usernameFree": {
+    "description": "Under the username field: nobody has this username yet, the person can take it. Not about money."
+  },
+  "usernameYours": "This one is yours.",
+  "@usernameYours": {
+    "description": "Under the username field: the username typed is the one this person already has."
+  },
+  "usernameTaken": "Someone already has that one.",
+  "@usernameTaken": {
+    "description": "Under the username field: another person has this username."
+  },
+  "usernameInvalid": "Use 3 to 20 of a–z, 0–9, _ and ., starting with a letter.",
+  "@usernameInvalid": {
+    "description": "Under the username field: the server refused the username because of its characters or length."
+  },
+  "usernameReserved": "That one can't be used. Try another.",
+  "@usernameReserved": {
+    "description": "Under the username field: the username is on a list nobody may have (for example \"admin\")."
+  },
+  "usernameTooSoon": "You can change your username once every 30 days.",
+  "@usernameTooSoon": {
+    "description": "In the username sheet when it was changed less than 30 days ago and the next date is not known."
+  },
+  "usernameTooSoonUntil": "You can change it again on {date}.",
+  "@usernameTooSoonUntil": {
+    "description": "In the username sheet when the username was changed less than 30 days ago.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "3 Mar"
+      }
+    }
+  },
+  "usernameRateLimited": "Too many tries. Wait a minute and try again.",
+  "@usernameRateLimited": {
+    "description": "In the username sheet after many tries in a short time."
+  },
+  "usernameCheckFailed": "Couldn't check. Try again.",
+  "@usernameCheckFailed": {
+    "description": "Under the username field: the server answered, but not in a way the app understands."
+  },
+  "usernameCheckOffline": "Couldn't check. Check your connection.",
+  "@usernameCheckOffline": {
+    "description": "Under the username field: the server could not be reached. \"Connection\" is the internet connection."
+  },
+  "usernameOnlyTheseCharacters": "Use only a–z, 0–9, _ and .",
+  "@usernameOnlyTheseCharacters": {
+    "description": "Under the username field while typing: a character that is not allowed. The last dot is the character \".\", not the end of the sentence."
+  },
+  "usernameStartWithLetter": "Start with a letter.",
+  "@usernameStartWithLetter": {
+    "description": "Under the username field while typing: a username may not start with a digit, _ or a dot."
+  },
+  "usernameTooShort": "At least 3 characters.",
+  "@usernameTooShort": {
+    "description": "Under the username field while typing: too short."
+  },
+  "usernameTooLong": "At most {max} characters.",
+  "@usernameTooLong": {
+    "description": "Under the username field while typing: too long.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "usernameTwoDots": "No two dots in a row.",
+  "@usernameTwoDots": {
+    "description": "Under the username field while typing: \"..\" is not allowed."
+  },
+  "usernameEndsWithDot": "It can't end with a dot.",
+  "@usernameEndsWithDot": {
+    "description": "Under the username field while typing. \"It\" is the username."
+  },
+  "usernameSheetNote": "Your name can be the same as someone else's. Your username is only yours, and shows as @name next to it.",
+  "@usernameSheetNote": {
+    "description": "Under the title of the username sheet, explaining the difference between a name and a username. Keep the @ in front of the example."
+  },
+  "usernameChangeTitle": "Change your username",
+  "@usernameChangeTitle": {
+    "description": "Title of the username sheet for a person who already has a username."
+  },
+  "usernameChangeNote": "You can change it once every 30 days. Your old one becomes free for others.",
+  "@usernameChangeNote": {
+    "description": "Under the title \"Change your username\". \"Free\" means others can take it."
+  },
+  "usernameSaveOffline": "Couldn't save. Check your connection and try again.",
+  "@usernameSaveOffline": {
+    "description": "In the username sheet when saving failed because the server could not be reached."
+  },
+  "usernameYoursSpoken": "Your username, {username}. Change",
+  "@usernameYoursSpoken": {
+    "description": "Read aloud by a screen reader (VoiceOver, TalkBack) for the username on the You tab; tapping it changes the username. Not visible.",
+    "placeholders": {
+      "username": {
+        "type": "String",
+        "example": "priya_k"
+      }
+    }
+  }
+}
