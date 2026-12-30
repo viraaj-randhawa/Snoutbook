@@ -33,4 +33,4 @@ Digits are 0-9 in every language.
 
 ## The checks (`app/test/l10n/`)
 
-`l10n_test.dart` runs with the other tests. It fails when a text people see is written in the Dart code, when a message is unused, or when a language misses a message or one of its holes. `not_for_people.txt` lists the texts in the code that nobody sees; `not_moved.txt` lists the files whose texts still have to move, and only gets shorter. `breed_guides_test.dart` fails when a language's breed guide misses a breed, a tip or a source.
+`l10n_test.dart` runs with the other tests. It fails when a text people see is written in the Dart code, when a message is unused, or when a language misses a message or one of its holes. It can't see one lower-case word given to your own widget or function (`Pill('seen')`): it looks the same as a stored value. `not_for_people.txt` lists the texts in the code that nobody sees. `breed_guides_test.dart` fails when a language's breed guide misses a breed, a tip or a source.
