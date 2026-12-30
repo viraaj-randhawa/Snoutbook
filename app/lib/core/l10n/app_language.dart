@@ -9,7 +9,7 @@ import 'l10n.dart';
 
 /// The languages people can have. When one may join, and what else on the phone
 /// has to list it: docs/04-engineering/localisation.md.
-const _released = {'en', 'hi'};
+const _released = {'en', 'hi', 'bn', 'mr', 'te', 'kn'};
 
 /// A test build shows every language that has an .arb file.
 const _all = bool.fromEnvironment('ALL_LANGUAGES');

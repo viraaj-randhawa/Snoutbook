@@ -31,6 +31,10 @@
 	<array>
 		<string>en</string>
 		<string>hi</string>
+		<string>bn</string>
+		<string>mr</string>
+		<string>te</string>
+		<string>kn</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>Snoutbook</string>

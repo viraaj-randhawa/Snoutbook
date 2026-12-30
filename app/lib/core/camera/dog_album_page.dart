@@ -303,17 +303,23 @@ class _DogAlbumPageState extends ConsumerState<DogAlbumPage> {
           SliverPadding(
             padding: EdgeInsets.fromLTRB(16, limited ? 4 : 12, limited ? 8 : 16, limited ? 0 : 8),
             sliver: SliverToBoxAdapter(
-              child: Row(
-                children: [
-                  Expanded(child: Text(caption, style: mono.copyWith(color: t.inkMuted))),
-                  if (limited)
-                    TextButton(
-                      onPressed: () async {
-                        if (await _library.manage()) await _refresh();
-                      },
-                      child: Text(AlbumWords.manage),
-                    ),
-                ],
+              child: LayoutBuilder(
+                builder: (context, box) => Row(
+                  children: [
+                    Expanded(child: Text(caption, style: mono.copyWith(color: t.inkMuted))),
+                    if (limited)
+                      // A long word goes on a second line, not off the screen.
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: box.maxWidth * 2 / 3),
+                        child: TextButton(
+                          onPressed: () async {
+                            if (await _library.manage()) await _refresh();
+                          },
+                          child: Text(AlbumWords.manage),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),

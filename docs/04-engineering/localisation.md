@@ -4,7 +4,7 @@
 > **Class:** Stable · **Status:** Active
 > **Up:** [Index](../INDEX.md) · **Related:** [Coding Standards](coding-standards.md) · [Testing Strategy](testing-strategy.md) · [Dependencies](dependencies.md)
 
-The app is in English. Hindi, Bengali, Marathi, Telugu and Kannada are being prepared on `next/l10n` (since 2026-12-30).
+The app is in English, Hindi, Bengali, Marathi, Telugu and Kannada.
 
 ## Adding or changing a text
 
