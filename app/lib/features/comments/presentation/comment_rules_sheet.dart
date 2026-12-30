@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/legal/legal_links.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/theme/app_theme.dart';
@@ -42,16 +43,13 @@ Future<bool> ensureCommentRulesAgreed(BuildContext context, WidgetRef ref) async
 class CommentRulesSheet extends StatelessWidget {
   const CommentRulesSheet({super.key});
 
-  static const rules = <String>[
-    'Be courteous to other people, including when you disagree.',
-    'Do not post abuse, slurs, threats, spam or advertising.',
-    'Do not post any person’s phone number, address or other personal '
-        'details, including your own.',
-    'Do not state that a dog is safe to touch or feed. Describe your own '
-        'experience instead.',
-    'Any user may report a comment. Snoutbook reviews every report and '
-        'removes comments that break these rules or the Terms of Service.',
-    'Press and hold a comment to report it or to block its author.',
+  static List<String> get rules => [
+    l10n.ruleCourteous,
+    l10n.ruleNoAbuse,
+    l10n.ruleNoDetails,
+    l10n.ruleNoSafe,
+    l10n.ruleReports,
+    l10n.ruleHold,
   ];
 
   @override
@@ -70,7 +68,7 @@ class CommentRulesSheet extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Heading(Text('Comment rules', style: text.headlineMedium)),
+              Heading(Text(l10n.rulesTitle, style: text.headlineMedium)),
               const SizedBox(height: AppSpace.m),
               for (final (i, rule) in rules.indexed)
                 Padding(
@@ -101,18 +99,18 @@ class CommentRulesSheet extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: AppSpace.xs),
-              Text('Questions and complaints: $kCommentsContactEmail',
+              Text(l10n.rulesContact(email: kCommentsContactEmail),
                   style: body),
               const SizedBox(height: AppSpace.xs),
-              Text('These rules are shown again every 12 months.', style: body),
+              Text(l10n.rulesAgain, style: body),
               const SizedBox(height: AppSpace.l),
               FilledButton(
                 onPressed: () => Navigator.pop(context, true),
-                child: const Text('I agree'),
+                child: Text(l10n.rulesAgree),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
-                child: const Text('Not now'),
+                child: Text(l10n.commonNotNow),
               ),
             ],
           )),

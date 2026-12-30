@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../data/comments/report.dart';
 import '../../../data/dogs/dog.dart';
 import '../../auth/application/auth_controller.dart';
@@ -34,7 +35,7 @@ Future<void> reportWithReason(
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Why are you reporting this?',
+                    l10n.reportWhy,
                     style: Theme.of(sheetContext).textTheme.titleMedium,
                   ),
                 ),
@@ -61,8 +62,8 @@ Future<void> reportWithReason(
     SnackBar(
       content: Text(
         ok
-            ? 'Thanks for letting us know. We’ll review it.'
-            : 'Sorry, your report didn’t go through. Try again.',
+            ? l10n.reportThanks
+            : l10n.reportFailed,
       ),
     ),
   );
@@ -85,7 +86,7 @@ class ReportDogMenu extends ConsumerWidget {
         : me.uid == dog.registeredBy;
     if (hidden) return const SizedBox.shrink();
     return PopupMenuButton<_DogMenuAction>(
-      tooltip: 'More',
+      tooltip: l10n.commonMore,
       onSelected: (_) async {
         if (!await requireAccount(context, AccountNeed.reportDog) ||
             !context.mounted) {
@@ -98,10 +99,10 @@ class ReportDogMenu extends ConsumerWidget {
               .reportDog(dog, reason),
         );
       },
-      itemBuilder: (_) => const [
+      itemBuilder: (_) => [
         PopupMenuItem(
           value: _DogMenuAction.report,
-          child: Text('Report this dog'),
+          child: Text(l10n.reportDog),
         ),
       ],
     );

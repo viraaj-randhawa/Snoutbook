@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/motion/haptics.dart';
 import '../../../core/motion/springs.dart';
 import '../../../core/theme/app_theme.dart';
@@ -206,9 +207,9 @@ class _YouScreenState extends ConsumerState<YouScreen> {
         if (_saying) return;
         _saying = true;
         unawaited(ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(
+            .showSnackBar(SnackBar(
                 content: Text(
-                    'We couldn’t refresh the board. Check your connection.')))
+                    l10n.boardNotRefreshed)))
             .closed
             .whenComplete(() => _saying = false));
       }
@@ -304,7 +305,7 @@ class _YouScreenState extends ConsumerState<YouScreen> {
     }
 
     return LargeTitleScaffold(
-      title: 'You',
+      title: l10n.tabYou,
       controller: _scroll,
       onRefresh: _reload,
       trailing: _GearButton(
@@ -321,7 +322,7 @@ class _YouScreenState extends ConsumerState<YouScreen> {
               child: FilledButton(
                 key: const Key('you-sign-up'),
                 onPressed: () => requireAccount(context, AccountNeed.board),
-                child: const Text('Join the pack board'),
+                child: Text(l10n.boardJoin),
               ),
             ),
           )
@@ -336,7 +337,7 @@ class _YouScreenState extends ConsumerState<YouScreen> {
               score: mine,
               rank: myRank,
               rankLabel:
-                  _period == BoardPeriod.week ? 'THIS WEEK' : 'ALL TIME',
+                  _period == BoardPeriod.week ? l10n.youThisWeek : l10n.youAllTime,
             ),
           ),
         ),
@@ -397,7 +398,7 @@ class _YouScreenState extends ConsumerState<YouScreen> {
             child: Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Heading(Text(
-                'THE BOARD',
+                l10n.boardHeading,
                 style: Theme.of(context)
                     .textTheme
                     .labelMedium
@@ -410,7 +411,7 @@ class _YouScreenState extends ConsumerState<YouScreen> {
               Expanded(
                 child: NotebookSegmented<BoardTab>(
                   values: BoardTab.values,
-                  labels: const ['People', 'Dogs'],
+                  labels: [l10n.boardPeople, l10n.boardDogs],
                   selected: _tab,
                   segmentKeys: const [Key('board-people'), Key('board-dogs')],
                   onChanged: (tab) => _choose(tab: tab),
@@ -420,9 +421,9 @@ class _YouScreenState extends ConsumerState<YouScreen> {
               _Menu<BoardPeriod>(
                 key: const Key('board-period'),
                 value: _period,
-                labels: const {
-                  BoardPeriod.week: 'This week',
-                  BoardPeriod.allTime: 'All time',
+                labels: {
+                  BoardPeriod.week: l10n.boardWeek,
+                  BoardPeriod.allTime: l10n.boardAllTime,
                 },
                 onChanged: (p) => _choose(period: p),
               ),
@@ -432,9 +433,9 @@ class _YouScreenState extends ConsumerState<YouScreen> {
             _Menu<DogScope>(
               key: const Key('board-scope'),
               value: _scope,
-              labels: const {
-                DogScope.area: 'Near you',
-                DogScope.everywhere: 'Everywhere',
+              labels: {
+                DogScope.area: l10n.boardNear,
+                DogScope.everywhere: l10n.boardEverywhere,
               },
               onChanged: (s) => _choose(scope: s),
             ),
@@ -454,7 +455,7 @@ class _YouScreenState extends ConsumerState<YouScreen> {
       );
 
   Widget _couldNotLoad(BuildContext context) => Announced(_note(
-      context, 'We couldn’t load the board. Pull down to try again.'));
+      context, l10n.boardNotLoaded));
 
   Widget _resets(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: AppSpace.l, bottom: AppSpace.s),
@@ -479,7 +480,7 @@ class _YouScreenState extends ConsumerState<YouScreen> {
     if (ranked == null) return _wait();
     if (ranked.isEmpty) {
       return _note(
-          context, 'Scan a dog someone else added and you’re on the board.');
+          context, l10n.boardEmpty);
     }
     int pts(Score s) => s.value(_period, BoardMetric.points, week);
     // Two people may share a name; the username tells them apart (sb39).
@@ -488,7 +489,7 @@ class _YouScreenState extends ConsumerState<YouScreen> {
       final met = s.value(_period, BoardMetric.met, week);
       final added = s.value(_period, BoardMetric.added, week);
       final h = handle(uid);
-      return '${h == null ? '' : '@$h · '}$met MET · $added ADDED';
+      return [if (h != null) '@$h', l10n.youMetAdded(met: met, added: added)].join(' · ');
     }
 
     final shown = ranked.take(shownPlaces).toList();
@@ -503,7 +504,7 @@ class _YouScreenState extends ConsumerState<YouScreen> {
                 rank: i + 1,
                 name: shown[i].score.name!,
                 value: pts(shown[i].score),
-                unit: 'PTS',
+                unit: BoardUnit.points,
                 you: shown[i].uid == uid,
                 uid: shown[i].uid,
                 handle: handle(shown[i].uid),
@@ -521,7 +522,7 @@ class _YouScreenState extends ConsumerState<YouScreen> {
             name: shown[i].score.name!,
             sub: sub(shown[i].uid, shown[i].score),
             value: pts(shown[i].score),
-            unit: 'PTS',
+            unit: BoardUnit.points,
             you: shown[i].uid == uid,
             uid: shown[i].uid,
             delay: Duration(milliseconds: 300 + 20 * (i - 3)),
@@ -539,16 +540,14 @@ class _YouScreenState extends ConsumerState<YouScreen> {
       return _note(
         context,
         _scope == DogScope.area && noArea
-            ? 'Turn on location to see the dogs near you, or choose '
-                'Everywhere.'
+            ? l10n.boardNoPlace
             : _period == BoardPeriod.week
-                ? 'No dog has been scanned here yet this week.'
-                : 'No dog has been scanned here yet.',
+                ? l10n.boardNoDogsWeek
+                : l10n.boardNoDogs,
       );
     }
     final shown = dogs.take(shownPlaces).toList();
     void open(DogScore d) => unawaited(context.push('/dog/${d.dogId}'));
-    String unit(int n) => n == 1 ? 'SCAN' : 'SCANS';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -558,9 +557,9 @@ class _YouScreenState extends ConsumerState<YouScreen> {
             for (var i = 0; i < shown.length && i < 3; i++)
               DialEntry(
                 rank: i + 1,
-                name: shown[i].name ?? 'A dog',
+                name: shown[i].name ?? l10n.boardUnknownDog,
                 value: shown[i].value(_period, week),
-                unit: unit(shown[i].value(_period, week)),
+                unit: BoardUnit.scans,
                 dogId: shown[i].dogId,
                 onTap: () => open(shown[i]),
               ),
@@ -574,9 +573,9 @@ class _YouScreenState extends ConsumerState<YouScreen> {
           LedgerRow(
             key: ValueKey('board-dog-${shown[i].dogId}'),
             rank: i + 1,
-            name: shown[i].name ?? 'A dog',
+            name: shown[i].name ?? l10n.boardUnknownDog,
             value: shown[i].value(_period, week),
-            unit: unit(shown[i].value(_period, week)),
+            unit: BoardUnit.scans,
             delay: Duration(milliseconds: 300 + 20 * (i - 3)),
             onTap: () => open(shown[i]),
           ),
@@ -602,7 +601,7 @@ class _GearButton extends StatelessWidget {
         BarIconButton(
           key: const Key('you-settings'),
           icon: PhosphorIcons.gear(),
-          label: dot ? 'Settings, Privacy Policy updated' : 'Settings',
+          label: dot ? l10n.settingsPolicyUpdated : l10n.commonSettings,
           onPressed: onPressed,
         ),
         if (dot)

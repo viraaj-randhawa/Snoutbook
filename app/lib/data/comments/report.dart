@@ -1,3 +1,4 @@
+import '../../core/l10n/l10n.dart';
 import '../dogs/dog.dart';
 
 /// Why something was reported. The wire values are mirrored in
@@ -9,20 +10,29 @@ import '../dogs/dog.dart';
 /// "safe", which is the harm the app itself refuses to do and fits neither
 /// spam nor harassment.
 enum ReportReason {
-  spam('spam', 'Spam or advertising'),
-  harassment('harassment', 'Harassment or bullying'),
-  hate('hate', 'Hate speech'),
-  unsafeAdvice('unsafe-advice', 'Unsafe advice about a dog'),
-  personalInfo('personal-info', "Someone's personal information"),
-  sexual('sexual', 'Sexual or explicit content'),
-  other('other', 'Something else');
+  spam('spam'),
+  harassment('harassment'),
+  hate('hate'),
+  unsafeAdvice('unsafe-advice'),
+  personalInfo('personal-info'),
+  sexual('sexual'),
+  other('other');
 
-  const ReportReason(this.wireValue, this.label);
+  const ReportReason(this.wireValue);
 
   /// The value written to Firestore, kept apart from the Dart name so a
   /// rename can never silently break the rules' enum check.
   final String wireValue;
-  final String label;
+
+  String get label => switch (this) {
+        spam => l10n.reportSpam,
+        harassment => l10n.reportHarassment,
+        hate => l10n.reportHate,
+        unsafeAdvice => l10n.reportUnsafeAdvice,
+        personalInfo => l10n.reportPersonal,
+        sexual => l10n.reportSexual,
+        other => l10n.reportOther,
+      };
 }
 
 /// How long a report is kept before Firestore's TTL policy on `expireAt`

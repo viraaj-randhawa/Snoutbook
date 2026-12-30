@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/format/dates.dart';
 import '../../../core/icons/phosphor_icons.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/state/told.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/theme/app_theme.dart';
@@ -14,6 +16,7 @@ import '../../../core/widgets/not_loaded.dart';
 import '../../../core/widgets/notebook/notebook_objects.dart';
 import '../../../core/widgets/notebook/pencil.dart';
 import '../../../core/widgets/skeleton.dart';
+import '../../../data/account/account_deletion_repository.dart';
 import '../../../data/comments/comments_repository.dart'
     show dogCommentsProvider;
 import '../../../data/comments/dog_comment.dart';
@@ -106,12 +109,12 @@ class _DogCommentsSectionState extends ConsumerState<DogCommentsSection>
         setState(() => _error = kFilteredCommentMessage);
       case PostResult.dailyLimit:
         setState(() => _error =
-            'You’ve posted as many comments as you can today. Try again tomorrow.');
+            l10n.commentTooMany);
       case PostResult.closed:
-        setState(() => _error = 'This dog doesn’t take new comments any more.');
+        setState(() => _error = l10n.commentClosed);
       case PostResult.failed:
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Sorry, your comment didn’t go through. Try again.')),
+          SnackBar(content: Text(l10n.commentFailed)),
         );
       case PostResult.invalid:
         break;
@@ -156,7 +159,7 @@ class _DogCommentsSectionState extends ConsumerState<DogCommentsSection>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: AppSpace.l),
-        Heading(Text('COMMENTS',
+        Heading(Text(l10n.commentsHeading,
             style: theme.textTheme.labelSmall
                 ?.copyWith(color: context.snout.inkMuted))),
         const SizedBox(height: AppSpace.s),
@@ -172,9 +175,9 @@ class _DogCommentsSectionState extends ConsumerState<DogCommentsSection>
               SkeletonBlock(height: 14, width: 140),
             ],
           )),
-          error: (_, _) => _notLoaded('Sorry, we couldn’t load comments.'),
+          error: (_, _) => _notLoaded(l10n.commentsNotLoaded),
           data: (list) => list.isEmpty
-              ? Text('No comments yet.', style: quiet)
+              ? Text(l10n.commentsNone, style: quiet)
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -191,14 +194,14 @@ class _DogCommentsSectionState extends ConsumerState<DogCommentsSection>
         if (comments.hasValue &&
             ref.watch(dogCommentsProvider(widget.dogId)
                 .select((read) => read.hasError)))
-          _notLoaded('We couldn’t load the newest comments.'),
+          _notLoaded(l10n.commentsNotNewest),
         if (me == null && browsing && !widget.readOnly)
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               key: const Key('comment-sign-in'),
               onPressed: () => requireAccount(context, AccountNeed.comment),
-              child: const Text('Add a comment'),
+              child: Text(l10n.commentAdd),
             ),
           ),
         if (me != null && !widget.readOnly) ...[
@@ -209,7 +212,7 @@ class _DogCommentsSectionState extends ConsumerState<DogCommentsSection>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: FieldName('Add a comment', hintedBy: _input, child: TextField(
+                child: FieldName(l10n.commentAdd, hintedBy: _input, child: TextField(
                   controller: _input,
                   minLines: 1,
                   maxLines: 4,
@@ -223,7 +226,7 @@ class _DogCommentsSectionState extends ConsumerState<DogCommentsSection>
                     _id = null;
                   }),
                   decoration: InputDecoration(
-                    hintText: 'Add a comment',
+                    hintText: l10n.commentAdd,
                     error: fieldError(_error),
                     counterText:
                         runeCounterText(_input.text, kMaxCommentLength),
@@ -244,7 +247,7 @@ class _DogCommentsSectionState extends ConsumerState<DogCommentsSection>
                     minimumSize: const Size(44, 44),
                   ),
                   onPressed: _post,
-                  child: const Text('Post'),
+                  child: Text(l10n.commentPost),
                 ),
               ),
             ],
@@ -272,7 +275,11 @@ class _CommentTile extends ConsumerWidget {
   /// False while signed out: there is nobody to act as.
   final bool canAct;
 
-  String get _name => comment.authorName ?? 'A neighbor';
+  /// The name of a deleted account is stored as "a neighbor", in English.
+  String get _name => switch (comment.authorName) {
+        null || FirestoreAccountDeletionRepository.deletedAttribution => l10n.neighborName,
+        final name => name,
+      };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -294,7 +301,7 @@ class _CommentTile extends ConsumerWidget {
       // Holding a comment down is hard to find by ear: an action of its own.
       customSemanticsActions: {
         CustomSemanticsAction(
-            label: isMine ? 'Delete comment' : 'Report or block'): ?actions,
+            label: isMine ? l10n.commentDelete : l10n.commentReportOrBlock): ?actions,
       },
       child: InkWell(
         onLongPress: actions,
@@ -313,7 +320,7 @@ class _CommentTile extends ConsumerWidget {
                 stamp: '${commentDateLabel(comment.createdAt)} · $_name',
                 handle: handle,
                 child: comment.isDeleted
-                    ? Text('Comment deleted.',
+                    ? Text(l10n.commentDeleted,
                         style: quiet?.copyWith(fontStyle: FontStyle.italic))
                     : Text(comment.body,
                         style: text.bodyLarge?.copyWith(height: 1.45)),
@@ -340,24 +347,24 @@ class _CommentTile extends ConsumerWidget {
               ListTile(
                 leading: Icon(PhosphorIcons.trash(),
                     color: context.snout.redPencil),
-                title: const Text('Delete comment'),
-                subtitle: const Text('It’ll show as deleted.'),
+                title: Text(l10n.commentDelete),
+                subtitle: Text(l10n.commentDeleteNote),
                 onTap: () => Navigator.pop(sheetContext, _CommentAction.delete),
               )
             else ...[
               ListTile(
                 leading:
                     Icon(PhosphorIcons.flag(), color: context.snout.redPencil),
-                title: const Text('Report comment'),
+                title: Text(l10n.commentReport),
                 onTap: () => Navigator.pop(sheetContext, _CommentAction.report),
               ),
               if (comment.authorId != null)
                 ListTile(
                   leading:
                       Icon(PhosphorIcons.prohibit(), color: context.snout.inkMuted),
-                  title: Text('Block $_name'),
-                  subtitle: const Text(
-                      'You won’t see their comments, and they won’t be told.'),
+                  title: Text(l10n.commentBlock(name: _name)),
+                  subtitle: Text(
+                      l10n.commentBlockNote),
                   onTap: () =>
                       Navigator.pop(sheetContext, _CommentAction.block),
                 ),
@@ -378,7 +385,7 @@ class _CommentTile extends ConsumerWidget {
             context, () => controller.deleteOwn(comment.id),
             onTimeout: () => false);
         if (!ok && context.mounted) {
-          _say(context, 'Sorry, we couldn’t delete your comment. Try again.');
+          _say(context, l10n.commentNotDeleted);
         }
       case _CommentAction.block:
         final ok = await whileBusy(
@@ -388,8 +395,8 @@ class _CommentTile extends ConsumerWidget {
           _say(
             context,
             ok
-                ? 'Blocked. You won’t see their comments.'
-                : 'Sorry, that didn’t work. Try again.',
+                ? l10n.commentBlocked
+                : l10n.commonFailed,
           );
         }
     }
@@ -435,17 +442,11 @@ class CommentInitial extends StatelessWidget {
   }
 }
 
-const _months = <String>[
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-];
-
 /// "13 Nov", or "13 Nov 2025" outside the current year. "Just now" before the
 /// server has stamped the comment.
 String commentDateLabel(DateTime? at, {DateTime? now}) {
-  if (at == null) return 'Just now';
+  if (at == null) return l10n.commonJustNow;
   final local = at.toLocal();
   final current = (now ?? DateTime.now()).toLocal();
-  final day = '${local.day} ${_months[local.month - 1]}';
-  return local.year == current.year ? day : '$day ${local.year}';
+  return local.year == current.year ? shortDate(local) : dateWithYear(local);
 }

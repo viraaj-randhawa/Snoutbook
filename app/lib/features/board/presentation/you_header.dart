@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/heading.dart';
 import '../../../core/widgets/notebook/pencil.dart';
@@ -21,7 +22,7 @@ class YouHeader extends StatefulWidget {
     required this.user,
     required this.score,
     this.rank,
-    this.rankLabel = 'THIS WEEK',
+    this.rankLabel,
   });
 
   final AppUser? user;
@@ -31,7 +32,7 @@ class YouHeader extends StatefulWidget {
   final int? rank;
 
   /// The board's period, under [rank]: `THIS WEEK` or `ALL TIME`.
-  final String rankLabel;
+  final String? rankLabel;
 
   @override
   State<YouHeader> createState() => _YouHeaderState();
@@ -82,7 +83,9 @@ class _YouHeaderState extends State<YouHeader> {
                     else
                       Semantics(
                         button: true,
-                        label: 'Your name, ${name ?? 'not set'}. Change',
+                        label: name == null
+                            ? l10n.youNameSpokenNone
+                            : l10n.youNameSpoken(name: name),
                         onTap: change,
                         excludeSemantics: true,
                         child: InkWell(
@@ -94,7 +97,7 @@ class _YouHeaderState extends State<YouHeader> {
                             padding: const EdgeInsets.only(top: 2),
                             child: Text.rich(
                               TextSpan(children: [
-                                TextSpan(text: name ?? 'Add your name'),
+                                TextSpan(text: name ?? l10n.youAddName),
                                 WidgetSpan(
                                   alignment: PlaceholderAlignment.middle,
                                   child: Padding(
@@ -113,7 +116,7 @@ class _YouHeaderState extends State<YouHeader> {
                       MyUsernameLine(uid: user.uid, displayName: name),
                     const SizedBox(height: 6),
                     Text(
-                      '${level.name.toUpperCase()} · $points PTS',
+                      '${level.name.toUpperCase()} · ${l10n.pointsShort(points: points)}',
                       key: const Key('you-level'),
                       style: text.labelMedium?.copyWith(color: t.inkMuted),
                     ),
@@ -133,12 +136,12 @@ class _YouHeaderState extends State<YouHeader> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _Stat(key: const Key('you-met'), value: '${widget.score.met}', label: 'MET'),
-              _Stat(key: const Key('you-added'), value: '${widget.score.added}', label: 'ADDED'),
+              _Stat(key: const Key('you-met'), value: '${widget.score.met}', label: l10n.youMet),
+              _Stat(key: const Key('you-added'), value: '${widget.score.added}', label: l10n.youAdded),
               _Stat(
                 key: const Key('you-rank'),
                 value: rank == null ? '—' : '#$rank',
-                label: widget.rankLabel,
+                label: widget.rankLabel ?? l10n.youThisWeek,
               ),
             ],
           ),

@@ -3979,5 +3979,531 @@
         "example": "Biscuit"
       }
     }
+  },
+  "rankPup": "Pup",
+  "@rankPup": {
+    "description": "Rank 1 of 5: a beginner. The ranks go from a young dog to the leader of the pack, and get grander. Playful, short: five of them stand side by side."
+  },
+  "rankSniffer": "Sniffer",
+  "@rankSniffer": {
+    "description": "Rank 2 of 5: a dog that has begun to sniff things out. Playful, short."
+  },
+  "rankTracker": "Tracker",
+  "@rankTracker": {
+    "description": "Rank 3 of 5: a dog that follows a trail. Playful, short."
+  },
+  "rankRanger": "Ranger",
+  "@rankRanger": {
+    "description": "Rank 4 of 5: a dog that knows the whole area and roams it. Playful, short."
+  },
+  "rankPackLeader": "Pack leader",
+  "@rankPackLeader": {
+    "description": "Rank 5 of 5: the leader of the pack, the highest. Two short words are fine: they stand under each other."
+  },
+  "ranksLabel": "RANKS",
+  "@ranksLabel": {
+    "description": "Heading above the line with the five ranks. In capitals where the script has them."
+  },
+  "ranksSpoken": "Ranks: {ranks}. You are a {level}, {points} points from {next}.",
+  "@ranksSpoken": {
+    "description": "Read aloud for the line with the ranks. {ranks} is a list of the five. Not visible.",
+    "placeholders": {
+      "ranks": {
+        "type": "String",
+        "example": "Pup, Sniffer, Tracker, Ranger, Pack leader"
+      },
+      "level": {
+        "type": "String",
+        "example": "Tracker"
+      },
+      "points": {
+        "type": "int",
+        "example": "35"
+      },
+      "next": {
+        "type": "String",
+        "example": "Ranger"
+      }
+    }
+  },
+  "ranksSpokenTop": "Ranks: {ranks}. You are a {level}, the top rank.",
+  "@ranksSpokenTop": {
+    "description": "Read aloud for the line with the ranks, for somebody who has the highest. Not visible.",
+    "placeholders": {
+      "ranks": {
+        "type": "String",
+        "example": "Pup, Sniffer, Tracker, Ranger, Pack leader"
+      },
+      "level": {
+        "type": "String",
+        "example": "Pack leader"
+      }
+    }
+  },
+  "rankTop": "THE TOP RANK",
+  "@rankTop": {
+    "description": "Under the line with the ranks, for somebody who has the highest. In capitals where the script has them."
+  },
+  "rankToNext": "{points} PTS TO {level}",
+  "@rankToNext": {
+    "description": "Under the line with the ranks: how many points are missing until the next rank. In capitals where the script has them.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "example": "35"
+      },
+      "level": {
+        "type": "String",
+        "example": "RANGER"
+      }
+    }
+  },
+  "boardYou": "YOU",
+  "@boardYou": {
+    "description": "Small label for the person’s own place on the board and on the line with the ranks. In capitals where the script has them."
+  },
+  "boardTopDogTag": "TOP DOG",
+  "@boardTopDogTag": {
+    "description": "Label on the first place of the board. A play on words: the winner, and a dog. Find something that is as light in this language. In capitals where the script has them."
+  },
+  "boardTopDog": "Top Dog",
+  "@boardTopDog": {
+    "description": "The same as boardTopDogTag, read aloud. Not visible."
+  },
+  "boardToPass": "{points} PTS TO PASS {name}",
+  "@boardToPass": {
+    "description": "How many points are missing to get past the person above. In capitals where the script has them.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "example": "12"
+      },
+      "name": {
+        "type": "String",
+        "example": "ASHA"
+      }
+    }
+  },
+  "boardResetsDays": "RESETS IN {days}D {hours}H",
+  "@boardResetsDays": {
+    "description": "The board starts again from zero every Monday. D: days, H: hours. Short. In capitals where the script has them.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "2"
+      },
+      "hours": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "boardResetsHours": "RESETS IN {hours}H",
+  "@boardResetsHours": {
+    "description": "The same as boardResetsDays, on the last day. H: hours. Short. In capitals where the script has them.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "boardResetsMinutes": "RESETS IN {minutes}M",
+  "@boardResetsMinutes": {
+    "description": "The same as boardResetsDays, in the last hour. M: minutes. Short. In capitals where the script has them.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "25"
+      }
+    }
+  },
+  "boardNumber": "Number {rank}",
+  "@boardNumber": {
+    "description": "Read aloud: the place on the board. Not visible.",
+    "placeholders": {
+      "rank": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "boardAt": "at {username}",
+  "@boardAt": {
+    "description": "Read aloud: the \"@\" before a username. Not visible.",
+    "placeholders": {
+      "username": {
+        "type": "String",
+        "example": "asha"
+      }
+    }
+  },
+  "boardScansSpoken": "{count} scans",
+  "@boardScansSpoken": {
+    "description": "Read aloud: how often a dog was scanned. Not visible.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "boardPointsTag": "PTS",
+  "@boardPointsTag": {
+    "description": "Right after a number: points, written short. In capitals where the script has them."
+  },
+  "boardScansTag": "{count, plural, =1{SCAN} other{SCANS}}",
+  "@boardScansTag": {
+    "description": "Right after a number: how often a dog was scanned. The number itself is not part of the text. In capitals where the script has them.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "boardUnknownDog": "A dog",
+  "@boardUnknownDog": {
+    "description": "On the board, for a dog whose name can’t be shown."
+  },
+  "youThisWeek": "THIS WEEK",
+  "@youThisWeek": {
+    "description": "Under the person’s place on the board: for this week. In capitals where the script has them."
+  },
+  "youAllTime": "ALL TIME",
+  "@youAllTime": {
+    "description": "Under the person’s place on the board: since the beginning. In capitals where the script has them."
+  },
+  "youNameSpoken": "Your name, {name}. Change",
+  "@youNameSpoken": {
+    "description": "Read aloud for the person’s own name: a tap changes it. Not visible.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Asha"
+      }
+    }
+  },
+  "youNameSpokenNone": "Your name, not set. Change",
+  "@youNameSpokenNone": {
+    "description": "The same as youNameSpoken, when there is no name yet. Not visible."
+  },
+  "youAddName": "Add your name",
+  "@youAddName": {
+    "description": "In place of the person’s name when there is none yet."
+  },
+  "youMet": "MET",
+  "@youMet": {
+    "description": "Under a number: how many dogs of other people this person has met. In capitals where the script has them."
+  },
+  "youAdded": "ADDED",
+  "@youAdded": {
+    "description": "Under a number: how many dogs this person has added. In capitals where the script has them."
+  },
+  "youMetAdded": "{met} MET · {added} ADDED",
+  "@youMetAdded": {
+    "description": "Under a name on the board: how many dogs the person has met and added. In capitals where the script has them.",
+    "placeholders": {
+      "met": {
+        "type": "int",
+        "example": "4"
+      },
+      "added": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "boardJoin": "Join the pack board",
+  "@boardJoin": {
+    "description": "Button for somebody without an account. Pack board: the list of people with their points."
+  },
+  "boardHeading": "THE BOARD",
+  "@boardHeading": {
+    "description": "Heading above the list of people or dogs with their points. In capitals where the script has them."
+  },
+  "boardPeople": "People",
+  "@boardPeople": {
+    "description": "Choice: the list shows people."
+  },
+  "boardDogs": "Dogs",
+  "@boardDogs": {
+    "description": "Choice: the list shows dogs."
+  },
+  "boardWeek": "This week",
+  "@boardWeek": {
+    "description": "Choice: only this week counts."
+  },
+  "boardAllTime": "All time",
+  "@boardAllTime": {
+    "description": "Choice: everything since the beginning counts."
+  },
+  "boardNear": "Near you",
+  "@boardNear": {
+    "description": "Choice: only dogs that live near the person."
+  },
+  "boardEverywhere": "Everywhere",
+  "@boardEverywhere": {
+    "description": "Choice: dogs from everywhere. boardNoPlace names this choice."
+  },
+  "boardNotRefreshed": "We couldn’t refresh the board. Check your connection.",
+  "@boardNotRefreshed": {
+    "description": "Short message."
+  },
+  "boardNotLoaded": "We couldn’t load the board. Pull down to try again.",
+  "@boardNotLoaded": {
+    "description": "In place of the list."
+  },
+  "boardEmpty": "Scan a dog someone else added and you’re on the board.",
+  "@boardEmpty": {
+    "description": "In place of the list, when nobody has points yet."
+  },
+  "boardNoPlace": "Turn on location to see the dogs near you, or choose Everywhere.",
+  "@boardNoPlace": {
+    "description": "In place of the list. \"Everywhere\" is boardEverywhere."
+  },
+  "boardNoDogsWeek": "No dog has been scanned here yet this week.",
+  "@boardNoDogsWeek": {
+    "description": "In place of the list."
+  },
+  "boardNoDogs": "No dog has been scanned here yet.",
+  "@boardNoDogs": {
+    "description": "In place of the list."
+  },
+  "settingsPolicyUpdated": "Settings, Privacy Policy updated",
+  "@settingsPolicyUpdated": {
+    "description": "Read aloud for the button with the gear when the Privacy Policy has changed. Not visible."
+  },
+  "avatarRefused": "That photo can't be used on Snoutbook. Try another.",
+  "@avatarRefused": {
+    "description": "Short message: the photo is not allowed."
+  },
+  "avatarFailed": "Your photo didn't upload. Try again.",
+  "@avatarFailed": {
+    "description": "Short message."
+  },
+  "avatarNotOpened": "That photo couldn't be opened. Try another.",
+  "@avatarNotOpened": {
+    "description": "Short message."
+  },
+  "avatarNotRemoved": "Your photo wasn't removed. Try again.",
+  "@avatarNotRemoved": {
+    "description": "Short message."
+  },
+  "avatarRow": "Profile photo",
+  "@avatarRow": {
+    "description": "Row in the settings: the photo of the person."
+  },
+  "commonSaving": "Saving…",
+  "@commonSaving": {
+    "description": "While something is saved."
+  },
+  "avatarChange": "Change",
+  "@avatarChange": {
+    "description": "At the end of the row avatarRow: choose another photo."
+  },
+  "avatarAdd": "Add",
+  "@avatarAdd": {
+    "description": "At the end of the row avatarRow: there is no photo yet."
+  },
+  "avatarGoogle": "Use Google photo",
+  "@avatarGoogle": {
+    "description": "Button: take the photo of the person’s Google account."
+  },
+  "avatarChoose": "Choose photo",
+  "@avatarChoose": {
+    "description": "Button: choose a photo that is on the phone."
+  },
+  "avatarRemove": "Remove photo",
+  "@avatarRemove": {
+    "description": "Red button: take the photo of the person away."
+  },
+  "avatarAskTitle": "Add a profile photo?",
+  "@avatarAskTitle": {
+    "description": "Question, asked once."
+  },
+  "avatarAskText": "It shows next to your name: on the dogs you register and on the board.",
+  "@avatarAskText": {
+    "description": "PRIVACY: under avatarAskTitle. Must say where others see the photo. \"It\": the photo."
+  },
+  "commentRefused": "Your comment has words we don’t allow. Please change them and try again.",
+  "@commentRefused": {
+    "description": "Short message: a bad word in a comment."
+  },
+  "ruleCourteous": "Be courteous to other people, including when you disagree.",
+  "@ruleCourteous": {
+    "description": "LEGAL: one of the rules a person agrees to before the first comment. Must say exactly the same."
+  },
+  "ruleNoAbuse": "Do not post abuse, slurs, threats, spam or advertising.",
+  "@ruleNoAbuse": {
+    "description": "LEGAL: one of the rules a person agrees to before the first comment. Must say exactly the same."
+  },
+  "ruleNoDetails": "Do not post any person’s phone number, address or other personal details, including your own.",
+  "@ruleNoDetails": {
+    "description": "LEGAL: one of the rules a person agrees to before the first comment. Must say exactly the same."
+  },
+  "ruleNoSafe": "Do not state that a dog is safe to touch or feed. Describe your own experience instead.",
+  "@ruleNoSafe": {
+    "description": "LEGAL: one of the rules a person agrees to before the first comment. Must say exactly the same. SAFETY."
+  },
+  "ruleReports": "Any user may report a comment. Snoutbook reviews every report and removes comments that break these rules or the Terms of Service.",
+  "@ruleReports": {
+    "description": "LEGAL: one of the rules a person agrees to before the first comment. Must say exactly the same."
+  },
+  "ruleHold": "Press and hold a comment to report it or to block its author.",
+  "@ruleHold": {
+    "description": "LEGAL: one of the rules a person agrees to before the first comment. Must say exactly the same."
+  },
+  "rulesTitle": "Comment rules",
+  "@rulesTitle": {
+    "description": "Title above the rules."
+  },
+  "rulesContact": "Questions and complaints: {email}",
+  "@rulesContact": {
+    "description": "Under the rules.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "comments@example.com"
+      }
+    }
+  },
+  "rulesAgain": "These rules are shown again every 12 months.",
+  "@rulesAgain": {
+    "description": "Under the rules."
+  },
+  "rulesAgree": "I agree",
+  "@rulesAgree": {
+    "description": "LEGAL: button under the rules."
+  },
+  "commentTooMany": "You’ve posted as many comments as you can today. Try again tomorrow.",
+  "@commentTooMany": {
+    "description": "Short message."
+  },
+  "commentClosed": "This dog doesn’t take new comments any more.",
+  "@commentClosed": {
+    "description": "Short message: the dog’s page was hidden."
+  },
+  "commentFailed": "Sorry, your comment didn’t go through. Try again.",
+  "@commentFailed": {
+    "description": "Short message."
+  },
+  "commentsHeading": "COMMENTS",
+  "@commentsHeading": {
+    "description": "Heading above the comments on a dog’s page. In capitals where the script has them."
+  },
+  "commentsNotLoaded": "Sorry, we couldn’t load comments.",
+  "@commentsNotLoaded": {
+    "description": "In place of the comments."
+  },
+  "commentsNone": "No comments yet.",
+  "@commentsNone": {
+    "description": "In place of the comments."
+  },
+  "commentsNotNewest": "We couldn’t load the newest comments.",
+  "@commentsNotNewest": {
+    "description": "Above the comments."
+  },
+  "commentAdd": "Add a comment",
+  "@commentAdd": {
+    "description": "Button, name of the field and the grey text in it: write a comment about this dog."
+  },
+  "commentPost": "Post",
+  "@commentPost": {
+    "description": "Button: send the comment. A verb."
+  },
+  "commentDelete": "Delete comment",
+  "@commentDelete": {
+    "description": "Button: delete one’s own comment."
+  },
+  "commentReportOrBlock": "Report or block",
+  "@commentReportOrBlock": {
+    "description": "Read aloud: an action for somebody else’s comment. Not visible."
+  },
+  "commentDeleted": "Comment deleted.",
+  "@commentDeleted": {
+    "description": "In place of a comment that was deleted."
+  },
+  "commentDeleteNote": "It’ll show as deleted.",
+  "@commentDeleteNote": {
+    "description": "Under commentDelete: others see that there was a comment."
+  },
+  "commentReport": "Report comment",
+  "@commentReport": {
+    "description": "Button: tell us that a comment breaks the rules."
+  },
+  "commentBlock": "Block {name}",
+  "@commentBlock": {
+    "description": "Button: do not show the comments of this person any more.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Asha"
+      }
+    }
+  },
+  "commentBlockNote": "You won’t see their comments, and they won’t be told.",
+  "@commentBlockNote": {
+    "description": "Under commentBlock."
+  },
+  "commentNotDeleted": "Sorry, we couldn’t delete your comment. Try again.",
+  "@commentNotDeleted": {
+    "description": "Short message."
+  },
+  "commentBlocked": "Blocked. You won’t see their comments.",
+  "@commentBlocked": {
+    "description": "Short message after blocking a person."
+  },
+  "commonJustNow": "Just now",
+  "@commonJustNow": {
+    "description": "In place of the date of a comment that was sent a moment ago."
+  },
+  "reportWhy": "Why are you reporting this?",
+  "@reportWhy": {
+    "description": "Title above the reasons."
+  },
+  "reportThanks": "Thanks for letting us know. We’ll review it.",
+  "@reportThanks": {
+    "description": "Short message after reporting something."
+  },
+  "reportFailed": "Sorry, your report didn’t go through. Try again.",
+  "@reportFailed": {
+    "description": "Short message."
+  },
+  "commonMore": "More",
+  "@commonMore": {
+    "description": "Read aloud for the button with three dots. Not visible."
+  },
+  "reportDog": "Report this dog",
+  "@reportDog": {
+    "description": "In the menu of a dog’s page: tell us that something on the page is not OK. It is about the page, not about the animal."
+  },
+  "reportSpam": "Spam or advertising",
+  "@reportSpam": {
+    "description": "Reason for reporting."
+  },
+  "reportHarassment": "Harassment or bullying",
+  "@reportHarassment": {
+    "description": "Reason for reporting."
+  },
+  "reportHate": "Hate speech",
+  "@reportHate": {
+    "description": "Reason for reporting: against a religion, caste, community, gender or similar."
+  },
+  "reportUnsafeAdvice": "Unsafe advice about a dog",
+  "@reportUnsafeAdvice": {
+    "description": "Reason for reporting. SAFETY: for example that a dog is safe to touch."
+  },
+  "reportPersonal": "Someone's personal information",
+  "@reportPersonal": {
+    "description": "Reason for reporting: a phone number, an address."
+  },
+  "reportSexual": "Sexual or explicit content",
+  "@reportSexual": {
+    "description": "Reason for reporting. Neutral, not crude."
+  },
+  "reportOther": "Something else",
+  "@reportOther": {
+    "description": "Reason for reporting."
   }
 }
