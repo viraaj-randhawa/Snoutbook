@@ -110,7 +110,7 @@ bool _reads(String text) {
 }
 
 /// Columns of a table: `dog_id, seen_at`, `{}, dogs!inner(status)`.
-final _columns = RegExp(r'^(?=.*[_!])[a-z_{}!()]+(, [a-z_{}!()]+)+$');
+final _columns = RegExp(r'^(?=.*[_!])[a-z0-9_{}!()]+(, [a-z0-9_{}!()]+)+$');
 
 /// Two letters together, outside the holes.
 bool _hasLetters(String text) =>
