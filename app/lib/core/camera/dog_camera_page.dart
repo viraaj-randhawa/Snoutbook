@@ -15,7 +15,7 @@ class DogCameraPage extends StatelessWidget {
     this.initial = const [],
     this.onChanged,
     this.confirmDiscard = true,
-    this.cancelLabel = CameraWords.cancel,
+    this.cancelLabel,
     super.key,
   });
 
@@ -35,7 +35,7 @@ class DogCameraPage extends StatelessWidget {
   final bool confirmDiscard;
 
   /// The words on X.
-  final String cancelLabel;
+  final String? cancelLabel;
 
   @override
   Widget build(BuildContext context) {

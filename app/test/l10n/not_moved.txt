@@ -5,14 +5,6 @@ lib/core/images/pick_failed.dart
 lib/core/images/same_photo.dart
 lib/core/location/place_trust.dart
 lib/core/theme/font_licenses.dart
-lib/core/widgets/announced.dart
-lib/core/widgets/breed_field.dart
-lib/core/widgets/busy.dart
-lib/core/widgets/key_photo_framer.dart
-lib/core/widgets/not_loaded.dart
-lib/core/widgets/points_pop.dart
-lib/core/widgets/segmented_control.dart
-lib/core/widgets/spring_sheet.dart
 lib/data/ai_client/ai_client.dart
 lib/data/auth/app_user.dart
 lib/data/auth/auth_repository.dart
@@ -27,7 +19,6 @@ lib/data/supabase/supabase_confirmation_repository.dart
 lib/data/supabase/supabase_dog_repository.dart
 lib/data/supabase/supabase_map_pin_repository.dart
 lib/data/supabase/supabase_push_repository.dart
-lib/data/users/user_repository.dart
 lib/features/avatar/application/avatar_controller.dart
 lib/features/avatar/presentation/avatar_sheet.dart
 lib/features/board/presentation/board_widgets.dart
@@ -72,10 +63,4 @@ lib/features/scan/presentation/pick_view.dart
 lib/features/scan/presentation/scan_result_view.dart
 lib/features/scan/presentation/scan_screen.dart
 lib/features/scan/presentation/scan_wait.dart
-lib/features/shell/application/policy_notice.dart
-lib/features/shell/presentation/name_edit.dart
-lib/features/shell/presentation/name_sheet.dart
-lib/features/shell/presentation/policy_notice_card.dart
-lib/features/shell/presentation/shell_menu.dart
-lib/features/welcome/presentation/welcome_screen.dart
 lib/main.dart

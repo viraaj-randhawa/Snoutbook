@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/snout_tokens.dart';
 import 'notebook/notebook_paper.dart';
 import 'notebook/pencil.dart';
@@ -40,7 +41,7 @@ Future<T?> showSpringSheet<T>({
     useSafeArea: true,
     isDismissible: isDismissible,
     // Read out for the dimmed part above the sheet, which closes it too.
-    barrierLabel: 'Outside the sheet',
+    barrierLabel: l10n.commonOutsideSheet,
     useRootNavigator: useRootNavigator,
     // The sheet drags itself; the stock drag would close on any release
     // below its midpoint and fight the spring.
@@ -205,7 +206,7 @@ class SpringSheetState extends State<SpringSheet>
         Semantics(
           container: true,
           button: true,
-          label: 'Close',
+          label: l10n.commonClose,
           onTap: _closeUnlessClosing,
           onDismiss: _closeUnlessClosing,
           child: SizedBox(

@@ -3,13 +3,14 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart' show CupertinoActivityIndicator;
 import 'package:flutter/material.dart';
 import '../errors/crash_reporter.dart';
+import '../l10n/l10n.dart';
 import 'announced.dart';
 
 /// No dead buttons: anything that waits shows it at once and takes no second
 /// tap. [AsyncButton] for a button, [whileBusy] for work started from a menu,
 /// a sheet or a dialog.
 
-const kActionFailed = 'Sorry, that didn’t work. Try again.';
+String get kActionFailed => l10n.commonFailed;
 
 enum _Kind { filled, outlined, text }
 
@@ -83,7 +84,7 @@ class _AsyncButtonState extends State<AsyncButton> {
       await action();
     } on Object catch (e) {
       reportFailure('action failed', e);
-      messenger?.showSnackBar(const SnackBar(content: Text(kActionFailed)));
+      messenger?.showSnackBar(SnackBar(content: Text(kActionFailed)));
     } finally {
       if (mounted) setState(() => _running = false);
     }
@@ -213,14 +214,13 @@ class _VeilState extends State<_Veil> {
             children: [
               const Loading(child: CupertinoActivityIndicator(radius: 14)),
               if (_slow)
-                const Card(
-                  margin: EdgeInsets.all(24),
+                Card(
+                  margin: const EdgeInsets.all(24),
                   child: Padding(
-                    padding: EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(16),
                     child: Announced(Text(
-                      'This is taking longer than usual. '
-                      'Check your connection.',
-                      key: Key('busy-veil-slow'),
+                      l10n.commonSlow,
+                      key: const Key('busy-veil-slow'),
                     )),
                   ),
                 ),

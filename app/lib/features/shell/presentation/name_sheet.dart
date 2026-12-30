@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/format/text_limits.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/motion/haptics.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/announced.dart';
@@ -23,13 +24,12 @@ import '../../username/presentation/username_sheet.dart';
 import '../application/display_name.dart';
 import '../application/one_question.dart';
 
-const kNameSheetTitle = 'What should people call you?';
+String get kNameSheetTitle => l10n.nameSheetTitle;
 
 /// For someone who had hidden their name before round 7 (`hadHiddenName`),
 /// once: the board shows everyone's name now (General's round 7 safeguard).
-const kNameSheetShownNote =
-    'Your name now shows on the leaderboard. Keep it, or pick the one '
-    'people should see.';
+String get kNameSheetShownNote =>
+    l10n.nameSheetShownNote;
 
 String nameSheetSeenKey(String uid) => 'nameSheetSeen.$uid';
 
@@ -194,7 +194,7 @@ class _NameSheetState extends ConsumerState<NameSheet> {
           _saving = false;
           _error = e is ReservedNameException
               ? ReservedNameException.message
-              : "Couldn't save. Check your connection and try again.";
+              : l10n.usernameSaveOffline;
         });
       }
     }
@@ -205,7 +205,7 @@ class _NameSheetState extends ConsumerState<NameSheet> {
     final t = context.snout;
     final text = Theme.of(context).textTheme;
     final typed = _field.text.trim().isNotEmpty;
-    final hint = typed && _name == null ? 'Pick a name of your own.' : null;
+    final hint = typed && _name == null ? l10n.namePickYourOwn : null;
     return PopScope(
       canPop: false,
       // Scrolls when a small phone, the keyboard and large text leave less room
@@ -228,7 +228,7 @@ class _NameSheetState extends ConsumerState<NameSheet> {
               Text(note, style: text.bodySmall?.copyWith(color: t.inkMuted)),
             ],
             const SizedBox(height: 20),
-            FieldName('Your name', child: TextField(
+            FieldName(l10n.accountName, child: TextField(
               key: const Key('name-sheet-field'),
               controller: _field,
               autofocus: true,
@@ -244,7 +244,7 @@ class _NameSheetState extends ConsumerState<NameSheet> {
               }),
               onSubmitted: (_) => _save(),
               decoration: InputDecoration(
-                hintText: 'e.g. Priya',
+                hintText: l10n.nameExample,
                 counterText: runeCounterText(_field.text, kMaxNameLength),
                 error: fieldError(_error ?? hint),
               ),
@@ -272,7 +272,7 @@ class _NameSheetState extends ConsumerState<NameSheet> {
                         child: InProgress(child: CircularProgressIndicator(
                             strokeWidth: 2, color: t.onHighlighter)),
                       )
-                    : const Text('Save'),
+                    : Text(l10n.commonSave),
               ),
             ),
           ],

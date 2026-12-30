@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/format/text_limits.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/motion/haptics.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/announced.dart';
@@ -51,7 +52,7 @@ class _NameEditFieldState extends ConsumerState<NameEditField> {
     }
     if (name == null) {
       Haptics.warning();
-      setState(() => _error = 'Pick a name of your own.');
+      setState(() => _error = l10n.namePickYourOwn);
       return;
     }
     setState(() {
@@ -72,7 +73,7 @@ class _NameEditFieldState extends ConsumerState<NameEditField> {
         _saving = false;
         _error = e is ReservedNameException
             ? ReservedNameException.message
-            : "Couldn't save. Check your connection and try again.";
+            : l10n.usernameSaveOffline;
       });
     }
   }
@@ -114,7 +115,7 @@ class _NameEditFieldState extends ConsumerState<NameEditField> {
           ),
           child: _saving
               ? const InProgress(child: CupertinoActivityIndicator(radius: 8))
-              : const Text('Done'),
+              : Text(l10n.commonDone),
         ),
       ],
     );
