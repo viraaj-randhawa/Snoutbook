@@ -93,7 +93,10 @@ class RankLadder extends StatelessWidget {
                     width: 64,
                     bottom: 24,
                     child: Center(
-                      child: Tape(key: const Key('ladder-you'), label: l10n.boardYou),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Tape(key: const Key('ladder-you'), label: l10n.boardYou),
+                      ),
                     ),
                   ),
                 ],

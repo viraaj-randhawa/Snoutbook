@@ -329,12 +329,18 @@ class _DogRevealView extends StatelessWidget {
                         WidgetSpan(
                           alignment: PlaceholderAlignment.baseline,
                           baseline: TextBaseline.alphabetic,
-                          child: HighlighterSwipe(
-                            active: beat.highlight,
-                            seed: 'match-${dog.id}',
-                            // A full stop stays with the name.
-                            child: Text(wordsAfter ? dog.name : '${dog.name}$after',
-                                style: big),
+                          // The wider space of another script isn't given
+                          // to the last one before a widget.
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                                left: before.endsWith(' ') ? big?.wordSpacing ?? 0 : 0),
+                            child: HighlighterSwipe(
+                              active: beat.highlight,
+                              seed: 'match-${dog.id}',
+                              // A full stop stays with the name.
+                              child: Text(wordsAfter ? dog.name : '${dog.name}$after',
+                                  style: big),
+                            ),
                           ),
                         ),
                         if (wordsAfter) TextSpan(text: after),

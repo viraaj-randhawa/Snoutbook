@@ -88,7 +88,7 @@ TextStyle _head(TextStyle latin, ScriptType? script) {
   return latin.copyWith(
     fontFamilyFallback: [script.head],
     fontSize: size,
-    height: (latin.height ?? 1.3) * script.leading,
+    height: script.headHeight(latin.height ?? 1.3),
     // None of the drawn faces has an italic, and a slanted copy looks broken.
     fontStyle: FontStyle.normal,
     wordSpacing: size * script.headSpace,
