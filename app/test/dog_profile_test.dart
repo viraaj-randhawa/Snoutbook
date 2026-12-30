@@ -16,6 +16,7 @@ import 'package:pawid/core/camera/camera_shot.dart'
 import 'package:pawid/core/images/dog_vision.dart';
 import 'package:pawid/core/images/image_pipeline.dart'
     show galleryPickProvider, imageCaptureProvider;
+import 'package:pawid/core/l10n/l10n.dart';
 import 'package:pawid/core/widgets/key_photo_framer.dart' show FramedPhoto;
 import 'package:pawid/data/ai_client/ai_client.dart'
     show PhotoKeptException, PhotoKeptReason;
@@ -43,6 +44,7 @@ import 'package:pawid/features/dog_profile/presentation/dog_profile_screen.dart'
 import 'package:pawid/features/dog_profile/presentation/photo_editor.dart';
 import 'package:pawid/features/map/data/pin_cache.dart';
 import 'package:pawid/features/my_dogs/presentation/my_dogs_screen.dart';
+import 'package:pawid/l10n/gen/app_l10n_en.dart';
 
 import 'fakes/fake_comments_repository.dart';
 import 'fakes/fake_confirmation_repository.dart';
@@ -315,6 +317,13 @@ Widget _app(
       ),
     ),
   );
+}
+
+class _InHindi extends AppL10nEn {
+  @override
+  String get dogAdult => 'वयस्क';
+  @override
+  String get dogFemale => 'मादा';
 }
 
 void main() {
@@ -1960,6 +1969,20 @@ void main() {
       await tester.tap(find.text('Restore'));
       await tester.pumpAndSettle();
       expect(repo.restored, ['d2']);
+    });
+
+    testWidgets('My Dogs: the age and sex are in the app’s language',
+        (tester) async {
+      useL10n(_InHindi());
+      addTearDown(() => useL10n(AppL10nEn()));
+      await pump(
+          tester,
+          _app(null,
+              viewerUid: 'alice',
+              repo: _FakeDogRepository([_dog(sex: 'female', ageBand: 'adult')]),
+              home: const MyDogsScreen()));
+      expect(find.textContaining('वयस्क · मादा'), findsOneWidget);
+      expect(find.textContaining('ADULT'), findsNothing);
     });
 
     testWidgets('My Dogs: a row is a button, the archive has a heading (sb52)',

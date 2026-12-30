@@ -23,12 +23,4 @@ lib/features/comments/application/comment_filter.dart
 lib/features/comments/presentation/comment_rules_sheet.dart
 lib/features/comments/presentation/dog_comments_section.dart
 lib/features/comments/presentation/report_sheet.dart
-lib/features/dog_profile/application/identity_line.dart
-lib/features/dog_profile/presentation/breed_knowledge_block.dart
-lib/features/dog_profile/presentation/dog_profile_screen.dart
-lib/features/dog_profile/presentation/photo_editor.dart
-lib/features/dog_profile/presentation/photo_pages.dart
-lib/features/dog_profile/presentation/remove_dog.dart
-lib/features/my_dogs/presentation/check_home.dart
-lib/features/my_dogs/presentation/my_dogs_screen.dart
 lib/main.dart

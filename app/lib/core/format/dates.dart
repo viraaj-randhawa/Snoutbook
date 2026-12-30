@@ -8,6 +8,9 @@ String shortDate(DateTime d) => _format('d MMM').format(d);
 /// "6 DEC 2026", as a stamp shows it.
 String stampDate(DateTime d) => _format('d MMM y').format(d).toUpperCase();
 
+/// "DEC 2026": the month and year of an entry.
+String stampMonth(DateTime d) => _format('MMM y').format(d).toUpperCase();
+
 /// English is part of intl. The words of the other languages come with
 /// Flutter's own texts, which load before the app draws anything.
 DateFormat _format(String pattern) =>

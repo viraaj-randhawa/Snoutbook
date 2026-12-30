@@ -1,3 +1,5 @@
+import '../../../core/format/dog_words.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../data/dogs/dog.dart';
 
 /// Composes S-08's one-line identity summary — e.g. "Female · Adult ·
@@ -8,12 +10,10 @@ import '../../../data/dogs/dog.dart';
 /// line is built from what a human recorded.
 String identityLine(Dog dog) {
   final parts = <String>[
-    if (dog.sex != 'unknown') _cap(dog.sex),
-    if (dog.ageBand != 'unknown') _cap(dog.ageBand),
-    if (dog.earNotch == 'yes') 'Ear-notched',
-    if (dog.collar == 'yes') 'Collared',
+    if (dog.sex != 'unknown') sexLabel(dog.sex),
+    if (dog.ageBand != 'unknown') ageLabel(dog.ageBand),
+    if (dog.earNotch == 'yes') l10n.dogEarNotched,
+    if (dog.collar == 'yes') l10n.dogCollared,
   ];
   return parts.join(' · ');
 }
-
-String _cap(String s) => s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';

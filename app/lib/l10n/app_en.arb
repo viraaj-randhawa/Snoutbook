@@ -352,7 +352,7 @@
   },
   "deleteTypeToConfirm": "Type {word} to confirm",
   "@deleteTypeToConfirm": {
-    "description": "Above a text field. {word} is DELETE, always in these Latin letters: the person must type exactly that.",
+    "description": "Above a text field, before something is deleted for good. {word} is what the person must type, exactly as shown: DELETE in Latin letters for an account, or the dog’s own name, in any script. Do not say in which letters to type it.",
     "placeholders": {
       "word": {
         "type": "String",
@@ -3237,5 +3237,747 @@
   "nearRegister": "Register a dog",
   "@nearRegister": {
     "description": "Button: add a dog to Snoutbook."
+  },
+  "dogUnknown": "Unknown",
+  "@dogUnknown": {
+    "description": "Sex or age of the dog: nobody knows."
+  },
+  "dogUnsure": "Unsure",
+  "@dogUnsure": {
+    "description": "Ear notch or collar of the dog: the person was not sure."
+  },
+  "dogEarNotched": "Ear-notched",
+  "@dogEarNotched": {
+    "description": "In a line of facts under the dog’s name: it has the small cut in the ear that shows it was sterilised."
+  },
+  "dogCollared": "Collared",
+  "@dogCollared": {
+    "description": "In a line of facts under the dog’s name: it wears a collar."
+  },
+  "breedLooksMostly": "Looks mostly {breed}",
+  "@breedLooksMostly": {
+    "description": "Heading: the breed the app guessed from the photos. A guess, not a fact.",
+    "placeholders": {
+      "breed": {
+        "type": "String",
+        "example": "Labrador"
+      }
+    }
+  },
+  "guideNone": "No guide for this breed yet. These tips apply to any dog.",
+  "@guideNone": {
+    "description": "In the breed guide on the dog’s page."
+  },
+  "guideGuessed": "Guessed from the photos. Breed estimates are rough, especially for Indies.",
+  "@guideGuessed": {
+    "description": "Under breedLooksMostly. Indie: the Indian street dog, a word people use with pride."
+  },
+  "guideDo": "Do",
+  "@guideDo": {
+    "description": "Heading above tips on how to behave around the dog: what to do."
+  },
+  "guideDont": "Don’t",
+  "@guideDont": {
+    "description": "Heading above tips on how to behave around the dog: what not to do. The opposite of guideDo."
+  },
+  "guideBackAway": "Back away if you see",
+  "@guideBackAway": {
+    "description": "SAFETY: heading above a list of warning signs, for example \"Stiff body\". The list goes on from this heading."
+  },
+  "guideSafety": "Safety",
+  "@guideSafety": {
+    "description": "SAFETY: heading above safety tips."
+  },
+  "guideTraits": "TRAITS",
+  "@guideTraits": {
+    "description": "Heading above facts about the breed, such as size and coat. In capitals where the script has them."
+  },
+  "guideIndia": "IN INDIA",
+  "@guideIndia": {
+    "description": "Heading above a text about this breed in India. In capitals where the script has them."
+  },
+  "guideDidYouKnow": "Did you know",
+  "@guideDidYouKnow": {
+    "description": "Heading above surprising facts about the breed."
+  },
+  "guideSources": "SOURCES",
+  "@guideSources": {
+    "description": "Heading above the names and addresses of the web pages the guide comes from. In capitals where the script has them."
+  },
+  "guideLess": "Less",
+  "@guideLess": {
+    "description": "Button: show less of the guide."
+  },
+  "guideMore": "Warning signs & safety",
+  "@guideMore": {
+    "description": "SAFETY: button that opens the rest of the guide."
+  },
+  "dogNotLoaded": "Sorry, we couldn’t load this dog right now.",
+  "@dogNotLoaded": {
+    "description": "Title in place of the dog’s page."
+  },
+  "dogNotFound": "We couldn’t find this dog.",
+  "@dogNotFound": {
+    "description": "Title in place of the dog’s page."
+  },
+  "dogNotFoundText": "The link may be old, or the profile was archived.",
+  "@dogNotFoundText": {
+    "description": "Under dogNotFound. Archived: its person has hidden it."
+  },
+  "dogEntry": "Entry",
+  "@dogEntry": {
+    "description": "Before the short number of the dog’s page in the notebook, for example \"Entry 7KQ2XD\"."
+  },
+  "dogSince": "since {date}",
+  "@dogSince": {
+    "description": "After the number of the dog’s page: the month it was added.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "JUN 2026"
+      }
+    }
+  },
+  "dogArchivedTag": "ARCHIVED",
+  "@dogArchivedTag": {
+    "description": "Small label next to the name of a dog that its person has hidden. In capitals where the script has them."
+  },
+  "dogEdit": "Edit details",
+  "@dogEdit": {
+    "description": "Button on the dog’s page: change what is written about it. mapRowNoName and others name this button."
+  },
+  "dogAvoidNote": "People have marked this dog as one to avoid. Please don’t approach them or feed them by hand.",
+  "@dogAvoidNote": {
+    "description": "SAFETY: a warning at the top of the page of a dog that may bite. \"Them\": the dog. Must be as clear and as strong as the English."
+  },
+  "dogNotesLabel": "NOTES",
+  "@dogNotesLabel": {
+    "description": "Heading above what the person wrote about the dog. In capitals where the script has them."
+  },
+  "dogReportPhoto": "Report photo",
+  "@dogReportPhoto": {
+    "description": "Button: tell us that a photo is not OK."
+  },
+  "dogRegisteredBy": "Registered by {name}",
+  "@dogRegisteredBy": {
+    "description": "Under the dog: who added it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Asha (@asha)"
+      }
+    }
+  },
+  "dogRegisteredByNeighbor": "Registered by a neighbor",
+  "@dogRegisteredByNeighbor": {
+    "description": "Under the dog, when the person who added it has deleted their account or has no name. Warm: somebody from around here."
+  },
+  "neighborName": "A neighbor",
+  "@neighborName": {
+    "description": "Stands where a person’s name would be, when it is not known. Warm: somebody from around here."
+  },
+  "dogArea": "Area",
+  "@dogArea": {
+    "description": "Fact about the dog: the part of town where it lives."
+  },
+  "editFindingName": "Finding the neighbourhood’s name…",
+  "@editFindingName": {
+    "description": "After changing \"street dog\" to \"pet\" or back: the place gets a less or more exact name."
+  },
+  "editNoPlaceName": "The place no longer has a name. You can give it one below.",
+  "@editNoPlaceName": {
+    "description": "After changing \"street dog\" to \"pet\" or back."
+  },
+  "editPlaceReads": "The place now reads “{place}”.",
+  "@editPlaceReads": {
+    "description": "After changing \"street dog\" to \"pet\" or back.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Indiranagar, Bengaluru"
+      }
+    }
+  },
+  "editDiscardTitle": "Discard your changes?",
+  "@editDiscardTitle": {
+    "description": "Question when the person closes the page without saving."
+  },
+  "editKeep": "Keep editing",
+  "@editKeep": {
+    "description": "Button: do not close the page."
+  },
+  "editNotSaved": "Sorry, that didn’t save. Check your connection and try again.",
+  "@editNotSaved": {
+    "description": "Short message."
+  },
+  "editNotSavedFor": "Your changes to {name} didn’t save. {why}",
+  "@editNotSavedFor": {
+    "description": "Short message after the page was closed. {why} is a whole sentence: commonCheckConnection, or the reason the server gave.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "why": {
+        "type": "String",
+        "example": "Check your connection and try again."
+      }
+    }
+  },
+  "editTitle": "Edit {name}",
+  "@editTitle": {
+    "description": "Title of the page where the details of a dog are changed.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "editName": "Name *",
+  "@editName": {
+    "description": "Name of the field for the dog’s name. The star means it must be filled in."
+  },
+  "editKind": "Street dog or pet?",
+  "@editKind": {
+    "description": "Question: what kind of dog."
+  },
+  "editKindMoves": "If {name} is on the map, this takes them off it. You can put them back from their profile.",
+  "@editKindMoves": {
+    "description": "After changing \"street dog\" to \"pet\" or back. \"Them\": the dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "editEarNotch": "Ear notch (sterilised marker)",
+  "@editEarNotch": {
+    "description": "Question: does the dog have the small cut in the ear that shows it was sterilised?"
+  },
+  "editTemperament": "TEMPERAMENT",
+  "@editTemperament": {
+    "description": "Heading above the traits to choose from, such as \"Friendly\" and \"Shy\". In capitals where the script has them."
+  },
+  "editWhereLives": "WHERE {name} LIVES",
+  "@editWhereLives": {
+    "description": "Heading above the place of the dog. In capitals where the script has them.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "BISCUIT"
+      }
+    }
+  },
+  "editKindFirst": "Say whether {name} is a street dog or a pet first.",
+  "@editKindFirst": {
+    "description": "In place of the map while the kind of dog is not chosen.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "photosMost": "A dog has at most {max} photos. Remove one first.",
+  "@photosMost": {
+    "description": "Short message.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "photoTooLarge": "That photo is too large. Try another one.",
+  "@photoTooLarge": {
+    "description": "Short message."
+  },
+  "photoNotUploaded": "That photo didn't upload. Tap it to try again.",
+  "@photoNotUploaded": {
+    "description": "Short message: the photo could not be sent."
+  },
+  "photosInReview": "{count, plural, =1{One photo is waiting for a quick review before it shows.} other{{count} photos are waiting for a quick review before they show.}}",
+  "@photosInReview": {
+    "description": "Short message: we look at the photo before others can see it.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "photoNotUploadedFor": "A photo for {name} didn’t upload. Add it again.",
+  "@photoNotUploadedFor": {
+    "description": "Short message after the page was closed.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "photosFewest": "{name} needs at least {min} photos. Add one before you remove one.",
+  "@photosFewest": {
+    "description": "Short message.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "min": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "photoKeyFirst": "Make another photo the key photo first.",
+  "@photoKeyFirst": {
+    "description": "Short message: the key photo, the main photo of the dog, can’t be removed."
+  },
+  "photoRemoveAgain": "Try removing it again.",
+  "@photoRemoveAgain": {
+    "description": "The end of photoKeyMovedNotRemoved."
+  },
+  "photoKeyMovedNotRemoved": "Another photo is the key photo now, but this one wasn’t removed. {why}",
+  "@photoKeyMovedNotRemoved": {
+    "description": "Short message. {why} is a whole sentence: photoRemoveAgain, photoKeyFirst, photosFewest, or the reason the server gave.",
+    "placeholders": {
+      "why": {
+        "type": "String",
+        "example": "Try removing it again."
+      }
+    }
+  },
+  "photoNotSaved": "That didn't save. Try again.",
+  "@photoNotSaved": {
+    "description": "Short message."
+  },
+  "photoRemoved": "Photo removed.",
+  "@photoRemoved": {
+    "description": "Short message."
+  },
+  "photoNotOpened": "Sorry, we couldn't open that photo. Try again.",
+  "@photoNotOpened": {
+    "description": "Short message."
+  },
+  "photoAddOne": "Add photo",
+  "@photoAddOne": {
+    "description": "Read aloud for the \"+\" after the photos of a dog. Not visible."
+  },
+  "photosHelp": "Tap a photo to frame it, make it the key photo or remove it. Photo changes save straight away.",
+  "@photosHelp": {
+    "description": "Under the photos of a dog. To frame: choose which part is shown. Key photo: the main photo."
+  },
+  "photoLoading": "Loading photo",
+  "@photoLoading": {
+    "description": "Read aloud while a photo is loaded. Not visible."
+  },
+  "photoRetrySpoken": "Photo did not upload. Retry",
+  "@photoRetrySpoken": {
+    "description": "Read aloud for a photo that could not be sent: a tap sends it again. Not visible."
+  },
+  "photoRefusedSpoken": "Photo refused. Remove",
+  "@photoRefusedSpoken": {
+    "description": "Read aloud for a photo that is not allowed: a tap removes it. Not visible."
+  },
+  "photoSpoken": "Photo",
+  "@photoSpoken": {
+    "description": "Read aloud for a photo that has been sent. Not visible."
+  },
+  "photoUploadingSpoken": "Uploading photo",
+  "@photoUploadingSpoken": {
+    "description": "Read aloud for a photo that is being sent. Not visible."
+  },
+  "photoRetry": "Retry",
+  "@photoRetry": {
+    "description": "Tiny button on a photo that could not be sent: send it again. Very little room."
+  },
+  "photoDrop": "Drop this photo",
+  "@photoDrop": {
+    "description": "Read aloud for the X on a photo that could not be sent: do not add it. Not visible."
+  },
+  "photoRemoveOne": "Remove photo",
+  "@photoRemoveOne": {
+    "description": "Button: take this photo away from the dog’s page."
+  },
+  "photoTakeOne": "Take a photo",
+  "@photoTakeOne": {
+    "description": "Button: use the camera."
+  },
+  "photoFromLibrary": "Choose from library",
+  "@photoFromLibrary": {
+    "description": "Button: choose a photo that is on the phone."
+  },
+  "photoAddTitle": "Add this photo?",
+  "@photoAddTitle": {
+    "description": "Question: the dog may not be easy to see in the photo."
+  },
+  "photosAddTitle": "Add these photos?",
+  "@photosAddTitle": {
+    "description": "Question: the dog may not be easy to see in some of the photos."
+  },
+  "photoUnclear": "It may not show the dog clearly ({why}). People know a dog by its photos, so clear ones help.",
+  "@photoUnclear": {
+    "description": "Under photoAddTitle. {why} is verdictNoDog, verdictTooSmall or verdictBlurry.",
+    "placeholders": {
+      "why": {
+        "type": "String",
+        "example": "BLURRY"
+      }
+    }
+  },
+  "photosUnclear": "{count} of them may not show the dog clearly ({why}). People know a dog by its photos, so clear ones help.",
+  "@photosUnclear": {
+    "description": "Under photosAddTitle. {why} is one or more of verdictNoDog, verdictTooSmall and verdictBlurry.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      },
+      "why": {
+        "type": "String",
+        "example": "BLURRY, NO DOG?"
+      }
+    }
+  },
+  "photoAddAnyway": "Add anyway",
+  "@photoAddAnyway": {
+    "description": "Button: add the photo all the same."
+  },
+  "photoGoesFrom": "It goes from {name}'s page.",
+  "@photoGoesFrom": {
+    "description": "Under the question \"Remove this photo?\". \"It\": the photo.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "photoNextIsKey": "The next photo becomes the key photo.",
+  "@photoNextIsKey": {
+    "description": "After photoGoesFrom, when the key photo is removed."
+  },
+  "photoOfCount": "Photo {number} of {count}",
+  "@photoOfCount": {
+    "description": "Read aloud for the photos of a dog. Not visible.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "3"
+      },
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "photoSwipe": "Swipe for more photos",
+  "@photoSwipe": {
+    "description": "Read aloud after photoOfCount. Not visible."
+  },
+  "dogOptions": "Options for {name}",
+  "@dogOptions": {
+    "description": "Read aloud for the button with three dots. Not visible.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "dogMenuEdit": "Edit",
+  "@dogMenuEdit": {
+    "description": "In the menu of a dog: change its details."
+  },
+  "dogMenuRestore": "Restore dog",
+  "@dogMenuRestore": {
+    "description": "In the menu of a hidden dog: show it again."
+  },
+  "dogMenuArchive": "Archive",
+  "@dogMenuArchive": {
+    "description": "In the menu of a dog: hide it from everybody else, without deleting it. A verb."
+  },
+  "commonDelete": "Delete",
+  "@commonDelete": {
+    "description": "Button: delete for good."
+  },
+  "archiveFailed": "Couldn’t archive {name}. Check your connection and try again.",
+  "@archiveFailed": {
+    "description": "Short message.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "archiveDone": "{name} was archived.",
+  "@archiveDone": {
+    "description": "Short message: the dog is hidden now. A button commonUndo is next to it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "commonUndo": "Undo",
+  "@commonUndo": {
+    "description": "Button: take back what was just done. Short."
+  },
+  "archiveUndoFailed": "Couldn’t undo. Restore {name} from My Dogs.",
+  "@archiveUndoFailed": {
+    "description": "Short message. \"My Dogs\" is the page tabMyDogs.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "restoreFailed": "Couldn’t restore {name}. Check your connection and try again.",
+  "@restoreFailed": {
+    "description": "Short message.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "restoreDoneMap": "{name} is back, and on the map again.",
+  "@restoreDoneMap": {
+    "description": "Short message: the dog is no longer hidden.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "restoreDoneNoMap": "{name} is back. You can put them on the map from their page.",
+  "@restoreDoneNoMap": {
+    "description": "Short message: the dog is no longer hidden. \"Them\": the dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "restoreDone": "{name} is back.",
+  "@restoreDone": {
+    "description": "Short message: the dog is no longer hidden.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "dogDeleteFailed": "Couldn’t delete {name}. Check your connection and try again.",
+  "@dogDeleteFailed": {
+    "description": "Short message.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "dogDeleted": "{name} was deleted.",
+  "@dogDeleted": {
+    "description": "Short message: the dog’s page is gone. It is about the page, not the animal: say it so that nobody can misread it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "archiveTitle": "Archive {name}?",
+  "@archiveTitle": {
+    "description": "Question before a dog is hidden from everybody else.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "archiveNowLabel": "RIGHT AWAY",
+  "@archiveNowLabel": {
+    "description": "Label before archiveNow. In capitals where the script has them."
+  },
+  "archiveNow": "Hidden from everyone else. Off the map and out of scans.",
+  "@archiveNow": {
+    "description": "What happens to the dog’s page at once."
+  },
+  "archiveKeptLabel": "KEPT",
+  "@archiveKeptLabel": {
+    "description": "Label before archiveKept. In capitals where the script has them."
+  },
+  "archiveKept": "In your Archive at the bottom of My Dogs. Restore {name} any time.",
+  "@archiveKept": {
+    "description": "Where the dog’s page is kept. \"Archive\" is archiveHeading, \"My Dogs\" is tabMyDogs.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "archiveButton": "Archive {name}",
+  "@archiveButton": {
+    "description": "Button: yes, hide this dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "dogDeleteTitle": "Delete {name} for good?",
+  "@dogDeleteTitle": {
+    "description": "Question before a dog’s page is deleted. It is about the page, not the animal: say it so that nobody can misread it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "dogDeleteGoneLabel": "GONE AT ONCE",
+  "@dogDeleteGoneLabel": {
+    "description": "Label before dogDeleteGone. In capitals where the script has them."
+  },
+  "dogDeleteGone": "The profile, photos, comments and map pin. Scans never offer it again.",
+  "@dogDeleteGone": {
+    "description": "What is deleted."
+  },
+  "dogDeleteNoUndoLabel": "NO UNDO",
+  "@dogDeleteNoUndoLabel": {
+    "description": "Label before dogDeleteNoUndo: it can’t be taken back. In capitals where the script has them."
+  },
+  "dogDeleteNoUndo": "To hide a dog for now, archive it instead.",
+  "@dogDeleteNoUndo": {
+    "description": "Archive: the menu entry dogMenuArchive."
+  },
+  "dogDeleteForGood": "Delete for good",
+  "@dogDeleteForGood": {
+    "description": "Red button."
+  },
+  "homeCheckLabel": "CHECK WHERE THEY LIVE",
+  "@homeCheckLabel": {
+    "description": "Heading above dogs whose place may be wrong. \"They\": the dogs. In capitals where the script has them."
+  },
+  "homeCheckText": "We couldn’t find these on the map from their area. A wrong place means the wrong people see them nearby.",
+  "@homeCheckText": {
+    "description": "Under homeCheckLabel. \"These\": these dogs."
+  },
+  "homeSet": "Set it",
+  "@homeSet": {
+    "description": "Button: choose the place of the dog."
+  },
+  "homeRight": "It’s right",
+  "@homeRight": {
+    "description": "Button: the place of the dog is correct."
+  },
+  "homeWhere": "Where {name} lives",
+  "@homeWhere": {
+    "description": "Title of the page where the place of a dog is chosen.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "myDogsVisitorTitle": "Your dogs live here",
+  "@myDogsVisitorTitle": {
+    "description": "Title of that page for somebody without an account."
+  },
+  "myDogsVisitorText": "Register the dogs you look after.",
+  "@myDogsVisitorText": {
+    "description": "Under myDogsVisitorTitle."
+  },
+  "myDogsCreate": "Create an account",
+  "@myDogsCreate": {
+    "description": "Button under myDogsVisitorText."
+  },
+  "myDogsNotLoaded": "Sorry, we couldn’t load your dogs",
+  "@myDogsNotLoaded": {
+    "description": "Title in place of the list."
+  },
+  "myDogsNone": "No dogs yet",
+  "@myDogsNone": {
+    "description": "Title in place of the list: the person has not added a dog."
+  },
+  "myDogsNoneText": "Dogs you register will show up here.",
+  "@myDogsNoneText": {
+    "description": "Under myDogsNone."
+  },
+  "myDogsNotNewest": "We couldn’t load the newest dogs.",
+  "@myDogsNotNewest": {
+    "description": "Short message above the list."
+  },
+  "bookDogs": "{count, plural, =1{DOG ON YOUR BOOK} other{DOGS ON YOUR BOOK}}",
+  "@bookDogs": {
+    "description": "Stands right after a big number: how many dogs the person has in the notebook. The number itself is not part of the text. In capitals where the script has them.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "bookArchived": "{count} ARCHIVED",
+  "@bookArchived": {
+    "description": "After bookDogs: how many dogs are hidden. In capitals where the script has them.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "archiveHeading": "ARCHIVE",
+  "@archiveHeading": {
+    "description": "Heading above the hidden dogs. A noun. In capitals where the script has them."
+  },
+  "archiveOnlyYou": "Only you can see these.",
+  "@archiveOnlyYou": {
+    "description": "Under archiveHeading. \"These\": these dogs."
+  },
+  "archivedNoDate": "Archived",
+  "@archivedNoDate": {
+    "description": "Under the name of a hidden dog."
+  },
+  "archivedOn": "Archived {date}",
+  "@archivedOn": {
+    "description": "Under the name of a hidden dog: the day it was hidden.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "3 Mar"
+      }
+    }
+  },
+  "restoreButton": "Restore",
+  "@restoreButton": {
+    "description": "Button: show the dog to everybody again."
+  },
+  "restoreSpoken": "Restore {name}",
+  "@restoreSpoken": {
+    "description": "Read aloud for the button restoreButton. Not visible.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
   }
 }
