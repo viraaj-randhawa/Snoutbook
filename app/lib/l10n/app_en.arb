@@ -1829,5 +1829,9 @@
   "photoInReviewTag": "IN REVIEW",
   "@photoInReviewTag": {
     "description": "Tiny label on a photo that we have to look at before others can see it. In capitals where the script has them."
+  },
+  "signInOr": "or",
+  "@signInOr": {
+    "description": "Between two lines: above it the buttons for Apple and Google, below it email and password."
   }
 }

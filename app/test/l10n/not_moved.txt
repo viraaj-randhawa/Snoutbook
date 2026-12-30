@@ -1,8 +1,5 @@
 # Files whose texts are not in lib/l10n/app_en.arb yet. This list only gets shorter.
-lib/core/errors/crash_reporter.dart
 lib/core/location/place_trust.dart
-lib/core/motion/springs.dart
-lib/core/net/limited_client.dart
 lib/core/theme/font_licenses.dart
 lib/data/ai_client/ai_client.dart
 lib/data/auth/app_user.dart
@@ -11,7 +8,6 @@ lib/data/board/pack_board.dart
 lib/data/breeds/breed_labels.dart
 lib/data/comments/report.dart
 lib/data/confirmations/scan_confirmation.dart
-lib/data/dogs/dog_repository.dart
 lib/data/supabase/native_google.dart
 lib/data/supabase/refusal.dart
 lib/data/supabase/supabase_board_repository.dart
