@@ -25,9 +25,9 @@ The app is in English. Hindi, Bengali, Marathi, Telugu and Kannada are being pre
 
 The app follows the phone. Once a second language is released, Settings has a row to pick another (`app/lib/core/l10n/app_language.dart`).
 
-A language is `app/lib/l10n/app_<code>.arb` and `app/assets/breeds/breed_knowledge_<code>.json`. People get it when its code is in `_released`, and that happens only after someone who speaks it has read every text and the comment filter has its words. A build with `--dart-define=ALL_LANGUAGES=true` shows every language there is a file for.
+A language is `app/lib/l10n/app_<code>.arb` and `app/assets/breeds/breed_knowledge_<code>.json`. People get it when its code is in `_released`. Before that: every text and the breed guide are there, all of it was translated back into English by a reader who didn't see the original, the safety, legal, privacy and deletion texts were checked a second time, every screen was looked at, and the comment filter has its words. A build with `--dart-define=ALL_LANGUAGES=true` shows every language there is a file for.
 
-Together with `_released`, and not before, because the phone shows these to everyone: the permission texts (`ios/Runner/<code>.lproj/InfoPlist.strings`), the names of the Android notification channels, and the lists of languages both phones read (`CFBundleLocalizations`, `localeConfig`).
+Together with `_released`, and not before, because the phone shows these to everyone: the permission texts (`ios/Runner/<code>.lproj/InfoPlist.strings`, also in the Xcode project), the names of the Android notification channels (`res/values-<code>/strings.xml`), and the lists of languages both phones read (`CFBundleLocalizations` in `Info.plist`, `res/xml/locales_config.xml`). `released_test.dart` fails when one of them is missing.
 
 Digits are 0-9 in every language.
 

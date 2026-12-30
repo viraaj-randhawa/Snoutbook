@@ -6,9 +6,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../l10n/gen/app_l10n.dart' show lookupAppL10n;
 import 'l10n.dart';
 
-/// The languages people can have. One joins only after someone who speaks it
-/// has read every text (docs/04-engineering/localisation.md).
-const _released = {'en'};
+/// The languages people can have. When one may join, and what else on the phone
+/// has to list it: docs/04-engineering/localisation.md.
+const _released = {'en', 'hi'};
 
 /// A test build shows every language that has an .arb file.
 const _all = bool.fromEnvironment('ALL_LANGUAGES');
