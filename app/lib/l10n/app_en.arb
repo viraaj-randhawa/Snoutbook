@@ -890,7 +890,6 @@
   "@commonCheckConnection": {
     "description": "Under a heading that says what could not be loaded, for example \"You appear to be offline\"."
   },
-<<<<<<< HEAD
   "commonDone": "Done",
   "@commonDone": {
     "description": "Button: finished, close this."
@@ -1244,10 +1243,9 @@
   "breedGuessTag": "GUESS",
   "@breedGuessTag": {
     "description": "Tiny label next to a breed the app worked out from the photo and no person has confirmed. In capitals where the script has them. Very little room."
-=======
+  },
   "signInOr": "or",
   "@signInOr": {
     "description": "Between two lines: above it the buttons for Apple and Google, below it email and password."
->>>>>>> feat/l10n-03-auth
   }
 }
