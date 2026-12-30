@@ -72,6 +72,7 @@ void main() {
             final g = 'नमस्ते';
             final h = Text('Hello ${known ? 'dear friend' : ''}');
             final i = who == 'A stranger';
+            final j = select('dog_id, name, seen_at');
             void log() => debugPrint('not in a log');
             @override
             String toString() => 'Not for logs $a';

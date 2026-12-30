@@ -4501,5 +4501,283 @@
   "reportOther": "Something else",
   "@reportOther": {
     "description": "Reason for reporting."
+  },
+  "scanSignedOut": "You’re signed out. Sign in and try again.",
+  "@scanSignedOut": {
+    "description": "Under a scan that failed."
+  },
+  "scanBadReply": "Sorry, we got a reply we couldn’t read. Try again.",
+  "@scanBadReply": {
+    "description": "Under a scan that failed: our service answered with something broken."
+  },
+  "scanOurSide": "Sorry, something went wrong on our side ({code}). Try again in a minute.",
+  "@scanOurSide": {
+    "description": "Under a scan that failed. The code is for support: a number, sometimes with an English word after it.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "500"
+      }
+    }
+  },
+  "scanLimitDay": "That's a lot of scans for one day — try again tomorrow.",
+  "@scanLimitDay": {
+    "description": "The person has scanned as often as one day allows. Also shown after “This scan won’t count.”"
+  },
+  "scanLimitMoment": "You're scanning very fast — give it a moment.",
+  "@scanLimitMoment": {
+    "description": "Too many scans within a minute: wait a little. Also shown after “This scan won’t count.”"
+  },
+  "photoRefused": "This photo can't be used on Snoutbook. Please choose another photo of the dog.",
+  "@photoRefused": {
+    "description": "Our filter refused a photo as not suitable. Do not accuse the person."
+  },
+  "photoInReviewKey": "This photo is waiting for a quick review, so it can’t be the key photo yet. Make another photo the key photo.",
+  "@photoInReviewKey": {
+    "description": "A person at Snoutbook must look at the photo first. Key photo: the dog’s main photo."
+  },
+  "refusedWords": "There are words we don’t allow in the name, notes or place. Please change them and try again.",
+  "@refusedWords": {
+    "description": "Rude words in what the person wrote about a dog."
+  },
+  "refusedScanGone": "This scan can’t be saved any more. Scan again.",
+  "@refusedScanGone": {
+    "description": "Message under a failed action. The scan is too old."
+  },
+  "refusedAccount": "Snoutbook didn’t allow that from your account.",
+  "@refusedAccount": {
+    "description": "Message under a failed action."
+  },
+  "refusedPhotosFull": "This dog has all the photos it can have. Remove one first.",
+  "@refusedPhotosFull": {
+    "description": "Message under a failed action."
+  },
+  "refusedDogsDay": "You’ve added as many dogs as you can today. Try again tomorrow.",
+  "@refusedDogsDay": {
+    "description": "Message under a failed action."
+  },
+  "refusedDay": "You’ve reached today’s limit for that. Try again tomorrow.",
+  "@refusedDay": {
+    "description": "Message under a failed action."
+  },
+  "refusedTooLong": "Snoutbook couldn’t save that as it is. Shorten the name, notes or place, then try again.",
+  "@refusedTooLong": {
+    "description": "Message under a failed action."
+  },
+  "refusedDogExists": "This dog is already added. Look in My Dogs.",
+  "@refusedDogExists": {
+    "description": "Message under a failed action. My Dogs is the name of a screen: use the same words as its title."
+  },
+  "refusedPhotoMissing": "A photo didn’t reach Snoutbook. Try again to send it.",
+  "@refusedPhotoMissing": {
+    "description": "Message under a failed action."
+  },
+  "refusedDogGone": "This dog isn’t on Snoutbook any more.",
+  "@refusedDogGone": {
+    "description": "Message under a failed action."
+  },
+  "refusedSignedOut": "You’re signed out. Sign in again, then try once more.",
+  "@refusedSignedOut": {
+    "description": "Message under a failed action."
+  },
+  "breedUnsure": "Looks mixed, or hard to tell",
+  "@breedUnsure": {
+    "description": "Our guess of a dog’s breed, when it is not one breed. An estimate, not a fact."
+  },
+  "breedIndie": "Indie (Indian Pariah)",
+  "@breedIndie": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. The Indian street dog, first in the list. A proud, warm name for it, never a word that also means stray or mongrel as an insult."
+  },
+  "breedMixed": "Mixed / unsure",
+  "@breedMixed": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A mix of breeds, or the person does not know."
+  },
+  "breedLabradorRetriever": "Labrador Retriever",
+  "@breedLabradorRetriever": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedGoldenRetriever": "Golden Retriever",
+  "@breedGoldenRetriever": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedRetriever": "Retriever (other)",
+  "@breedRetriever": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A retriever that is neither a Labrador nor a Golden Retriever."
+  },
+  "breedGermanShepherd": "German Shepherd",
+  "@breedGermanShepherd": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedPomeranian": "Pomeranian / Indian Spitz",
+  "@breedPomeranian": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedSpitz": "Spitz",
+  "@breedSpitz": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedSiberianHusky": "Siberian Husky",
+  "@breedSiberianHusky": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedRottweiler": "Rottweiler",
+  "@breedRottweiler": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedDoberman": "Doberman",
+  "@breedDoberman": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedBoxer": "Boxer",
+  "@breedBoxer": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedGreatDane": "Great Dane",
+  "@breedGreatDane": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedSaintBernard": "Saint Bernard",
+  "@breedSaintBernard": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedMastiff": "Mastiff",
+  "@breedMastiff": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedGuardianDog": "Guardian dog",
+  "@breedGuardianDog": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A group: large dogs that guard animals or a house."
+  },
+  "breedMountainDog": "Mountain dog",
+  "@breedMountainDog": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A group: large dogs from the mountains, like the Bernese or the Himalayan sheepdog."
+  },
+  "breedDalmatian": "Dalmatian",
+  "@breedDalmatian": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedBeagle": "Beagle",
+  "@breedBeagle": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedBassetHound": "Basset Hound",
+  "@breedBassetHound": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedAfghanHound": "Afghan Hound",
+  "@breedAfghanHound": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedRhodesianRidgeback": "Rhodesian Ridgeback",
+  "@breedRhodesianRidgeback": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedSighthound": "Sighthound",
+  "@breedSighthound": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A group: slim, fast dogs that hunt by sight, like the Mudhol Hound or the Greyhound."
+  },
+  "breedHound": "Hound",
+  "@breedHound": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A group: hunting dogs with hanging ears."
+  },
+  "breedPitBull": "Pit Bull type",
+  "@breedPitBull": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedTerrier": "Terrier",
+  "@breedTerrier": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedSchnauzer": "Schnauzer",
+  "@breedSchnauzer": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedYorkshireTerrier": "Yorkshire Terrier",
+  "@breedYorkshireTerrier": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedBostonTerrier": "Boston Terrier",
+  "@breedBostonTerrier": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedCockerSpaniel": "Cocker Spaniel",
+  "@breedCockerSpaniel": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedSpaniel": "Spaniel",
+  "@breedSpaniel": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedPointerSetter": "Pointer / Setter",
+  "@breedPointerSetter": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedCollie": "Collie",
+  "@breedCollie": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedSheepdog": "Sheepdog",
+  "@breedSheepdog": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A group: dogs that herd sheep."
+  },
+  "breedCorgi": "Corgi",
+  "@breedCorgi": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedPoodle": "Poodle",
+  "@breedPoodle": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedPug": "Pug",
+  "@breedPug": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedShihTzu": "Shih Tzu",
+  "@breedShihTzu": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedPekingese": "Pekingese",
+  "@breedPekingese": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedMaltese": "Maltese",
+  "@breedMaltese": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedPapillon": "Papillon",
+  "@breedPapillon": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedChihuahua": "Chihuahua",
+  "@breedChihuahua": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedFrenchBulldog": "French Bulldog",
+  "@breedFrenchBulldog": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedToyCompanion": "Small companion breed",
+  "@breedToyCompanion": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A group: very small house dogs."
+  },
+  "traitSize": "Size",
+  "@traitSize": {
+    "description": "Breed guide, name of a detail: how big these dogs are."
+  },
+  "traitEnergy": "Energy",
+  "@traitEnergy": {
+    "description": "Breed guide, name of a detail: how active these dogs are."
+  },
+  "traitCoat": "Coat",
+  "@traitCoat": {
+    "description": "Breed guide, name of a detail: the fur."
+  },
+  "traitHeat": "Heat tolerance",
+  "@traitHeat": {
+    "description": "Breed guide, name of a detail: how well these dogs bear hot weather."
+  },
+  "traitLook": "Typical look",
+  "@traitLook": {
+    "description": "Breed guide, name of a detail: what these dogs look like."
   }
 }

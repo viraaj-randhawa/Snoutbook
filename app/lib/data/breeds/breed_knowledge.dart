@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/l10n/l10n.dart';
 import 'breed_labels.dart';
 
 /// Curated breed knowledge — the "how to be around this kind of dog" content
@@ -116,7 +117,7 @@ class BreedKnowledgeBase {
         traits: {
           for (final t in ((data['traits'] as Map<String, dynamic>?) ?? const {})
               .entries)
-            _humanizeTraitKey(t.key): '${t.value}',
+            _traitName(t.key): '${t.value}',
         },
         approach: _strings(data['approach']),
         avoid: _strings(data['avoid']),
@@ -153,9 +154,22 @@ class BreedKnowledgeBase {
               ),
       ];
 
-  /// `heatTolerance` → `Heat tolerance`. Keeps the JSON keys camelCase like
-  /// every other schema in the project while the UI reads like English.
-  static String _humanizeTraitKey(String key) {
+  /// The name of the detail [key]: `heatTolerance` → `Heat tolerance`. The JSON
+  /// keys stay camelCase like every other schema in the project; one this build
+  /// does not know is spaced out rather than dropped.
+  static String _traitName(String key) {
+    switch (key) {
+      case 'size':
+        return l10n.traitSize;
+      case 'energy':
+        return l10n.traitEnergy;
+      case 'coat':
+        return l10n.traitCoat;
+      case 'heatTolerance':
+        return l10n.traitHeat;
+      case 'typicalLook':
+        return l10n.traitLook;
+    }
     final spaced = key.replaceAllMapped(
       RegExp(r'(?<=[a-z])(?=[A-Z])'),
       (_) => ' ',

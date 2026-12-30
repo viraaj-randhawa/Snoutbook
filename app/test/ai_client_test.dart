@@ -8,12 +8,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:pawid/core/env/app_env.dart';
+import 'package:pawid/core/l10n/l10n.dart';
 import 'package:pawid/data/ai_client/ai_client.dart';
 import 'package:pawid/data/auth/auth_repository.dart';
 import 'package:pawid/data/dogs/dog.dart';
 import 'package:pawid/data/dogs/dog_repository.dart';
 import 'package:pawid/data/scan/scan_result.dart';
 import 'package:pawid/data/supabase/supabase_dog_repository.dart';
+import 'package:pawid/l10n/gen/app_l10n_en.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 /// Pins how `/v1/analyze` responses become [ScanResult]s — the app's half of
@@ -88,6 +90,23 @@ void main() {
       await expectLater(ai.labelTicket(photo: Uint8List(1)), told);
       await expectLater(
           ai.identify(photo: Uint8List(1), candidates: const []), told);
+    });
+
+    test('over a limit in another language: the app says it itself', () async {
+      useL10n(AppL10nEn('hi'));
+      addTearDown(() => useL10n(AppL10nEn()));
+      Future<String> said(String words) async {
+        final ai = answering(429, '{"error":{"code":"RATE_LIMITED","message":"$words"}}');
+        try {
+          await ai.labelTicket(photo: Uint8List(1));
+          return 'nothing';
+        } on ScanLimitException catch (e) {
+          return e.message;
+        }
+      }
+
+      expect(await said('Enough. Come back tomorrow.'), l10n.scanLimitDay);
+      expect(await said('Enough for now.'), l10n.scanLimitMoment);
     });
 
     test('any other refusal is still just no ticket', () async {

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
+import '../../core/l10n/l10n.dart';
 import '../ai_client/ai_client.dart' show PhotoNotAllowedException;
 
 /// A write the server refused on purpose, in words for the person (H3).
@@ -22,8 +23,7 @@ class Refusal {
 }
 
 /// A word the filter refuses, in what the person wrote about a dog.
-const kDogWordsMessage = 'There are words we don’t allow in the name, notes or '
-    'place. Please change them and try again.';
+String get kDogWordsMessage => l10n.refusedWords;
 
 /// What [error] means to the person, or null if it is no refusal.
 Refusal? refusalOf(Object error) {
@@ -35,46 +35,40 @@ Refusal? refusalOf(Object error) {
       if (m.contains('sign in')) return _signedOut;
       // submit_pick: the scan's receipt expired or has no area.
       if (m.contains('no open scan')) {
-        return const Refusal('This scan can’t be saved any more. Scan again.');
+        return Refusal(l10n.refusedScanGone);
       }
-      return const Refusal('Snoutbook didn’t allow that from your account.');
+      return Refusal(l10n.refusedAccount);
     case 'PGRST301' || 'PGRST303':
       return _signedOut;
     case 'P0429':
       if (m.contains('too many photos')) {
-        return const Refusal(
-            'This dog has all the photos it can have. Remove one first.');
+        return Refusal(l10n.refusedPhotosFull);
       }
       if (m.contains('daily limit reached for dogs')) {
-        return const Refusal('You’ve added as many dogs as you can today. '
-            'Try again tomorrow.');
+        return Refusal(l10n.refusedDogsDay);
       }
-      return const Refusal('You’ve reached today’s limit for that. '
-          'Try again tomorrow.');
+      return Refusal(l10n.refusedDay);
     case '23514':
       // tg_dog_words: the app checks the name and notes itself, not the place.
-      if (m.contains('words not allowed')) return const Refusal(kDogWordsMessage);
+      if (m.contains('words not allowed')) return Refusal(kDogWordsMessage);
       // A check constraint: a name, note or place too long, or a dog no
       // longer active.
-      return const Refusal('Snoutbook couldn’t save that as it is. Shorten '
-          'the name, notes or place, then try again.');
+      return Refusal(l10n.refusedTooLong);
     case '23505':
       if (m.contains('dog exists')) {
-        return const Refusal('This dog is already added. Look in My Dogs.');
+        return Refusal(l10n.refusedDogExists);
       }
       return null;
     case '23503':
       if (m.contains('was not uploaded')) {
-        return const Refusal('A photo didn’t reach Snoutbook. Try again to '
-            'send it.', retry: true);
+        return Refusal(l10n.refusedPhotoMissing, retry: true);
       }
       if (m.contains('no such dog')) {
-        return const Refusal('This dog isn’t on Snoutbook any more.');
+        return Refusal(l10n.refusedDogGone);
       }
       return null;
   }
   return null;
 }
 
-const _signedOut =
-    Refusal('You’re signed out. Sign in again, then try once more.');
+Refusal get _signedOut => Refusal(l10n.refusedSignedOut);

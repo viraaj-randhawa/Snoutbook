@@ -38,3 +38,45 @@ lib/features/comments/application/comment_filter.dart | kill yourself
 lib/features/comments/application/comment_filter.dart | kill urself
 lib/features/comments/application/comment_filter.dart | hope you die
 lib/features/register/application/photo_upload_queue.dart | no photo landed
+
+# Names of the fonts, on the page with their licences
+lib/core/theme/font_licenses.dart | Instrument Serif
+lib/core/theme/font_licenses.dart | IBM Plex Sans
+lib/core/theme/font_licenses.dart | IBM Plex Mono
+lib/core/theme/font_licenses.dart | Phosphor Icons
+# The app's name in Android's list of recent apps
+lib/main.dart | Snoutbook
+
+# Requests, and errors that a screen replaces with its own text
+lib/data/ai_client/ai_client.dart | Bearer {}
+lib/data/ai_client/ai_client.dart | Photo kept
+lib/data/ai_client/ai_client.dart | Not signed in
+lib/data/ai_client/ai_client.dart | Network error: {}
+lib/data/ai_client/ai_client.dart | No AI service configured — build with --dart-define=AI_BASE_URL=...
+lib/data/ai_client/ai_client.dart | AI service not configured
+lib/data/ai_client/ai_client.dart | Delete failed ({})
+lib/data/ai_client/ai_client.dart | Upload failed ({} {})
+lib/data/ai_client/ai_client.dart | Remove failed ({} {})
+lib/data/ai_client/ai_client.dart | Apple revoke failed ({} {})
+lib/data/ai_client/ai_client.dart | Check failed ({} {})
+lib/data/ai_client/ai_client.dart | Meet failed ({})
+lib/data/ai_client/ai_client.dart | Pick failed ({})
+lib/data/ai_client/ai_client.dart | Undo failed ({})
+lib/data/ai_client/ai_client.dart | Name setting failed ({})
+lib/data/supabase/native_google.dart | internet connection
+lib/data/supabase/refusal.dart | sign in
+lib/data/supabase/refusal.dart | no open scan
+lib/data/supabase/refusal.dart | too many photos
+lib/data/supabase/refusal.dart | daily limit reached for dogs
+lib/data/supabase/refusal.dart | words not allowed
+lib/data/supabase/refusal.dart | dog exists
+lib/data/supabase/refusal.dart | was not uploaded
+lib/data/supabase/refusal.dart | no such dog
+lib/data/supabase/supabase_push_repository.dart | Bearer {}
+lib/data/supabase/supabase_push_repository.dart | HTTP {}
+# Old names in English that are recognised and never shown
+lib/data/auth/app_user.dart | *
+# The sign-in used by the tests
+lib/data/auth/auth_repository.dart | Google User
+lib/data/auth/auth_repository.dart | Apple User
+lib/data/auth/auth_repository.dart | authRepositoryProvider must be overridden (FakeAuthRepository in tests; FirebaseAuthRepository in main()).
