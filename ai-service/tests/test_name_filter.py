@@ -3,6 +3,7 @@ same words as the app's (comment_filter.dart) and refuse what it refuses."""
 
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 
@@ -11,10 +12,9 @@ import pytest
 from app.admin import name_filter
 from app.admin.name_filter import is_blocked
 
-DART = (
-    pathlib.Path(__file__).resolve().parents[2]
-    / "app/lib/features/comments/application/comment_filter.dart"
-)
+REPO = pathlib.Path(__file__).resolve().parents[2]
+DART = REPO / "app/lib/features/comments/application/comment_filter.dart"
+CASES = json.loads((REPO / "tools/fixtures/word_filter_cases.json").read_text(encoding="utf-8"))
 
 
 def _dart_list(name: str) -> tuple[str, ...]:
@@ -31,14 +31,17 @@ def test_the_lists_match_the_apps(dart: str, python: str) -> None:
     assert getattr(name_filter, python) == _dart_list(dart)
 
 
-SQL = (
-    pathlib.Path(__file__).resolve().parents[2]
-    / "supabase/migrations/20261215190100_display_name_filter.sql"
-)
+# The newest migration that writes name_blocked is the one the database runs.
+SQL = [
+    f
+    for f in sorted((REPO / "supabase/migrations").glob("*.sql"))
+    if "function public.name_blocked(" in f.read_text(encoding="utf-8")
+][-1]
 
 
-def _sql_list(name: str) -> tuple[str, ...]:
-    body = re.search(rf"{name} text\[\] := array\[(.*?)\];", SQL.read_text(), re.S)
+def _sql_list(name: str, function: str = "name_blocked") -> tuple[str, ...]:
+    text = SQL.read_text(encoding="utf-8").split(f"function public.{function}(")[1]
+    body = re.search(rf"{name} text\[\] := array\[(.*?)\];", text, re.S)
     assert body, name
     return tuple(re.findall(r"'([^']*)'", body.group(1)))
 
@@ -50,6 +53,16 @@ def _sql_list(name: str) -> tuple[str, ...]:
 def test_the_display_name_filter_has_the_same_lists(sql: str, python: str) -> None:
     # name_blocked() in SQL (Duet L14) drops "randi", a real first name (Duet L13).
     assert _sql_list(sql) == tuple(w for w in getattr(name_filter, python) if w != "randi")
+
+
+def test_the_username_check_has_the_same_latin_entries() -> None:
+    words = [w for w in name_filter._WORDS if w.isascii() and w != "randi"]
+    assert _sql_list("words", "username_problem") == tuple(words)
+    # A username holds a phrase only run together.
+    fragments = [f for f in name_filter._FRAGMENTS if f.isascii()]
+    phrases = [p.replace(" ", "") for p in name_filter._PHRASES if p.isascii()]
+    fragments += [p for p in phrases if p not in fragments]
+    assert _sql_list("fragments", "username_problem") == tuple(fragments)
 
 
 def test_the_display_name_filter_has_the_same_leet_map() -> None:
@@ -93,3 +106,15 @@ def test_blocks_what_the_app_blocks(name: str) -> None:
 )
 def test_lets_ordinary_names_through(name: str) -> None:
     assert not is_blocked(name)
+
+
+# The cases every copy of the filter is run against. The app's run is
+# app/test/comment_filter_test.dart, the database's test_supabase_word_filter.py.
+@pytest.mark.parametrize("text", CASES["blocked"] + CASES["database_allows"])
+def test_blocks_the_shared_cases(text: str) -> None:
+    assert is_blocked(text)
+
+
+@pytest.mark.parametrize("text", CASES["allowed"])
+def test_lets_the_shared_ordinary_texts_through(text: str) -> None:
+    assert not is_blocked(text)

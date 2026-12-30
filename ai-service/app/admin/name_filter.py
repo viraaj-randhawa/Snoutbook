@@ -6,7 +6,8 @@ The app checks comments before posting, but a dog's name reaches strangers'
 lock screens through "New dog nearby" with no check at all, and anything that
 signs in can write a dog document straight through the Firestore API. So the
 service checks the name it is about to send. The word lists are the Dart file's
-own; ``tests/test_name_filter.py`` fails when the two drift apart.
+own; ``tests/test_name_filter.py`` fails when the two drift apart, and runs the cases
+all three copies share (``tools/fixtures/word_filter_cases.json``).
 
 Standalone (no ``app`` imports), like ``push.py``, so the tests in
 ``deploy/modal`` can load it from this folder.
@@ -34,12 +35,16 @@ _WORDS = (
 _FRAGMENTS = (
     "fuck", "nigger", "nigga", "motherfuck",
     "madarchod", "maderchod", "behenchod", "bhenchod", "benchod",
+    "behanchod", "bahenchod", "bahanchod",
     "bhosdi", "bhosad", "chutiya", "chutiye", "chutia",
     "मादरचोद", "बहनचोद", "भेनचोद", "भोसड़", "भोसडी", "चूतिया", "चुतिया",
 )
-# fmt: on
 
-_PHRASES = ("kill yourself", "kill urself", "hope you die")
+_PHRASES = (
+    "kill yourself", "kill urself", "hope you die",
+    "madar chod", "मादर चोद", "बहन चोद",
+)
+# fmt: on
 
 _LEET = {
     "0": "o",
@@ -54,32 +59,47 @@ _LEET = {
     "*": "u",
 }
 
-_JOINERS = re.compile("[‌‍]")
-_SPLIT = re.compile("[^a-zऀ-ॿ]+")
+# Signs that don't change the word: zero-width joiners, visarga, avagraha.
+_SILENT = re.compile("[\u200c\u200d\u0903\u093d]")
+# Devanagari and Bengali letters with a nukta, typed as one letter or as letter + nukta,
+# are read as the bare letter.
+_NUKTA = str.maketrans(
+    "\u0958\u0959\u095a\u095b\u095c\u095d\u095e\u095f\u09dc\u09dd\u09df",
+    "\u0915\u0916\u0917\u091c\u0921\u0922\u092b\u092f\u09a1\u09a2\u09af",
+    "\u093c\u09bc",
+)
+# One nasal sound, three spellings: half n or half retroflex n before "da", and
+# chandrabindu after a vowel sign, are read as anusvara.
+_HALF_NASAL = re.compile("[\u0923\u0928]\u094d(?=\u0921)")
+_CHANDRABINDU = re.compile("([\u093e-\u094c])\u0901")
+# A word is letters of one kind: Latin, or an Indian script (Devanagari to Malayalam)
+# without its digits and full stops.
+_WORD = re.compile(
+    "[a-z]+|[\u0900-\u0963\u0971-\u09e5\u09f0-\u0a65\u0a70-\u0ae5\u0af0-\u0b65\u0b70-\u0be5"
+    "\u0bf0-\u0c65\u0c70-\u0ce5\u0cf0-\u0d65\u0d70-\u0d7f]+"
+)
 _RUN = re.compile(r"(.)\1{2,}")
-# Devanagari letters with a nukta, precomposed and decomposed, read as the bare letter.
-_NUKTA = (("ड़", "ड"), ("ढ़", "ढ"), ("ज़", "ज"), ("़", ""))
 
 
 def _tokenise(text: str, *, leet: bool) -> list[str]:
-    s = _JOINERS.sub("", text.lower())
+    s = _SILENT.sub("", text.lower())
     if leet:
         s = "".join(_LEET.get(c, c) for c in s)
-    for a, b in _NUKTA:
-        s = s.replace(a, b)
+    s = _HALF_NASAL.sub("\u0902", s.translate(_NUKTA))
+    s = _CHANDRABINDU.sub("\\1\u0902", s)
     out: list[str] = []
     run = ""
-    for w in (w for w in _SPLIT.split(s) if w):
-        # "f u c k": single letters in a row join into one word.
+    for w in _WORD.findall(s):
+        # "f u c k": single letters in a row join into one word per kind of letter.
         if len(w) == 1:
             run += w
             continue
         if run:
-            out.append(run)
+            out.extend(_WORD.findall(run))
             run = ""
         out.append(w)
     if run:
-        out.append(run)
+        out.extend(_WORD.findall(run))
     return out
 
 
