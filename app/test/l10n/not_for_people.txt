@@ -42,6 +42,22 @@ lib/core/theme/font_licenses.dart | Instrument Serif
 lib/core/theme/font_licenses.dart | IBM Plex Sans
 lib/core/theme/font_licenses.dart | IBM Plex Mono
 lib/core/theme/font_licenses.dart | Phosphor Icons
+lib/core/theme/font_licenses.dart | Amita
+lib/core/theme/font_licenses.dart | IBM Plex Sans Devanagari
+lib/core/theme/font_licenses.dart | Atma
+lib/core/theme/font_licenses.dart | Hind Siliguri
+lib/core/theme/font_licenses.dart | Suranna
+lib/core/theme/font_licenses.dart | Hind Guntur
+lib/core/theme/font_licenses.dart | Benne
+lib/core/theme/font_licenses.dart | Noto Sans Kannada
+lib/core/theme/script_type.dart | Amita
+lib/core/theme/script_type.dart | IBM Plex Sans Devanagari
+lib/core/theme/script_type.dart | Atma
+lib/core/theme/script_type.dart | Hind Siliguri
+lib/core/theme/script_type.dart | Suranna
+lib/core/theme/script_type.dart | Hind Guntur
+lib/core/theme/script_type.dart | Benne
+lib/core/theme/script_type.dart | Noto Sans Kannada
 # The app's name in Android's list of recent apps
 lib/main.dart | Snoutbook
 
