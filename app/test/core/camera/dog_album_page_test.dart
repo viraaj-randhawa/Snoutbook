@@ -114,7 +114,7 @@ void main() {
     final cancel = tester.renderObject<RenderParagraph>(find.descendant(
         of: find.text(AlbumWords.cancel), matching: find.byType(RichText)));
     expect(
-        cancel.getBoxesForSelection(const TextSelection(
+        cancel.getBoxesForSelection(TextSelection(
             baseOffset: 0, extentOffset: AlbumWords.cancel.length)),
         hasLength(1));
     final bar = tester.getRect(find.byType(AppBar));

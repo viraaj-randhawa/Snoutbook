@@ -12,9 +12,11 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/shell/presentation/main_shell.dart' show ShellTab;
+import '../format/dates.dart';
 import '../icons/phosphor_icons.dart';
 import '../images/pick_failed.dart';
 import '../images/same_photo.dart';
+import '../l10n/l10n.dart';
 import '../motion/haptics.dart';
 import '../motion/springs.dart';
 import '../theme/app_theme.dart';
@@ -42,16 +44,16 @@ Future<bool> confirmDiscardDog(BuildContext context) async {
   final discard = await showCupertinoDialog<bool>(
     context: context,
     builder: (context) => CupertinoAlertDialog(
-      title: const Text(CameraWords.discardTitle),
+      title: Text(CameraWords.discardTitle),
       actions: [
         CupertinoDialogAction(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text(CameraWords.keepAdding),
+          child: Text(CameraWords.keepAdding),
         ),
         CupertinoDialogAction(
           isDestructiveAction: true,
           onPressed: () => Navigator.pop(context, true),
-          child: const Text(CameraWords.discard),
+          child: Text(CameraWords.discard),
         ),
       ],
     ),
@@ -70,49 +72,48 @@ enum CameraMode {
 
 /// The spec 3.1 words, in one place.
 abstract final class CameraWords {
-  static const dogInFrame = 'Dog in frame';
-  static const noDogYet = 'No dog yet';
+  static String get dogInFrame => l10n.cameraDogInFrame;
+  static String get noDogYet => l10n.cameraNoDogYet;
 
   /// The live chip for somebody who can't see the picture.
   static String aim(DogAim aim) => switch (aim) {
         DogAim.none => noDogYet,
-        DogAim.left => 'Dog on the left',
-        DogAim.right => 'Dog on the right',
-        DogAim.high => 'Dog near the top',
-        DogAim.low => 'Dog near the bottom',
-        DogAim.far => 'Dog far away, move closer',
+        DogAim.left => l10n.cameraDogLeft,
+        DogAim.right => l10n.cameraDogRight,
+        DogAim.high => l10n.cameraDogHigh,
+        DogAim.low => l10n.cameraDogLow,
+        DogAim.far => l10n.cameraDogFar,
         DogAim.good => dogInFrame,
       };
-  static const next = 'Next';
-  static const needsCamera = 'Snoutbook needs the camera to see the dog.';
-  static const openSettings = 'Open Settings';
-  static const choosePhoto = 'Choose a photo';
-  static const addPhoto = 'Take another photo';
-  static const discardTitle = 'Discard this dog?';
-  static const discard = 'Discard';
-  static const keepAdding = 'Keep adding';
-  static const scan = 'Scan';
-  static const newDog = 'New dog';
-  static const cancel = 'Cancel';
+  static String get next => l10n.commonNext;
+  static String get needsCamera => l10n.cameraNeeded;
+  static String get openSettings => l10n.commonOpenSettings;
+  static String get choosePhoto => l10n.cameraChoosePhoto;
+  static String get addPhoto => l10n.cameraAnother;
+  static String get discardTitle => l10n.cameraDiscardTitle;
+  static String get discard => l10n.commonDiscard;
+  static String get keepAdding => l10n.cameraKeepAdding;
+  static String get scan => l10n.cameraScan;
+  static String get newDog => l10n.cameraNewDog;
+  static String get cancel => l10n.commonCancel;
 
   /// The camera over the album or Details: leaving keeps its photos.
-  static const back = 'Back';
+  static String get back => l10n.commonBack;
 
   /// A tap on Next before there are [kMinDogPhotos] photos (12-16: a new
   /// user with one photo saw a dimmed Next, took Cancel and lost the photo,
   /// four drafts running).
   static String tooFew(int count) => count == 0
-      ? 'Add two photos of this dog, from different angles.'
-      : 'Add one more photo. A second angle helps tell this dog apart.';
+      ? l10n.cameraTwoPhotos
+      : l10n.cameraOneMore;
 
   /// The line above the shutter where there is no live chip (Android).
-  static const pointAtDog = "POINT AT A DOG'S FACE";
+  static String get pointAtDog => l10n.cameraPointAtFace;
 }
 
 /// "NEW ENTRY · 6 DEC 2026": the stamp in the viewfinder's corner (date only).
 String newEntryStamp(DateTime d) {
-  const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-  return 'NEW ENTRY · ${d.day} ${months[d.month - 1]} ${d.year}';
+  return l10n.cameraEntryStamp(date: stampDate(d));
 }
 
 /// [bar] with its words at most 20 % larger: side by side in one line, they
@@ -319,9 +320,9 @@ class _SnoutCameraState extends ConsumerState<SnoutCamera>
       // Not only a buzz: say it (L3).
       ScaffoldMessenger.maybeOf(context)
         ?..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(
-            key: Key('shutter-failed'),
-            content: Text('That photo didn’t take. Try again.')));
+        ..showSnackBar(SnackBar(
+            key: const Key('shutter-failed'),
+            content: Text(l10n.cameraPhotoFailed)));
       return;
     }
     if (_add) {
@@ -455,17 +456,17 @@ class _SnoutCameraState extends ConsumerState<SnoutCamera>
           if (index != 0)
             CupertinoActionSheetAction(
               onPressed: () => Navigator.pop(context, 'key'),
-              child: const Text('Make key photo'),
+              child: Text(l10n.cameraMakeKey),
             ),
           CupertinoActionSheetAction(
             isDestructiveAction: true,
             onPressed: () => Navigator.pop(context, 'remove'),
-            child: const Text('Remove'),
+            child: Text(l10n.commonRemove),
           ),
         ],
         cancelButton: CupertinoActionSheetAction(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
       ),
     );
@@ -555,7 +556,7 @@ class _SnoutCameraState extends ConsumerState<SnoutCamera>
     );
     if (!_add) {
       return Scaffold(
-        appBar: AppBar(title: const Text(CameraWords.scan)),
+        appBar: AppBar(title: Text(CameraWords.scan)),
         body: SafeArea(child: page),
       );
     }
@@ -581,7 +582,7 @@ class _SnoutCameraState extends ConsumerState<SnoutCamera>
               child: Text(widget.cancelLabel),
             ),
           ),
-          title: const Text(CameraWords.newDog),
+          title: Text(CameraWords.newDog),
           actions: [
             Padding(
               padding: const EdgeInsets.only(right: AppSpace.s),
@@ -651,7 +652,12 @@ class _SnoutCameraState extends ConsumerState<SnoutCamera>
                 top: 8,
                 right: 8,
                 child: _RoundButton(
-                  label: 'Flash ${session.flash.name}',
+                  label: switch (session.flash) {
+                    FlashMode.off => l10n.cameraFlashOff,
+                    FlashMode.auto => l10n.cameraFlashAuto,
+                    FlashMode.always => l10n.cameraFlashAlways,
+                    FlashMode.torch => l10n.cameraFlashTorch,
+                  },
                   onPressed: () {
                     Haptics.selection();
                     unawaited(session.cycleFlash());
@@ -1000,7 +1006,7 @@ class LiveDogChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.snout;
-    final text = compact ? 'Dog' : (dogInFrame ? CameraWords.dogInFrame : CameraWords.noDogYet);
+    final text = compact ? l10n.cameraDogShort : (dogInFrame ? CameraWords.dogInFrame : CameraWords.noDogYet);
     final chip = ExcludeSemantics(child: compact ? _pill(t, text) : _label(context, t, text));
     final aim = this.aim;
     if (aim == null) return Semantics(liveRegion: true, label: text, child: chip);
@@ -1115,7 +1121,7 @@ class ZoomPills extends StatelessWidget {
             child: Semantics(
               button: true,
               selected: zoom.isLit(p),
-              label: 'Zoom ${zoom.isLit(p) ? zoom.label : CameraZoom.presetLabel(p)}',
+              label: l10n.cameraZoom(level: zoom.isLit(p) ? zoom.label : CameraZoom.presetLabel(p)),
               excludeSemantics: true,
               onTap: () => onSelect(p),
               child: GestureDetector(
@@ -1279,7 +1285,7 @@ class _ShutterState extends State<Shutter> {
     return Semantics(
       button: true,
       enabled: widget.enabled,
-      label: 'Take photo',
+      label: l10n.cameraTakePhoto,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapDown: widget.enabled ? (_) => setState(() => _down = true) : null,
@@ -1388,7 +1394,7 @@ class NextPill extends StatelessWidget {
       // Still tappable when dimmed (it says what's missing), so a screen
       // reader hears the reason instead of a disabled button.
       enabled: enabled || onTooFew != null,
-      label: '${CameraWords.next}, $count photos',
+      label: l10n.cameraNextSpoken(count: count),
       hint: enabled ? null : CameraWords.tooFew(count),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -1592,7 +1598,7 @@ class _Print extends StatelessWidget {
     final dpr = MediaQuery.devicePixelRatioOf(context);
     return Semantics(
       button: true,
-      label: isKey ? 'Key photo' : 'Photo ${index + 1}',
+      label: isKey ? l10n.photoKey : l10n.photoNumber(number: index + 1),
       child: GestureDetector(
         onTap: onTap,
         child: Transform.rotate(
@@ -1632,7 +1638,7 @@ class _Print extends StatelessWidget {
                   // The print's label already says "Key photo".
                   child: ExcludeSemantics(
                     child: Text(
-                      'KEY',
+                      l10n.photoKeyTag,
                       textAlign: TextAlign.center,
                       style: (Theme.of(context).textTheme.labelSmall ?? const TextStyle()).copyWith(
                         color: t.inkMuted,
@@ -1724,19 +1730,19 @@ class _ProblemView extends StatelessWidget {
                     minimumSize: const Size(200, 48),
                   ),
                   onPressed: () => unawaited(AppSettings.openAppSettings()),
-                  child: const Text(CameraWords.openSettings, textAlign: TextAlign.center),
+                  child: Text(CameraWords.openSettings, textAlign: TextAlign.center),
                 ),
               if (problem == CameraProblem.failed)
                 TextButton(
                   style: TextButton.styleFrom(foregroundColor: t.camInk),
                   onPressed: onRetry,
-                  child: const Text('Try again'),
+                  child: Text(l10n.commonTryAgain),
                 ),
               const SizedBox(height: 8),
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: t.camInk, minimumSize: const Size(200, 48)),
                 onPressed: onChoosePhoto,
-                child: const Text(CameraWords.choosePhoto, textAlign: TextAlign.center),
+                child: Text(CameraWords.choosePhoto, textAlign: TextAlign.center),
               ),
             ],
           ),

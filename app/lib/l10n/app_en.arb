@@ -1243,5 +1243,591 @@
   "breedGuessTag": "GUESS",
   "@breedGuessTag": {
     "description": "Tiny label next to a breed the app worked out from the photo and no person has confirmed. In capitals where the script has them. Very little room."
+  },
+  "cameraDogInFrame": "Dog in frame",
+  "@cameraDogInFrame": {
+    "description": "On the camera picture: the dog can be seen well, now is a good moment. Changes while the camera moves, so keep it short."
+  },
+  "cameraNoDogYet": "No dog yet",
+  "@cameraNoDogYet": {
+    "description": "On the camera picture: no dog is seen yet. Keep it short."
+  },
+  "cameraDogLeft": "Dog on the left",
+  "@cameraDogLeft": {
+    "description": "Read aloud while aiming the camera, for a person who can’t see the picture. Not visible."
+  },
+  "cameraDogRight": "Dog on the right",
+  "@cameraDogRight": {
+    "description": "Read aloud while aiming the camera, for a person who can’t see the picture. Not visible."
+  },
+  "cameraDogHigh": "Dog near the top",
+  "@cameraDogHigh": {
+    "description": "Read aloud while aiming the camera: near the top edge of the picture. Not visible."
+  },
+  "cameraDogLow": "Dog near the bottom",
+  "@cameraDogLow": {
+    "description": "Read aloud while aiming the camera: near the bottom edge of the picture. Not visible."
+  },
+  "cameraDogFar": "Dog far away, move closer",
+  "@cameraDogFar": {
+    "description": "Read aloud while aiming the camera. Not visible."
+  },
+  "cameraDogShort": "Dog",
+  "@cameraDogShort": {
+    "description": "On a very small camera picture: a dog is seen. One short word."
+  },
+  "cameraNeeded": "Snoutbook needs the camera to see the dog.",
+  "@cameraNeeded": {
+    "description": "When the phone does not let the app use the camera. Above a button to the phone’s settings."
+  },
+  "commonOpenSettings": "Open Settings",
+  "@commonOpenSettings": {
+    "description": "Button: open the phone’s own settings."
+  },
+  "cameraChoosePhoto": "Choose a photo",
+  "@cameraChoosePhoto": {
+    "description": "Button: take a photo that is already on the phone instead."
+  },
+  "cameraAnother": "Take another photo",
+  "@cameraAnother": {
+    "description": "Read aloud for the button that takes one more photo of the same dog. Not visible."
+  },
+  "cameraDiscardTitle": "Discard this dog?",
+  "@cameraDiscardTitle": {
+    "description": "Question when a person leaves \"New dog\" with photos taken but not added. It is about throwing away what was entered in the app, not about the animal: say it so that nobody can misread it."
+  },
+  "commonDiscard": "Discard",
+  "@commonDiscard": {
+    "description": "Red button: throw away what was entered and not saved."
+  },
+  "cameraKeepAdding": "Keep adding",
+  "@cameraKeepAdding": {
+    "description": "Button: do not leave, go on adding the dog."
+  },
+  "cameraScan": "Scan",
+  "@cameraScan": {
+    "description": "Title of the scan camera."
+  },
+  "cameraNewDog": "New dog",
+  "@cameraNewDog": {
+    "description": "Title of the camera, the photo page and the form for adding a dog; also the choice \"this is a new dog\" after a scan."
+  },
+  "commonBack": "Back",
+  "@commonBack": {
+    "description": "Button: go back to the page before."
+  },
+  "cameraTwoPhotos": "Add two photos of this dog, from different angles.",
+  "@cameraTwoPhotos": {
+    "description": "After tapping Next without a photo. \"Angles\": sides, for example from the front and from the side."
+  },
+  "cameraOneMore": "Add one more photo. A second angle helps tell this dog apart.",
+  "@cameraOneMore": {
+    "description": "After tapping Next with only one photo. \"Tell apart\": not confuse it with another dog."
+  },
+  "cameraPointAtFace": "POINT AT A DOG'S FACE",
+  "@cameraPointAtFace": {
+    "description": "Above the camera button. In capitals where the script has them."
+  },
+  "cameraEntryStamp": "NEW ENTRY · {date}",
+  "@cameraEntryStamp": {
+    "description": "Like a rubber stamp in the corner of the camera picture: a new page in the notebook. In capitals where the script has them.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "6 DEC 2026"
+      }
+    }
+  },
+  "cameraPhotoFailed": "That photo didn’t take. Try again.",
+  "@cameraPhotoFailed": {
+    "description": "Short message: the camera gave no picture."
+  },
+  "cameraMakeKey": "Make key photo",
+  "@cameraMakeKey": {
+    "description": "Button: this photo becomes the key photo, the main photo of the dog, shown first."
+  },
+  "commonRemove": "Remove",
+  "@commonRemove": {
+    "description": "Button: take this away (a photo)."
+  },
+  "cameraFlashOff": "Flash off",
+  "@cameraFlashOff": {
+    "description": "Read aloud for the button that changes the camera flash. Not visible."
+  },
+  "cameraFlashAuto": "Flash auto",
+  "@cameraFlashAuto": {
+    "description": "Read aloud for the button that changes the camera flash: the phone decides. Not visible."
+  },
+  "cameraFlashAlways": "Flash always",
+  "@cameraFlashAlways": {
+    "description": "Read aloud for the button that changes the camera flash. Not visible."
+  },
+  "cameraFlashTorch": "Flash torch",
+  "@cameraFlashTorch": {
+    "description": "Read aloud for the button that changes the camera flash: the light stays on. Not visible."
+  },
+  "cameraZoom": "Zoom {level}",
+  "@cameraZoom": {
+    "description": "Read aloud for a zoom button, for example \"Zoom 2×\". Not visible.",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "2×"
+      }
+    }
+  },
+  "cameraTakePhoto": "Take photo",
+  "@cameraTakePhoto": {
+    "description": "Button: take a picture with the camera."
+  },
+  "cameraNextSpoken": "Next, {count} photos",
+  "@cameraNextSpoken": {
+    "description": "Read aloud for the button \"Next\" with the number of photos taken. Not visible.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "photoKey": "Key photo",
+  "@photoKey": {
+    "description": "The main photo of the dog, shown first. Read aloud for that photo."
+  },
+  "photoNumber": "Photo {number}",
+  "@photoNumber": {
+    "description": "Read aloud for a photo in a row of photos. Not visible.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "photoDogNumber": "Dog photo {number}",
+  "@photoDogNumber": {
+    "description": "Read aloud for a photo with a dog in it. Not visible.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "photoKeyDog": "Key photo, Dog photo",
+  "@photoKeyDog": {
+    "description": "Read aloud for the main photo in the form for a new dog. Not visible."
+  },
+  "photoPicked": "{photo}, picked as photo {number}",
+  "@photoPicked": {
+    "description": "Read aloud for a photo that was chosen. {photo} is photoNumber or photoDogNumber. Not visible.",
+    "placeholders": {
+      "photo": {
+        "type": "String",
+        "example": "Dog photo 4"
+      },
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "albumDogPhotos": "Recent photos with a dog",
+  "@albumDogPhotos": {
+    "description": "Heading above photos from the phone in which a dog was found."
+  },
+  "albumRecent": "Recent photos",
+  "@albumRecent": {
+    "description": "Heading above the newest photos from the phone."
+  },
+  "albumAll": "All photos",
+  "@albumAll": {
+    "description": "Button: open all photos on the phone."
+  },
+  "albumManage": "Manage",
+  "@albumManage": {
+    "description": "Button: choose which photos the app may see."
+  },
+  "albumAllow": "Allow Photos",
+  "@albumAllow": {
+    "description": "Button: let the app see the photos on the phone."
+  },
+  "albumOpenCamera": "Open the camera",
+  "@albumOpenCamera": {
+    "description": "Read aloud for the small camera picture among the photos. Not visible."
+  },
+  "pickNoCamera": "Snoutbook can’t use the camera. Allow it in Settings › Snoutbook, or choose from your library.",
+  "@pickNoCamera": {
+    "description": "Short message. \"Settings\" is the phone’s own settings app: use its name on phones in this language. Library: the photos on the phone."
+  },
+  "pickNoPhotos": "Snoutbook can’t see your photos. Allow it in Settings › Snoutbook, or take a photo.",
+  "@pickNoPhotos": {
+    "description": "Short message. \"Settings\" is the phone’s own settings app: use its name on phones in this language."
+  },
+  "pickFailed": "Couldn’t open that. Try again.",
+  "@pickFailed": {
+    "description": "Short message: the photo chosen could not be opened."
+  },
+  "pickSamePhoto": "That photo is already here, so it was left out.",
+  "@pickSamePhoto": {
+    "description": "Short message: the same photo was chosen twice."
+  },
+  "pickSamePhotos": "Some photos were already here, so they were left out.",
+  "@pickSamePhotos": {
+    "description": "Short message: some photos were chosen twice."
+  },
+  "addDogTitle": "Add dog",
+  "@addDogTitle": {
+    "description": "Title of the first page for adding a dog."
+  },
+  "addDogTwoPhotos": "Add 2 photos",
+  "@addDogTwoPhotos": {
+    "description": "Heading on the first page for adding a dog."
+  },
+  "addDogAngles": "Different angles help people tell this dog apart. Add up to 5.",
+  "@addDogAngles": {
+    "description": "Under \"Add 2 photos\". Angles: sides of the dog. \"Tell apart\": not confuse it with another dog. 5 photos at most."
+  },
+  "addDogLibrary": "Library",
+  "@addDogLibrary": {
+    "description": "Button: choose photos that are on the phone."
+  },
+  "addDogPhotosLabel": "PHOTOS",
+  "@addDogPhotosLabel": {
+    "description": "Small label above the photos chosen. In capitals where the script has them."
+  },
+  "addDogOptional": "Optional",
+  "@addDogOptional": {
+    "description": "In an empty place for a third, fourth or fifth photo: not needed."
+  },
+  "photoKeyTag": "KEY",
+  "@photoKeyTag": {
+    "description": "Tiny label on the main photo of a dog. Very little room. In capitals where the script has them."
+  },
+  "photoMakeKey": "Make key",
+  "@photoMakeKey": {
+    "description": "Button: this photo becomes the main photo (\"key photo\") of the dog. Short."
+  },
+  "photoShowsOptions": "Shows the options",
+  "@photoShowsOptions": {
+    "description": "Read aloud after a photo: tapping it shows what can be done with it. Not visible."
+  },
+  "detailsNotes": "Notes",
+  "@detailsNotes": {
+    "description": "Name of the field for anything else about the dog."
+  },
+  "detailsNotesHint": "Markings, feeding spot…",
+  "@detailsNotesHint": {
+    "description": "Grey example inside the empty field \"Notes\". Markings: spots or patterns in the coat. Feeding spot: where the dog is fed."
+  },
+  "detailsEarNotchInfo": "A small V cut in one ear: the dog has been sterilised.",
+  "@detailsEarNotchInfo": {
+    "description": "Explains \"Ear notch\". In India a sterilised street dog gets a small cut in the ear."
+  },
+  "detailsAbout": "ABOUT {name}",
+  "@detailsAbout": {
+    "description": "Small heading above the questions about the dog. In capitals where the script has them.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "BISCUIT"
+      }
+    }
+  },
+  "detailsAboutThisDog": "ABOUT THIS DOG",
+  "@detailsAboutThisDog": {
+    "description": "The same heading while the dog has no name yet. In capitals where the script has them."
+  },
+  "dogStreet": "Street dog",
+  "@dogStreet": {
+    "description": "What kind of dog: one that lives on the street. Kind and neutral, not \"stray\" as something bad."
+  },
+  "dogPet": "Pet",
+  "@dogPet": {
+    "description": "What kind of dog: one that lives with a person."
+  },
+  "dogSex": "Sex",
+  "@dogSex": {
+    "description": "Question about the dog: male or female."
+  },
+  "dogMale": "Male",
+  "@dogMale": {
+    "description": "Sex of the dog."
+  },
+  "dogFemale": "Female",
+  "@dogFemale": {
+    "description": "Sex of the dog."
+  },
+  "dogAge": "Age",
+  "@dogAge": {
+    "description": "Question about the dog: puppy, adult or senior."
+  },
+  "dogPuppy": "Puppy",
+  "@dogPuppy": {
+    "description": "Age of the dog: under about one year."
+  },
+  "dogAdult": "Adult",
+  "@dogAdult": {
+    "description": "Age of the dog: grown up."
+  },
+  "dogSenior": "Senior",
+  "@dogSenior": {
+    "description": "Age of the dog: old."
+  },
+  "dogEarNotch": "Ear notch",
+  "@dogEarNotch": {
+    "description": "Question about the dog: does it have the small cut in the ear that shows it was sterilised?"
+  },
+  "dogCollar": "Collar",
+  "@dogCollar": {
+    "description": "Question about the dog: does it wear a collar?"
+  },
+  "commonYes": "Yes",
+  "@commonYes": {
+    "description": "Answer."
+  },
+  "commonNo": "No",
+  "@commonNo": {
+    "description": "Answer."
+  },
+  "tagFriendly": "Friendly",
+  "@tagFriendly": {
+    "description": "Trait of a dog: likes people."
+  },
+  "tagShy": "Shy",
+  "@tagShy": {
+    "description": "Trait of a dog: timid."
+  },
+  "tagPlayful": "Playful",
+  "@tagPlayful": {
+    "description": "Trait of a dog: likes to play."
+  },
+  "tagFoodLoving": "Food-loving",
+  "@tagFoodLoving": {
+    "description": "Trait of a dog: always wants to eat."
+  },
+  "tagKeepsDistance": "Keeps distance",
+  "@tagKeepsDistance": {
+    "description": "Trait of a dog: does not let people come close."
+  },
+  "tagAvoid": "Avoid",
+  "@tagAvoid": {
+    "description": "Trait of a dog. SAFETY: people should stay away from this dog, it may bite. Must be clear at a glance."
+  },
+  "verdictNoDog": "NO DOG?",
+  "@verdictNoDog": {
+    "description": "Tiny label on a photo in which the app found no dog. In capitals where the script has them."
+  },
+  "verdictTooSmall": "TOO SMALL",
+  "@verdictTooSmall": {
+    "description": "Tiny label on a photo in which the dog is too small. In capitals where the script has them."
+  },
+  "verdictBlurry": "BLURRY",
+  "@verdictBlurry": {
+    "description": "Tiny label on a photo that is not sharp. In capitals where the script has them."
+  },
+  "photoFrame": "Frame",
+  "@photoFrame": {
+    "description": "Button: choose which part of the photo is shown. A verb."
+  },
+  "photoActions": "Make key, frame or remove",
+  "@photoActions": {
+    "description": "Read aloud for a photo: what can be done with it. Not visible."
+  },
+  "photoAdd": "Add photos",
+  "@photoAdd": {
+    "description": "Read aloud for the \"+\" after the photos. Not visible."
+  },
+  "uploadRunning": "Uploading",
+  "@uploadRunning": {
+    "description": "Read aloud for a photo that is being sent. Not visible."
+  },
+  "uploadDone": "Uploaded",
+  "@uploadDone": {
+    "description": "Read aloud for a photo that has been sent. Not visible."
+  },
+  "uploadLater": "Will upload when you add the dog",
+  "@uploadLater": {
+    "description": "Read aloud for a photo that could not be sent yet. Not visible."
+  },
+  "addButton": "Add",
+  "@addButton": {
+    "description": "Button that adds the dog, while it has no name yet."
+  },
+  "addButtonNamed": "Add {name}",
+  "@addButtonNamed": {
+    "description": "Button that adds the dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "registerSomePhotos": "Only {saved} of {total} photos were saved. You can add the rest from {name}’s page.",
+  "@registerSomePhotos": {
+    "description": "Short message after adding a dog.",
+    "placeholders": {
+      "saved": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      },
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "registerStillAdding": "Your last dog is still being added. Wait a moment, then tap Add.",
+  "@registerStillAdding": {
+    "description": "Short message: the dog added just before is not finished. \"Add\" is the button addButton."
+  },
+  "registerKeyInReview": "{name}’s key photo is waiting for a quick review. Make another photo the key photo, then tap Add.",
+  "@registerKeyInReview": {
+    "description": "Short message: we have to look at the main photo first, so it can’t be the main photo now.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "registerChangesUnsure": "{name} is added. Your last changes may not be saved yet. {why}",
+  "@registerChangesUnsure": {
+    "description": "Short message. {why} is a whole sentence: registerTapAddAgain, or the reason the server gave.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "why": {
+        "type": "String",
+        "example": "Check your connection and tap Add again."
+      }
+    }
+  },
+  "registerTapAddAgain": "Check your connection and tap Add again, or make them on {name}’s page.",
+  "@registerTapAddAgain": {
+    "description": "The end of registerChangesUnsure. \"Them\": the last changes.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "registerChangesLost": "{name} is added, but your last changes may not be saved. Check them on {name}’s page.",
+  "@registerChangesLost": {
+    "description": "Short message after leaving the form.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "registerFailed": "Couldn’t add {name}. Check your connection, or try again in a few minutes. Your photos are still here.",
+  "@registerFailed": {
+    "description": "Short message: the dog could not be added; nothing is lost.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "celebrationTitle": "{name} is in the book",
+  "@celebrationTitle": {
+    "description": "Title after adding a dog: it has its page in the notebook now. Warm, a small celebration.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "pointsCounted": "Already counted",
+  "@pointsCounted": {
+    "description": "Instead of points: this dog was counted before, so there are no new points."
+  },
+  "celebrationOpen": "Open {name}’s page",
+  "@celebrationOpen": {
+    "description": "Button after adding a dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "celebrationAnother": "Add another",
+  "@celebrationAnother": {
+    "description": "Button after adding a dog: add one more dog."
+  },
+  "photoOf": "Photo of {name}",
+  "@photoOf": {
+    "description": "Read aloud for a photo of the dog. Not visible.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "celebrationEntry": "ENTRY {code}",
+  "@celebrationEntry": {
+    "description": "Like a rubber stamp: the number of the dog’s page in the notebook. In capitals where the script has them.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "7KQ2XD"
+      }
+    }
+  },
+  "levelTop": "TOP LEVEL",
+  "@levelTop": {
+    "description": "Next to the points bar: there is no higher rank. In capitals where the script has them."
+  },
+  "levelToNext": "{points} TO {level}",
+  "@levelToNext": {
+    "description": "Next to the points bar: how many points are missing until the next rank. In capitals where the script has them.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "example": "35"
+      },
+      "level": {
+        "type": "String",
+        "example": "SNIFFER"
+      }
+    }
+  },
+  "rankThisWeek": "#{rank} THIS WEEK",
+  "@rankThisWeek": {
+    "description": "The person’s place on the pack board this week. In capitals where the script has them.",
+    "placeholders": {
+      "rank": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "pointsShort": "{points} PTS",
+  "@pointsShort": {
+    "description": "Points, written short, in a list. In capitals where the script has them.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "example": "120"
+      }
+    }
+  },
+  "photoInReviewTag": "IN REVIEW",
+  "@photoInReviewTag": {
+    "description": "Tiny label on a photo that we have to look at before others can see it. In capitals where the script has them."
   }
 }

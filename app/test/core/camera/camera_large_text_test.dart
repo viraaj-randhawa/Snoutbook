@@ -153,7 +153,7 @@ void main() {
         of: find.text(AddDogPhotosWords.optional),
         matching: find.byType(RichText)))) {
       expect(
-          box.getBoxesForSelection(const TextSelection(
+          box.getBoxesForSelection(TextSelection(
               baseOffset: 0, extentOffset: AddDogPhotosWords.optional.length)),
           hasLength(1),
           reason: 'Optional is on one line');
