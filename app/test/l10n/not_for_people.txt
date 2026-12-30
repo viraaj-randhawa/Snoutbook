@@ -18,6 +18,7 @@ lib/features/shell/application/policy_notice.dart | kPolicyDate is not set
 lib/features/shell/application/policy_notice.dart | kPolicyDate {} is not a date
 lib/features/shell/application/policy_notice.dart | kPolicyDate {} is before the policy that changed
 lib/features/shell/application/policy_notice.dart | kPolicyDate {} is in the future
+lib/features/register/application/photo_upload_queue.dart | no photo landed
 # Typed to confirm: DELETE in every language
 lib/features/settings/presentation/delete_account_screen.dart | DELETE
 lib/features/dog_profile/presentation/remove_dog.dart | DELETE

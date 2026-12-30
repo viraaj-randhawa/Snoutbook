@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/shell/presentation/main_shell.dart' show ShellTab;
 import '../icons/phosphor_icons.dart';
+import '../l10n/l10n.dart';
 import '../motion/haptics.dart';
 import '../motion/springs.dart';
 import '../theme/notebook_type.dart';
@@ -20,13 +21,13 @@ import 'snout_camera.dart';
 
 /// The album page's words (spec 3.3).
 abstract final class AlbumWords {
-  static const title = 'New dog';
-  static const cancel = 'Cancel';
-  static const dogPhotos = 'Recent photos with a dog';
-  static const recentPhotos = 'Recent photos';
-  static const allPhotos = 'All photos';
-  static const manage = 'Manage';
-  static const allowPhotos = 'Allow Photos';
+  static String get title => l10n.cameraNewDog;
+  static String get cancel => l10n.commonCancel;
+  static String get dogPhotos => l10n.albumDogPhotos;
+  static String get recentPhotos => l10n.albumRecent;
+  static String get allPhotos => l10n.albumAll;
+  static String get manage => l10n.albumManage;
+  static String get allowPhotos => l10n.albumAllow;
 }
 
 /// The Add Dog opener (spec 3.3, Vortex's pick B): title "New dog", a grid
@@ -237,7 +238,7 @@ class _DogAlbumPageState extends ConsumerState<DogAlbumPage> {
           leadingWidth: 96,
           leading: TextButton(
             onPressed: _cancel,
-            child: const Text(AlbumWords.cancel),
+            child: Text(AlbumWords.cancel),
           ),
           centerTitle: true,
           title: Text(AlbumWords.title, style: notebookNavTitle(t)),
@@ -310,7 +311,7 @@ class _DogAlbumPageState extends ConsumerState<DogAlbumPage> {
                       onPressed: () async {
                         if (await _library.manage()) await _refresh();
                       },
-                      child: const Text(AlbumWords.manage),
+                      child: Text(AlbumWords.manage),
                     ),
                 ],
               ),
@@ -330,7 +331,7 @@ class _DogAlbumPageState extends ConsumerState<DogAlbumPage> {
               for (final (i, shot) in _extras.indexed)
                 _PhotoTile(
                   thumb: shot.bytes,
-                  label: 'Photo ${i + 1}',
+                  label: l10n.photoNumber(number: i + 1),
                   number: _numberOf(shot),
                   onTap: () => _toggleExtra(shot),
                 ),
@@ -338,8 +339,9 @@ class _DogAlbumPageState extends ConsumerState<DogAlbumPage> {
                 _PhotoTile(
                   key: ValueKey('library:${p.id}'),
                   thumb: p.thumb,
-                  label: '${(p.dog ?? false) ? 'Dog photo' : 'Photo'} '
-                      '${_extras.length + i + 1}',
+                  label: (p.dog ?? false)
+                      ? l10n.photoDogNumber(number: _extras.length + i + 1)
+                      : l10n.photoNumber(number: _extras.length + i + 1),
                   number: _picked[p.id] == null ? null : _numberOf(_picked[p.id]!),
                   loading: _loading.contains(p.id),
                   onTap: () => unawaited(_toggleLibrary(p)),
@@ -376,7 +378,7 @@ class _DogAlbumPageState extends ConsumerState<DogAlbumPage> {
                 for (final (i, shot) in _extras.indexed)
                   _PhotoTile(
                     thumb: shot.bytes,
-                    label: 'Photo ${i + 1}',
+                    label: l10n.photoNumber(number: i + 1),
                     number: _numberOf(shot),
                     onTap: () => _toggleExtra(shot),
                   ),
@@ -444,7 +446,7 @@ class LiveCameraTileState extends State<LiveCameraTile>
     final controller = session.controller;
     return Semantics(
       button: true,
-      label: 'Open the camera',
+      label: l10n.albumOpenCamera,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: widget.onTap,
@@ -526,7 +528,7 @@ class _PhotoTile extends StatelessWidget {
       return Semantics(
         button: true,
         selected: selected,
-        label: selected ? '$label, picked as photo $number' : label,
+        label: selected ? l10n.photoPicked(photo: label, number: number!) : label,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,

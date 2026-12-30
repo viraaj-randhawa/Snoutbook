@@ -7,6 +7,7 @@ import 'package:flutter/physics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/images/key_frame.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/motion/haptics.dart';
 import '../../../core/motion/springs.dart';
 import '../../../core/theme/app_theme.dart';
@@ -228,7 +229,7 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
           TextButton(
             key: const Key('celebration-done'),
             onPressed: widget.onDone,
-            child: const Text('Done'),
+            child: Text(l10n.commonDone),
           ),
         ],
       ),
@@ -241,7 +242,7 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
               Center(child: _photo(t)),
               const SizedBox(height: AppSpace.l),
               Heading(Text(
-                '${widget.dogName} is in the book',
+                l10n.celebrationTitle(name: widget.dogName),
                 key: const Key('celebration-title'),
                 textAlign: TextAlign.center,
                 style: text.headlineMedium,
@@ -252,7 +253,7 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
               Center(
                 child: PointsPop(
                   points: widget.points > 0 ? widget.points : null,
-                  label: widget.points > 0 ? null : 'Already counted',
+                  label: widget.points > 0 ? null : l10n.pointsCounted,
                   delay: _reduced
                       ? Duration.zero
                       : const Duration(milliseconds: 600),
@@ -270,13 +271,13 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
               FilledButton(
                 key: const Key('celebration-open'),
                 onPressed: widget.onOpenDog,
-                child: Text('Open ${widget.dogName}’s page'),
+                child: Text(l10n.celebrationOpen(name: widget.dogName)),
               ),
               const SizedBox(height: AppSpace.s),
               OutlinedButton(
                 key: const Key('celebration-add-another'),
                 onPressed: widget.onAddAnother,
-                child: const Text('Add another'),
+                child: Text(l10n.celebrationAnother),
               ),
             ],
           ),
@@ -338,7 +339,7 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
             ),
             child: Semantics(
               image: true,
-              label: 'Photo of ${widget.dogName}',
+              label: l10n.photoOf(name: widget.dogName),
               // FramedPhoto decodes at the size it draws (stream B, G13).
               child: FramedPhoto(bytes: widget.keyPhoto, frame: widget.keyFrame),
             ),
@@ -375,7 +376,7 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
             wobble: 0.06,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             child: Text(
-              'ENTRY ${entryCode(widget.dogId)}',
+              l10n.celebrationEntry(code: entryCode(widget.dogId)),
               style: text.labelMedium?.copyWith(
                   color: t.tomatoInk, fontWeight: FontWeight.w700),
             ),
@@ -448,8 +449,8 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
         const SizedBox(height: 6),
         Text(
           next == null
-              ? 'TOP LEVEL'
-              : '${next.from - points} TO ${next.name.toUpperCase()}',
+              ? l10n.levelTop
+              : l10n.levelToNext(points: next.from - points, level: next.name.toUpperCase()),
           key: const Key('celebration-to-next'),
           textAlign: TextAlign.end,
           style: text.labelMedium?.copyWith(color: t.inkMuted),
@@ -475,7 +476,7 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('#${strip.rank} THIS WEEK',
+        Text(l10n.rankThisWeek(rank: strip.rank),
             key: const Key('celebration-rank'),
             style: text.labelMedium?.copyWith(fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),
@@ -541,7 +542,7 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
     final scaler = MediaQuery.textScalerOf(context);
     final dir = Directionality.of(context);
     final pts = TextPainter(
-      text: TextSpan(text: '$points PTS', style: text.labelMedium),
+      text: TextSpan(text: l10n.pointsShort(points: points), style: text.labelMedium),
       textScaler: scaler,
       textDirection: dir,
     )..layout();
@@ -595,7 +596,7 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
             child: Text(name,
                 style: _nameStyle(text, you: you)?.copyWith(color: ink)),
           ),
-          Text('$points PTS',
+          Text(l10n.pointsShort(points: points),
               style: text.labelMedium?.copyWith(color: ink)),
         ],
       ),
