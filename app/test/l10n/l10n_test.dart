@@ -126,6 +126,11 @@ void main() {
         final declared = (about['placeholders'] as Map<String, dynamic>? ?? const {}).keys.toSet();
         expect(holes, declared, reason: '$key: $text');
       }
+      if (arb['@@locale'] == 'en') return;
+      // These open pages that are only in English.
+      for (final key in ['commonPrivacyPolicy', 'commonTermsOfService', 'policyRead']) {
+        expect(arb[key], endsWith(')'), reason: '$key must say "(in English)" in its language');
+      }
     });
   }
 }
