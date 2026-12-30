@@ -632,7 +632,7 @@
   "nearAllow": "লোকেশনের অনুমতি দিন",
   "nearNone": "আপনার আশপাশে ম্যাপে এখনও কোনো কুকুর নেই।",
   "nearRegister": "কুকুর যোগ করুন",
-  "dogUnknown": "জানা নেই",
+  "dogUnknown": "অজানা",
   "dogUnsure": "নিশ্চিত নই",
   "dogEarNotched": "কানে কাটা দাগ আছে",
   "dogCollared": "গলায় বেল্ট আছে",
