@@ -1830,6 +1830,716 @@
   "@photoInReviewTag": {
     "description": "Tiny label on a photo that we have to look at before others can see it. In capitals where the script has them."
   },
+  "scanNoDogTag": "NO DOG FOUND",
+  "@scanNoDogTag": {
+    "description": "Like a rubber stamp over the photo: the photo has no dog in it. In capitals where the script has them."
+  },
+  "scanNoDogTitle": "We can’t see a dog",
+  "@scanNoDogTitle": {
+    "description": "Title when the photo has no dog in it."
+  },
+  "scanNoDogText": "We couldn’t find a dog in that photo. Try getting a little closer.",
+  "@scanNoDogText": {
+    "description": "Under scanNoDogTitle."
+  },
+  "scanBlurryTag": "TOO BLURRY",
+  "@scanBlurryTag": {
+    "description": "Like a rubber stamp over the photo: not sharp. In capitals where the script has them."
+  },
+  "scanBlurryTitle": "That’s a bit blurry",
+  "@scanBlurryTitle": {
+    "description": "Title when the photo is not sharp. Friendly."
+  },
+  "scanBlurryText": "Hold your phone steady and try again.",
+  "@scanBlurryText": {
+    "description": "Under scanBlurryTitle."
+  },
+  "scanFarTag": "TOO FAR AWAY",
+  "@scanFarTag": {
+    "description": "Like a rubber stamp over the photo: the dog is too small in it. In capitals where the script has them."
+  },
+  "scanFarTitle": "That’s a bit far away",
+  "@scanFarTitle": {
+    "description": "Title when the dog is too small in the photo. Friendly."
+  },
+  "scanFarText": "Get closer so the dog fills more of the frame.",
+  "@scanFarText": {
+    "description": "Under scanFarTitle. SAFETY: it is about the picture; do not make it sound like an order to go right up to a dog."
+  },
+  "scanUnreadTag": "CAN’T READ",
+  "@scanUnreadTag": {
+    "description": "Like a rubber stamp over the photo: the file could not be opened. In capitals where the script has them."
+  },
+  "scanUnreadTitle": "We couldn’t read that photo",
+  "@scanUnreadTitle": {
+    "description": "Title when the photo could not be opened."
+  },
+  "commonTryAgainText": "Try again.",
+  "@commonTryAgainText": {
+    "description": "A whole sentence after a problem."
+  },
+  "scanNotLoadedTag": "NOT LOADED",
+  "@scanNotLoadedTag": {
+    "description": "Like a rubber stamp over the photo: the answer did not arrive. In capitals where the script has them."
+  },
+  "scanNotLoadedTitle": "Sorry, we couldn’t load the match",
+  "@scanNotLoadedTitle": {
+    "description": "Title: the matching dog could not be shown."
+  },
+  "scanNotLoadedText": "We found dogs that might be them but couldn’t load their profiles. Check your connection and try again.",
+  "@scanNotLoadedText": {
+    "description": "Under scanNotLoadedTitle. \"Them\" is the dog in the photo."
+  },
+  "scanWeKnow": "We know this dog",
+  "@scanWeKnow": {
+    "description": "Small line next to the photo: the app is sure which dog it is."
+  },
+  "scanLooksLike": "Looks like a match",
+  "@scanLooksLike": {
+    "description": "Small line next to the photo: the app thinks it knows the dog but is not sure."
+  },
+  "scanItIs": "It’s {name}.",
+  "@scanItIs": {
+    "description": "Big answer of a scan. The name is marked with a highlighter, the words before and after it are not.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanIsIt": "Is it {name}?",
+  "@scanIsIt": {
+    "description": "Big question after a scan, when the app is not sure.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanVeryLikely": "This is very likely {name}.",
+  "@scanVeryLikely": {
+    "description": "Under scanItIs.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanMightBe": "This might be {name}. Compare the photos to be sure.",
+  "@scanMightBe": {
+    "description": "Under scanIsIt.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanMatchLabel": "MATCH",
+  "@scanMatchLabel": {
+    "description": "Before a bar and a percentage: how alike the two dogs are, for a sure answer. In capitals where the script has them."
+  },
+  "scanSimilarLabel": "SIMILAR",
+  "@scanSimilarLabel": {
+    "description": "Before a bar and a percentage: how alike the two dogs are, for an unsure answer. In capitals where the script has them."
+  },
+  "scanMatchSpoken": "{percent}% match",
+  "@scanMatchSpoken": {
+    "description": "Read aloud for the bar with the percentage. Not visible.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "74"
+      }
+    }
+  },
+  "scanSimilar": "{percent}% similar",
+  "@scanSimilar": {
+    "description": "How alike a dog in the list is to the dog in the photo.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "74"
+      }
+    }
+  },
+  "scanOpenPage": "Open page",
+  "@scanOpenPage": {
+    "description": "Button: open the page of this dog."
+  },
+  "scanCompare": "Compare",
+  "@scanCompare": {
+    "description": "Button: open the page of this dog to compare the photos."
+  },
+  "scanComment": "Comment",
+  "@scanComment": {
+    "description": "Button: write a comment about this dog. A verb."
+  },
+  "scanAgain": "Scan again",
+  "@scanAgain": {
+    "description": "Button: take a new photo of the same dog."
+  },
+  "scanFewAlike": "A few look alike",
+  "@scanFewAlike": {
+    "description": "Small line next to the photo: several dogs could be the one in it."
+  },
+  "scanFewTitle": "A few dogs look like this",
+  "@scanFewTitle": {
+    "description": "Title above a list of dogs that could be the one in the photo."
+  },
+  "scanFewText": "None is a sure match. Open one to compare.",
+  "@scanFewText": {
+    "description": "Under scanFewTitle."
+  },
+  "scanNoneOfThem": "None of them? Register this dog so they’re recognised next time.",
+  "@scanNoneOfThem": {
+    "description": "Under the list of dogs. \"They\" is the dog in the photo."
+  },
+  "scanNotOnFile": "Not on file yet",
+  "@scanNotOnFile": {
+    "description": "Small line next to the photo: this dog is not in Snoutbook yet."
+  },
+  "scanUnknownTitle": "We don’t know this one yet",
+  "@scanUnknownTitle": {
+    "description": "Title: the dog in the photo is not in Snoutbook yet."
+  },
+  "scanUnknownText": "Register them so others can find them.",
+  "@scanUnknownText": {
+    "description": "Under scanUnknownTitle. \"Them\" is the dog."
+  },
+  "scanClosest": "Closest we have is {name}, probably not them.",
+  "@scanClosest": {
+    "description": "Under scanUnknownText: the dog in Snoutbook that looks most like the one in the photo, though it is probably another dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanClosestScore": "Closest we have is {name} ({percent}% similar), probably not them.",
+  "@scanClosestScore": {
+    "description": "The same as scanClosest, with how alike they are.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "percent": {
+        "type": "int",
+        "example": "74"
+      }
+    }
+  },
+  "scanSee": "See {name}",
+  "@scanSee": {
+    "description": "Button: open the page of that dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanRegister": "Register this dog",
+  "@scanRegister": {
+    "description": "Button: add the dog in the photo to Snoutbook."
+  },
+  "scanAnother": "Scan another dog",
+  "@scanAnother": {
+    "description": "Button: start a new scan."
+  },
+  "scanYourPhoto": "The photo you just took",
+  "@scanYourPhoto": {
+    "description": "Read aloud for the photo of the scan. Not visible."
+  },
+  "scanPhotoOnFile": "{name}’s photo on file",
+  "@scanPhotoOnFile": {
+    "description": "Read aloud for the photo of a dog that is in Snoutbook. Not visible.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanUsuallyHere": "Usually seen around here",
+  "@scanUsuallyHere": {
+    "description": "A fact about the dog: people often see it near this place."
+  },
+  "scanSeenHere": "Seen around here",
+  "@scanSeenHere": {
+    "description": "A fact about the dog in a list: people see it near this place. Short."
+  },
+  "breedMostly": "Mostly {breed}",
+  "@breedMostly": {
+    "description": "The breed the app guessed from the photo, not confirmed by a person.",
+    "placeholders": {
+      "breed": {
+        "type": "String",
+        "example": "Labrador"
+      }
+    }
+  },
+  "scanMeetSpoken": "{points} points on the pack board",
+  "@scanMeetSpoken": {
+    "description": "Read aloud: the points for meeting this dog. Not visible.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "scanMeetFirst": "You’re the first to meet {name}",
+  "@scanMeetFirst": {
+    "description": "Next to the points: nobody else has scanned this dog before.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanMeet": "You met {name}",
+  "@scanMeet": {
+    "description": "Next to the points for meeting this dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanNoPoints": "Thanks. No points for this one.",
+  "@scanNoPoints": {
+    "description": "After saying yes to a dog that brings no points."
+  },
+  "scanYesItIs": "Yes, it’s {name}",
+  "@scanYesItIs": {
+    "description": "Button: the dog in the photo is this dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanNoReach": "We couldn’t reach Snoutbook. Try again.",
+  "@scanNoReach": {
+    "description": "Short message: no answer from our server."
+  },
+  "pickStillSaving": "Still saving. Check your connection.",
+  "@pickStillSaving": {
+    "description": "Short message: saving takes longer than it should."
+  },
+  "pickWontCount": "This scan won’t count. {why}",
+  "@pickWontCount": {
+    "description": "Short message. {why} is a whole sentence with the reason, for example that there were too many scans today.",
+    "placeholders": {
+      "why": {
+        "type": "String",
+        "example": "Try again tomorrow."
+      }
+    }
+  },
+  "commonNotSavedShort": "Couldn’t save that.",
+  "@commonNotSavedShort": {
+    "description": "Short message: saving failed."
+  },
+  "pickSavedAsNew": "This scan is already saved as a new dog.",
+  "@pickSavedAsNew": {
+    "description": "Short message: the answer was given before."
+  },
+  "pickSavedAsAnother": "This scan is already saved as another dog.",
+  "@pickSavedAsAnother": {
+    "description": "Short message: the answer was given before."
+  },
+  "pickSavedAs": "This scan is already saved as {name}.",
+  "@pickSavedAs": {
+    "description": "Short message: the answer was given before.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "pickTooLate": "This pick can’t be changed any more.",
+  "@pickTooLate": {
+    "description": "Short message. Pick: the dog the person chose as the one in the photo."
+  },
+  "commonNoReach": "Couldn’t reach Snoutbook. Try again.",
+  "@commonNoReach": {
+    "description": "Short message: no answer from our server."
+  },
+  "pickDogGone": "{name} is no longer on Snoutbook.",
+  "@pickDogGone": {
+    "description": "Short message: the page of this dog was removed.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "pickNewTitle": "Start a new dog?",
+  "@pickNewTitle": {
+    "description": "Question: a dog the person was adding before is not finished."
+  },
+  "pickNewText": "You were already adding a dog. Starting this one clears it.",
+  "@pickNewText": {
+    "description": "Under pickNewTitle. \"It\": what was entered for the other dog. It is about the form, not the animal: say it so that nobody can misread it."
+  },
+  "pickKeep": "Keep it",
+  "@pickKeep": {
+    "description": "Button: go on with the dog that was being added before."
+  },
+  "pickStartNew": "Start this one",
+  "@pickStartNew": {
+    "description": "Button: throw away the unfinished form and add the dog in the photo."
+  },
+  "pickWhich": "Which dog?",
+  "@pickWhich": {
+    "description": "Title above photos of dogs that live near here: tap the one in your photo."
+  },
+  "pickNotAllLoaded": "We couldn’t load all the dogs around here, so this one may be missing.",
+  "@pickNotAllLoaded": {
+    "description": "Under pickWhich."
+  },
+  "pickAgreed": "Snoutbook thought so too",
+  "@pickAgreed": {
+    "description": "After the person chose a dog: the app had guessed the same dog."
+  },
+  "pickGuessed": "Snoutbook guessed {name}",
+  "@pickGuessed": {
+    "description": "After the person chose a dog: the app had guessed another one.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "pickGuessedOther": "Snoutbook guessed another dog",
+  "@pickGuessedOther": {
+    "description": "After the person chose a dog: the app had guessed another one, whose name is not known."
+  },
+  "pickNoMorePoints": "No more points today",
+  "@pickNoMorePoints": {
+    "description": "Instead of points: the person has had the most points for one day."
+  },
+  "pickNotKept": "We couldn’t keep this pick, so it doesn’t count. {why}",
+  "@pickNotKept": {
+    "description": "Short message. {why} is a whole sentence: pickRetryLater, or the reason, for example that there were too many scans today.",
+    "placeholders": {
+      "why": {
+        "type": "String",
+        "example": "Try scanning again in a few minutes."
+      }
+    }
+  },
+  "pickRetryLater": "Try scanning again in a few minutes.",
+  "@pickRetryLater": {
+    "description": "The end of pickNotKept."
+  },
+  "pickNotThisDog": "Not {name}?",
+  "@pickNotThisDog": {
+    "description": "Button: take back the choice of this dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "pickUnknownTitle": "A dog we don’t know yet",
+  "@pickUnknownTitle": {
+    "description": "Title after the person said that none of the dogs shown is the one."
+  },
+  "pickWhereTitle": "Where did you see this dog?",
+  "@pickWhereTitle": {
+    "description": "Title when the app does not know the place."
+  },
+  "pickNoneToShow": "No dogs we can show here",
+  "@pickNoneToShow": {
+    "description": "Title: there may be dogs near here, but the app can’t show them."
+  },
+  "pickNoneOnFile": "No dogs on file here",
+  "@pickNoneOnFile": {
+    "description": "Title: no dog near here is in Snoutbook."
+  },
+  "pickNoGuess": "Snoutbook had no guess either.",
+  "@pickNoGuess": {
+    "description": "Under pickUnknownTitle."
+  },
+  "pickClosest": "Snoutbook’s closest was {name}.",
+  "@pickClosest": {
+    "description": "Under pickUnknownTitle: the dog the app thought was most alike.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "pickWhereText": "We show the dogs that live where you saw this one. Turn on location, or put the spot on the map.",
+  "@pickWhereText": {
+    "description": "Under pickWhereTitle. \"This one\": this dog. Spot: the place."
+  },
+  "pickNoneToShowText": "Some dogs may be registered around here that we can’t show. Scan again, or register this dog if you’re sure they’re new.",
+  "@pickNoneToShowText": {
+    "description": "Under pickNoneToShow. \"They\": the dog in the photo."
+  },
+  "pickRegisterText": "Register this dog so people nearby can name them next time. Your photo is already added.",
+  "@pickRegisterText": {
+    "description": "Under pickUnknownTitle or pickNoneOnFile. \"Name them\": say which dog it is."
+  },
+  "pickPutOnMap": "Put the spot on the map",
+  "@pickPutOnMap": {
+    "description": "Button: choose the place on a map."
+  },
+  "distanceMetres": "{metres} M",
+  "@distanceMetres": {
+    "description": "How far away a dog lives, in metres. Very little room: use the short sign for metre. In capitals where the script has them.",
+    "placeholders": {
+      "metres": {
+        "type": "int",
+        "example": "120"
+      }
+    }
+  },
+  "distanceKm": "{km} KM",
+  "@distanceKm": {
+    "description": "How far away a dog lives, in kilometres. Very little room: use the short sign for kilometre. In capitals where the script has them.",
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "1.2"
+      }
+    }
+  },
+  "scanPhotoNotOpened": "That photo couldn’t be opened. Try another one, or take a photo.",
+  "@scanPhotoNotOpened": {
+    "description": "Short message: the photo chosen could not be opened."
+  },
+  "scanFailedTag": "NOT CHECKED",
+  "@scanFailedTag": {
+    "description": "Like a rubber stamp over the photo: the scan did not work. In capitals where the script has them."
+  },
+  "scanFailedTitle": "Sorry, something went wrong",
+  "@scanFailedTitle": {
+    "description": "Title when the scan did not work. The reason is under it."
+  },
+  "scanOtherPhoto": "Use another photo",
+  "@scanOtherPhoto": {
+    "description": "Button: leave this photo and take or choose another one."
+  },
+  "scanCheckAnyway": "Check it anyway",
+  "@scanCheckAnyway": {
+    "description": "Button: the phone saw no dog in the photo, but look for one all the same."
+  },
+  "scanTooLong": "Snoutbook took too long to answer. Check your connection and try again.",
+  "@scanTooLong": {
+    "description": "Why the scan did not work."
+  },
+  "scanAreaUnread": "We couldn’t load the dogs around here. Check your connection and try again.",
+  "@scanAreaUnread": {
+    "description": "Why the scan did not work."
+  },
+  "scanBadPhoto": "This photo couldn’t be read. Try another one.",
+  "@scanBadPhoto": {
+    "description": "Why the scan did not work."
+  },
+  "waitLooking": "Looking for the dog…",
+  "@waitLooking": {
+    "description": "While a scan is checked: finding the dog in the photo."
+  },
+  "waitAround": "Finding the dogs around here…",
+  "@waitAround": {
+    "description": "While a scan is checked."
+  },
+  "waitStill": "Still checking…",
+  "@waitStill": {
+    "description": "While a scan is checked and it takes a while."
+  },
+  "waitReading": "Reading their face and coat…",
+  "@waitReading": {
+    "description": "While a scan is checked. \"Their\": the dog’s. Coat: the fur."
+  },
+  "waitWaking": "Waking up the matcher…",
+  "@waitWaking": {
+    "description": "While a scan is checked: the computer that compares the dogs is starting. A little playful."
+  },
+  "waitComparing": "Comparing with dogs we know…",
+  "@waitComparing": {
+    "description": "While a scan is checked."
+  },
+  "waitSlow": "Taking longer than usual…",
+  "@waitSlow": {
+    "description": "While a scan is checked and it takes long."
+  },
+  "confirmThanksNo": "Thanks for telling us.",
+  "@confirmThanksNo": {
+    "description": "After answering no to confirmIsThis."
+  },
+  "confirmThanks": "Thanks.",
+  "@confirmThanks": {
+    "description": "After answering yes about one’s own dog."
+  },
+  "confirmThanksReview": "Thanks. Sent for review.",
+  "@confirmThanksReview": {
+    "description": "After answering yes about somebody else’s dog: we look at it first."
+  },
+  "confirmIsThis": "Is this {name}?",
+  "@confirmIsThis": {
+    "description": "Question with a photo of the dog: is it the same dog?",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "confirmBefore": "Before you say yes",
+  "@confirmBefore": {
+    "description": "Title of a note shown once, before the first yes."
+  },
+  "confirmNote": "We keep this crop of the dog until Snoutbook has checked it, and don’t use it to teach Snoutbook. {name}’s owner never sees who sent it. It’s never sold or used for ads.",
+  "@confirmNote": {
+    "description": "LEGAL: a promise about the person’s photo, the same as in the Privacy Policy. Must say exactly the same. Crop: the part of the photo with the dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "reviewTitle": "Sightings to review",
+  "@reviewTitle": {
+    "description": "Title of a page only the people who run Snoutbook see. Sighting: somebody said they saw this dog."
+  },
+  "reviewNone": "Nothing waiting",
+  "@reviewNone": {
+    "description": "Under reviewTitle in the menu. Only for the people who run Snoutbook."
+  },
+  "reviewCount": "{count} waiting",
+  "@reviewCount": {
+    "description": "Under reviewTitle in the menu. Only for the people who run Snoutbook.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "reviewNotLoaded": "Couldn’t load these.",
+  "@reviewNotLoaded": {
+    "description": "Short message on that page."
+  },
+  "reviewEmpty": "Nothing to review.",
+  "@reviewEmpty": {
+    "description": "On that page when it is empty."
+  },
+  "reviewUnknownDog": "A dog",
+  "@reviewUnknownDog": {
+    "description": "On that page, for a dog whose name can’t be shown."
+  },
+  "reviewSighting": "SIGHTING",
+  "@reviewSighting": {
+    "description": "Above the photo somebody sent. In capitals where the script has them."
+  },
+  "reviewOnFile": "ON FILE",
+  "@reviewOnFile": {
+    "description": "Above the photo Snoutbook has of the dog. In capitals where the script has them."
+  },
+  "reviewMatch": "Match {percent}%",
+  "@reviewMatch": {
+    "description": "On that page: how alike the two dogs are.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "74"
+      }
+    }
+  },
+  "reviewMayTeach": "May teach Snoutbook",
+  "@reviewMayTeach": {
+    "description": "On that page: the person allowed us to use the photo to teach the app."
+  },
+  "reviewSameBreed": "Same breed",
+  "@reviewSameBreed": {
+    "description": "On that page: both photos show the same breed."
+  },
+  "reviewBreedsDiffer": "Breeds differ",
+  "@reviewBreedsDiffer": {
+    "description": "On that page: the photos show different breeds."
+  },
+  "reviewBreedUnknown": "Breed unknown",
+  "@reviewBreedUnknown": {
+    "description": "On that page."
+  },
+  "reviewApprove": "Approve",
+  "@reviewApprove": {
+    "description": "Button on that page: yes, it is the same dog."
+  },
+  "reviewReject": "Reject",
+  "@reviewReject": {
+    "description": "Button on that page: no, it is not the same dog."
+  },
+  "learnedHeading": "LEARNED PHOTOS",
+  "@learnedHeading": {
+    "description": "Heading above the photos from a person’s scans that taught Snoutbook what their dog looks like. In capitals where the script has them."
+  },
+  "learnedText": "Photos from your scans that Snoutbook keeps for {name}.",
+  "@learnedText": {
+    "description": "Under learnedHeading.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "learnedPhoto": "Learned photo {number} of {total}",
+  "@learnedPhoto": {
+    "description": "Read aloud for one of those photos. Not visible.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "learnedRemoveSpoken": "Remove learned photo {number}",
+  "@learnedRemoveSpoken": {
+    "description": "Read aloud for the button \"Remove\" under one of those photos. Not visible.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "learnedRemoveTitle": "Remove this photo?",
+  "@learnedRemoveTitle": {
+    "description": "Question before a photo is removed."
+  },
+  "learnedRemoveText": "Snoutbook stops using it and deletes it.",
+  "@learnedRemoveText": {
+    "description": "LEGAL: a promise about the person’s photo. Must say exactly the same. \"It\": the photo."
+  },
+  "commonNotRemoved": "Couldn’t remove that.",
+  "@commonNotRemoved": {
+    "description": "Short message: removing failed."
+  },
   "signInOr": "or",
   "@signInOr": {
     "description": "Between two lines: above it the buttons for Apple and Google, below it email and password."

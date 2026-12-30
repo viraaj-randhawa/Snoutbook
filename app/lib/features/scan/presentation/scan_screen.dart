@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/camera/camera_shot.dart';
 import '../../../core/camera/snout_camera.dart';
 import '../../../core/images/image_pipeline.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/location/scan_place.dart';
 import '../../../core/widgets/notebook/notebook_paper.dart';
 import '../../../data/ai_client/ai_client.dart';
@@ -288,8 +289,8 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       // won't convert) used to end the pick without a word (M15).
       debugPrint('scan: gallery photo not read ($e)');
       if (mounted) {
-        ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(
-          content: Text('That photo couldn’t be opened. Try another one, or take a photo.'),
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+          content: Text(l10n.scanPhotoNotOpened),
         ));
       }
       return null;
@@ -347,9 +348,9 @@ class _ScanBody extends StatelessWidget {
       loading: () => ScanWaitView(photo: photo),
       error: (error, _) => ScanStampView(
         photo: photo,
-        stamp: 'NOT CHECKED',
+        stamp: l10n.scanFailedTag,
         alarming: false,
-        title: 'Sorry, something went wrong',
+        title: l10n.scanFailedTitle,
         subtitle: failureSubtitle(error),
         // "Try again" scans this photo again; only the second button drops
         // it. A photo that can't be read would fail the same way: there the
@@ -359,7 +360,7 @@ class _ScanBody extends StatelessWidget {
             ? null
             : TextButton(
                 onPressed: onReset,
-                child: const Text('Use another photo'),
+                child: Text(l10n.scanOtherPhoto),
               ),
       ),
       data: (result) => result == null
@@ -377,7 +378,7 @@ class _ScanBody extends StatelessWidget {
               rejectedAction: result.checkedOnDevice
                   ? TextButton(
                       onPressed: onCheckAnyway,
-                      child: const Text('Check it anyway'),
+                      child: Text(l10n.scanCheckAnyway),
                     )
                   : null,
             ),
@@ -402,9 +403,9 @@ class _ScanBody extends StatelessWidget {
 String failureSubtitle(Object error) => switch (error) {
       AiClientException(:final message) => message,
       TimeoutException() =>
-        'Snoutbook took too long to answer. Check your connection and try again.',
+        l10n.scanTooLong,
       AreaUnread() =>
-        'We couldn’t load the dogs around here. Check your connection and try again.',
-      FormatException() => 'This photo couldn’t be read. Try another one.',
-      _ => refusalOf(error)?.message ?? 'Try again.',
+        l10n.scanAreaUnread,
+      FormatException() => l10n.scanBadPhoto,
+      _ => refusalOf(error)?.message ?? l10n.commonTryAgainText,
     };

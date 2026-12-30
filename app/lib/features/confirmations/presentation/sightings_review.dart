@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/state/told.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/snout_tokens.dart';
@@ -59,9 +60,9 @@ class SightingsReviewRow extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Sightings to review', style: text.bodyLarge),
+                  Text(l10n.reviewTitle, style: text.bodyLarge),
                   Text(
-                    n == 0 ? 'Nothing waiting' : '$n waiting',
+                    n == 0 ? l10n.reviewNone : l10n.reviewCount(count: n),
                     style: text.bodySmall?.copyWith(color: t.inkMuted),
                   ),
                 ],
@@ -87,7 +88,7 @@ class SightingsReviewScreen extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final items = ref.watch(toReviewProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Sightings to review')),
+      appBar: AppBar(title: Text(l10n.reviewTitle)),
       body: items.when(
         // Told at once, not after the ten retries, and never an old list or
         // "Nothing to review." in its place (sb47).
@@ -97,7 +98,7 @@ class SightingsReviewScreen extends ConsumerWidget {
         error: (_, _) => Padding(
           padding: const EdgeInsets.all(AppSpace.l),
           child: NotLoaded(
-            'Couldn’t load these.',
+            l10n.reviewNotLoaded,
             retryKey: const Key('review-retry'),
             onRetry: () => readAgain(ref, toReviewProvider,
                 () => ref.invalidate(toReviewProvider)),
@@ -105,7 +106,7 @@ class SightingsReviewScreen extends ConsumerWidget {
         ),
         data: (list) => list.isEmpty
             ? Center(
-                child: Text('Nothing to review.',
+                child: Text(l10n.reviewEmpty,
                     style: text.bodyMedium?.copyWith(color: t.inkMuted)),
               )
             : ListView.separated(
@@ -144,7 +145,7 @@ class _SightingCardState extends ConsumerState<SightingCard> {
     } on Object {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Couldn’t save that.')),
+          SnackBar(content: Text(l10n.commonNotSavedShort)),
         );
       }
     } finally {
@@ -167,17 +168,17 @@ class _SightingCardState extends ConsumerState<SightingCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            dog == null ? 'A dog' : 'Is this ${dog.name}?',
+            dog == null ? l10n.reviewUnknownDog : l10n.confirmIsThis(name: dog.name),
             style: text.titleMedium,
           ),
           const SizedBox(height: AppSpace.xs),
           Row(
             children: [
-              Expanded(child: _Labelled('SIGHTING', _crop(item, t))),
+              Expanded(child: _Labelled(l10n.reviewSighting, _crop(item, t))),
               const SizedBox(width: AppSpace.s),
               Expanded(
                 child: _Labelled(
-                  'ON FILE',
+                  l10n.reviewOnFile,
                   dog == null
                       ? AspectRatio(
                           aspectRatio: 1,
@@ -194,9 +195,9 @@ class _SightingCardState extends ConsumerState<SightingCard> {
           const SizedBox(height: AppSpace.xs),
           Text(
             [
-              if (score != null) 'Match $score%',
+              if (score != null) l10n.reviewMatch(percent: score),
               BreedAgreement.of(item.breedAgreement).label,
-              if (item.trainingOk) 'May teach Snoutbook',
+              if (item.trainingOk) l10n.reviewMayTeach,
             ].join(' · '),
             style: text.bodySmall?.copyWith(color: t.inkMuted),
           ),
@@ -206,14 +207,14 @@ class _SightingCardState extends ConsumerState<SightingCard> {
               Expanded(
                 child: AsyncButton.filled(
                   onPressed: _busy ? null : () => _review(true),
-                  child: const Text('Approve'),
+                  child: Text(l10n.reviewApprove),
                 ),
               ),
               const SizedBox(width: AppSpace.s),
               Expanded(
                 child: AsyncButton.outlined(
                   onPressed: _busy ? null : () => _review(false),
-                  child: const Text('Reject'),
+                  child: Text(l10n.reviewReject),
                 ),
               ),
             ],
@@ -286,11 +287,11 @@ class LearnedPhotosSection extends ConsumerWidget {
       child: ReadApart(child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Heading(Text('LEARNED PHOTOS',
+          Heading(Text(l10n.learnedHeading,
               style: text.labelSmall?.copyWith(color: t.inkMuted))),
           const SizedBox(height: 6),
           Text(
-            'Photos from your scans that Snoutbook keeps for ${dog.name}.',
+            l10n.learnedText(name: dog.name),
             style: text.bodySmall?.copyWith(color: t.inkMuted),
           ),
           const SizedBox(height: AppSpace.s),
@@ -305,14 +306,14 @@ class LearnedPhotosSection extends ConsumerWidget {
                     children: [
                       Semantics(
                         image: true,
-                        label: 'Learned photo ${i + 1} of ${list.length}',
+                        label: l10n.learnedPhoto(number: i + 1, total: list.length),
                         excludeSemantics: true,
                         child: _crop(item, t),
                       ),
                       TextButton(
                         onPressed: () => _remove(context, ref, item),
-                        child: Text('Remove',
-                            semanticsLabel: 'Remove learned photo ${i + 1}'),
+                        child: Text(l10n.commonRemove,
+                            semanticsLabel: l10n.learnedRemoveSpoken(number: i + 1)),
                       ),
                     ],
                   ),
@@ -333,16 +334,16 @@ class LearnedPhotosSection extends ConsumerWidget {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text('Remove this photo?'),
-        content: const Text('Snoutbook stops using it and deletes it.'),
+        title: Text(l10n.learnedRemoveTitle),
+        content: Text(l10n.learnedRemoveText),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Remove'),
+            child: Text(l10n.commonRemove),
           ),
         ],
       ),
@@ -355,7 +356,7 @@ class LearnedPhotosSection extends ConsumerWidget {
     } on Object {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Couldn’t remove that.')),
+          SnackBar(content: Text(l10n.commonNotRemoved)),
         );
       }
       return;
