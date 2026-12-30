@@ -9,3 +9,6 @@ nullable-getter: false
 # A message without a description for the translator fails the build.
 required-resource-attributes: true
 use-named-parameters: true
+# The list is alphabetical after these. The first one is what a phone gets when
+# the app doesn't have its language, so it has to be English.
+preferred-supported-locales: [en]

@@ -2,11 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawid/core/l10n/app_language.dart';
+import 'package:pawid/core/l10n/l10n.dart' show AppL10n;
 import 'package:pawid/core/theme/app_theme.dart';
 import 'package:pawid/features/settings/presentation/language_row.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  test('a phone in a language the app does not have gets English', () {
+    expect(basicLocaleListResolution(const [Locale('fr', 'FR')], AppL10n.supportedLocales), const Locale('en'));
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    expect(container.read(languagesProvider).keys.first, 'en');
+  });
+
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   Future<ProviderContainer> show(WidgetTester tester, Map<String, String> languages) async {
