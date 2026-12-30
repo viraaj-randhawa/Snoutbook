@@ -33,3 +33,4 @@ lib/features/map/presentation/picker_map_view.dart | Polygon
 # Place names are stored, and looked up, in English
 lib/features/map/data/place_namer.dart | {} Station
 lib/features/register/application/photo_upload_queue.dart | no photo landed
+lib/features/map/data/place_search.dart | Unnamed Road
