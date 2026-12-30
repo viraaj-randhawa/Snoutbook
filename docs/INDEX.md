@@ -70,6 +70,7 @@
 | [repository-structure.md](04-engineering/repository-structure.md) | Monorepo layout + component isolation rules |
 | [coding-standards.md](04-engineering/coding-standards.md) | Dart + Python standards, tool-enforced |
 | [git-workflow.md](04-engineering/git-workflow.md) | Branching, conventional commits, tags, issue-tracking strategy |
+| [localisation.md](04-engineering/localisation.md) | How the app's texts are kept, adding one, the checks |
 | [testing-strategy.md](04-engineering/testing-strategy.md) | Test pyramid per component, AC→test mapping, AI evaluation protocol |
 | [environments-and-secrets.md](04-engineering/environments-and-secrets.md) | dev/prod split, config inventory, secrets rules |
 | [errors-and-logging.md](04-engineering/errors-and-logging.md) | Error taxonomy, failure UX rules, structured logging |

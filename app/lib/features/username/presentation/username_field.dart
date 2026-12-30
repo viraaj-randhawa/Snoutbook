@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/announced.dart';
 import '../../../core/widgets/field_name.dart';
@@ -119,22 +120,22 @@ class UsernameFieldState extends ConsumerState<UsernameField> {
     final good = s == UsernameStatus.available || s == UsernameStatus.yours;
     final String? error = shape ??
         (_offline
-            ? "Couldn't check. Check your connection."
+            ? l10n.usernameCheckOffline
             : s != null && !good
                 ? usernameStatusText(s)
                 : null);
     final String? helper = _checking
-        ? 'Checking…'
+        ? l10n.usernameChecking
         : good
             ? usernameStatusText(s!)
             : v.isEmpty
-                ? 'a–z, 0–9, _ and . · only yours'
+                ? l10n.usernameRules
                 : null;
     final style = Theme.of(context)
         .textTheme
         .bodySmall
         ?.copyWith(color: good ? t.mintInk : t.inkMuted);
-    return FieldName('Username', child: TextField(
+    return FieldName(l10n.usernameLabel, child: TextField(
       key: const Key('username-field'),
       controller: widget.controller,
       enabled: widget.enabled,
@@ -154,7 +155,7 @@ class UsernameFieldState extends ConsumerState<UsernameField> {
       onSubmitted: (_) => widget.onSubmitted?.call(),
       decoration: InputDecoration(
         prefixText: '@',
-        hintText: 'e.g. priya_k',
+        hintText: l10n.usernameExample,
         // At large text sizes it doesn't fit on one line.
         hintMaxLines: 2,
         maintainHintSize: false,

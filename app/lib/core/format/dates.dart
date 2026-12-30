@@ -1,0 +1,11 @@
+import 'package:intl/intl.dart';
+
+import '../l10n/l10n.dart';
+
+/// "3 Mar", in the app's language.
+String shortDate(DateTime d) => _format('d MMM').format(d);
+
+/// English is part of intl. The words of the other languages come with
+/// Flutter's own texts, which load before the app draws anything.
+DateFormat _format(String pattern) =>
+    DateFormat(pattern, l10n.localeName == 'en' ? 'en_US' : l10n.localeName);

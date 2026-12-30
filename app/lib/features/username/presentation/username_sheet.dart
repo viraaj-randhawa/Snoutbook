@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/motion/haptics.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/announced.dart';
@@ -16,10 +17,8 @@ import '../../shell/application/one_question.dart';
 import '../application/usernames.dart';
 import 'username_field.dart';
 
-const kUsernameSheetTitle = 'Pick a username';
-const kUsernameSheetNote =
-    "Your name can be the same as someone else's. Your username is only yours, "
-    'and shows as @name next to it.';
+String get kUsernameSheetTitle => l10n.usernamePick;
+String get kUsernameSheetNote => l10n.usernameSheetNote;
 
 /// Set once [UsernameGate] has asked [uid]: it asks once, not every launch.
 String usernameAskedKey(String uid) => 'usernameAsked.$uid';
@@ -113,7 +112,7 @@ class _UsernameSheetState extends ConsumerState<UsernameSheet> {
       if (mounted) {
         setState(() {
           _saving = false;
-          _error = "Couldn't save. Check your connection and try again.";
+          _error = l10n.usernameSaveOffline;
         });
       }
       return;
@@ -144,14 +143,14 @@ class _UsernameSheetState extends ConsumerState<UsernameSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Heading(Text(_isChange ? 'Change your username' : kUsernameSheetTitle,
+          Heading(Text(_isChange ? l10n.usernameChangeTitle : kUsernameSheetTitle,
               style: text.headlineSmall, key: const Key('username-sheet-title'))),
           const SizedBox(height: 8),
           Text(
             wait != null
                 ? usernameStatusText(UsernameStatus.tooSoon, nextChange: wait)
                 : _isChange
-                    ? 'You can change it once every 30 days. Your old one becomes free for others.'
+                    ? l10n.usernameChangeNote
                     : kUsernameSheetNote,
             key: const Key('username-sheet-note'),
             style: text.bodySmall?.copyWith(color: t.inkMuted),
@@ -184,14 +183,14 @@ class _UsernameSheetState extends ConsumerState<UsernameSheet> {
                       dimension: 20,
                       child: InProgress(child: CircularProgressIndicator(strokeWidth: 2, color: t.onHighlighter)),
                     )
-                  : const Text('Save'),
+                  : Text(l10n.commonSave),
             ),
           ),
           if (widget.optional)
             TextButton(
               key: const Key('username-sheet-later'),
               onPressed: _saving ? null : () => Navigator.of(context).pop(false),
-              child: const Text('Not now'),
+              child: Text(l10n.commonNotNow),
             ),
         ],
       )),
