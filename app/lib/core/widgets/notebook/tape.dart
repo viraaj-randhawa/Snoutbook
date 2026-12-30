@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../theme/script_type.dart';
 import '../../theme/snout_tokens.dart';
 
 /// A strip of highlighter tape, turned a little (round 9 mockups). With a
@@ -46,7 +47,9 @@ class Tape extends StatelessWidget {
                 maxLines: 1,
                 style: Theme.of(context).textTheme.labelMedium?.copyWith(
                       color: t.ink,
-                      letterSpacing: 1.5,
+                      // The thin letters of another script get lost over a photo.
+                      fontWeight: scriptType == null ? null : FontWeight.w600,
+                      letterSpacing: tracking(1.5),
                     ),
               ),
             ),

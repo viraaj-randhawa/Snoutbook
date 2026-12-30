@@ -8,6 +8,7 @@ import '../../../core/icons/phosphor_icons.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/state/told.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/announced.dart';
@@ -323,7 +324,7 @@ class _CommentTile extends ConsumerWidget {
                     ? Text(l10n.commentDeleted,
                         style: quiet?.copyWith(fontStyle: FontStyle.italic))
                     : Text(comment.body,
-                        style: text.bodyLarge?.copyWith(height: 1.45)),
+                        style: text.bodyLarge?.lines(1.45)),
               ),
             ),
           ],

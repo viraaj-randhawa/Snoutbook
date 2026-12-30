@@ -1,12 +1,19 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pawid/core/l10n/l10n.dart';
 import 'package:pawid/core/theme/app_theme.dart';
 import 'package:pawid/core/theme/notebook_type.dart';
+import 'package:pawid/core/theme/script_theme.dart';
+import 'package:pawid/core/theme/script_type.dart';
 import 'package:pawid/core/theme/snout_tokens.dart';
 import 'package:pawid/data/push/push_repository.dart';
 import 'package:pawid/features/welcome/presentation/welcome_screen.dart';
+import 'package:pawid/l10n/gen/app_l10n.dart' show lookupAppL10n;
 
 class _Push extends Fake implements PushRepository {}
 
@@ -17,7 +24,17 @@ void main() {
     GoogleFonts.config.allowRuntimeFetching = false;
     notebookNote(buildLightTheme().extension<SnoutTokens>()!);
     await GoogleFonts.pendingFonts();
+    for (final font in jsonDecode(await rootBundle.loadString('FontManifest.json')) as List) {
+      final family = (font as Map)['family'] as String;
+      if (!ScriptType.values.any((s) => s.head == family || s.text == family)) continue;
+      final loader = FontLoader(family);
+      for (final file in font['fonts'] as List) {
+        loader.addFont(rootBundle.load((file as Map)['asset'] as String));
+      }
+      await loader.load();
+    }
   });
+  tearDown(() => useL10n(lookupAppL10n(const Locale('en'))));
 
   Future<void> pumpIntro(WidgetTester tester, Size size, double top, double bottom, double text) async {
     tester.platformDispatcher.textScaleFactorTestValue = text;
@@ -29,7 +46,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(ProviderScope(
       overrides: [pushRepositoryProvider.overrideWithValue(_Push())],
-      child: MaterialApp(theme: buildLightTheme(), home: const WelcomeScreen()),
+      child: MaterialApp(theme: buildLightTheme(), home: const ScriptTheme(child: WelcomeScreen())),
     ));
     await tester.pumpAndSettle();
   }
@@ -58,6 +75,20 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(find.text('New dog on 12th Main'), findsOneWidget);
+    });
+  }
+
+  // The lines of other scripts are taller, so the picture gives way.
+  for (final locale in AppL10n.supportedLocales.where((l) => ScriptType.of(l.languageCode) != null)) {
+    testWidgets('an iPhone SE in ${locale.languageCode}: no page of the intro is cut off', (tester) async {
+      useL10n(lookupAppL10n(locale));
+      await pumpIntro(tester, const Size(375, 667), 20, 0, 1);
+      for (final page in kIntroPages) {
+        expect(hidden(tester), 0, reason: page.title);
+        if (page == kIntroPages.last) break;
+        await tester.tap(find.byKey(const Key('intro-next')));
+        await tester.pumpAndSettle();
+      }
     });
   }
 

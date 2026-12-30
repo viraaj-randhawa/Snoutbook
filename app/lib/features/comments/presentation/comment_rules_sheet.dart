@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/legal/legal_links.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/heading.dart';
@@ -55,7 +56,7 @@ class CommentRulesSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final body = text.bodyMedium?.copyWith(color: context.snout.inkMuted, height: 1.4);
+    final body = text.bodyMedium?.copyWith(color: context.snout.inkMuted).lines(1.4);
     return SafeArea(
       child: ConstrainedBox(
         constraints: BoxConstraints(

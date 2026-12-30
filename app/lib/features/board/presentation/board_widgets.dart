@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/motion/springs.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/count_up.dart';
 import '../../../core/widgets/dog_photo.dart';
@@ -138,7 +139,7 @@ class _Dial extends StatelessWidget {
     final marked = first || entry.you;
     final reduced = AppMotion.reduced(context);
     final base = first
-        ? text.titleMedium?.copyWith(fontSize: 20, height: 25 / 20)
+        ? text.titleMedium?.copyWith(fontSize: 20).lines(25 / 20)
         : text.titleMedium;
     // The whole name, wrapping onto as many lines as it needs (R9-3); the
     // winner's, and yours, marked in highlighter line by line.
@@ -343,11 +344,11 @@ class InitialDisc extends StatelessWidget {
       child: ExcludeSemantics(
         child: Text(
           initial,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontSize: size * 0.44,
-                height: 1,
-                color: fill == null ? t.ink : t.onHighlighter,
-              ),
+          style: Theme.of(context)
+              .textTheme
+              .headlineSmall
+              ?.headAt(size * 0.44, height: 1)
+              .copyWith(color: fill == null ? t.ink : t.onHighlighter),
         ),
       ),
     );
