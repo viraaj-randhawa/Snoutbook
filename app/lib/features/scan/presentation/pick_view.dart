@@ -959,7 +959,7 @@ class _DogFace extends StatelessWidget {
               Text(
                 dog.name,
                 style: text.headlineSmall
-                    ?.copyWith(fontSize: 22, height: 26 / 22),
+                    ?.headAt(22, height: 26 / 22),
               ),
               if (metres != null)
                 Text(
@@ -1002,7 +1002,7 @@ class _NewDogFace extends StatelessWidget {
               style: Theme.of(context)
                   .textTheme
                   .headlineSmall
-                  ?.copyWith(fontSize: 22, height: 26 / 22),
+                  ?.headAt(22, height: 26 / 22),
             ),
           ],
         ),

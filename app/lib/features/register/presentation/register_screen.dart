@@ -20,6 +20,7 @@ import '../../../core/images/key_frame.dart';
 import '../../../core/location/place_trust.dart';
 import '../../../core/motion/haptics.dart';
 import '../../../core/motion/springs.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/breed_field.dart';
 import '../../../core/widgets/key_photo_framer.dart';
@@ -1114,8 +1115,8 @@ class _AddBarState extends State<_AddBar> with SingleTickerProviderStateMixin {
                 border: Border.all(color: t.ink, width: 1.5),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              // The bar stays one line high.
-              child: MediaQuery.withClampedTextScaling(maxScaleFactor: 2, child: Row(
+              // The bar stays one line high; a taller script has its line sooner.
+              child: MediaQuery.withClampedTextScaling(maxScaleFactor: scriptType == null ? 2 : 1.7, child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (widget.busy)

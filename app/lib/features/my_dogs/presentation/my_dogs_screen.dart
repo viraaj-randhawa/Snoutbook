@@ -10,6 +10,7 @@ import '../../../core/icons/phosphor_icons.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/notebook_type.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/announced.dart';
 import '../../../core/widgets/busy.dart';
@@ -276,7 +277,7 @@ class _DogRow extends StatelessWidget {
                           // The whole name, wrapped if long: never cut off.
                           Text(dog.name,
                               style: theme.textTheme.headlineSmall
-                                  ?.copyWith(fontSize: 24)),
+                                  ?.headAt(24)),
                           const SizedBox(height: 6),
                           Wrap(
                             spacing: 8,

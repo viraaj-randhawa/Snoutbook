@@ -148,11 +148,11 @@
   },
   "commonPrivacyPolicy": "Privacy Policy",
   "@commonPrivacyPolicy": {
-    "description": "Name of the legal document, as a link. The document itself is in English."
+    "description": "Name of the legal document, as a link. The document itself is in English, so other languages add \"(in English)\"."
   },
   "commonTermsOfService": "Terms of Service",
   "@commonTermsOfService": {
-    "description": "Name of the legal document, as a link. The document itself is in English."
+    "description": "Name of the legal document, as a link. The document itself is in English, so other languages add \"(in English)\"."
   },
   "settingsSignUp": "Create an account or sign in",
   "@settingsSignUp": {
@@ -316,7 +316,7 @@
   },
   "deleteGoesComments": "Your comments. The dog’s page shows “Comment deleted.”",
   "@deleteGoesComments": {
-    "description": "In the list \"What gets deleted\". The words in quotes are the message commentsDeleted and must be the same."
+    "description": "In the list \"What gets deleted\". The words in quotes are the message commentDeleted and must be the same."
   },
   "deleteGoesBoard": "Your pack board score, and the list of dogs you met and added.",
   "@deleteGoesBoard": {
@@ -1064,7 +1064,7 @@
   },
   "policyRead": "Read the Privacy Policy",
   "@policyRead": {
-    "description": "Button: open the Privacy Policy on our website."
+    "description": "Button: open the Privacy Policy on our website. It is in English, so other languages add \"(in English)\"."
   },
   "introNotebookStamp": "FIELD NOTEBOOK",
   "@introNotebookStamp": {

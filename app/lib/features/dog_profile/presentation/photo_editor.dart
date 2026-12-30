@@ -16,6 +16,7 @@ import '../../../core/images/pick_failed.dart';
 import '../../../core/images/same_photo.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/motion/haptics.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/announced.dart';
 import '../../../core/widgets/busy.dart';
@@ -521,7 +522,7 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
     _shown = List.unmodifiable(photos);
     final notice = _notice;
     final small = theme.textTheme.bodySmall
-        ?.copyWith(color: t.inkMuted, height: 1.4);
+        ?.copyWith(color: t.inkMuted).lines(1.4);
 
     return ReadApart(child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,

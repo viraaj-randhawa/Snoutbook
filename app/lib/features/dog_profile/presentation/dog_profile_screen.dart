@@ -19,6 +19,7 @@ import '../../../core/motion/haptics.dart';
 import '../../../core/motion/springs.dart';
 import '../../../core/state/keep_for.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/announced.dart';
 import '../../../core/widgets/breed_field.dart';
@@ -183,7 +184,7 @@ class _DogProfileScreenState extends ConsumerState<DogProfileScreen> {
                     style: Theme.of(context)
                         .textTheme
                         .headlineSmall
-                        ?.copyWith(fontSize: 20),
+                        ?.headAt(20),
                   )
                 : const SizedBox.shrink(),
           ),
@@ -351,10 +352,7 @@ class _Profile extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     l10n.dogAvoidNote,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: t.ink,
-                      height: 1.4,
-                    ),
+                    style: theme.textTheme.bodyMedium?.copyWith(color: t.ink).lines(1.4),
                   ),
                 ),
               ],
@@ -394,7 +392,7 @@ class _Profile extends ConsumerWidget {
               style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
           const SizedBox(height: 6),
           Text(dog.notes!,
-              style: theme.textTheme.bodyLarge?.copyWith(height: 1.45)),
+              style: theme.textTheme.bodyLarge?.lines(1.45)),
         ],
         if (isRegistrant) LearnedPhotosSection(dog: dog),
         const SizedBox(height: AppSpace.l),
@@ -1249,16 +1247,14 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
             Text(
               words,
               key: const Key('kind-place-words'),
-              style: theme.textTheme.bodySmall?.copyWith(
-                  color: context.snout.inkMuted, height: 1.4),
+              style: theme.textTheme.bodySmall?.copyWith(color: context.snout.inkMuted).lines(1.4),
             ),
           ],
           if (widget.dog.kind != null && _kind != widget.dog.kind) ...[
             const SizedBox(height: AppSpace.xs),
             Text(
               l10n.editKindMoves(name: widget.dog.name),
-              style: theme.textTheme.bodySmall?.copyWith(
-                  color: context.snout.inkMuted, height: 1.4),
+              style: theme.textTheme.bodySmall?.copyWith(color: context.snout.inkMuted).lines(1.4),
             ),
           ],
           const SizedBox(height: AppSpace.m),
