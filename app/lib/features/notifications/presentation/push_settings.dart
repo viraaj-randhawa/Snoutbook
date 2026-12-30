@@ -365,8 +365,10 @@ class _PushOptInCardState extends ConsumerState<PushOptInCard> {
                   l10n.pushAskBody,
                   style: text.bodyMedium?.copyWith(color: t.inkMuted),
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
+                // Under each other where they don't fit side by side.
+                OverflowBar(
+                  alignment: MainAxisAlignment.end,
+                  overflowAlignment: OverflowBarAlignment.end,
                   children: [
                     TextButton(
                       key: const Key('push-opt-in-no'),

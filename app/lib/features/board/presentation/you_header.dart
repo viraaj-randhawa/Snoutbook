@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/heading.dart';
 import '../../../core/widgets/notebook/pencil.dart';
@@ -51,7 +52,7 @@ class _YouHeaderState extends State<YouHeader> {
     final name = user?.name;
     final rank = widget.rank;
     final change = user == null ? null : () => setState(() => _editing = true);
-    final nameStyle = text.headlineSmall?.copyWith(fontSize: 30, height: 32 / 30);
+    final nameStyle = text.headlineSmall?.headAt(30, height: 32 / 30);
 
     final card = Container(
       key: const Key('you-card'),

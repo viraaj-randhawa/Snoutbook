@@ -4,7 +4,7 @@
 > **Class:** Stable · **Status:** Active
 > **Up:** [Index](../INDEX.md) · **Related:** [Coding Standards](coding-standards.md) · [Testing Strategy](testing-strategy.md) · [Dependencies](dependencies.md)
 
-The app is in English. Hindi, Bengali, Marathi and Telugu are being prepared on `next/l10n` (since 2026-12-30).
+The app is in English. Hindi, Bengali, Marathi, Telugu and Kannada are being prepared on `next/l10n` (since 2026-12-30).
 
 ## Adding or changing a text
 
@@ -30,6 +30,21 @@ A language is `app/lib/l10n/app_<code>.arb` and `app/assets/breeds/breed_knowled
 Together with `_released`, and not before, because the phone shows these to everyone: the permission texts (`ios/Runner/<code>.lproj/InfoPlist.strings`), the names of the Android notification channels, and the lists of languages both phones read (`CFBundleLocalizations`, `localeConfig`).
 
 Digits are 0-9 in every language.
+
+## Letters
+
+Latin letters, digits and signs keep the app's faces in every language. The other scripts bring two of their own, in `app/assets/fonts/` (SIL OFL, files unchanged, licences in `app/assets/licenses/`):
+
+| Script | Headings | Everything else |
+|---|---|---|
+| Devanagari (Hindi, Marathi) | Amita | IBM Plex Sans Devanagari |
+| Bengali | Atma | Hind Siliguri |
+| Telugu | Suranna | Hind Guntur |
+| Kannada | Benne | Noto Sans Kannada |
+
+`app/lib/core/theme/script_type.dart` holds their size, line height and word space, and `ScriptTheme` puts them into the theme. These scripts have no capitals, no mono face and no italic, and letter-spacing pulls their words apart. So take styles from the theme or `notebook_type.dart`, and write `letterSpacing: tracking(1.5)`, which is 0 for them.
+
+A new script is one line in `ScriptType`, its fonts in `pubspec.yaml` and its licences.
 
 ## The checks (`app/test/l10n/`)
 

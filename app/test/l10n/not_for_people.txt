@@ -42,6 +42,22 @@ lib/core/theme/font_licenses.dart | Instrument Serif
 lib/core/theme/font_licenses.dart | IBM Plex Sans
 lib/core/theme/font_licenses.dart | IBM Plex Mono
 lib/core/theme/font_licenses.dart | Phosphor Icons
+lib/core/theme/font_licenses.dart | Amita
+lib/core/theme/font_licenses.dart | IBM Plex Sans Devanagari
+lib/core/theme/font_licenses.dart | Atma
+lib/core/theme/font_licenses.dart | Hind Siliguri
+lib/core/theme/font_licenses.dart | Suranna
+lib/core/theme/font_licenses.dart | Hind Guntur
+lib/core/theme/font_licenses.dart | Benne
+lib/core/theme/font_licenses.dart | Noto Sans Kannada
+lib/core/theme/script_type.dart | Amita
+lib/core/theme/script_type.dart | IBM Plex Sans Devanagari
+lib/core/theme/script_type.dart | Atma
+lib/core/theme/script_type.dart | Hind Siliguri
+lib/core/theme/script_type.dart | Suranna
+lib/core/theme/script_type.dart | Hind Guntur
+lib/core/theme/script_type.dart | Benne
+lib/core/theme/script_type.dart | Noto Sans Kannada
 # The app's name in Android's list of recent apps
 lib/main.dart | Snoutbook
 
@@ -65,7 +81,36 @@ lib/data/supabase/native_google.dart | internet connection
 lib/data/supabase/supabase_push_repository.dart | Bearer {}
 lib/data/supabase/supabase_push_repository.dart | HTTP {}
 # Old names in English that are recognised and never shown
-lib/data/auth/app_user.dart | *
+lib/data/auth/app_user.dart | Sunny
+lib/data/auth/app_user.dart | Cosy
+lib/data/auth/app_user.dart | Kind
+lib/data/auth/app_user.dart | Happy
+lib/data/auth/app_user.dart | Gentle
+lib/data/auth/app_user.dart | Brave
+lib/data/auth/app_user.dart | Merry
+lib/data/auth/app_user.dart | Snug
+lib/data/auth/app_user.dart | Warm
+lib/data/auth/app_user.dart | Cheery
+lib/data/auth/app_user.dart | Quiet
+lib/data/auth/app_user.dart | Sleepy
+lib/data/auth/app_user.dart | Lucky
+lib/data/auth/app_user.dart | Breezy
+lib/data/auth/app_user.dart | Toasty
+lib/data/auth/app_user.dart | Jolly
+lib/data/auth/app_user.dart | Neighbour
+lib/data/auth/app_user.dart | Friend
+lib/data/auth/app_user.dart | Pal
+lib/data/auth/app_user.dart | Buddy
+lib/data/auth/app_user.dart | Walker
+lib/data/auth/app_user.dart | Sidekick
+lib/data/auth/app_user.dart | Human
+lib/data/auth/app_user.dart | Companion
+lib/data/auth/app_user.dart | Wanderer
+lib/data/auth/app_user.dart | Regular
+lib/data/auth/app_user.dart | Visitor
+lib/data/auth/app_user.dart | Local
+lib/data/auth/app_user.dart | a neighbour
+lib/data/auth/app_user.dart | a neighbor
 # The sign-in used by the tests
 lib/data/auth/auth_repository.dart | Google User
 lib/data/auth/auth_repository.dart | Apple User
