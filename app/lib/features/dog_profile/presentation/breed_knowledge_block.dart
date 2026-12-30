@@ -163,7 +163,7 @@ class _BlockState extends State<_Block> {
             _List(
               icon: PhosphorIcons.prohibit(),
               color: t.redPencil,
-              title: 'Don’t',
+              title: l10n.guideDont,
               items: entry.avoid,
             ),
           ],

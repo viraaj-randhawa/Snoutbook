@@ -80,3 +80,4 @@ lib/data/auth/app_user.dart | *
 lib/data/auth/auth_repository.dart | Google User
 lib/data/auth/auth_repository.dart | Apple User
 lib/data/auth/auth_repository.dart | authRepositoryProvider must be overridden (FakeAuthRepository in tests; FirebaseAuthRepository in main()).
+lib/features/map/data/place_search.dart | Unnamed Road
