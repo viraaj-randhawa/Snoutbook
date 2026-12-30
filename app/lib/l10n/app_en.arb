@@ -352,7 +352,7 @@
   },
   "deleteTypeToConfirm": "Type {word} to confirm",
   "@deleteTypeToConfirm": {
-    "description": "Above a text field. {word} is DELETE, always in these Latin letters: the person must type exactly that.",
+    "description": "Above a text field, before something is deleted for good. {word} is what the person must type, exactly as shown: DELETE in Latin letters for an account, or the dog’s own name, in any script. Do not say in which letters to type it.",
     "placeholders": {
       "word": {
         "type": "String",
