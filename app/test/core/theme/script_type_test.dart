@@ -150,6 +150,16 @@ void main() {
     }
   });
 
+  test('italic is for Latin letters only', () {
+    expect(slanted, FontStyle.italic);
+    useL10n(lookupAppL10n(const Locale('hi')));
+    expect(slanted, FontStyle.normal);
+    for (final file in Directory('lib').listSync(recursive: true).whereType<File>()) {
+      if (!file.path.endsWith('.dart') || file.path.contains('core/theme/')) continue;
+      expect(file.readAsStringSync(), isNot(contains('FontStyle.italic')), reason: '${file.path}: write fontStyle: slanted');
+    }
+  });
+
   test('letter-spacing goes through tracking()', () {
     final bare = RegExp(r'letterSpacing:\s*(?!0[,)\s])[\d.]');
     for (final file in Directory('lib').listSync(recursive: true).whereType<File>()) {

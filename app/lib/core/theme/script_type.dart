@@ -65,6 +65,10 @@ ScriptType? get scriptType => ScriptType.of(l10n.localeName);
 /// pull a word apart.
 double tracking(double latin) => scriptType == null ? latin : 0;
 
+/// Italic for Latin letters only: the other scripts have none, and a slanted
+/// copy of the upright looks broken.
+FontStyle get slanted => scriptType == null ? FontStyle.italic : FontStyle.normal;
+
 /// Sizes and line heights of a screen's own, written as they are for Latin
 /// letters; the other scripts keep their proportions.
 extension ScriptStyle on TextStyle {
