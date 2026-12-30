@@ -229,13 +229,13 @@ void main() {
     await _open(tester, FakeAuthRepository());
     String title() => tester.widget<Text>(find.byKey(const Key('account-sheet-title'))).data!;
     Future<void> toTop() => _reach(tester, find.byKey(const Key('account-sheet-title')));
-    expect(title(), 'Create an account to add dogs');
+    expect(title(), 'Create an account to add a dog');
     await _switchMode(tester);
     await toTop();
-    expect(title(), 'Sign in to add dogs');
+    expect(title(), 'Sign in to add a dog');
     await _switchMode(tester);
     await toTop();
-    expect(title(), 'Create an account to add dogs');
+    expect(title(), 'Create an account to add a dog');
   }, variant: phone);
 
   testWidgets('what is typed stays in its field when the name goes and comes', (tester) async {
