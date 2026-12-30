@@ -23,7 +23,7 @@ The app is in English. Hindi, Bengali, Marathi, Telugu and Kannada are being pre
 
 ## Languages
 
-The app follows the phone. Once a second language is released, Settings has a row to pick another (`app/lib/core/l10n/app_language.dart`).
+The app follows the phone. Once a second language is released, Settings has a row to pick another (`app/lib/core/l10n/app_language.dart`). Both phones have a setting for one app's language too; the newer choice counts: when the phone's language changes after a pick, the app follows the phone again.
 
 A language is `app/lib/l10n/app_<code>.arb` and `app/assets/breeds/breed_knowledge_<code>.json`. People get it when its code is in `_released`. Before that: every text and the breed guide are there, all of it was translated back into English by a reader who didn't see the original, the safety, legal, privacy and deletion texts were checked a second time, every screen was looked at, and the comment filter has its words. A build with `--dart-define=ALL_LANGUAGES=true` shows every language there is a file for.
 

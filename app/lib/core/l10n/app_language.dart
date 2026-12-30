@@ -1,5 +1,6 @@
-import 'dart:ui' show Locale;
+import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -26,6 +27,15 @@ String _ownName(AppL10n l10n) => l10n.languageName;
 /// Where the phone remembers the language picked in Settings.
 const kLanguageKey = 'language';
 
+/// Where it keeps the phone's own language at that moment. Both phones have a
+/// setting for this app's language too: when that changes later, it is the
+/// newer choice, and the one in Settings is dropped.
+const kLanguagePhoneKey = 'language_phone';
+
+/// The phone's language for this app, or null when it has not said yet.
+String? _phoneLanguage() =>
+    WidgetsBinding.instance.platformDispatcher.locales.firstOrNull?.languageCode;
+
 /// The language picked in Settings, or null to follow the phone. main() reads
 /// it before the first frame, so the app never opens in another one.
 class LanguageChoice extends Notifier<String?> {
@@ -41,6 +51,8 @@ class LanguageChoice extends Notifier<String?> {
     state = code;
     try {
       final prefs = await SharedPreferences.getInstance();
+      final phone = _phoneLanguage();
+      await (phone == null ? prefs.remove(kLanguagePhoneKey) : prefs.setString(kLanguagePhoneKey, phone));
       await (code == null ? prefs.remove(kLanguageKey) : prefs.setString(kLanguageKey, code));
     } on Object {
       return;
@@ -50,10 +62,14 @@ class LanguageChoice extends Notifier<String?> {
 
 final languageChoiceProvider = NotifierProvider<LanguageChoice, String?>(LanguageChoice.new);
 
-/// The stored choice, or null: none, or a store that can't be read.
+/// The stored choice, or null: none, the phone's language changed since, or a
+/// store that can't be read.
 Future<String?> readLanguageChoice() async {
   try {
-    return (await SharedPreferences.getInstance()).getString(kLanguageKey);
+    final prefs = await SharedPreferences.getInstance();
+    final then = prefs.getString(kLanguagePhoneKey), now = _phoneLanguage();
+    if (then != null && now != null && then != now) await prefs.remove(kLanguageKey);
+    return prefs.getString(kLanguageKey);
   } on Object {
     return null;
   }
@@ -65,3 +81,27 @@ final appLocaleProvider = Provider<Locale?>((ref) {
   final code = ref.watch(languageChoiceProvider);
   return ref.watch(languagesProvider).containsKey(code) ? Locale(code!) : null;
 });
+
+/// Drops the choice when the phone's language changes while the app runs.
+/// Alive as long as the root widget watches it.
+final phoneLanguageListenerProvider = Provider<void>((ref) {
+  var before = _phoneLanguage();
+  final observer = _LocaleObserver(() {
+    final now = _phoneLanguage();
+    if (now == before) return;
+    final known = before != null;
+    before = now;
+    if (known) unawaited(ref.read(languageChoiceProvider.notifier).pick(null));
+  });
+  WidgetsBinding.instance.addObserver(observer);
+  ref.onDispose(() => WidgetsBinding.instance.removeObserver(observer));
+});
+
+class _LocaleObserver with WidgetsBindingObserver {
+  _LocaleObserver(this.onChange);
+
+  final VoidCallback onChange;
+
+  @override
+  void didChangeLocales(List<Locale>? locales) => onChange();
+}
