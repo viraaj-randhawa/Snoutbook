@@ -7,14 +7,14 @@ import 'package:analyzer/dart/ast/visitor.dart';
 /// names for things.
 const _unseenCalls = {
   'Key', 'ValueKey', 'PageStorageKey', 'RegExp', 'DateFormat', '_format', 'MethodChannel', 'EventChannel',
-  'debugPrint', 'reportFailure', 'unknownAuthFailure', 'assert',
+  'RouteSettings', 'debugPrint', 'reportFailure', 'unknownAuthFailure', 'assert',
   'StateError', 'ArgumentError', 'UnsupportedError', 'UnimplementedError', 'FormatException',
   'fromEnvironment', 'parse', 'from', 'select', 'rpc', 'eq', 'order',
   'contains', 'startsWith', 'endsWith', 'replaceAll', 'replaceFirst', 'split', 'indexOf',
 };
 
 /// Arguments nobody sees.
-const _unseenArguments = {'seed', 'fontFamily', 'debugLabel', 'name', 'origin', 'scheme'};
+const _unseenArguments = {'seed', 'fontFamily', 'debugLabel', 'origin', 'scheme'};
 
 /// Where even one word is shown or read aloud.
 const _shownCalls = {'Text', 'TextSpan', 'FieldName'};
@@ -103,9 +103,10 @@ Iterable<Expression> _holesOf(StringLiteral node) => switch (node) {
 /// text in another script.
 bool _reads(String text) {
   if (!_hasLetters(text)) return false;
-  return RegExp(r'[\p{L}\p{M}][\p{P}\p{S}]*\s+[\p{P}\p{S}]*\p{L}', unicode: true)
-          .hasMatch(text.replaceAll(hole, 'X')) ||
-      RegExp(r'^\P{L}*\p{Lu}\p{Ll}+[.!?…:]*$', unicode: true).hasMatch(text) ||
+  final t = text.replaceAll(hole, 'X');
+  return RegExp(r'\p{L}\P{L}*\s\P{L}*\p{L}', unicode: true).hasMatch(t) ||
+      RegExp(r"^\P{L}*(\p{Lu}{2,}|\p{Lu}\p{Ll}+([-'’]\p{L}+)*)\P{L}*$", unicode: true).hasMatch(text) ||
+      RegExp(r'\d\s+\p{L}{2}|\p{L}{2}\s+\d', unicode: true).hasMatch(text) ||
       RegExp(r'[\u0900-\u0DFF]').hasMatch(text);
 }
 
@@ -129,6 +130,11 @@ _Place _placeOf(StringLiteral literal) {
             SwitchExpressionCase() ||
             SwitchExpression() ||
             ListLiteral() ||
+            IfElement() ||
+            ForElement() ||
+            InterpolationExpression() ||
+            StringInterpolation() ||
+            AdjacentStrings() ||
             MapLiteralEntry() ||
             SetOrMapLiteral():
         node = parent!;
