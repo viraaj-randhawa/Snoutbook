@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +8,7 @@ import '../../../core/icons/phosphor_icons.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/notebook_type.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/notebook/pencil.dart';
 import '../../../data/push/push_repository.dart';
@@ -216,16 +219,31 @@ class _IntroSlide extends StatelessWidget {
   /// which grow with the phone's text size, and the room around them.
   static const _words = 304.0, _around = 216.0;
 
+  /// The same for the words alone in another script, whose lines are taller
+  /// and more: the picture gets smaller, so the title stays in sight.
+  static const _scriptWords = 196.0, _scriptAround = 72.0, _least = 180.0;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final t = context.snout;
-    final whole = _around + _words * MediaQuery.textScalerOf(context).scale(15) / 15;
+    final grown = MediaQuery.textScalerOf(context).scale(15) / 15;
+    final whole = _around + _words * grown;
+    Widget picture(double height) {
+      final drawing = _Illustration(index: index, short: height < whole);
+      if (scriptType == null) return drawing;
+      return ConstrainedBox(
+        constraints: BoxConstraints(
+            maxHeight: math.max(_least, height - _scriptAround - _scriptWords * grown)),
+        child: FittedBox(fit: BoxFit.scaleDown, child: drawing),
+      );
+    }
+
     return LayoutBuilder(builder: (context, box) => ListView(
       padding: const EdgeInsets.symmetric(horizontal: 28, vertical: AppSpace.m),
       children: [
         const SizedBox(height: AppSpace.s),
-        Center(child: _Illustration(index: index, short: box.maxHeight < whole)),
+        Center(child: picture(box.maxHeight)),
         const SizedBox(height: AppSpace.l),
         Semantics(
           header: true,
@@ -510,9 +528,12 @@ class _MapPreview extends StatelessWidget {
                 border: Border.all(color: t.ink, width: 1.5),
                 borderRadius: BorderRadius.circular(4),
               ),
-              child: Text(name.characters.first,
-                  style: text.headlineSmall
-                      ?.copyWith(color: active ? t.onHighlighter : t.ink)),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(name.characters.first,
+                    style: text.headlineSmall
+                        ?.copyWith(color: active ? t.onHighlighter : t.ink)),
+              ),
             ),
             const SizedBox(height: 2),
             Container(

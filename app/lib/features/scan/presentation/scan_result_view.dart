@@ -14,6 +14,7 @@ import '../../../core/location/geohash.dart';
 import '../../../core/motion/haptics.dart';
 import '../../../core/motion/springs.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/l10n/around.dart';
 import '../../../core/widgets/decode_width.dart';
@@ -287,7 +288,7 @@ class _DogRevealView extends StatelessWidget {
     final t = context.snout;
     final theme = Theme.of(context);
     final dog = candidate.dog;
-    final big = theme.textTheme.displayLarge?.copyWith(fontSize: 48, height: 1);
+    final big = theme.textTheme.displayLarge?.headAt(48, height: 1);
     final (before, after) = aroundHole((name) => l10n.scanItIs(name: name));
     final wordsAfter = after.contains(' ');
 
@@ -328,12 +329,18 @@ class _DogRevealView extends StatelessWidget {
                         WidgetSpan(
                           alignment: PlaceholderAlignment.baseline,
                           baseline: TextBaseline.alphabetic,
-                          child: HighlighterSwipe(
-                            active: beat.highlight,
-                            seed: 'match-${dog.id}',
-                            // A full stop stays with the name.
-                            child: Text(wordsAfter ? dog.name : '${dog.name}$after',
-                                style: big),
+                          // The wider space of another script isn't given
+                          // to the last one before a widget.
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                                left: before.endsWith(' ') ? big?.wordSpacing ?? 0 : 0),
+                            child: HighlighterSwipe(
+                              active: beat.highlight,
+                              seed: 'match-${dog.id}',
+                              // A full stop stays with the name.
+                              child: Text(wordsAfter ? dog.name : '${dog.name}$after',
+                                  style: big),
+                            ),
                           ),
                         ),
                         if (wordsAfter) TextSpan(text: after),
@@ -785,7 +792,7 @@ class _UnknownBadge extends StatelessWidget {
             style: Theme.of(context)
                 .textTheme
                 .displayLarge
-                ?.copyWith(fontSize: 56, color: t.inkMuted),
+                ?.headAt(56).copyWith(color: t.inkMuted),
           ),
         ),
       ),
@@ -842,7 +849,7 @@ class _StampLine extends StatelessWidget {
             text.toUpperCase(),
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
                   fontSize: 12,
-                  letterSpacing: 1.5,
+                  letterSpacing: tracking(1.5),
                   color: color,
                 ),
           ),
@@ -876,7 +883,7 @@ class _RubberStamp extends StatelessWidget {
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
-                letterSpacing: 3,
+                letterSpacing: tracking(3),
                 color: color,
               ),
         ),
@@ -917,7 +924,7 @@ class _ScoreBar extends StatelessWidget {
       excludeSemantics: true,
       child: Row(
         children: [
-          Text(label, style: mono?.copyWith(letterSpacing: 1)),
+          Text(label, style: mono?.copyWith(letterSpacing: tracking(1))),
           const SizedBox(width: AppSpace.s),
           Expanded(
             child: SizedBox(
@@ -1006,7 +1013,7 @@ class _CandidateRow extends StatelessWidget {
                   children: [
                     Text(dog.name,
                         style: theme.textTheme.headlineMedium
-                            ?.copyWith(fontSize: 26)),
+                            ?.headAt(26)),
                     const SizedBox(height: 4),
                     EntryLine(parts: [
                       if (pct != null) l10n.scanSimilar(percent: pct),

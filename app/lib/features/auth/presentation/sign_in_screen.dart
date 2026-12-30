@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/icons/phosphor_icons.dart';
 
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/announced.dart';
@@ -395,10 +396,7 @@ class AuthErrorCard extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: t.ink,
-                height: 1.4,
-              ),
+              style: theme.textTheme.bodyMedium?.copyWith(color: t.ink).lines(1.4),
             ),
           ),
         ],
@@ -440,7 +438,7 @@ class ConfirmEmailNote extends StatelessWidget {
                 Text(
                   l10n.signInConfirmNote(email: email),
                   style: theme.textTheme.bodyMedium
-                      ?.copyWith(color: t.ink, height: 1.4),
+                      ?.copyWith(color: t.ink).lines(1.4),
                 ),
                 AsyncButton.text(
                   onPressed: onResend,
@@ -491,10 +489,7 @@ class _EarlierSignInNote extends StatelessWidget {
                 Expanded(
                   child: Text(
                     l10n.signInWelcomeBack(way: label),
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: t.ink,
-                          height: 1.4,
-                        ),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: t.ink).lines(1.4),
                   ),
                 ),
               ],

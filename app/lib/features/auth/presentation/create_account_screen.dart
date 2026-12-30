@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/format/text_limits.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/announced.dart';
@@ -148,7 +149,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                         children: [
                           Text(
                             l10n.signUpIntro,
-                            style: theme.textTheme.bodyMedium?.copyWith(color: context.snout.inkMuted, height: 1.4),
+                            style: theme.textTheme.bodyMedium?.copyWith(color: context.snout.inkMuted).lines(1.4),
                           ),
                           const SizedBox(height: AppSpace.l),
                           if (_otpError != null) ...[
@@ -207,7 +208,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                   Text(
                     l10n.signUpNameNote,
                     style: theme.textTheme.bodyMedium
-                        ?.copyWith(color: context.snout.inkMuted, height: 1.4),
+                        ?.copyWith(color: context.snout.inkMuted).lines(1.4),
                   ),
                   const SizedBox(height: AppSpace.l),
                   if (_tried && auth.hasError) ...[
