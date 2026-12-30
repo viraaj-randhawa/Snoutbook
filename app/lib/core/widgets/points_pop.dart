@@ -138,7 +138,7 @@ class _PointsPopState extends State<PointsPop>
           );
     return Semantics(
       liveRegion: true,
-      label: gained ? l10n.commonPoints(points: widget.points) : text,
+      label: gained ? l10n.commonPoints(points: widget.points!) : text,
       excludeSemantics: true,
       child: AnimatedBuilder(
         animation: _c,
