@@ -21,7 +21,7 @@ As someone who feeds or meets a neighbourhood dog, I want to leave a short note 
 - Post (signed in). Delete your own (it reads "Comment deleted."). Press and hold a comment for its actions.
 - Report a comment, or the dog profile from the app-bar menu, with one of six reasons.
 - Block a person: their comments are hidden from you; they are not told.
-- A word filter on the device for slurs and obvious abuse, English and Hindi/Hinglish in both scripts.
+- A word filter on the device for slurs and obvious abuse, English, Hindi, Bengali, Marathi, Telugu and Kannada, in their own script and in Latin letters.
 - The comment rules, agreed to once per account on each device before a first comment, with a contact email.
 - Account deletion clears the text and name of every comment the person wrote.
 

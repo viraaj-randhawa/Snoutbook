@@ -10,7 +10,8 @@
 /// purpose: "kutta"/"kutti" (dog), "dick" (a name), "bc" (because),
 /// "chink" ("a chink in the armour").
 ///
-/// Covers English and common Hindi/Hinglish, in Latin and Devanagari script.
+/// Covers English, Hindi, Bengali, Marathi, Telugu and Kannada, in their own
+/// script and in Latin letters.
 ///
 /// The service (`ai-service/app/admin/name_filter.py`) and the database
 /// (`name_blocked`) hold the same lists and rules. A change is made in all
@@ -30,15 +31,41 @@ const _words = <String>[
   'paki', 'pakis', 'asshole', 'assholes', 'bastard', 'bastards', 'dickhead',
   'twat', 'twats', 'wanker', 'wankers', 'kys', 'fuk', 'fuking', 'fck',
   'fcking', 'fking',
-  // Hinglish
+  // Hindi in Latin letters
   'gandu', 'gaandu', 'randi', 'randwa', 'lund', 'lauda', 'lavda', 'loda',
   'lodu', 'harami', 'haramzada', 'haramzade', 'haramkhor', 'chamar',
   // Not "katwa": a town in West Bengal (L13). "randi" stays: here the slur
   // is far the commoner reading than the name.
   'bhangi', 'katua', 'chinki', 'bsdk',
-  // Devanagari
-  'गांडू', 'गान्डू', 'रंडी', 'लंड', 'लौड़ा', 'लोडू', 'हरामी', 'हरामज़ादा',
-  'हरामखोर', 'चमार', 'भंगी', 'कटुआ',
+  // Hindi
+  'गांडू', 'गान्डू', 'रंडी', 'लंड', 'लौड़ा', 'लोडू', 'हरामी',
+  'चमार', 'भंगी', 'कटुआ',
+  // Bengali, Marathi, Telugu and Kannada in Latin letters
+  'banchod', 'banchot', 'bainchod', 'bainchot', 'bokachod', 'khankir',
+  'haramjada', 'haramjadi', 'haramjade', 'haramzadi', 'aighalya', 'aaighalya',
+  'ayghalya', 'aayghalya', 'aizavadya', 'ayzavadya', 'zavadya', 'zhavadya',
+  'yedzava', 'yedzavya', 'lavdya', 'lavdyachya', 'bhadvya', 'bhadvyano',
+  'bhadkhau', 'chutya', 'chutyano', 'sulemaga', 'bolimaga', 'bolimagne',
+  // Hindi and Marathi
+  'गांडु', 'गांडुओं', 'गांड', 'गांडीत', 'रंडियां', 'रंडियों', 'रंडीबाज़',
+  'लंडों', 'लौड़े', 'लौड़ों', 'हरामियों', 'कटुए', 'झवाड्या', 'झवाड्यांनो',
+  'झवाडा', 'झवाझवी', 'झवा', 'झवतो', 'झवला', 'झवली', 'झवून', 'झवायला', 'लवडा',
+  'लवडे', 'लवड्या', 'लवड्याच्या', 'भड़वा', 'भड़वे', 'भडव्या', 'भडव्यांनो',
+  'भाडखाऊ', 'भाडखाव', 'रांडेच्या', 'रांडेचा', 'रांडेच्यांनो', 'छिनाल', 'छिनाळ',
+  'चुत्या', 'चुत्यांनो',
+  // Bengali
+  'মাগী', 'মাগীর', 'মাগীরা', 'মাগীটা', 'মাগীদের', 'খানকি', 'খানকির', 'খানকী',
+  'খানকীর', 'খানকিমাগী', 'ভোদা', 'ভোদার', 'ভোদায়', 'গুদ', 'গুদে', 'গুদের',
+  'গান্ডু', 'গাণ্ডু', 'গাঁড়', 'গাঁড়ে', 'গাঁড়ের', 'লেওড়া', 'ল্যাওড়া',
+  'ছিনাল', 'মালাউন', 'মালাউনের', 'হারামি', 'হারামির', 'হারামিরা', 'হারামী',
+  'হারামীর', 'হারামখোর', 'বেজন্মা', 'চুদি', 'চুদির', 'চুদা', 'চুদে', 'চুদতে',
+  'চুদবো', 'চোদা', 'চোদার', 'চোদন',
+  // Telugu
+  'లంజ', 'లంజా', 'లంజలు', 'పూకు', 'పూకులో', 'మొడ్డ', 'మొడ్డని', 'గుద్ద',
+  'గుద్దలో', 'కొజ్జా', 'దెంగు', 'దెంగెయ్', 'దెంగేయ్', 'దెంగి', 'దెంగే',
+  'దెంగిన', 'దెంగడం', 'దెంగాలి',
+  // Kannada
+  'ಸೂಳೆ', 'ತುಲ್ಲು', 'ತುಣ್ಣೆ', 'ಗಾಂಡು', 'ಚಿನಾಲಿ', 'ಛಿನಾಲಿ',
 ];
 
 /// Strings blocked anywhere inside a word. Only ones that never occur inside
@@ -48,13 +75,31 @@ const _fragments = <String>[
   'madarchod', 'maderchod', 'behenchod', 'bhenchod', 'benchod',
   'behanchod', 'bahenchod', 'bahanchod',
   'bhosdi', 'bhosad', 'chutiya', 'chutiye', 'chutia',
-  'मादरचोद', 'बहनचोद', 'भेनचोद', 'भोसड़', 'भोसडी', 'चूतिया', 'चुतिया',
+  'मादरचोद', 'बहनचोद', 'भेनचोद', 'भोसड़', 'भोसडी',
+  // Bengali, Marathi, Telugu and Kannada in Latin letters
+  'bokachoda', 'chutmarani', 'chudmarani', 'madarchot', 'madarchut',
+  'bhikarchot', 'lanjakodak', 'lanjakoduk', 'lanjodak', 'erripuku', 'erripooku',
+  'sulemagan', 'bolimagan',
+  // Hindi and Marathi
+  'हरामज़ाद', 'हरामखोर', 'भैनचोद', 'बहिनचोद', 'चूतिय', 'चूतिए', 'चुतिय',
+  'चुतिए', 'आईघाल्य', 'आयघाल्य', 'आईझव', 'आयझव', 'येडझव', 'चुतमार', 'भिकारचोट',
+  // Bengali
+  'বোকাচোদ', 'চুদাচুদ', 'চোদাচুদ', 'চুদমার', 'চুতমার', 'বানচোদ', 'বানচোত',
+  'বাঞ্চোদ', 'বাঞ্চোত', 'বাইনচোদ', 'বাইনচোত', 'মাদারচোদ', 'মাদারচোত',
+  'হারামজাদ',
+  // Telugu
+  'లంజకొడ', 'లంజాకొడ', 'లంజోడ', 'లంజముండ', 'ఎర్రిపూక', 'దెంగుతా', 'దెంగించ',
+  'మాదర్చోద',
+  // Kannada
+  'ಸೂಳೆಮಗ', 'ಸೂಳೇಮಗ', 'ಸೂಳೆಮುಂಡ', 'ಬೋಳಿಮಗ', 'ಮಾದರ್ಚೋದ',
 ];
 
 /// Phrases, matched on whole words.
 const _phrases = <String>[
   'kill yourself', 'kill urself', 'hope you die',
   'madar chod', 'मादर चोद', 'बहन चोद',
+  'lanja kodaka', 'lanja koduku', 'sule magane', 'boli magane', 'ಬೋಳಿ ಮಗ',
+  'ಬೋಳಿ ಮಗನೆ', 'ಬೋಳಿ ಮಗನೇ',
 ];
 
 /// Leetspeak and symbol stand-ins for letters.
