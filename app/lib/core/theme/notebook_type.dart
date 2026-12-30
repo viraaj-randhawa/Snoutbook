@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -90,6 +92,8 @@ TextStyle _head(TextStyle latin, ScriptType? script) {
     // None of the drawn faces has an italic, and a slanted copy looks broken.
     fontStyle: FontStyle.normal,
     wordSpacing: size * script.headSpace,
+    // Said, not left out: Theme.of fills a gap with Material's own spacing.
+    letterSpacing: 0,
   );
 }
 
@@ -99,6 +103,7 @@ TextStyle _text(TextStyle latin, ScriptType? script) => script == null
     : latin.copyWith(
         fontFamilyFallback: [script.text],
         height: (latin.height ?? 1.3) * script.leading,
+        letterSpacing: 0,
       );
 
 /// The note style: Instrument Serif Italic 20, empty states only.
@@ -124,6 +129,18 @@ TextStyle navTitleIn(SnoutTokens t, ScriptType? script) => _head(
       ),
       script,
     );
+
+/// The large title of a pushed screen. Its bar has 44 pt for it and cuts off
+/// the rest, so the taller scripts are set smaller there than in a page.
+TextStyle largeTitleIn(TextStyle headline, ScriptType? script) {
+  if (script == null) return headline;
+  final size = math.min(headline.fontSize!, 32.0);
+  return headline.copyWith(
+    fontSize: size,
+    height: math.min(headline.height!, 44 / size),
+    wordSpacing: size * script.headSpace,
+  );
+}
 
 /// The data style: IBM Plex Mono 12–14 for dog IDs, dates, counts, coordinates.
 TextStyle notebookData(SnoutTokens t, {double size = 13}) {

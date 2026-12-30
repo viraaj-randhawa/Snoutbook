@@ -1,3 +1,5 @@
+import 'package:flutter/painting.dart';
+
 import '../l10n/l10n.dart';
 
 /// The letters of a script other than Latin: its two faces, and how they are
@@ -52,3 +54,22 @@ ScriptType? get scriptType => ScriptType.of(l10n.localeName);
 /// [latin] as letter-spacing, and none in the other scripts, where it would
 /// pull a word apart.
 double tracking(double latin) => scriptType == null ? latin : 0;
+
+/// Sizes and line heights of a screen's own, written as they are for Latin
+/// letters; the other scripts keep their proportions.
+extension ScriptStyle on TextStyle {
+  /// This heading at another size.
+  TextStyle headAt(double size, {double? height}) {
+    final script = scriptType;
+    if (script == null) return copyWith(fontSize: size, height: height);
+    final own = size * script.headScale;
+    return copyWith(
+      fontSize: own,
+      height: height == null ? null : height * script.leading,
+      wordSpacing: own * script.headSpace,
+    );
+  }
+
+  /// This text with another line height.
+  TextStyle lines(double height) => copyWith(height: height * (scriptType?.leading ?? 1));
+}

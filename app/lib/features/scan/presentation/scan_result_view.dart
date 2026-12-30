@@ -288,7 +288,7 @@ class _DogRevealView extends StatelessWidget {
     final t = context.snout;
     final theme = Theme.of(context);
     final dog = candidate.dog;
-    final big = theme.textTheme.displayLarge?.copyWith(fontSize: 48, height: 1);
+    final big = theme.textTheme.displayLarge?.headAt(48, height: 1);
     final (before, after) = aroundHole((name) => l10n.scanItIs(name: name));
     final wordsAfter = after.contains(' ');
 
@@ -786,7 +786,7 @@ class _UnknownBadge extends StatelessWidget {
             style: Theme.of(context)
                 .textTheme
                 .displayLarge
-                ?.copyWith(fontSize: 56, color: t.inkMuted),
+                ?.headAt(56).copyWith(color: t.inkMuted),
           ),
         ),
       ),
@@ -1007,7 +1007,7 @@ class _CandidateRow extends StatelessWidget {
                   children: [
                     Text(dog.name,
                         style: theme.textTheme.headlineMedium
-                            ?.copyWith(fontSize: 26)),
+                            ?.headAt(26)),
                     const SizedBox(height: 4),
                     EntryLine(parts: [
                       if (pct != null) l10n.scanSimilar(percent: pct),

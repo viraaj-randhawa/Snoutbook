@@ -117,7 +117,7 @@ ThemeData _buildTheme(SnoutTokens t, [ScriptType? script]) {
         primaryColor: t.ink,
         textStyle: text.bodyLarge,
         navTitleTextStyle: navTitleIn(t, script),
-        navLargeTitleTextStyle: text.headlineLarge,
+        navLargeTitleTextStyle: largeTitleIn(text.headlineLarge!, script),
         navActionTextStyle: text.bodyLarge,
       ),
     ),

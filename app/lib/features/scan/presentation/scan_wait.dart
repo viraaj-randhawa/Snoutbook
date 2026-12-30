@@ -176,7 +176,7 @@ class _ScanWaitViewState extends State<ScanWaitView>
               line,
               key: ValueKey(line),
               textAlign: TextAlign.center,
-              style: theme.textTheme.headlineSmall?.copyWith(fontSize: 22, height: 28 / 22),
+              style: theme.textTheme.headlineSmall?.headAt(22, height: 28 / 22),
             ),
           ),
         ),

@@ -49,7 +49,7 @@ void main() {
     final hindi = notebookTextTheme(SnoutTokens.light, ScriptType.devanagari);
     final latin = notebookTextTheme(SnoutTokens.light);
     expect(latin.labelSmall!.letterSpacing, 0.72);
-    expect(hindi.labelSmall!.letterSpacing ?? 0, 0);
+    expect(hindi.labelSmall!.letterSpacing, 0);
     expect(hindi.labelSmall!.fontFamily, contains('Sans'));
     expect(hindi.labelSmall!.fontFamilyFallback, ['IBM Plex Sans Devanagari']);
     expect(hindi.headlineLarge!.fontFamily, latin.headlineLarge!.fontFamily);
@@ -104,10 +104,50 @@ void main() {
     expect(theme.appBarTheme.titleTextStyle!.fontFamilyFallback, ['Amita']);
     expect(bars.textTheme.navTitleTextStyle.fontFamilyFallback, ['Amita']);
     expect(theme.extension<SnoutTokens>(), SnoutTokens.light);
+    // As a screen reads them: Theme.of has put Material's spacing in the gaps.
+    final t = theme.textTheme;
+    for (final style in [
+      t.displayLarge, t.displayMedium, t.displaySmall, t.headlineLarge, t.headlineMedium, t.headlineSmall, //
+      t.titleLarge, t.titleMedium, t.titleSmall, t.bodyLarge, t.bodyMedium, t.bodySmall, //
+      t.labelLarge, t.labelMedium, t.labelSmall,
+    ]) {
+      expect(style!.letterSpacing, 0);
+    }
 
     await show('en');
     expectUntouched();
     expect(made, 1, reason: 'a change of language must not start the screens again');
+  });
+
+  test('the large title of a pushed screen fits its bar', () {
+    for (final script in ScriptType.values) {
+      final title = buildScriptTheme(SnoutTokens.light, script).cupertinoOverrideTheme!.textTheme!.navLargeTitleTextStyle;
+      expect(title.fontSize! * title.height!, lessThanOrEqualTo(44.001), reason: script.name);
+      expect(title.fontSize, lessThanOrEqualTo(32), reason: 'the signs above are cut off: ${script.name}');
+    }
+  });
+
+  test('a size of its own keeps the proportions of the script', () {
+    final latin = notebookTextTheme(SnoutTokens.light).displayLarge!;
+    expect(latin.headAt(48, height: 1), latin.copyWith(fontSize: 48, height: 1));
+    expect(latin.lines(1.4), latin.copyWith(height: 1.4));
+    useL10n(lookupAppL10n(const Locale('hi')));
+    final hindi = notebookTextTheme(SnoutTokens.light, ScriptType.devanagari).displayLarge!.headAt(48, height: 1);
+    expect(hindi.fontSize, closeTo(48 * .92, .001));
+    expect(hindi.height, closeTo(1.18, .001));
+    expect(hindi.wordSpacing, closeTo(48 * .92 * .14, .001));
+  });
+
+  test('sizes and line heights go through headAt() and lines()', () {
+    const inside = r'(?:[^()]|\((?:[^()]|\([^()]*\))*\))*?';
+    final height = RegExp('copyWith\\($inside\\bheight: (?!1[,)])');
+    final size = RegExp('(?:headline|display)(?:Large|Medium|Small)\\s*\\??\\.copyWith\\($inside\\bfontSize:');
+    for (final file in Directory('lib').listSync(recursive: true).whereType<File>()) {
+      if (!file.path.endsWith('.dart') || file.path.contains('core/theme/')) continue;
+      final source = file.readAsStringSync();
+      expect(height.hasMatch(source), isFalse, reason: '${file.path}: write .lines(1.4); Hindi needs more room');
+      expect(size.hasMatch(source), isFalse, reason: '${file.path}: write .headAt(22, height: 1.2)');
+    }
   });
 
   test('letter-spacing goes through tracking()', () {
