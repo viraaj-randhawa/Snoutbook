@@ -4,6 +4,7 @@ import '../../../core/icons/phosphor_icons.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/heading.dart';
 import '../../../data/breeds/breed_knowledge.dart';
@@ -144,7 +145,7 @@ class _BlockState extends State<_Block> {
             const SizedBox(height: 10),
             Text(
               entry.summary,
-              style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
+              style: theme.textTheme.bodyMedium?.lines(1.45),
             ),
           ],
 
@@ -209,7 +210,7 @@ class _BlockState extends State<_Block> {
               const SizedBox(height: 6),
               Text(
                 entry.indiaContext,
-                style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
+                style: theme.textTheme.bodyMedium?.lines(1.45),
               ),
             ],
             if (entry.funFacts.isNotEmpty) ...[
@@ -237,7 +238,7 @@ class _BlockState extends State<_Block> {
                   child: SelectableText(
                     '${source.title}\n${source.url}',
                     style: theme.textTheme.bodyMedium
-                        ?.copyWith(color: t.inkMuted, height: 1.35),
+                        ?.copyWith(color: t.inkMuted).lines(1.35),
                   ),
                 ),
             ],
@@ -303,7 +304,7 @@ class _List extends StatelessWidget {
                 Expanded(
                   child: Text(
                     item,
-                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.4),
+                    style: theme.textTheme.bodyMedium?.lines(1.4),
                   ),
                 ),
               ],

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/icons/phosphor_icons.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/toggle_row.dart';
 import '../../../data/map/map_pin.dart';
@@ -52,7 +53,7 @@ Future<bool> confirmPetOnMap(BuildContext context) async {
     builder: (sheetContext, _) {
       final theme = Theme.of(sheetContext);
       final t = sheetContext.snout;
-      final body = theme.textTheme.bodyMedium?.copyWith(height: 1.45);
+      final body = theme.textTheme.bodyMedium?.lines(1.45);
       return SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),

@@ -111,12 +111,22 @@ class _FramerSheetState extends State<_FramerSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Heading(Text(widget.title, style: theme.textTheme.titleLarge)),
-          const SizedBox(height: 4),
-          Text(
-            l10n.frameNote,
-            style: theme.textTheme.bodyMedium
-                ?.copyWith(color: context.snout.inkMuted),
+          // In large text the words scroll, so the buttons stay on the screen.
+          Flexible(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Heading(Text(widget.title, style: theme.textTheme.titleLarge)),
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.frameNote,
+                    style: theme.textTheme.bodyMedium
+                        ?.copyWith(color: context.snout.inkMuted),
+                  ),
+                ],
+              ),
+            ),
           ),
           const SizedBox(height: 12),
           Center(

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../data/ai_client/ai_client.dart' show PhotoNotAllowedException;
 import '../../../data/dogs/dog.dart';
@@ -133,7 +134,7 @@ class _DogMapRowState extends ConsumerState<DogMapRow> {
     final t = context.snout;
     final kind = _dog.kind;
     final muted =
-        theme.textTheme.bodySmall?.copyWith(color: t.inkMuted, height: 1.4);
+        theme.textTheme.bodySmall?.copyWith(color: t.inkMuted).lines(1.4);
 
     final header = Text(l10n.mapRowHeading,
         style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted));

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/around.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/widgets/large_text.dart';
 import '../../../core/format/text_limits.dart';
 import '../../../core/icons/phosphor_icons.dart';
@@ -487,7 +488,7 @@ class PlaceQuestion extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.w700)),
               TextSpan(text: after),
             ]),
-            style: text.bodyLarge?.copyWith(height: 1.35),
+            style: text.bodyLarge?.lines(1.35),
           ),
           const SizedBox(height: 10),
           Row(children: [
@@ -1137,8 +1138,8 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
                           key: const Key('place-use-my-location'),
                           customBorder: const StadiumBorder(),
                           onTap: _locating ? null : _useMyLocation,
-                          child: SizedBox(
-                            height: 44,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 44),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 16),
                               child: Row(

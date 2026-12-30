@@ -756,10 +756,15 @@ class _StopChip extends StatelessWidget {
                 shape: BoxShape.circle,
                 border: Border.all(color: t.ink),
               ),
-              child: Text(
-                '$number',
-                style: style?.copyWith(
-                    color: t.onHighlighter, fontWeight: FontWeight.bold),
+              // Its line is as high as the digits, so it only shrinks when they
+              // don't fit.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  '$number',
+                  style: style?.copyWith(
+                      height: 1, color: t.onHighlighter, fontWeight: FontWeight.bold),
+                ),
               ),
             )
           else
