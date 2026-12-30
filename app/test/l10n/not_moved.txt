@@ -1,15 +1,9 @@
 # Files whose texts are not in lib/l10n/app_en.arb yet. This list only gets shorter.
-lib/core/camera/camera_shot.dart
 lib/core/camera/dog_album_page.dart
 lib/core/camera/snout_camera.dart
-lib/core/errors/crash_reporter.dart
-lib/core/images/dog_vision.dart
-lib/core/images/key_frame.dart
 lib/core/images/pick_failed.dart
 lib/core/images/same_photo.dart
 lib/core/location/place_trust.dart
-lib/core/motion/springs.dart
-lib/core/net/limited_client.dart
 lib/core/theme/font_licenses.dart
 lib/core/widgets/announced.dart
 lib/core/widgets/breed_field.dart
@@ -27,7 +21,6 @@ lib/data/board/pack_board.dart
 lib/data/breeds/breed_labels.dart
 lib/data/comments/report.dart
 lib/data/confirmations/scan_confirmation.dart
-lib/data/dogs/dog_repository.dart
 lib/data/supabase/legacy_claim.dart
 lib/data/supabase/native_google.dart
 lib/data/supabase/refusal.dart
@@ -82,7 +75,6 @@ lib/features/my_dogs/presentation/my_dogs_screen.dart
 lib/features/near_you/presentation/near_you_screen.dart
 lib/features/notifications/presentation/push_settings.dart
 lib/features/register/application/photo_upload_queue.dart
-lib/features/register/application/register_controller.dart
 lib/features/register/presentation/add_dog_photos_page.dart
 lib/features/register/presentation/celebration.dart
 lib/features/register/presentation/register_screen.dart
@@ -96,7 +88,6 @@ lib/features/settings/presentation/about_page.dart
 lib/features/settings/presentation/delete_account_screen.dart
 lib/features/settings/presentation/settings_screen.dart
 lib/features/shell/application/policy_notice.dart
-lib/features/shell/application/tab_reset.dart
 lib/features/shell/presentation/main_shell.dart
 lib/features/shell/presentation/name_edit.dart
 lib/features/shell/presentation/name_sheet.dart
