@@ -153,7 +153,8 @@ flutter:
     # Curated breed knowledge (F-012, ADR-0011). Bundled rather than fetched:
     # the safety content has to work with no network, on a phone standing in
     # front of a dog, and every sentence in it is reviewed before it ships.
-    - assets/breeds/breed_knowledge.json
+    # One file per language.
+    - assets/breeds/
     # Field-notebook faces (DESIGN-notebook.md). Bundled, not fetched; google_fonts
     # finds them by their original file names, runtime fetching is off.
     - assets/google_fonts/

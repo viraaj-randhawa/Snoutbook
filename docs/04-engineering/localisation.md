@@ -21,6 +21,16 @@ The app is in English. Hindi, Bengali, Marathi and Telugu are being prepared on 
 - **What people write is never translated**: names, notes, comments, places.
 - The Privacy Policy and the Terms are in English only.
 
+## Languages
+
+The app follows the phone. Once a second language is released, Settings has a row to pick another (`app/lib/core/l10n/app_language.dart`).
+
+A language is `app/lib/l10n/app_<code>.arb` and `app/assets/breeds/breed_knowledge_<code>.json`. People get it when its code is in `_released`, and that happens only after someone who speaks it has read every text and the comment filter has its words. A build with `--dart-define=ALL_LANGUAGES=true` shows every language there is a file for.
+
+Together with `_released`, and not before, because the phone shows these to everyone: the permission texts (`ios/Runner/<code>.lproj/InfoPlist.strings`), the names of the Android notification channels, and the lists of languages both phones read (`CFBundleLocalizations`, `localeConfig`).
+
+Digits are 0-9 in every language.
+
 ## The checks (`app/test/l10n/`)
 
-`l10n_test.dart` runs with the other tests. It fails when a text people see is written in the Dart code, when a message is unused, or when a language misses a message or one of its holes. `not_for_people.txt` lists the texts in the code that nobody sees; `not_moved.txt` lists the files whose texts still have to move, and only gets shorter.
+`l10n_test.dart` runs with the other tests. It fails when a text people see is written in the Dart code, when a message is unused, or when a language misses a message or one of its holes. `not_for_people.txt` lists the texts in the code that nobody sees; `not_moved.txt` lists the files whose texts still have to move, and only gets shorter. `breed_guides_test.dart` fails when a language's breed guide misses a breed, a tip or a source.

@@ -178,10 +178,17 @@ class BreedKnowledgeBase {
   }
 }
 
-/// Loads and caches the knowledge base. `keepAlive`: the content is static for
-/// the life of the process, so parsing it once and holding it is the whole
-/// caching story (F012-T4).
-final breedKnowledgeProvider = FutureProvider<BreedKnowledgeBase>((ref) async {
-  final source = await rootBundle.loadString('assets/breeds/breed_knowledge.json');
+/// Loads and caches the knowledge base in the language [l10n] has, by its code.
+/// `keepAlive`: the content is static for the life of the process, so parsing
+/// it once and holding it is the whole caching story (F012-T4).
+///
+/// Every language with an .arb file has its guide too: a test checks that it
+/// holds the same breeds, tips and sources as the English one.
+final breedKnowledgeProvider = FutureProvider.family<BreedKnowledgeBase, String>((ref, language) async {
+  final source = await rootBundle.loadString(breedGuideAsset(language));
   return BreedKnowledgeBase.parse(source);
 });
+
+String breedGuideAsset(String language) => language == 'en'
+    ? 'assets/breeds/breed_knowledge.json'
+    : 'assets/breeds/breed_knowledge_$language.json';

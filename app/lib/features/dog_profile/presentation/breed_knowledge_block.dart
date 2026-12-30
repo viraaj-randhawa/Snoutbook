@@ -31,7 +31,7 @@ class BreedKnowledgeBlock extends ConsumerWidget {
     final breed = dog.breed;
     if (breed == null) return const SizedBox.shrink();
 
-    final knowledge = ref.watch(breedKnowledgeProvider);
+    final knowledge = ref.watch(breedKnowledgeProvider(l10n.localeName));
     return knowledge.maybeWhen(
       // A failed asset load is silence, not an error card: the profile is still
       // worth reading, and there is nothing the reader could do about it.
