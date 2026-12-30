@@ -9,7 +9,7 @@ import '../../map/presentation/location_picker.dart';
 /// cancels.
 Future<ScanPlace?> askScanPlace(BuildContext context) async {
   final picked = await showPlaceSheet(context,
-      kind: DogKind.street, verb: 'was');
+      kind: DogKind.street, ask: PlaceAsk.seen);
   final cell = picked?.cell;
   return cell == null ? null : ScanPlace.ofCell(cell);
 }
@@ -20,5 +20,5 @@ class AskPlaceScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      const PlaceSheet(kind: DogKind.street, verb: 'was');
+      const PlaceSheet(kind: DogKind.street, ask: PlaceAsk.seen);
 }

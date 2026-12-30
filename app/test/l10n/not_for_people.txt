@@ -18,7 +18,22 @@ lib/features/shell/application/policy_notice.dart | kPolicyDate is not set
 lib/features/shell/application/policy_notice.dart | kPolicyDate {} is not a date
 lib/features/shell/application/policy_notice.dart | kPolicyDate {} is before the policy that changed
 lib/features/shell/application/policy_notice.dart | kPolicyDate {} is in the future
+
+# Names of the maps apps, the map makers' credit (it must stay as it is), and
+# the map's own data
+lib/features/map/presentation/map_screen.dart | Apple Maps
+lib/features/map/presentation/map_screen.dart | Google Maps
+lib/features/map/presentation/map_style.dart | *
+lib/features/map/presentation/dog_map_view.dart | Feature
+lib/features/map/presentation/dog_map_view.dart | Point
+lib/features/map/presentation/dog_map_view.dart | Polygon
+lib/features/map/presentation/dog_map_view.dart | Noto Sans Bold
+lib/features/map/presentation/picker_map_view.dart | Feature
+lib/features/map/presentation/picker_map_view.dart | Polygon
+# Place names are stored, and looked up, in English
+lib/features/map/data/place_namer.dart | {} Station
 lib/features/register/application/photo_upload_queue.dart | no photo landed
+lib/features/map/data/place_search.dart | Unnamed Road
 # Typed to confirm: DELETE in every language
 lib/features/settings/presentation/delete_account_screen.dart | DELETE
 lib/features/dog_profile/presentation/remove_dog.dart | DELETE

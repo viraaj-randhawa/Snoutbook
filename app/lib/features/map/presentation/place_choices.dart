@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/notebook/pencil.dart';
 import '../data/place_search.dart';
@@ -7,11 +8,14 @@ import '../data/place_search.dart';
 /// "1.4 km", "250 m", "1,510 km": how far a found place is from the map's
 /// middle. The number and its unit stay on one line.
 String placeDistance(double metres) {
-  if (metres < 950) return '${((metres / 50).round() * 50).clamp(50, 950)}\u00A0m';
+  if (metres < 950) {
+    return l10n.placeMetres(metres: ((metres / 50).round() * 50).clamp(50, 950));
+  }
   final km = metres / 1000;
-  if (km < 10) return '${km.toStringAsFixed(1)}\u00A0km';
+  if (km < 10) return l10n.placeKm(km: km.toStringAsFixed(1));
   final whole = km.round().toString();
-  return '${whole.replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+$)'), (m) => '${m[1]},')}\u00A0km';
+  return l10n.placeKm(
+      km: whole.replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+$)'), (m) => '${m[1]},'));
 }
 
 /// What a search found, to choose from: the pin moves only on a tap here.
@@ -34,8 +38,8 @@ class PlaceChoices extends StatelessWidget {
     final t = context.snout;
     final style = Theme.of(context).textTheme;
     final note = found.nothingNear
-        ? 'Nothing called “$text” near here. Further away:'
-        : 'Which one?';
+        ? l10n.placeNothingNear(text: text)
+        : l10n.placeWhichOne;
     return Semantics(
       container: true,
       explicitChildNodes: true,

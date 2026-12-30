@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/heading.dart';
 import '../../../core/widgets/notebook/notebook_paper.dart';
@@ -222,10 +223,10 @@ class _Header extends StatelessWidget {
             final open = TextButton(
               key: const Key('dog-sheet-open'),
               onPressed: onOpen,
-              child: const Text('Open full profile'),
+              child: Text(l10n.dogOpenProfile),
             );
             final close = IconButton(
-              tooltip: 'Close',
+              tooltip: l10n.commonClose,
               onPressed: onClose,
               // The hand-drawn close mark (R9-10).
               icon: PencilGlyphIcon(PencilGlyph.close, color: t.ink),
@@ -272,7 +273,7 @@ class _Header extends StatelessWidget {
           textScaler: scaler,
           textDirection: dir,
         )..layout(maxWidth: max);
-    final link = measure('Open full profile', theme.textTheme.labelLarge);
+    final link = measure(l10n.dogOpenProfile, theme.textTheme.labelLarge);
     // The link's 12 pt side padding, the 48 pt close button, 2 pt spare.
     final room = width - (link.width + 24) - 48 - 2;
     final longest = name

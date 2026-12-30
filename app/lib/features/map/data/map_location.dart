@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/location/geohash.dart';
 import '../../../data/map/map_pin.dart';
 
@@ -35,14 +36,13 @@ class PinFix {
 
 /// What each [PinProblem] says, after "We couldn't put {name} on the map."
 String pinProblemText(PinProblem p) => switch (p) {
-      PinProblem.off => 'Location is off on this phone.',
+      PinProblem.off => l10n.pinLocationOff,
       PinProblem.denied =>
-        'Snoutbook can’t use your location. You can allow it in Settings.',
+        l10n.pinLocationDenied,
       PinProblem.approximate =>
-        'Precise location is off for Snoutbook, so we can’t tell which street '
-            'you’re on. You can turn it on in Settings.',
+        l10n.pinLocationRough,
       PinProblem.vague =>
-        'We couldn’t get a close enough fix. Try again outdoors.',
+        l10n.pinLocationVague,
     };
 
 /// The map's view of the device location ([ADR-0023] § 7). For the map it only

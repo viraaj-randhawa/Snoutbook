@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../data/map/map_pin.dart';
 import '../application/dog_walk.dart';
@@ -699,7 +700,7 @@ class _DogMapViewState extends State<DogMapView> {
               // One-handed zoom: pinching with a thumb is hard.
               IconButton.outlined(
                 key: const Key('map-zoom-in'),
-                tooltip: 'Zoom in',
+                tooltip: l10n.mapZoomIn,
                 onPressed: () => _zoomBy(1),
                 style: IconButton.styleFrom(backgroundColor: t.raised),
                 icon: Icon(Icons.add, color: t.ink),
@@ -707,14 +708,14 @@ class _DogMapViewState extends State<DogMapView> {
               const SizedBox(height: 8),
               IconButton.outlined(
                 key: const Key('map-zoom-out'),
-                tooltip: 'Zoom out',
+                tooltip: l10n.mapZoomOut,
                 onPressed: () => _zoomBy(-1),
                 style: IconButton.styleFrom(backgroundColor: t.raised),
                 icon: Icon(Icons.remove, color: t.ink),
               ),
               const SizedBox(height: 16),
               IconButton.outlined(
-                tooltip: 'Back to where you are',
+                tooltip: l10n.mapBackToYou,
                 onPressed: _backToMe,
                 style: IconButton.styleFrom(backgroundColor: t.raised),
                 icon: Icon(PhosphorIcons.crosshair(), color: t.ink),

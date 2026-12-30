@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/location/geohash.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/snout_tokens.dart';
@@ -61,10 +62,10 @@ final nearDogsProvider =
 String distanceLabel(double metres) {
   if (metres < 1000) {
     final m = (metres / 100).round().clamp(1, 9) * 100;
-    return 'about $m m';
+    return l10n.aboutMetres(metres: m);
   }
   final km = metres / 1000;
-  return km < 10 ? 'about ${km.toStringAsFixed(1)} km' : 'about ${km.round()} km';
+  return l10n.aboutKm(km: km < 10 ? km.toStringAsFixed(1) : '${km.round()}');
 }
 
 /// "seen today", "seen yesterday", "seen 3 days ago", "seen 2 weeks ago",
@@ -75,15 +76,15 @@ String seenLabel(DateTime seenAt, DateTime now) {
   final days = DateTime.utc(b.year, b.month, b.day)
       .difference(DateTime.utc(a.year, a.month, a.day))
       .inDays;
-  if (days <= 0) return 'seen today';
-  if (days == 1) return 'seen yesterday';
-  if (days < 14) return 'seen $days days ago';
-  if (days < 60) return 'seen ${days ~/ 7} weeks ago';
-  return 'seen ${days ~/ 30} months ago';
+  if (days <= 0) return l10n.seenToday;
+  if (days == 1) return l10n.seenYesterday;
+  if (days < 14) return l10n.seenDaysAgo(days: days);
+  if (days < 60) return l10n.seenWeeksAgo(weeks: days ~/ 7);
+  return l10n.seenMonthsAgo(months: days ~/ 30);
 }
 
-const _couldNot =
-    'We couldn’t load the dogs around you. Pull down to try again.';
+String get _couldNot =>
+    l10n.nearFailed;
 
 /// Opens the phone's settings page for location; tests watch it instead.
 final openLocationSettingsProvider =
@@ -125,12 +126,12 @@ class NearYouScreen extends ConsumerWidget {
 
     // The large title (spec G6); the map is one tap away at the trailing edge.
     return LargeTitleScaffold(
-      title: 'Dogs near you',
+      title: l10n.nearTitle,
       trailing: TextButton.icon(
         key: const Key('near-open-map'),
         onPressed: () => context.go('/map'),
         icon: Icon(PhosphorIcons.mapTrifold()),
-        label: const Text('Map'),
+        label: Text(l10n.mapTitle),
       ),
       onRefresh: refresh,
       slivers: [
@@ -162,9 +163,9 @@ class NearYouScreen extends ConsumerWidget {
               child: Loading(child: Center(child: CircularProgressIndicator())),
             ),
           ],
-          error: (_, _) => const [_Message(text: _couldNot)],
+          error: (_, _) => [_Message(text: _couldNot)],
           data: (list) {
-            if (list == null) return const [_Message(text: _couldNot)];
+            if (list == null) return [_Message(text: _couldNot)];
             if (list.isEmpty) return const [_Empty()];
             return [
               SliverPadding(
@@ -199,8 +200,8 @@ class NearYouScreen extends ConsumerWidget {
                         customSemanticsActions: {
                           CustomSemanticsAction(
                                   label: on
-                                      ? 'Take off your walk'
-                                      : 'Add to walk'):
+                                      ? l10n.walkTakeOffSpoken
+                                      : l10n.walkAdd):
                               () => _toggleWalk(context, here, list[i]),
                         },
                         child: row,
@@ -240,7 +241,7 @@ class NearYouScreen extends ConsumerWidget {
     bool on() => app.read(walkPicksProvider).contains(pin.dogId);
     if (on()) {
       picks.toggle(pin.dogId);
-      return say('${pin.name} is off your walk.');
+      return say(l10n.walkIsOff(name: pin.name));
     }
     if (!cache.keep(pin, asOf: asOf)) {
       // The dog changed on this phone since the list was read: read it again.
@@ -257,11 +258,11 @@ class NearYouScreen extends ConsumerWidget {
       if (now == null ||
           now.pin.kind == DogKind.pet ||
           !cache.keep(now.pin, asOf: now.asOf)) {
-        return say('${pin.name} can’t go on your walk any more.');
+        return say(l10n.walkCannot(name: pin.name));
       }
     }
     say(on() || picks.toggle(pin.dogId)
-        ? '${pin.name} is on your walk. Open the map to plan it.'
+        ? l10n.walkIsOn(name: pin.name)
         : kWalkFull);
   }
 
@@ -283,17 +284,15 @@ class NearYouScreen extends ConsumerWidget {
     return switch (ref.watch(myLocationAccessProvider).value) {
       null => const SliverToBoxAdapter(), // a moment, no more
       MapAccess.granted => _NoLocation(
-          text: 'We couldn’t find where you are. Try again, outdoors if you '
-              'can.',
-          button: 'Try again',
+          text: l10n.nearNoFix,
+          button: l10n.commonTryAgain,
           buttonKey: const Key('near-try-again'),
           onPressed: look,
           onResume: () => ref.invalidate(myPositionProvider),
         ),
       _ => _NoLocation(
-          text: 'Snoutbook shows the dogs that live around you. Allow '
-              'location to see them.',
-          button: 'Allow location',
+          text: l10n.nearWhy,
+          button: l10n.nearAllow,
           buttonKey: const Key('near-allow-location'),
           onPressed: () => _allow(context, ref, look),
           onResume: () => ref.invalidate(myPositionProvider),
@@ -374,14 +373,14 @@ class _Empty extends StatelessWidget {
   Widget build(BuildContext context) => SliverPadding(
         padding: const EdgeInsets.all(AppSpace.l),
         sliver: SliverList.list(children: [
-          Text('No dogs on the map around you yet.',
+          Text(l10n.nearNone,
               style: Theme.of(context).textTheme.bodyLarge),
           const SizedBox(height: AppSpace.m),
           FilledButton.icon(
             key: const Key('near-register'),
             onPressed: () => openAddDog(context),
             icon: Icon(PhosphorIcons.plusCircle()),
-            label: const Text('Register a dog'),
+            label: Text(l10n.nearRegister),
           ),
         ]),
       );
@@ -438,7 +437,7 @@ class _NoLocationState extends State<_NoLocation> {
           const SizedBox(height: AppSpace.s),
           OutlinedButton(
             onPressed: () => openAddDog(context),
-            child: const Text('Register a dog'),
+            child: Text(l10n.nearRegister),
           ),
         ]),
       );
