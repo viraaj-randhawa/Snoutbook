@@ -24,9 +24,9 @@ String placeWordsNote(DogKind kind) => kind == DogKind.pet
 const kPlaceWordsRefused =
     'There are words we don’t allow in this name. Please change them.';
 
-/// Real places are called Bhangi Colony, Chamar Mohalla and Lund, as the
-/// server knows too (`place_blocked`).
-final _placeWords = RegExp(r'\b(bhangi|chamar|lund)\b|भंगी|चमार',
+/// Real places are called Bhangi Colony, Chamar Mohalla, Lund and ಸೂಳೆ ಕೆರೆ, as
+/// the server knows too (`place_blocked`).
+final _placeWords = RegExp(r'\b(bhangi|chamar|lund)\b|भंगी|चमार|ಸೂಳೆ +ಕೆರೆ',
     caseSensitive: false);
 
 /// Whether a place can't be called [words] in public.

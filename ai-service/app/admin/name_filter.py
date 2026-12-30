@@ -33,7 +33,9 @@ _WORDS = (
     "banchod", "banchot", "bainchod", "bainchot", "bokachod", "khankir", "haramjada", "haramjadi",
     "haramjade", "haramzadi", "aighalya", "aaighalya", "ayghalya", "aayghalya", "aizavadya",
     "ayzavadya", "zavadya", "zhavadya", "yedzava", "yedzavya", "lavdya", "lavdyachya", "bhadvya",
-    "bhadvyano", "bhadkhau", "chutya", "chutyano", "sulemaga", "bolimaga", "bolimagne",
+    "bhadvyano", "bhadkhau", "chutya", "chutyano", "sulemaga", "sulemagane", "bolimaga",
+    "bolimagane", "bolimagne", "lanjakodaka", "lanjakoduku", "lanjodaka", "erripuku", "erripooku",
+    "madarchot", "madarchut",
     "गांडु", "गांडुओं", "गांड", "गांडीत", "रंडियां", "रंडियों", "रंडीबाज़", "लंडों", "लौड़े",
     "लौड़ों", "हरामियों", "कटुए", "झवाड्या", "झवाड्यांनो", "झवाडा", "झवाझवी", "झवा", "झवतो",
     "झवला", "झवली", "झवून", "झवायला", "लवडा", "लवडे", "लवड्या", "लवड्याच्या", "भड़वा", "भड़वे",
@@ -55,8 +57,7 @@ _FRAGMENTS = (
     "behanchod", "bahenchod", "bahanchod",
     "bhosdi", "bhosad", "chutiya", "chutiye", "chutia",
     "मादरचोद", "बहनचोद", "भेनचोद", "भोसड़", "भोसडी",
-    "bokachoda", "chutmarani", "chudmarani", "madarchot", "madarchut", "bhikarchot", "lanjakodak",
-    "lanjakoduk", "lanjodak", "erripuku", "erripooku", "sulemagan", "bolimagan",
+    "bokachoda", "chutmarani", "chudmarani", "bhikarchot",
     "हरामज़ाद", "हरामखोर", "भैनचोद", "बहिनचोद", "चूतिय", "चूतिए", "चुतिय", "चुतिए", "आईघाल्य",
     "आयघाल्य", "आईझव", "आयझव", "येडझव", "चुतमार", "भिकारचोट",
     "বোকাচোদ", "চুদাচুদ", "চোদাচুদ", "চুদমার", "চুতমার", "বানচোদ", "বানচোত", "বাঞ্চোদ", "বাঞ্চোত",
@@ -95,6 +96,17 @@ _NUKTA = str.maketrans(
     "\u0915\u0916\u0917\u091c\u0921\u0922\u092b\u092f\u09a1\u09a2\u09af",
     "\u093c\u09bc",
 )
+# Vowel signs typed in two parts (Bengali, Telugu, Kannada) and the one sign they are. In
+# this order: the last is made from the fourth.
+_VOWELS = {
+    "\u09c7\u09be": "\u09cb",
+    "\u09c7\u09d7": "\u09cc",
+    "\u0c46\u0c56": "\u0c48",
+    "\u0cc6\u0cc2": "\u0cca",
+    "\u0cbf\u0cd5": "\u0cc0",
+    "\u0cc6\u0cd5": "\u0cc7",
+    "\u0cca\u0cd5": "\u0ccb",
+}
 # One nasal sound, three spellings: half n or half retroflex n before "da", and
 # chandrabindu after a vowel sign, are read as anusvara.
 _HALF_NASAL = re.compile("[\u0923\u0928]\u094d(?=\u0921)")
@@ -110,6 +122,8 @@ _RUN = re.compile(r"(.)\1{2,}")
 
 def _tokenise(text: str, *, leet: bool) -> list[str]:
     s = _SILENT.sub("", text.lower())
+    for parts, sign in _VOWELS.items():
+        s = s.replace(parts, sign)
     if leet:
         s = "".join(_LEET.get(c, c) for c in s)
     s = _HALF_NASAL.sub("\u0902", s.translate(_NUKTA))

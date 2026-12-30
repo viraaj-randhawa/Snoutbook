@@ -159,7 +159,11 @@
   "ভোদায়",
   "ভোদায়",
   "లంజ‌కొడుకు",
-  "ಸೂಳೆ‌ಮಗ"
+  "ಸೂಳೆ‌ಮಗ",
+  "ভোদা",
+  "বোকাচোদা",
+  "ಬೋಳಿಮಗ",
+  "ಸೂಳೇಮಗ"
  ],
  "allowed": [
   "Saw him near the tea stall this morning.",
@@ -778,7 +782,13 @@
   "neelanjakodali",
   "shabanchodhary",
   "bokachodhury",
-  "ansulemagar"
+  "ansulemagar",
+  "neelanjakodakandla",
+  "sherripookutty",
+  "anjali.kodakandla",
+  "ansulemaganerao",
+  "ভোলা রোজ আসে, ছোট পোষা কুকুর",
+  "ಮೋತಿ ಮೂರು ಕಾಲಿನ ನಾಯಿ, ಊರಿನ ಕೋಟೆ ಬಳಿ ಇದೆ"
  ],
  "database_allows": [
   "randi",
@@ -810,6 +820,9 @@
   "मण्डी हाउस",
   "लॅंडमार्क",
   "Chamarवाड़ा",
-  "Lundमें"
+  "Lundमें",
+  "ಸೂಳೆ ಕೆರೆ",
+  "ಸೂಳೆಕೆರೆ",
+  "Sulekere"
  ]
 }

@@ -35,8 +35,7 @@ def _sql(function: str) -> str:
     """The function as the database runs it: from the newest migration that writes it."""
     start = f"create or replace function public.{function}("
     texts = [
-        f.read_text(encoding="utf-8")
-        for f in sorted((REPO / "supabase/migrations").glob("*.sql"))
+        f.read_text(encoding="utf-8") for f in sorted((REPO / "supabase/migrations").glob("*.sql"))
     ]
     return [t for t in texts if start in t][-1].split(start)[1]
 
@@ -63,7 +62,7 @@ def test_the_username_check_has_the_same_latin_entries() -> None:
     # A username holds a phrase only run together.
     fragments = [f for f in name_filter._FRAGMENTS if f.isascii()]
     phrases = [p.replace(" ", "") for p in name_filter._PHRASES if p.isascii()]
-    fragments += [p for p in phrases if p not in fragments]
+    fragments += [p for p in phrases if p not in fragments + words]
     assert _sql_list("fragments", "username_problem") == tuple(fragments)
 
 

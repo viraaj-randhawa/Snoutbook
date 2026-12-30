@@ -45,7 +45,9 @@ const _words = <String>[
   'haramjada', 'haramjadi', 'haramjade', 'haramzadi', 'aighalya', 'aaighalya',
   'ayghalya', 'aayghalya', 'aizavadya', 'ayzavadya', 'zavadya', 'zhavadya',
   'yedzava', 'yedzavya', 'lavdya', 'lavdyachya', 'bhadvya', 'bhadvyano',
-  'bhadkhau', 'chutya', 'chutyano', 'sulemaga', 'bolimaga', 'bolimagne',
+  'bhadkhau', 'chutya', 'chutyano', 'sulemaga', 'sulemagane', 'bolimaga',
+  'bolimagane', 'bolimagne', 'lanjakodaka', 'lanjakoduku', 'lanjodaka',
+  'erripuku', 'erripooku', 'madarchot', 'madarchut',
   // Hindi and Marathi
   'गांडु', 'गांडुओं', 'गांड', 'गांडीत', 'रंडियां', 'रंडियों', 'रंडीबाज़',
   'लंडों', 'लौड़े', 'लौड़ों', 'हरामियों', 'कटुए', 'झवाड्या', 'झवाड्यांनो',
@@ -77,9 +79,7 @@ const _fragments = <String>[
   'bhosdi', 'bhosad', 'chutiya', 'chutiye', 'chutia',
   'मादरचोद', 'बहनचोद', 'भेनचोद', 'भोसड़', 'भोसडी',
   // Bengali, Marathi, Telugu and Kannada in Latin letters
-  'bokachoda', 'chutmarani', 'chudmarani', 'madarchot', 'madarchut',
-  'bhikarchot', 'lanjakodak', 'lanjakoduk', 'lanjodak', 'erripuku', 'erripooku',
-  'sulemagan', 'bolimagan',
+  'bokachoda', 'chutmarani', 'chudmarani', 'bhikarchot',
   // Hindi and Marathi
   'हरामज़ाद', 'हरामखोर', 'भैनचोद', 'बहिनचोद', 'चूतिय', 'चूतिए', 'चुतिय',
   'चुतिए', 'आईघाल्य', 'आयघाल्य', 'आईझव', 'आयझव', 'येडझव', 'चुतमार', 'भिकारचोट',
@@ -118,6 +118,15 @@ const _nukta = <String, String>{
   '\u095B': '\u091C', '\u095C': '\u0921', '\u095D': '\u0922',
   '\u095E': '\u092B', '\u095F': '\u092F', '\u09DC': '\u09A1',
   '\u09DD': '\u09A2', '\u09DF': '\u09AF', '\u093C': '', '\u09BC': '',
+};
+
+/// Vowel signs typed in two parts (Bengali, Telugu, Kannada) and the one sign
+/// they are. In this order: the last is made from the fourth.
+const _vowels = <String, String>{
+  '\u09C7\u09BE': '\u09CB', '\u09C7\u09D7': '\u09CC',
+  '\u0C46\u0C56': '\u0C48', '\u0CC6\u0CC2': '\u0CCA',
+  '\u0CBF\u0CD5': '\u0CC0', '\u0CC6\u0CD5': '\u0CC7',
+  '\u0CCA\u0CD5': '\u0CCB',
 };
 
 /// One nasal sound, three spellings: half n or half retroflex n before "da",
@@ -173,6 +182,7 @@ String _normalise(String s) => _tokenise(s, leet: false).join(' ');
 /// one word (one per kind of letter).
 List<String> _tokenise(String text, {required bool leet}) {
   var s = text.toLowerCase().replaceAll(_silent, '');
+  _vowels.forEach((parts, sign) => s = s.replaceAll(parts, sign));
   if (leet) s = s.split('').map((c) => _leet[c] ?? c).join();
   s = s
       .split('')
