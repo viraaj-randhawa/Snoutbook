@@ -4,3 +4,15 @@
 
 # Stored in the database in English, and recognised there
 lib/data/account/account_deletion_repository.dart | a neighbor
+# Typed to confirm: DELETE in every language
+lib/features/settings/presentation/delete_account_screen.dart | DELETE
+lib/features/dog_profile/presentation/remove_dog.dart | DELETE
+# A dog's name can't be missing in the database
+lib/data/dogs/dog.dart | Unnamed
+# Requests, error codes and a country code
+lib/data/ai_client/ai_client.dart | DELETE
+lib/data/ai_client/ai_client.dart | POST
+lib/data/ai_client/ai_client.dart | PUT
+lib/data/ai_client/ai_client.dart | UNKNOWN
+lib/data/auth/firebase_auth_repository.dart | CANCELED
+lib/features/map/data/place_namer.dart | IN
