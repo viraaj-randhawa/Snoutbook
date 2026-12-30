@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -12,6 +13,7 @@ import 'package:pawid/core/theme/notebook_type.dart';
 import 'package:pawid/core/theme/script_theme.dart';
 import 'package:pawid/core/theme/script_type.dart';
 import 'package:pawid/core/theme/snout_tokens.dart';
+import 'package:pawid/core/widgets/large_title_scaffold.dart';
 import 'package:pawid/l10n/gen/app_l10n.dart' show lookupAppL10n;
 
 void main() {
@@ -117,6 +119,24 @@ void main() {
     await show('en');
     expectUntouched();
     expect(made, 1, reason: 'a change of language must not start the screens again');
+  });
+
+  testWidgets('the back arrow sits at the same height in every script', (tester) async {
+    Future<Rect> arrow(ThemeData theme) async {
+      final nav = GlobalKey<NavigatorState>();
+      await tester.pumpWidget(MaterialApp(key: UniqueKey(), navigatorKey: nav, theme: theme, home: const SizedBox()));
+      unawaited(nav.currentState!.push(MaterialPageRoute<void>(
+          builder: (_) => const LargeTitleScaffold(title: 'Bruno', slivers: []))));
+      await tester.pumpAndSettle();
+      return tester.getRect(find
+          .descendant(of: find.byType(CupertinoNavigationBarBackButton), matching: find.byType(RichText))
+          .first);
+    }
+
+    final latin = await arrow(buildLightTheme());
+    for (final script in ScriptType.values) {
+      expect(await arrow(buildScriptTheme(SnoutTokens.light, script)), latin, reason: script.name);
+    }
   });
 
   test('the large title of a pushed screen fits its bar', () {
