@@ -62,14 +62,6 @@ lib/data/ai_client/ai_client.dart | Pick failed ({})
 lib/data/ai_client/ai_client.dart | Undo failed ({})
 lib/data/ai_client/ai_client.dart | Name setting failed ({})
 lib/data/supabase/native_google.dart | internet connection
-lib/data/supabase/refusal.dart | sign in
-lib/data/supabase/refusal.dart | no open scan
-lib/data/supabase/refusal.dart | too many photos
-lib/data/supabase/refusal.dart | daily limit reached for dogs
-lib/data/supabase/refusal.dart | words not allowed
-lib/data/supabase/refusal.dart | dog exists
-lib/data/supabase/refusal.dart | was not uploaded
-lib/data/supabase/refusal.dart | no such dog
 lib/data/supabase/supabase_push_repository.dart | Bearer {}
 lib/data/supabase/supabase_push_repository.dart | HTTP {}
 # Old names in English that are recognised and never shown
@@ -77,5 +69,4 @@ lib/data/auth/app_user.dart | *
 # The sign-in used by the tests
 lib/data/auth/auth_repository.dart | Google User
 lib/data/auth/auth_repository.dart | Apple User
-lib/data/auth/auth_repository.dart | authRepositoryProvider must be overridden (FakeAuthRepository in tests; FirebaseAuthRepository in main()).
 lib/features/map/data/place_search.dart | Unnamed Road
