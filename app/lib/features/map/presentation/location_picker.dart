@@ -1138,8 +1138,8 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
                           key: const Key('place-use-my-location'),
                           customBorder: const StadiumBorder(),
                           onTap: _locating ? null : _useMyLocation,
-                          child: SizedBox(
-                            height: 44,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 44),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 16),
                               child: Row(
