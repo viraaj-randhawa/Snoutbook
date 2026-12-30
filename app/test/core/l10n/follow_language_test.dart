@@ -34,7 +34,16 @@ class _Screen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: Column(children: [Text(l10n.commonSave), const TextField()]),
+        body: Column(children: [
+          Text(l10n.commonSave),
+          const TextField(),
+          LayoutBuilder(builder: (_, _) => Text('1 ${l10n.commonSave}')),
+          TextButton(
+            onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const _Screen())),
+            child: const Icon(Icons.add),
+          ),
+        ]),
       );
 }
 
@@ -60,7 +69,17 @@ void main() {
     await show('hi');
     await tester.pumpAndSettle();
     expect(find.text('सेव करें'), findsOneWidget);
+    expect(find.text('1 सेव करें'), findsOneWidget);
     expect(find.text('Save'), findsNothing);
     expect(find.text('Bruno'), findsOneWidget);
+
+    // The screen under another one follows too.
+    await tester.tap(find.byType(TextButton));
+    await tester.pumpAndSettle();
+    await show('en');
+    await tester.pumpAndSettle();
+    expect(find.text('Save', skipOffstage: false), findsNWidgets(2));
+    expect(find.text('1 Save', skipOffstage: false), findsNWidgets(2));
+    expect(find.text('सेव करें', skipOffstage: false), findsNothing);
   });
 }

@@ -28,7 +28,9 @@ class _FollowLanguageState extends State<FollowLanguage> {
     final now = _texts = AppL10n.of(context);
     if (before?.localeName == now.localeName) return;
     useL10n(now);
-    if (before != null) context.visitChildElements(_redraw);
+    // Not visitChildElements, which refuses to run during a build. Marking what
+    // is below this widget is allowed then: it is drawn after it, in this frame.
+    if (before != null) (context as Element).visitChildren(_redraw);
   }
 
   void _redraw(Element element) {
