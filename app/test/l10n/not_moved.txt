@@ -1,1 +1,0 @@
-# Files whose texts are not in lib/l10n/app_en.arb yet. This list only gets shorter.
