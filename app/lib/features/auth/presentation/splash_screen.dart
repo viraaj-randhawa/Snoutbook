@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/announced.dart';
 import '../../../core/widgets/notebook/notebook_message.dart';
@@ -30,8 +31,8 @@ class SplashScreen extends ConsumerWidget {
           child: SingleChildScrollView(
             child: NotebookMessage(
               key: const Key('splash-offline'),
-              title: 'You appear to be offline',
-              subtitle: 'Check your connection and try again.',
+              title: l10n.splashOffline,
+              subtitle: l10n.commonCheckConnection,
               action: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -45,7 +46,7 @@ class SplashScreen extends ConsumerWidget {
                         ref.invalidate(ageConfirmedProvider(uid));
                       }
                     },
-                    child: const Text('Try again'),
+                    child: Text(l10n.commonTryAgain),
                   ),
                 ],
               ),

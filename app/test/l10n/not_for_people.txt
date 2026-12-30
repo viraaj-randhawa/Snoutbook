@@ -4,3 +4,13 @@
 
 # Stored in the database in English, and recognised there
 lib/data/account/account_deletion_repository.dart | a neighbor
+
+# Names of companies and of the app: the same in every language
+lib/data/supabase/legacy_claim.dart | Apple
+lib/data/supabase/legacy_claim.dart | Google
+lib/features/auth/presentation/sign_in_screen.dart | Snoutbook
+
+# For the server and for logs
+lib/data/supabase/legacy_claim.dart | Bearer {}
+lib/data/supabase/legacy_claim.dart | HTTP {}
+lib/data/supabase/legacy_claim.dart | no old token

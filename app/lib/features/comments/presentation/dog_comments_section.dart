@@ -197,7 +197,7 @@ class _DogCommentsSectionState extends ConsumerState<DogCommentsSection>
             alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               key: const Key('comment-sign-in'),
-              onPressed: () => requireAccount(context, 'comment'),
+              onPressed: () => requireAccount(context, AccountNeed.comment),
               child: const Text('Add a comment'),
             ),
           ),
@@ -326,7 +326,7 @@ class _CommentTile extends ConsumerWidget {
   }
 
   Future<void> _showActions(BuildContext context, WidgetRef ref) async {
-    if (!await requireAccount(context, 'report or block') || !context.mounted) {
+    if (!await requireAccount(context, AccountNeed.reportOrBlock) || !context.mounted) {
       return;
     }
     final action = await showSpringSheet<_CommentAction>(

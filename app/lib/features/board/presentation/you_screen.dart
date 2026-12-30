@@ -320,7 +320,7 @@ class _YouScreenState extends ConsumerState<YouScreen> {
                   const EdgeInsets.fromLTRB(AppSpace.m, 14, AppSpace.m, 22),
               child: FilledButton(
                 key: const Key('you-sign-up'),
-                onPressed: () => requireAccount(context, 'join the pack board'),
+                onPressed: () => requireAccount(context, AccountNeed.board),
                 child: const Text('Join the pack board'),
               ),
             ),

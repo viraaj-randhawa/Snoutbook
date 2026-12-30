@@ -471,5 +471,423 @@
   "pushAskYes": "Turn on",
   "@pushAskYes": {
     "description": "Button on the card \"Hear about dogs near you?\"."
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Button that closes a question or a page without doing anything."
+  },
+  "commonTryAgain": "Try again",
+  "@commonTryAgain": {
+    "description": "Button that repeats what just failed."
+  },
+  "commonContinue": "Continue",
+  "@commonContinue": {
+    "description": "Button that goes on to the next step."
+  },
+  "accountCreate": "Create account",
+  "@accountCreate": {
+    "description": "Button and page title: make a new Snoutbook account."
+  },
+  "accountSignIn": "Sign in",
+  "@accountSignIn": {
+    "description": "Button: enter an account that exists."
+  },
+  "accountCreateToScan": "Create an account to scan a dog",
+  "@accountCreateToScan": {
+    "description": "Title of the account sheet when a person without an account taps Scan."
+  },
+  "accountSignInToScan": "Sign in to scan a dog",
+  "@accountSignInToScan": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountCreateToAddDog": "Create an account to add a dog",
+  "@accountCreateToAddDog": {
+    "description": "Title of the account sheet when a person without an account wants to add a dog."
+  },
+  "accountSignInToAddDog": "Sign in to add a dog",
+  "@accountSignInToAddDog": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountCreateToKeepDogs": "Create an account to keep your dogs",
+  "@accountCreateToKeepDogs": {
+    "description": "Title of the account sheet opened from My dogs: with an account, the dogs a person adds stay theirs."
+  },
+  "accountSignInToSeeDogs": "Sign in to see your dogs",
+  "@accountSignInToSeeDogs": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountCreateToComment": "Create an account to comment",
+  "@accountCreateToComment": {
+    "description": "Title of the account sheet when a person without an account wants to write a comment on a dog."
+  },
+  "accountSignInToComment": "Sign in to comment",
+  "@accountSignInToComment": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountCreateToReportDog": "Create an account to report a dog",
+  "@accountCreateToReportDog": {
+    "description": "Title of the account sheet when a person without an account wants to report a dog’s page to us (because something on it breaks the rules)."
+  },
+  "accountSignInToReportDog": "Sign in to report a dog",
+  "@accountSignInToReportDog": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountCreateToReportOrBlock": "Create an account to report or block",
+  "@accountCreateToReportOrBlock": {
+    "description": "Title of the account sheet when a person without an account wants to report a comment or block the person who wrote it."
+  },
+  "accountSignInToReportOrBlock": "Sign in to report or block",
+  "@accountSignInToReportOrBlock": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountCreateToJoinBoard": "Create an account to join the pack board",
+  "@accountCreateToJoinBoard": {
+    "description": "Title of the account sheet opened from the pack board, the list of people with the most points."
+  },
+  "accountSignInToJoinBoard": "Sign in to join the pack board",
+  "@accountSignInToJoinBoard": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountCreateToUseAll": "Create an account to use all of Snoutbook",
+  "@accountCreateToUseAll": {
+    "description": "Title of the account sheet opened from Settings."
+  },
+  "accountSignInToUseAll": "Sign in to use all of Snoutbook",
+  "@accountSignInToUseAll": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountWithApple": "Sign in with Apple",
+  "@accountWithApple": {
+    "description": "Apple’s own button. Use Apple’s official wording in this language."
+  },
+  "accountWithGoogle": "Continue with Google",
+  "@accountWithGoogle": {
+    "description": "Google’s own button. Use Google’s official wording in this language."
+  },
+  "accountName": "Your name",
+  "@accountName": {
+    "description": "Name of the field for the name other people see."
+  },
+  "accountNameRequired": "A name is required",
+  "@accountNameRequired": {
+    "description": "Under the empty name field."
+  },
+  "accountEmail": "Email",
+  "@accountEmail": {
+    "description": "Name of the email address field."
+  },
+  "accountEmailRequired": "Enter your email",
+  "@accountEmailRequired": {
+    "description": "Under the empty email field."
+  },
+  "accountEmailFirst": "Enter your email first.",
+  "@accountEmailFirst": {
+    "description": "After tapping \"Forgot password?\" with an empty email field."
+  },
+  "accountEmailInvalid": "That doesn’t look like an email address",
+  "@accountEmailInvalid": {
+    "description": "Under the email field when what was typed is not an email address."
+  },
+  "accountPasswordHelp": "At least 8 characters",
+  "@accountPasswordHelp": {
+    "description": "Small line under a field for a new password."
+  },
+  "accountPasswordTooShort": "Passwords need at least 8 characters",
+  "@accountPasswordTooShort": {
+    "description": "Under the field when the new password is too short."
+  },
+  "accountPasswordRequired": "Enter your password",
+  "@accountPasswordRequired": {
+    "description": "Under the empty password field."
+  },
+  "accountForgotPassword": "Forgot password?",
+  "@accountForgotPassword": {
+    "description": "Button: get an email to choose a new password."
+  },
+  "accountHaveOne": "I already have an account",
+  "@accountHaveOne": {
+    "description": "Button that changes the sheet from \"create an account\" to \"sign in\"."
+  },
+  "accountMakeNew": "Create a new account",
+  "@accountMakeNew": {
+    "description": "Button that changes the sheet from \"sign in\" to \"create an account\"."
+  },
+  "commonDidNotSave": "That didn’t save. Please try again.",
+  "@commonDidNotSave": {
+    "description": "Short message when an answer could not be saved."
+  },
+  "ageTitle": "Confirm your age",
+  "@ageTitle": {
+    "description": "Title of the page that asks whether the person is 18 or older."
+  },
+  "ageRule": "Snoutbook may be used only by persons aged 18 or over.",
+  "@ageRule": {
+    "description": "On the page \"Confirm your age\". LEGAL: must say exactly what the English says; ask before changing it."
+  },
+  "ageTick": "I am 18 or older",
+  "@ageTick": {
+    "description": "Next to a box to tick, spoken by the person themself. LEGAL: must say exactly what the English says; ask before changing it."
+  },
+  "ageAgree": "By continuing, you agree to the Terms of Service and the Privacy Policy.",
+  "@ageAgree": {
+    "description": "On the page \"Confirm your age\", above links to both documents. LEGAL: must say exactly what the English says; ask before changing it."
+  },
+  "ageUnder": "Persons under 18 must not use Snoutbook.",
+  "@ageUnder": {
+    "description": "On the page \"Confirm your age\", above \"Sign out\". LEGAL: must say exactly what the English says; ask before changing it."
+  },
+  "signUpLinkTooSoon": "We just sent you a link. Wait a minute before asking for another.",
+  "@signUpLinkTooSoon": {
+    "description": "After asking twice in a short time for the email with the link."
+  },
+  "signUpTooManyTries": "Too many tries right now. Wait a few minutes and try again.",
+  "@signUpTooManyTries": {
+    "description": "After asking too often for the email with the link."
+  },
+  "signUpLinkNotSent": "Couldn’t send the link. Check your connection and try again.",
+  "@signUpLinkNotSent": {
+    "description": "The email with the link could not be sent."
+  },
+  "signUpCheckEmail": "Check your email",
+  "@signUpCheckEmail": {
+    "description": "Title after we sent an email with a link: the person should open their inbox."
+  },
+  "signUpLinkSent": "We sent a sign-in link to {email}. Open it on this phone to come back here and set your password.",
+  "@signUpLinkSent": {
+    "description": "Under \"Check your email\". \"It\": the link.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "asha@example.com"
+      }
+    }
+  },
+  "signUpResend": "Resend link",
+  "@signUpResend": {
+    "description": "Button: send the email with the link again."
+  },
+  "signUpOtherEmail": "Use a different email",
+  "@signUpOtherEmail": {
+    "description": "Button: go back and type another email address."
+  },
+  "signUpIntro": "Enter your email. We’ll send a link that opens Snoutbook so you can set your password here.",
+  "@signUpIntro": {
+    "description": "First text on the page \"Create account\"."
+  },
+  "signUpSendLink": "Send link",
+  "@signUpSendLink": {
+    "description": "Button: send the email with the link."
+  },
+  "signUpNameNote": "Your name is shown on dogs you register.",
+  "@signUpNameNote": {
+    "description": "On the page \"Create account\"."
+  },
+  "linkGoToSignIn": "Go to sign in",
+  "@linkGoToSignIn": {
+    "description": "Button on the page about a link that did not work."
+  },
+  "linkNoConnection": "No connection",
+  "@linkNoConnection": {
+    "description": "Page title: the phone is not on the internet."
+  },
+  "linkExpired": "Link expired",
+  "@linkExpired": {
+    "description": "Page title: the link from the email is too old or was used already."
+  },
+  "linkNotChecked": "We couldn’t check this link",
+  "@linkNotChecked": {
+    "description": "Heading when the link from the email could not be checked because the phone is offline."
+  },
+  "linkNotCheckedNote": "Your link may still work. Check your connection, then open it from your email again.",
+  "@linkNotCheckedNote": {
+    "description": "Under \"We couldn’t check this link\"."
+  },
+  "linkHasExpired": "This link has expired",
+  "@linkHasExpired": {
+    "description": "Heading when the link from the email is too old or was used already."
+  },
+  "linkHasExpiredNote": "Email links work once and expire after an hour.",
+  "@linkHasExpiredNote": {
+    "description": "Under \"This link has expired\"."
+  },
+  "linkSendNew": "Send a new link",
+  "@linkSendNew": {
+    "description": "Button under \"This link has expired\"."
+  },
+  "setupNotFinished": "Setup isn’t finished",
+  "@setupNotFinished": {
+    "description": "Heading: the account from the old version of the app has not moved over yet."
+  },
+  "setupFinishing": "Finishing setup",
+  "@setupFinishing": {
+    "description": "Heading while the account from the old version of the app is moved over."
+  },
+  "setupNotFinishedNote": "Your account from the old app hasn’t moved over yet. Check your connection and try again.",
+  "@setupNotFinishedNote": {
+    "description": "Under \"Setup isn’t finished\"."
+  },
+  "setupFinishingNote": "Moving your account over from the old app.",
+  "@setupFinishingNote": {
+    "description": "Under \"Finishing setup\"."
+  },
+  "passwordTooEasy": "That password is too easy to guess. Choose a different one.",
+  "@passwordTooEasy": {
+    "description": "The new password was refused."
+  },
+  "passwordNotSavedOffline": "Couldn’t save your password. Check your connection and try again.",
+  "@passwordNotSavedOffline": {
+    "description": "The new password could not be saved."
+  },
+  "passwordNotSaved": "Couldn’t save your password. Try again, or sign out and ask for a new link.",
+  "@passwordNotSaved": {
+    "description": "The new password could not be saved. The link is the one from the email."
+  },
+  "passwordSetTitle": "Set a password",
+  "@passwordSetTitle": {
+    "description": "Page title: choose a password for the new account."
+  },
+  "passwordSetNote": "Email confirmed. Choose a password so you can sign in anytime.",
+  "@passwordSetNote": {
+    "description": "On the page \"Set a password\": the link from the email worked."
+  },
+  "passwordConfirm": "Confirm password",
+  "@passwordConfirm": {
+    "description": "Name of the second field, where the same password is typed again."
+  },
+  "passwordsDiffer": "Passwords don’t match",
+  "@passwordsDiffer": {
+    "description": "Under the second field: the two passwords are not the same."
+  },
+  "signInSent": "Sent. Check your email.",
+  "@signInSent": {
+    "description": "Short message: the confirmation email was sent again."
+  },
+  "signInNotSent": "Sorry, we couldn’t send it. Try again in a few minutes.",
+  "@signInNotSent": {
+    "description": "Short message: the confirmation email could not be sent."
+  },
+  "signInIntro": "Add community dogs and see who lives near you.",
+  "@signInIntro": {
+    "description": "Under the name Snoutbook on the sign-in page. \"Community dogs\": the street dogs a neighbourhood looks after. \"Who\": which dogs."
+  },
+  "signInLookAround": "Look around first",
+  "@signInLookAround": {
+    "description": "Button: use the app without an account."
+  },
+  "signInUnavailable": "Sorry, this sign-in option isn’t available right now. Try another one.",
+  "@signInUnavailable": {
+    "description": "Signing in failed: this way (Apple, Google or email) does not work now."
+  },
+  "signInWrong": "That email and password don’t match.",
+  "@signInWrong": {
+    "description": "Signing in failed: wrong email or password."
+  },
+  "signInEmailInUse": "There’s already an account with that email. Sign in instead.",
+  "@signInEmailInUse": {
+    "description": "Creating an account failed."
+  },
+  "signInWeakPassword": "Passwords need at least 8 characters.",
+  "@signInWeakPassword": {
+    "description": "Creating an account failed: the password is too short."
+  },
+  "signInEmailInvalid": "That doesn’t look like an email address.",
+  "@signInEmailInvalid": {
+    "description": "Signing in failed: what was typed is not an email address."
+  },
+  "signInCancelled": "Sign-in was cancelled.",
+  "@signInCancelled": {
+    "description": "The person closed Apple’s or Google’s window."
+  },
+  "signInOffline": "Sorry, we couldn’t reach Snoutbook. Check your connection and try again.",
+  "@signInOffline": {
+    "description": "Signing in failed: no internet, or our server did not answer."
+  },
+  "signInAgain": "Sign in again to continue.",
+  "@signInAgain": {
+    "description": "The session is too old for what the person wants to do."
+  },
+  "signInUseEarlier": "This phone’s Snoutbook account used {way}. Sign in with that to keep your dogs.",
+  "@signInUseEarlier": {
+    "description": "The person had an account in the old version of the app and now signs in another way. {way} is Apple, Google, signInYourEmail, or two of them joined by signInEither.",
+    "placeholders": {
+      "way": {
+        "type": "String",
+        "example": "Apple"
+      }
+    }
+  },
+  "signInUseEarlierUnknown": "This phone’s Snoutbook account used another sign-in. Sign in with that to keep your dogs.",
+  "@signInUseEarlierUnknown": {
+    "description": "As signInUseEarlier, when the app does not know which way it was."
+  },
+  "signInYourEmail": "your email",
+  "@signInYourEmail": {
+    "description": "Stands in signInUseEarlier or signInWelcomeBack for {way}: signing in with an email address and password."
+  },
+  "signInEither": "{first} or {second}",
+  "@signInEither": {
+    "description": "Joins two ways to sign in, for example \"Apple or Google\". Stands in signInUseEarlier or signInWelcomeBack for {way}.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Apple"
+      },
+      "second": {
+        "type": "String",
+        "example": "Google"
+      }
+    }
+  },
+  "signInConfirmFirst": "Open the link we emailed you, then sign in.",
+  "@signInConfirmFirst": {
+    "description": "Signing in failed: the email address is not confirmed yet."
+  },
+  "signInTooSoon": "That was a bit quick. Wait a minute, then try again.",
+  "@signInTooSoon": {
+    "description": "Too many tries in a short time."
+  },
+  "signInFailed": "Sorry, something went wrong signing in. Try again.",
+  "@signInFailed": {
+    "description": "Signing in failed for a reason the app does not know."
+  },
+  "signInConfirmNote": "Check your email. Open the link we sent to {email}, then sign in here. Nothing there? If you’ve used Google or Apple with this address, sign in that way.",
+  "@signInConfirmNote": {
+    "description": "After creating an account with an email address. \"Nothing there?\": no email from us in the inbox.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "asha@example.com"
+      }
+    }
+  },
+  "signInSendAgain": "Send it again",
+  "@signInSendAgain": {
+    "description": "Button under signInConfirmNote: send the confirmation email again."
+  },
+  "signInWelcomeBack": "Welcome back. Snoutbook has moved. Sign in with {way}, as before, to keep your dogs.",
+  "@signInWelcomeBack": {
+    "description": "For a person who had an account in the old version of the app.",
+    "placeholders": {
+      "way": {
+        "type": "String",
+        "example": "Apple"
+      }
+    }
+  },
+  "signInResetOffline": "We couldn’t connect, so no email was sent. Check your connection and try again.",
+  "@signInResetOffline": {
+    "description": "After \"Forgot password?\" without internet."
+  },
+  "signInResetSent": "If that address has an account, a reset email is on its way.",
+  "@signInResetSent": {
+    "description": "After \"Forgot password?\". It must not say whether the address has an account: keep the \"if\". A reset email lets the person choose a new password."
+  },
+  "splashOffline": "You appear to be offline",
+  "@splashOffline": {
+    "description": "Heading when the app starts without internet."
+  },
+  "commonCheckConnection": "Check your connection and try again.",
+  "@commonCheckConnection": {
+    "description": "Under a heading that says what could not be loaded, for example \"You appear to be offline\"."
   }
 }

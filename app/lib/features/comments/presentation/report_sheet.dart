@@ -87,7 +87,7 @@ class ReportDogMenu extends ConsumerWidget {
     return PopupMenuButton<_DogMenuAction>(
       tooltip: 'More',
       onSelected: (_) async {
-        if (!await requireAccount(context, 'report a dog') ||
+        if (!await requireAccount(context, AccountNeed.reportDog) ||
             !context.mounted) {
           return;
         }

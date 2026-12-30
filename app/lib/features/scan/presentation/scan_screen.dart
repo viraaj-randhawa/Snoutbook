@@ -118,7 +118,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   /// photo, so it must be the one scanned (L4).
   Future<void> _scanCaptured(CameraShot shot) async {
     if (_result != null) return;
-    if (!await requireAccount(context, 'scan a dog') || !mounted) return;
+    if (!await requireAccount(context, AccountNeed.scan) || !mounted) return;
     if (_result != null) return;
     await _scan(shot.bytes, (
       place: null,
@@ -262,7 +262,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     _picking = true;
     final ScanPhoto? picked;
     try {
-      if (!await requireAccount(context, 'scan a dog') || !mounted) return;
+      if (!await requireAccount(context, AccountNeed.scan) || !mounted) return;
       picked = await _openGallery();
     } finally {
       _picking = false;

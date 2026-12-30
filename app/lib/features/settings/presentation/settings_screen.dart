@@ -70,7 +70,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   InsetRow(
                     key: const Key('settings-sign-up'),
                     label: l10n.settingsSignUp,
-                    onTap: () => requireAccount(context, 'use all of Snoutbook'),
+                    onTap: () => requireAccount(context, AccountNeed.everything),
                   )
                 else ...[
                   if (avatars && !_editingName) AvatarRow(user: user),

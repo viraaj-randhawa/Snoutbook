@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/format/text_limits.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/announced.dart';
@@ -70,9 +71,9 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
           _otpError = switch (e) {
             // Only "Resend" knows a link went out just before.
             AuthFailure(kind: AuthFailureKind.tooSoon) => _sent
-                ? 'We just sent you a link. Wait a minute before asking for another.'
-                : 'Too many tries right now. Wait a few minutes and try again.',
-            _ => 'Couldn’t send the link. Check your connection and try again.',
+                ? l10n.signUpLinkTooSoon
+                : l10n.signUpTooManyTries,
+            _ => l10n.signUpLinkNotSent,
           };
         });
       }
@@ -106,7 +107,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
     final otp = ref.watch(emailOtpAuthProvider);
     if (otp != null) {
       return Scaffold(
-        appBar: AppBar(title: Text(_sent ? 'Check your email' : 'Create account')),
+        appBar: AppBar(title: Text(_sent ? l10n.signUpCheckEmail : l10n.accountCreate)),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -115,11 +116,10 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                   ? ListView(
                       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: AppSpace.l),
                       children: [
-                        Heading(Text('Check your email', style: theme.textTheme.headlineMedium)),
+                        Heading(Text(l10n.signUpCheckEmail, style: theme.textTheme.headlineMedium)),
                         const SizedBox(height: AppSpace.s),
                         Text(
-                          'We sent a sign-in link to ${_email.text.trim()}. Open it on '
-                          'this phone to come back here and set your password.',
+                          l10n.signUpLinkSent(email: _email.text.trim()),
                           style: theme.textTheme.bodyLarge?.copyWith(color: context.snout.inkMuted),
                         ),
                         const SizedBox(height: AppSpace.l),
@@ -132,12 +132,12 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                           busy: _sendingOtp,
                           onPressed: _sendingOtp ? null : _sendOtp,
                           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                          child: const Text('Resend link'),
+                          child: Text(l10n.signUpResend),
                         ),
                         TextButton(
                           key: const Key('otp-change-email'),
                           onPressed: _sendingOtp ? null : () => setState(() => _sent = false),
-                          child: const Text('Use a different email'),
+                          child: Text(l10n.signUpOtherEmail),
                         ),
                       ],
                     )
@@ -147,7 +147,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 32, vertical: AppSpace.l),
                         children: [
                           Text(
-                            'Enter your email. We’ll send a link that opens Snoutbook so you can set your password here.',
+                            l10n.signUpIntro,
                             style: theme.textTheme.bodyMedium?.copyWith(color: context.snout.inkMuted, height: 1.4),
                           ),
                           const SizedBox(height: AppSpace.l),
@@ -160,14 +160,14 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                             controller: _email,
                             keyboardType: TextInputType.emailAddress,
                             autofillHints: const [AutofillHints.email],
-                            decoration: const InputDecoration(
-                              labelText: 'Email',
-                              border: OutlineInputBorder(),
+                            decoration: InputDecoration(
+                              labelText: l10n.accountEmail,
+                              border: const OutlineInputBorder(),
                             ),
                             validator: (v) {
                               final email = v?.trim() ?? '';
-                              if (email.isEmpty) return 'Enter your email';
-                              if (!email.contains('@')) return 'That doesn’t look like an email address';
+                              if (email.isEmpty) return l10n.accountEmailRequired;
+                              if (!email.contains('@')) return l10n.accountEmailInvalid;
                               return null;
                             },
                             onFieldSubmitted: (_) => _sendOtp(),
@@ -178,7 +178,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                             busy: _sendingOtp,
                             onPressed: _sendingOtp ? null : _sendOtp,
                             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                            child: const Text('Send link'),
+                            child: Text(l10n.signUpSendLink),
                           ),
                         ],
                       ),
@@ -193,7 +193,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
     final busy = auth.isLoading || pending != null;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Create account')),
+      appBar: AppBar(title: Text(l10n.accountCreate)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -205,7 +205,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                     horizontal: 32, vertical: AppSpace.l),
                 children: [
                   Text(
-                    'Your name is shown on dogs you register.',
+                    l10n.signUpNameNote,
                     style: theme.textTheme.bodyMedium
                         ?.copyWith(color: context.snout.inkMuted, height: 1.4),
                   ),
@@ -221,12 +221,12 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                     autofillHints: const [AutofillHints.name],
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
-                      labelText: 'Your name',
+                      labelText: l10n.accountName,
                       border: const OutlineInputBorder(),
                       counterText: runeCounterText(_name.text, kMaxNameLength),
                     ),
                     validator: (v) => (v == null || v.trim().isEmpty)
-                        ? 'A name is required'
+                        ? l10n.accountNameRequired
                         : null,
                   ),
                   const SizedBox(height: 12),
@@ -234,15 +234,15 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                     controller: _email,
                     keyboardType: TextInputType.emailAddress,
                     autofillHints: const [AutofillHints.email],
-                    decoration: const InputDecoration(
-                      labelText: 'Email',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.accountEmail,
+                      border: const OutlineInputBorder(),
                     ),
                     validator: (v) {
                       final email = v?.trim() ?? '';
-                      if (email.isEmpty) return 'Enter your email';
+                      if (email.isEmpty) return l10n.accountEmailRequired;
                       if (!email.contains('@')) {
-                        return 'That doesn’t look like an email address';
+                        return l10n.accountEmailInvalid;
                       }
                       return null;
                     },
@@ -252,15 +252,15 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                     controller: _password,
                     obscureText: true,
                     autofillHints: const [AutofillHints.newPassword],
-                    decoration: const InputDecoration(
-                      labelText: 'Password',
-                      helperText: 'At least 8 characters',
+                    decoration: InputDecoration(
+                      labelText: l10n.commonPassword,
+                      helperText: l10n.accountPasswordHelp,
                       helperMaxLines: 3,
                       errorMaxLines: 4,
-                      border: OutlineInputBorder(),
+                      border: const OutlineInputBorder(),
                     ),
                     validator: (v) => (v == null || v.length < 8)
-                        ? 'Passwords need at least 8 characters'
+                        ? l10n.accountPasswordTooShort
                         : null,
                     onFieldSubmitted: (_) => busy ? null : _submit(),
                   ),
@@ -271,7 +271,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                     style: FilledButton.styleFrom(
                       minimumSize: const Size.fromHeight(52),
                     ),
-                    child: const Text('Create account'),
+                    child: Text(l10n.accountCreate),
                   ),
                 ],
               ),

@@ -22,7 +22,7 @@ Future<void> _open(WidgetTester tester, FakeAuthRepository auth) async {
         resizeToAvoidBottomInset: false,
         body: Align(
           alignment: Alignment.bottomCenter,
-          child: FractionallySizedBox(heightFactor: 0.92, child: AccountSheet(toDo: 'add dogs')),
+          child: FractionallySizedBox(heightFactor: 0.92, child: AccountSheet(need: AccountNeed.addDog)),
         ),
       ),
     ),
@@ -51,7 +51,7 @@ Future<void> _openOver(WidgetTester tester, FakeAuthRepository auth,
       home: Scaffold(
         body: Builder(
           builder: (context) => TextButton(
-            onPressed: () => requireAccount(context, 'keep your dogs'),
+            onPressed: () => requireAccount(context, AccountNeed.keepDogs),
             child: const Text('Open'),
           ),
         ),

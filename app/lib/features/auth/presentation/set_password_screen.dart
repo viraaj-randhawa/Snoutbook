@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/large_text.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/snout_tokens.dart';
@@ -56,11 +57,10 @@ class _SetPasswordScreenState extends ConsumerState<SetPasswordScreen> {
           _busy = false;
           _error = switch (e) {
             AuthFailure(kind: AuthFailureKind.weakPassword) =>
-              'That password is too easy to guess. Choose a different one.',
+              l10n.passwordTooEasy,
             AuthFailure(kind: AuthFailureKind.network) =>
-              'Couldn’t save your password. Check your connection and try again.',
-            _ => 'Couldn’t save your password. Try again, or sign out and ask '
-                'for a new link.',
+              l10n.passwordNotSavedOffline,
+            _ => l10n.passwordNotSaved,
           };
         });
       }
@@ -72,7 +72,7 @@ class _SetPasswordScreenState extends ConsumerState<SetPasswordScreen> {
     final t = context.snout;
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Set a password')),
+      appBar: AppBar(title: Text(l10n.passwordSetTitle)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -83,7 +83,7 @@ class _SetPasswordScreenState extends ConsumerState<SetPasswordScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 32, vertical: AppSpace.l),
                 children: [
                   Text(
-                    'Email confirmed. Choose a password so you can sign in anytime.',
+                    l10n.passwordSetNote,
                     style: theme.textTheme.bodyMedium?.copyWith(color: t.inkMuted),
                   ),
                   const SizedBox(height: AppSpace.l),
@@ -97,15 +97,15 @@ class _SetPasswordScreenState extends ConsumerState<SetPasswordScreen> {
                     controller: _password,
                     obscureText: true,
                     autofillHints: const [AutofillHints.newPassword],
-                    decoration: const InputDecoration(
-                      labelText: 'Password',
-                      helperText: 'At least 8 characters',
+                    decoration: InputDecoration(
+                      labelText: l10n.commonPassword,
+                      helperText: l10n.accountPasswordHelp,
                       helperMaxLines: 3,
                       errorMaxLines: 4,
-                      border: OutlineInputBorder(),
+                      border: const OutlineInputBorder(),
                     ),
                     validator: (v) => (v == null || v.length < 8)
-                        ? 'Passwords need at least 8 characters'
+                        ? l10n.accountPasswordTooShort
                         : null,
                   ),
                   const SizedBox(height: 12),
@@ -114,12 +114,12 @@ class _SetPasswordScreenState extends ConsumerState<SetPasswordScreen> {
                     controller: _again,
                     obscureText: true,
                     autofillHints: const [AutofillHints.newPassword],
-                    decoration: const InputDecoration(
-                      label: FieldWords('Confirm password'),
+                    decoration: InputDecoration(
+                      label: FieldWords(l10n.passwordConfirm),
                       errorMaxLines: 4,
-                      border: OutlineInputBorder(),
+                      border: const OutlineInputBorder(),
                     ),
-                    validator: (v) => v != _password.text ? 'Passwords don’t match' : null,
+                    validator: (v) => v != _password.text ? l10n.passwordsDiffer : null,
                     onFieldSubmitted: (_) => _submit(),
                   ),
                   const SizedBox(height: AppSpace.l),
@@ -128,7 +128,7 @@ class _SetPasswordScreenState extends ConsumerState<SetPasswordScreen> {
                     busy: _busy,
                     onPressed: _busy ? null : _submit,
                     style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                    child: const Text('Continue'),
+                    child: Text(l10n.commonContinue),
                   ),
                   const SizedBox(height: AppSpace.s),
                   // The router keeps them on this page, after a restart too.
@@ -138,7 +138,7 @@ class _SetPasswordScreenState extends ConsumerState<SetPasswordScreen> {
                         ? null
                         : () => unawaited(
                             ref.read(authControllerProvider.notifier).signOut()),
-                    child: const Text('Sign out'),
+                    child: Text(l10n.commonSignOut),
                   ),
                 ],
               ),
