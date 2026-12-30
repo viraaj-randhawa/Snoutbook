@@ -17,8 +17,11 @@ const _all = bool.fromEnvironment('ALL_LANGUAGES');
 final languagesProvider = Provider<Map<String, String>>((ref) => {
       for (final locale in AppL10n.supportedLocales)
         if (_all || _released.contains(locale.languageCode))
-          locale.languageCode: lookupAppL10n(locale).languageName,
+          locale.languageCode: _ownName(lookupAppL10n(locale)),
     });
+
+/// In [l10n]'s own language, which is not always the app's.
+String _ownName(AppL10n l10n) => l10n.languageName;
 
 /// Where the phone remembers the language picked in Settings.
 const kLanguageKey = 'language';
