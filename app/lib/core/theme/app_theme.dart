@@ -6,6 +6,7 @@ import '../widgets/notebook/notebook_paper.dart';
 import '../widgets/notebook/pencil.dart';
 import '../widgets/notebook/pencil_input_border.dart';
 import 'notebook_type.dart';
+import 'script_type.dart';
 import 'snout_tokens.dart';
 
 /// Corner radii (DESIGN-notebook.md, Shape): 2 pt photos, rows and tags, 4 pt
@@ -36,8 +37,11 @@ ThemeData buildDarkTheme() => _buildTheme(SnoutTokens.dark);
 ThemeData buildLightContrastTheme() => _buildTheme(SnoutTokens.lightStrong);
 ThemeData buildDarkContrastTheme() => _buildTheme(SnoutTokens.darkStrong);
 
+/// Any of them for a language in another script (script_theme.dart).
+ThemeData buildScriptTheme(SnoutTokens t, ScriptType script) => _buildTheme(t, script);
+
 /// Colours come only from [SnoutTokens]; nothing here hardcodes one.
-ThemeData _buildTheme(SnoutTokens t) {
+ThemeData _buildTheme(SnoutTokens t, [ScriptType? script]) {
   final scheme = ColorScheme(
     brightness: t.brightness,
     primary: t.ink,
@@ -75,7 +79,7 @@ ThemeData _buildTheme(SnoutTokens t) {
 
   final base = ThemeData(colorScheme: scheme, useMaterial3: true);
 
-  final text = notebookTextTheme(t);
+  final text = notebookTextTheme(t, script);
 
   // R9-10 (notes/r9-mockups/handdrawn.html): buttons, chips and fields are
   // drawn in pencil, here once so every screen gets them unchanged.
@@ -112,7 +116,7 @@ ThemeData _buildTheme(SnoutTokens t) {
       textTheme: CupertinoTextThemeData(
         primaryColor: t.ink,
         textStyle: text.bodyLarge,
-        navTitleTextStyle: notebookNavTitle(t),
+        navTitleTextStyle: navTitleIn(t, script),
         navLargeTitleTextStyle: text.headlineLarge,
         navActionTextStyle: text.bodyLarge,
       ),
@@ -136,7 +140,7 @@ ThemeData _buildTheme(SnoutTokens t) {
       foregroundColor: t.ink,
       elevation: 0,
       scrolledUnderElevation: 0,
-      titleTextStyle: notebookNavTitle(t),
+      titleTextStyle: navTitleIn(t, script),
     ),
     cardTheme: CardThemeData(
       color: t.raised,

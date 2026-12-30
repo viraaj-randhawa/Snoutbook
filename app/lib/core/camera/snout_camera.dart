@@ -20,6 +20,7 @@ import '../l10n/l10n.dart';
 import '../motion/haptics.dart';
 import '../motion/springs.dart';
 import '../theme/app_theme.dart';
+import '../theme/script_type.dart';
 import '../theme/snout_tokens.dart';
 import '../widgets/notebook/pencil.dart';
 import 'camera_pencil.dart';
@@ -1058,7 +1059,7 @@ class LiveDogChip extends StatelessWidget {
                       color: t.camInk,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      letterSpacing: 1.44,
+                      letterSpacing: tracking(1.44),
                       shadows: kCamTextHalo,
                     ),
                   ),
@@ -1643,7 +1644,7 @@ class _Print extends StatelessWidget {
                       style: (Theme.of(context).textTheme.labelSmall ?? const TextStyle()).copyWith(
                         color: t.inkMuted,
                         fontSize: 10,
-                        letterSpacing: 0.8,
+                        letterSpacing: tracking(0.8),
                       ),
                     ),
                   ),

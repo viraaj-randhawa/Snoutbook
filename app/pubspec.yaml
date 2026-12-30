@@ -148,6 +148,40 @@ flutter:
     - family: PhosphorRegular
       fonts:
         - asset: assets/icons/Phosphor-Regular.ttf
+    # The letters of the other scripts: a drawn face for headings and a plain one
+    # for text (lib/core/theme/script_type.dart). SIL OFL, files unchanged.
+    - family: Amita
+      fonts:
+        - asset: assets/fonts/Amita-Regular.ttf
+    - family: IBM Plex Sans Devanagari
+      fonts:
+        - asset: assets/fonts/IBMPlexSansDevanagari-Regular.ttf
+        - asset: assets/fonts/IBMPlexSansDevanagari-SemiBold.ttf
+          weight: 600
+    - family: Atma
+      fonts:
+        - asset: assets/fonts/Atma-Medium.ttf
+    - family: Hind Siliguri
+      fonts:
+        - asset: assets/fonts/HindSiliguri-Regular.ttf
+        - asset: assets/fonts/HindSiliguri-SemiBold.ttf
+          weight: 600
+    - family: Suranna
+      fonts:
+        - asset: assets/fonts/Suranna-Regular.ttf
+    - family: Hind Guntur
+      fonts:
+        - asset: assets/fonts/HindGuntur-Regular.ttf
+        - asset: assets/fonts/HindGuntur-SemiBold.ttf
+          weight: 600
+    - family: Benne
+      fonts:
+        - asset: assets/fonts/Benne-Regular.ttf
+    - family: Noto Sans Kannada
+      fonts:
+        - asset: assets/fonts/NotoSansKannada-Regular.ttf
+        - asset: assets/fonts/NotoSansKannada-SemiBold.ttf
+          weight: 600
 
   assets:
     # Curated breed knowledge (F-012, ADR-0011). Bundled rather than fetched:

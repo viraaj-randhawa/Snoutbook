@@ -14,6 +14,7 @@ import '../../../core/location/geohash.dart';
 import '../../../core/motion/haptics.dart';
 import '../../../core/motion/springs.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/l10n/around.dart';
 import '../../../core/widgets/decode_width.dart';
@@ -842,7 +843,7 @@ class _StampLine extends StatelessWidget {
             text.toUpperCase(),
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
                   fontSize: 12,
-                  letterSpacing: 1.5,
+                  letterSpacing: tracking(1.5),
                   color: color,
                 ),
           ),
@@ -876,7 +877,7 @@ class _RubberStamp extends StatelessWidget {
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
-                letterSpacing: 3,
+                letterSpacing: tracking(3),
                 color: color,
               ),
         ),
@@ -917,7 +918,7 @@ class _ScoreBar extends StatelessWidget {
       excludeSemantics: true,
       child: Row(
         children: [
-          Text(label, style: mono?.copyWith(letterSpacing: 1)),
+          Text(label, style: mono?.copyWith(letterSpacing: tracking(1))),
           const SizedBox(width: AppSpace.s),
           Expanded(
             child: SizedBox(

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/decode_width.dart';
 import '../../../core/widgets/notebook/notebook_objects.dart';
@@ -200,7 +201,7 @@ class _ScanWaitViewState extends State<ScanWaitView>
                         Flexible(
                           child: Text(
                             said.replaceAll('…', '').toUpperCase(),
-                            style: mono.copyWith(color: t.inkMuted, letterSpacing: 1.2),
+                            style: mono.copyWith(color: t.inkMuted, letterSpacing: tracking(1.2)),
                           ),
                         ),
                       ],
