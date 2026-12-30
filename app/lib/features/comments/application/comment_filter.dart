@@ -11,6 +11,10 @@
 /// "chink" ("a chink in the armour").
 ///
 /// Covers English and common Hindi/Hinglish, in Latin and Devanagari script.
+///
+/// The service (`ai-service/app/admin/name_filter.py`) and the database
+/// (`name_blocked`) hold the same lists and rules. A change is made in all
+/// three; `tools/fixtures/word_filter_cases.json` is run against each.
 library;
 
 import '../../../core/l10n/l10n.dart';
@@ -43,6 +47,7 @@ const _words = <String>[
 const _fragments = <String>[
   'fuck', 'nigger', 'nigga', 'motherfuck',
   'madarchod', 'maderchod', 'behenchod', 'bhenchod', 'benchod',
+  'behanchod', 'bahenchod', 'bahanchod',
   'bhosdi', 'bhosad', 'chutiya', 'chutiye', 'chutia',
   'मादरचोद', 'बहनचोद', 'भेनचोद', 'भोसड़', 'भोसडी', 'चूतिया', 'चुतिया',
 ];
@@ -50,6 +55,7 @@ const _fragments = <String>[
 /// Phrases, matched on whole words.
 const _phrases = <String>[
   'kill yourself', 'kill urself', 'hope you die',
+  'madar chod', 'मादर चोद', 'बहन चोद',
 ];
 
 /// Leetspeak and symbol stand-ins for letters.
@@ -57,6 +63,30 @@ const _leet = <String, String>{
   '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't',
   '@': 'a', r'$': 's', '!': 'i', '*': 'u',
 };
+
+/// Signs that don't change the word: zero-width joiners, visarga, avagraha.
+final _silent = RegExp('[\u200C\u200D\u0903\u093D]');
+
+/// Devanagari and Bengali letters with a nukta, typed as one letter or as
+/// letter + nukta, are read as the bare letter.
+const _nukta = <String, String>{
+  '\u0958': '\u0915', '\u0959': '\u0916', '\u095A': '\u0917',
+  '\u095B': '\u091C', '\u095C': '\u0921', '\u095D': '\u0922',
+  '\u095E': '\u092B', '\u095F': '\u092F', '\u09DC': '\u09A1',
+  '\u09DD': '\u09A2', '\u09DF': '\u09AF', '\u093C': '', '\u09BC': '',
+};
+
+/// One nasal sound, three spellings: half n or half retroflex n before "da",
+/// and chandrabindu after a vowel sign, are read as anusvara.
+final _halfNasal = RegExp('[\u0923\u0928]\u094D(?=\u0921)');
+final _chandrabindu = RegExp('([\u093E-\u094C])\u0901');
+
+/// A word is letters of one kind: Latin, or an Indian script (Devanagari to
+/// Malayalam) without its digits and full stops.
+final _word = RegExp(
+    '[a-z]+|[\u0900-\u0963\u0971-\u09E5\u09F0-\u0A65\u0A70-\u0AE5'
+    '\u0AF0-\u0B65\u0B70-\u0BE5\u0BF0-\u0C65\u0C70-\u0CE5\u0CF0-\u0D65'
+    '\u0D70-\u0D7F]+');
 
 final _wordSet = {for (final w in _words) ..._forms(w)};
 // Fragments are not collapsed: "nigger" would become "niger", inside
@@ -94,40 +124,33 @@ Iterable<String> _forms(String s) {
 
 String _normalise(String s) => _tokenise(s, leet: false).join(' ');
 
-/// Splits [text] into lower-case words of letters (Latin or Devanagari).
+/// Splits [text] into lower-case words of letters ([_word]).
 /// Runs of single letters are joined, so "f u c k" and "f.u.c.k" are read as
-/// one word.
+/// one word (one per kind of letter).
 List<String> _tokenise(String text, {required bool leet}) {
-  // Zero-width joiners shape Devanagari but would split a word in two.
-  var s = text.toLowerCase().replaceAll(RegExp('[\u200C\u200D]'), '');
-  if (leet) {
-    s = s.split('').map((c) => _leet[c] ?? c).join();
-  }
-  // Devanagari nukta: one letter can be typed precomposed or as letter +
-  // nukta. Fold both to the letter without it.
+  var s = text.toLowerCase().replaceAll(_silent, '');
+  if (leet) s = s.split('').map((c) => _leet[c] ?? c).join();
   s = s
-      .replaceAll('ड़', 'ड') // ड़ → ड
-      .replaceAll('ढ़', 'ढ') // ढ़ → ढ
-      .replaceAll('ज़', 'ज') // ज़ → ज
-      .replaceAll('़', '');
-  final raw = s
-      .split(RegExp(r'[^a-zऀ-ॿ]+'))
-      .where((w) => w.isNotEmpty)
-      .toList();
+      .split('')
+      .map((c) => _nukta[c] ?? c)
+      .join()
+      .replaceAll(_halfNasal, '\u0902')
+      .replaceAllMapped(_chandrabindu, (m) => '${m[1]}\u0902');
+  Iterable<String> wordsIn(String t) => _word.allMatches(t).map((m) => m[0]!);
   final out = <String>[];
   final run = StringBuffer();
-  for (final w in raw) {
+  for (final w in wordsIn(s)) {
     if (w.length == 1) {
       run.write(w);
       continue;
     }
     if (run.isNotEmpty) {
-      out.add(run.toString());
+      out.addAll(wordsIn(run.toString()));
       run.clear();
     }
     out.add(w);
   }
-  if (run.isNotEmpty) out.add(run.toString());
+  if (run.isNotEmpty) out.addAll(wordsIn(run.toString()));
   return out;
 }
 
