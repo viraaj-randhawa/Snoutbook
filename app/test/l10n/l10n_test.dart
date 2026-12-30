@@ -45,15 +45,17 @@ void main() {
         }
       }
     });
-    expect(found, isEmpty,
-        reason: 'Put these in lib/l10n/app_en.arb and use l10n.<key>. A text that people '
-            'never see goes in test/l10n/not_for_people.txt.\n${found.join('\n')}\n');
-    final moved = notMoved.difference(stillThere);
-    expect(moved, isEmpty,
-        reason: 'Nothing left to move: take these out of not_moved.txt.\n${moved.join('\n')}\n');
-    final gone = notForPeople.difference(used);
-    expect(gone, isEmpty,
-        reason: 'No longer in the code: take these out of not_for_people.txt.\n${gone.join('\n')}\n');
+    String list(String what, Iterable<String> lines) =>
+        lines.isEmpty ? '' : '$what\n${lines.join('\n')}\n\n';
+    final wrong = list(
+            'Put these in lib/l10n/app_en.arb and use l10n.<key>. A text that people never '
+            'see goes in test/l10n/not_for_people.txt.',
+            found) +
+        list('Nothing left to move: take these out of not_moved.txt.',
+            notMoved.difference(stillThere)) +
+        list('No longer in the code: take these out of not_for_people.txt.',
+            notForPeople.difference(used));
+    if (wrong.isNotEmpty) fail(wrong);
   });
 
   test('the check finds a text outside the .arb files', () {

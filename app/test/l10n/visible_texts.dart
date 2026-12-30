@@ -6,8 +6,8 @@ import 'package:analyzer/dart/ast/visitor.dart';
 /// Calls whose texts nobody sees: keys, logs, developer errors, the server's
 /// names for things.
 const _unseenCalls = {
-  'Key', 'ValueKey', 'PageStorageKey', 'RegExp', 'MethodChannel', 'EventChannel',
-  'debugPrint', 'reportFailure', 'assert',
+  'Key', 'ValueKey', 'PageStorageKey', 'RegExp', 'DateFormat', '_format', 'MethodChannel', 'EventChannel',
+  'debugPrint', 'reportFailure', 'unknownAuthFailure', 'assert',
   'StateError', 'ArgumentError', 'UnsupportedError', 'UnimplementedError', 'FormatException',
   'fromEnvironment', 'parse', 'from', 'select', 'rpc', 'eq', 'order',
   'contains', 'startsWith', 'endsWith', 'replaceAll', 'replaceFirst', 'split', 'indexOf',
