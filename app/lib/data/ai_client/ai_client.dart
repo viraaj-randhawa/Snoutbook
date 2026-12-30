@@ -40,7 +40,7 @@ class AiClientException implements Exception {
 /// it knows whether a minute or a day is meant. In another language [message]
 /// is the app's own sentence for the one it means.
 class ScanLimitException extends AiClientException {
-  const ScanLimitException(String said) : super(said, code: said);
+  const ScanLimitException(super.message) : super(code: message);
 
   @override
   String get message {
