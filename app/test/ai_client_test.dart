@@ -107,6 +107,10 @@ void main() {
 
       expect(await said('Enough. Come back tomorrow.'), l10n.scanLimitDay);
       expect(await said('Enough for now.'), l10n.scanLimitMoment);
+      // Our error reports stay readable.
+      expect(const ScanLimitException('Enough for now.').toString(), contains('Enough for now.'));
+      expect(const AiClientException('इंटरनेट देख लें।', code: 'offline').toString(),
+          'AiClientException(offline)');
     });
 
     test('any other refusal is still just no ticket', () async {

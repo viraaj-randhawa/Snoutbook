@@ -36,6 +36,41 @@ Set<String> visibleTexts(String source) {
   return finder.found;
 }
 
+/// Variables outside functions that hold a text of the app: they keep it in the
+/// language it was first read in when the person changes to another.
+Set<String> frozenTexts(String source) {
+  final finder = _FrozenFinder();
+  parseString(content: source, throwIfDiagnostics: false).unit.accept(finder);
+  return finder.found;
+}
+
+class _FrozenFinder extends RecursiveAstVisitor<void> {
+  final found = <String>{};
+  String? _variable;
+
+  @override
+  void visitTopLevelVariableDeclaration(TopLevelVariableDeclaration node) => _enter(node.variables);
+  @override
+  void visitFieldDeclaration(FieldDeclaration node) => _enter(node.fields);
+
+  void _enter(VariableDeclarationList list) {
+    for (final v in list.variables) {
+      _variable = v.name.lexeme;
+      v.initializer?.accept(this);
+      _variable = null;
+    }
+  }
+
+  // Read again at every call.
+  @override
+  void visitFunctionExpression(FunctionExpression node) {}
+
+  @override
+  void visitSimpleIdentifier(SimpleIdentifier node) {
+    if (node.name == 'l10n' && _variable != null) found.add(_variable!);
+  }
+}
+
 class _Finder extends RecursiveAstVisitor<void> {
   final found = <String>{};
 
