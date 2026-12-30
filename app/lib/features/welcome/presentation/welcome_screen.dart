@@ -510,9 +510,12 @@ class _MapPreview extends StatelessWidget {
                 border: Border.all(color: t.ink, width: 1.5),
                 borderRadius: BorderRadius.circular(4),
               ),
-              child: Text(name.characters.first,
-                  style: text.headlineSmall
-                      ?.copyWith(color: active ? t.onHighlighter : t.ink)),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(name.characters.first,
+                    style: text.headlineSmall
+                        ?.copyWith(color: active ? t.onHighlighter : t.ink)),
+              ),
             ),
             const SizedBox(height: 2),
             Container(
