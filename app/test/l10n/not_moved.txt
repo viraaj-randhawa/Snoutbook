@@ -73,7 +73,6 @@ lib/features/scan/presentation/scan_result_view.dart
 lib/features/scan/presentation/scan_screen.dart
 lib/features/scan/presentation/scan_wait.dart
 lib/features/shell/application/policy_notice.dart
-lib/features/shell/presentation/main_shell.dart
 lib/features/shell/presentation/name_edit.dart
 lib/features/shell/presentation/name_sheet.dart
 lib/features/shell/presentation/policy_notice_card.dart
