@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/snout_tokens.dart';
 import 'announced.dart';
 import 'busy.dart';
@@ -33,7 +34,7 @@ class NotLoaded extends StatelessWidget {
               alignment: AlignmentDirectional.centerStart,
             ),
             onPressed: onRetry,
-            child: const Text('Try again'),
+            child: Text(l10n.commonTryAgain),
           ),
         ],
       ));

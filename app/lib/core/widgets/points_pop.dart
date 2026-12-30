@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 
+import '../l10n/l10n.dart';
 import '../motion/haptics.dart';
 import '../motion/springs.dart';
 import '../theme/snout_tokens.dart';
@@ -137,7 +138,7 @@ class _PointsPopState extends State<PointsPop>
           );
     return Semantics(
       liveRegion: true,
-      label: gained ? '${widget.points} points' : text,
+      label: gained ? l10n.commonPoints(points: widget.points) : text,
       excludeSemantics: true,
       child: AnimatedBuilder(
         animation: _c,

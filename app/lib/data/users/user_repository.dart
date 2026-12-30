@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/l10n/l10n.dart';
 import '../auth/app_user.dart';
 import '../dogs/dog_repository.dart' show firestoreProvider;
 import '../../core/env/backend.dart';
@@ -35,7 +36,7 @@ class ReservedNameException implements Exception {
   const ReservedNameException();
 
   /// What to tell them.
-  static const message = "That name can't be used. Pick another.";
+  static String get message => l10n.nameReserved;
 }
 
 class FirestoreUserRepository implements UserRepository {

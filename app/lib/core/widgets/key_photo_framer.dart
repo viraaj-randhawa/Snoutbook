@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../images/key_frame.dart';
+import '../l10n/l10n.dart';
 import '../theme/snout_tokens.dart';
 import 'heading.dart';
 import 'spring_sheet.dart';
@@ -68,14 +69,15 @@ Future<KeyFrame?> showKeyPhotoFramer(
   required Uint8List bytes,
   required KeyFrame initial,
   required KeyFrame fallback,
-  String title = 'Frame the photo',
+  String? title,
 }) {
   return showSpringSheet<KeyFrame>(
     context: context,
     // The sheet drags from its handle and text; the photo keeps its own
     // drags ([KeyPhotoFramer] claims them first).
     builder: (context, scroll) => _FramerSheet(
-        bytes: bytes, initial: initial, fallback: fallback, title: title),
+        bytes: bytes, initial: initial, fallback: fallback,
+        title: title ?? l10n.frameTitle),
   );
 }
 
@@ -112,7 +114,7 @@ class _FramerSheetState extends State<_FramerSheet> {
           Heading(Text(widget.title, style: theme.textTheme.titleLarge)),
           const SizedBox(height: 4),
           Text(
-            'The bright box is what the profile shows.',
+            l10n.frameNote,
             style: theme.textTheme.bodyMedium
                 ?.copyWith(color: context.snout.inkMuted),
           ),
@@ -134,14 +136,14 @@ class _FramerSheetState extends State<_FramerSheet> {
                     _frame = widget.fallback;
                     _generation++;
                   }),
-                  child: const Text('Reset'),
+                  child: Text(l10n.commonReset),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: FilledButton(
                   onPressed: () => Navigator.of(context).pop(_frame),
-                  child: const Text('Done'),
+                  child: Text(l10n.commonDone),
                 ),
               ),
             ],
@@ -284,8 +286,8 @@ class _KeyPhotoFramerState extends State<KeyPhotoFramer> {
     final t = context.snout;
     final shown = _shown;
     return Semantics(
-      label: 'Photo frame',
-      hint: 'Drag to move the photo, pinch to zoom',
+      label: l10n.frameSpoken,
+      hint: l10n.frameSpokenHint,
       image: true,
       // Claims a touch at once, so a drag on the photo moves the photo and
       // never the sheet it sits in.

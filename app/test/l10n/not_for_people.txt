@@ -14,3 +14,7 @@ lib/features/auth/presentation/sign_in_screen.dart | Snoutbook
 lib/data/supabase/legacy_claim.dart | Bearer {}
 lib/data/supabase/legacy_claim.dart | HTTP {}
 lib/data/supabase/legacy_claim.dart | no old token
+lib/features/shell/application/policy_notice.dart | kPolicyDate is not set
+lib/features/shell/application/policy_notice.dart | kPolicyDate {} is not a date
+lib/features/shell/application/policy_notice.dart | kPolicyDate {} is before the policy that changed
+lib/features/shell/application/policy_notice.dart | kPolicyDate {} is in the future

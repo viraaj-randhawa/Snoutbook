@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/notebook_type.dart';
 import '../../../core/theme/snout_tokens.dart';
@@ -14,44 +15,38 @@ import '../application/intro_seen.dart';
 typedef IntroPage = ({String stamp, String title, String body, String? meta});
 
 /// The 4-page onboarding flow (M1 Option B, 2026-12-19).
-/// The last page only shows where push works ([introPagesProvider]).
-final kIntroPages = <IntroPage>[
+/// The last page only shows where push works ([introPages]).
+List<IntroPage> get kIntroPages => [
   (
-    stamp: 'Field notebook',
-    title: 'A notebook for street dogs',
-    body: 'Give every dog on your street a page with photos, a name, and '
-        'where it hangs out.',
+    stamp: l10n.introNotebookStamp,
+    title: l10n.introNotebookTitle,
+    body: l10n.introNotebookBody,
     meta: null,
   ),
   (
-    stamp: 'Scan',
-    title: 'Which dog is it?',
-    body: 'Take a photo of a dog. Snoutbook shows you the dogs that live '
-        'nearby. Pick the one you see, or add a new one.',
+    stamp: l10n.introScanStamp,
+    title: l10n.introScanTitle,
+    body: l10n.introScanBody,
     meta: null,
   ),
   (
-    stamp: 'Explore',
-    title: 'Look around first',
-    body: 'Browse the map freely. Make an account whenever you want to scan, '
-        'add a dog, or leave a note.',
-    meta: '18+ REQUIRED TO CREATE AN ACCOUNT',
+    stamp: l10n.introExploreStamp,
+    title: l10n.introExploreTitle,
+    body: l10n.introExploreBody,
+    meta: l10n.introExploreAge,
   ),
   (
-    stamp: 'Dog updates',
-    title: 'Want updates near you?',
-    body: 'We’ll only ask once. You can pick which updates you want later in '
-        'Settings → Dog updates.',
-    meta: 'NO SPAM · CHANGE ANYTIME',
+    stamp: l10n.introUpdatesStamp,
+    title: l10n.introUpdatesTitle,
+    body: l10n.introUpdatesBody,
+    meta: l10n.introUpdatesMeta,
   ),
 ];
 
 /// The pages this phone gets. Android has no push yet (ADR-0049 § 6), so the
 /// page that offers notifications is left out there.
-final introPagesProvider = Provider<List<IntroPage>>((ref) =>
-    ref.watch(pushRepositoryProvider) != null
-        ? kIntroPages
-        : kIntroPages.sublist(0, kIntroPages.length - 1));
+List<IntroPage> introPages({required bool push}) =>
+    push ? kIntroPages : kIntroPages.sublist(0, kIntroPages.length - 1);
 
 /// The first-run intro (M1 Option B): 4 notebook pages shown once per install
 /// at a signed-out launch. Notification permission is asked only here, when
@@ -90,8 +85,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   }
 
   Future<void> _next() async {
-    if (_at == ref.read(introPagesProvider).length - 1) {
-      return _done(askNotifications: ref.read(pushRepositoryProvider) != null);
+    final push = ref.read(pushRepositoryProvider) != null;
+    if (_at == introPages(push: push).length - 1) {
+      return _done(askNotifications: push);
     }
     if (MediaQuery.disableAnimationsOf(context)) {
       _pages.jumpToPage(_at + 1);
@@ -105,8 +101,8 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final t = context.snout;
-    final pages = ref.watch(introPagesProvider);
     final push = ref.watch(pushRepositoryProvider) != null;
+    final pages = introPages(push: push);
     final last = _at == pages.length - 1;
     final page = pages[_at];
     return Scaffold(
@@ -122,8 +118,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                     children: [
                       Expanded(
                         child: Text(
-                          '${page.stamp} · ${_at + 1} / ${pages.length}'
-                              .toUpperCase(),
+                          '${page.stamp} · ${_at + 1} / ${pages.length}',
                           style: theme.textTheme.labelSmall
                               ?.copyWith(color: t.inkMuted),
                         ),
@@ -136,7 +131,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                         child: TextButton(
                           key: const Key('intro-skip'),
                           onPressed: () => _done(askNotifications: false),
-                          child: const Text('Skip'),
+                          child: Text(l10n.introSkip),
                         ),
                       ),
                     ],
@@ -153,7 +148,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   ),
                 ),
                 Semantics(
-                  label: 'Page ${_at + 1} of ${pages.length}',
+                  label: l10n.introPageSpoken(page: _at + 1, pages: pages.length),
                   excludeSemantics: true,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -186,10 +181,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                         style: FilledButton.styleFrom(
                             minimumSize: const Size.fromHeight(52)),
                         child: Text(!last
-                            ? 'Next'
+                            ? l10n.commonNext
                             : push
-                                ? 'Turn on notifications'
-                                : 'Look around'),
+                                ? l10n.introTurnOn
+                                : l10n.introLookAround),
                       ),
                       if (last && push)
                         TextButton(
@@ -197,7 +192,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                           onPressed: () => _done(askNotifications: false),
                           style: TextButton.styleFrom(
                               minimumSize: const Size.fromHeight(44)),
-                          child: const Text('Not now'),
+                          child: Text(l10n.commonNotNow),
                         ),
                     ],
                   ),
@@ -317,7 +312,7 @@ class _DogCardPreview extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 7, vertical: 2),
                         color: t.highlighter,
-                        child: Text('KEY',
+                        child: Text(l10n.introKey,
                             style: text.labelSmall
                                 ?.copyWith(color: t.onHighlighter)),
                       ),
@@ -331,26 +326,26 @@ class _DogCardPreview extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
                 children: [
-                  Text('Biscuit', style: text.headlineMedium),
+                  Text(l10n.introDogBiscuit, style: text.headlineMedium),
                   Flexible(
-                    child: Text('NO. 014',
+                    child: Text(l10n.introEntryNumber,
                         style: text.labelSmall?.copyWith(color: t.inkMuted)),
                   ),
                 ],
               ),
-              Text('INDIRANAGAR · 12TH MAIN',
+              Text(l10n.introPlace,
                   style: text.labelSmall?.copyWith(color: t.inkMuted)),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 6,
                 runSpacing: 6,
                 children: [
-                  _MiniTag('Friendly', color: t.mint),
-                  _MiniTag('Ear notch', color: t.paper),
+                  _MiniTag(l10n.introTagFriendly, color: t.mint),
+                  _MiniTag(l10n.introTagEarNotch, color: t.paper),
                 ],
               ),
               const SizedBox(height: 8),
-              Text('Usually sleeps near the bakery gate.',
+              Text(l10n.introNote,
                   style: notebookNote(t)),
             ],
           ),
@@ -413,7 +408,7 @@ class _ScanPreview extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                   decoration:
                       BoxDecoration(border: Border.all(color: t.camInk)),
-                  child: Text('NEW ENTRY',
+                  child: Text(l10n.introNewEntry,
                       style: text.labelSmall
                           ?.copyWith(fontSize: 10, color: t.camInk)),
                 ),
@@ -435,7 +430,7 @@ class _ScanPreview extends StatelessWidget {
                           BoxDecoration(shape: BoxShape.circle, color: t.mint),
                     ),
                     const SizedBox(width: 6),
-                    Text('DOG IN FRAME',
+                    Text(l10n.introDogInFrame,
                         style: text.labelSmall
                             ?.copyWith(fontSize: 10, color: t.camInk)),
                   ],
@@ -469,8 +464,8 @@ class _ScanPreview extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Biscuit', style: text.titleLarge),
-                      Text('120 M AWAY',
+                      Text(l10n.introDogBiscuit, style: text.titleLarge),
+                      Text(l10n.introAway,
                           style: text.labelSmall
                               ?.copyWith(fontSize: 10, color: t.inkMuted)),
                     ],
@@ -483,7 +478,7 @@ class _ScanPreview extends StatelessWidget {
                     color: t.highlighter,
                     border: Border.all(color: t.ink),
                   ),
-                  child: Text('Pick',
+                  child: Text(l10n.introPick,
                       style: text.labelSmall
                           ?.copyWith(fontSize: 10, color: t.onHighlighter)),
                 ),
@@ -503,7 +498,7 @@ class _MapPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.snout;
     final text = Theme.of(context).textTheme;
-    Widget pin(String letter, String name, {bool active = false}) => Column(
+    Widget pin(String name, {bool active = false}) => Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
@@ -515,7 +510,7 @@ class _MapPreview extends StatelessWidget {
                 border: Border.all(color: t.ink, width: 1.5),
                 borderRadius: BorderRadius.circular(4),
               ),
-              child: Text(letter,
+              child: Text(name.characters.first,
                   style: text.headlineSmall
                       ?.copyWith(color: active ? t.onHighlighter : t.ink)),
             ),
@@ -544,9 +539,9 @@ class _MapPreview extends StatelessWidget {
         child: Stack(
           children: [
             Positioned(
-                left: 52, top: 64, child: pin('B', 'Biscuit', active: true)),
-            Positioned(right: 54, top: 38, child: pin('M', 'Milo')),
-            Positioned(left: 140, bottom: 28, child: pin('K', 'Kalu')),
+                left: 52, top: 64, child: pin(l10n.introDogBiscuit, active: true)),
+            Positioned(right: 54, top: 38, child: pin(l10n.introDogMilo)),
+            Positioned(left: 140, bottom: 28, child: pin(l10n.introDogKalu)),
           ],
         ),
       ),
@@ -615,19 +610,19 @@ class _DogUpdatesPreview extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('WHAT YOU’D GET',
+            Text(l10n.introWhatYouGet,
                 style: text.labelSmall?.copyWith(color: t.inkMuted)),
             const SizedBox(height: 10),
-            row(t.tomato, 'New dog on 12th Main',
-                'Someone added Biscuit near your usual area.', '2m'),
+            row(t.tomato, l10n.introPushNewTitle,
+                l10n.introPushNewBody, l10n.introPushNewTime),
             if (!short) ...[
               const SizedBox(height: 8),
-              row(t.mint, 'Update on Kalu',
-                  '“Fed and asleep outside the metro gate.”', '1h'),
+              row(t.mint, l10n.introPushNoteTitle,
+                  l10n.introPushNoteBody, l10n.introPushNoteTime),
             ],
             const SizedBox(height: 8),
-            row(t.highlighter, 'Weekly pack recap',
-                '3 dogs spotted near Indiranagar this week.', 'Mon'),
+            row(t.highlighter, l10n.introPushWeekTitle,
+                l10n.introPushWeekBody, l10n.introPushWeekTime),
           ],
         ),
       ),
