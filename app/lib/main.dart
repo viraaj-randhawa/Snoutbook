@@ -11,6 +11,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 import 'core/env/app_env.dart';
 import 'core/env/backend.dart';
 import 'core/errors/crash_reporter.dart';
+import 'core/l10n/app_language.dart';
 import 'core/l10n/follow_language.dart';
 import 'core/l10n/l10n.dart';
 import 'core/motion/phone_motion.dart';
@@ -107,6 +108,7 @@ Future<void> _main() async {
     await Firebase.initializeApp(options: firebaseOptionsFor(EnvConfig.fromEnvironment().env));
   }
   final introSeen = await readIntroSeen();
+  final language = await readLanguageChoice();
   final pendingPassword = await readPendingPassword();
   runApp(
     ProviderScope(
@@ -129,6 +131,7 @@ Future<void> _main() async {
         legacyClaimProvider.overrideWithValue(claim),
         signedOutBrowsingProvider.overrideWithValue(kSupabase),
         introSeenProvider.overrideWith(() => IntroSeen(introSeen)),
+        languageChoiceProvider.overrideWith(() => LanguageChoice(language)),
         pendingPasswordProvider
             .overrideWith(() => PendingPassword(pendingPassword)),
         if (kSupabase)
@@ -194,7 +197,10 @@ class PawIdApp extends ConsumerWidget {
       highContrastDarkTheme: buildDarkContrastTheme(),
       themeMode: ThemeMode.system,
       localizationsDelegates: AppL10n.localizationsDelegates,
-      supportedLocales: AppL10n.supportedLocales,
+      locale: ref.watch(appLocaleProvider),
+      supportedLocales: [
+        for (final code in ref.watch(languagesProvider).keys) Locale(code),
+      ],
       // The grid paper sits behind every screen; scaffolds stay transparent.
       builder: (context, child) => FollowLanguage(
         child: PhoneMotion(

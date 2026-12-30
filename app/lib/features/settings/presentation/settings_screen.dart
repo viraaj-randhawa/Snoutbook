@@ -25,6 +25,7 @@ import '../../../data/users/avatar_repository.dart';
 import '../../avatar/presentation/avatar_sheet.dart';
 import '../../auth/presentation/account_sheet.dart';
 import '../../auth/application/signed_out.dart';
+import 'language_row.dart';
 
 /// SETTINGS (round 8, spec 3.8), pushed from the gear on You: an iOS inset
 /// grouped list. Name · Notifications · Scans · About (every explanation the
@@ -117,6 +118,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 children: [SightingsReviewRow()],
               ),
             ],
+            const LanguageGroup(),
             InsetGroup(
               // The pencil line keeps its wobble in every language.
               seed: 'About',

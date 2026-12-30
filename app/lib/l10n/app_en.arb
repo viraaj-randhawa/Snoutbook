@@ -4783,5 +4783,17 @@
   "traitLook": "Typical look",
   "@traitLook": {
     "description": "Breed guide, name of a detail: what these dogs look like."
+  },
+  "languageName": "English",
+  "@languageName": {
+    "description": "The name of THIS language, in the language itself and its own letters (हिन्दी, বাংলা, मराठी, తెలుగు). Not the word for English. In the list of languages in Settings."
+  },
+  "languageLabel": "Language",
+  "@languageLabel": {
+    "description": "Settings row and title of its list: the language of the app."
+  },
+  "languagePhone": "Same as your phone",
+  "@languagePhone": {
+    "description": "Choice at the top of the list of languages: the app uses the language the phone is set to."
   }
 }

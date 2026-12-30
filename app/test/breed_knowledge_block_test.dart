@@ -69,7 +69,7 @@ Dog _dog({String? breedLabel, BreedEstimate? estimate}) => Dog(
 
 Widget _app(Dog dog) => ProviderScope(
       overrides: [
-        breedKnowledgeProvider
+        breedKnowledgeProvider('en')
             .overrideWith((ref) async => BreedKnowledgeBase.parse(_content)),
       ],
       child: MaterialApp(
