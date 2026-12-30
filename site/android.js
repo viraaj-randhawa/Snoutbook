@@ -48,7 +48,7 @@
     }).then(function (r) {
       if (r === "joined") {
         join.reset();
-        say(joinStatus, "You’re on the list. When the beta opens, Google Play will send an invite to " + email + ".", "good");
+        say(joinStatus, "You’re on the list. We’ll email the link to join to " + email + " when your place is ready.", "good");
       } else if (r === "already") {
         say(joinStatus, "You’re already on the list.", "good");
       } else if (r === "busy") {
