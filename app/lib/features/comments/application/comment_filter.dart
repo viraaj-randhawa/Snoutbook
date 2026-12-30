@@ -1,3 +1,5 @@
+import '../../../core/l10n/l10n.dart';
+
 /// A small client-side check for slurs and obvious abuse in comments (F-016).
 ///
 /// This is a speed bump, not moderation. It stops the most obvious words
@@ -14,8 +16,8 @@
 library;
 
 /// Shown when a comment is blocked. Plain, and does not repeat the word.
-const kFilteredCommentMessage =
-    'Your comment has words we don’t allow. Please change them and try again.';
+String get kFilteredCommentMessage =>
+    l10n.commentRefused;
 
 /// Whole words. A comment is blocked if any word in it is one of these.
 const _words = <String>[

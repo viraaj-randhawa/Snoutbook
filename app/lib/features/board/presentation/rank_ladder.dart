@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/motion/springs.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/notebook/pencil.dart';
@@ -39,20 +40,25 @@ class RankLadder extends StatelessWidget {
     final level = levelFor(points);
     final next = nextLevel(points);
     final current = levels.indexOf(level);
+    final ranks = [for (final l in levels) l.name].join(', ');
     final at = positionOf(points);
     final reduced = AppMotion.reduced(context);
 
     return Semantics(
       container: true,
-      label: 'Ranks: ${[for (final l in levels) l.name].join(', ')}. '
-          'You are a ${level.name}, '
-          '${next == null ? 'the top rank' : '${next.from - points} points from ${next.name}'}.',
+      label: next == null
+          ? l10n.ranksSpokenTop(ranks: ranks, level: level.name)
+          : l10n.ranksSpoken(
+              ranks: ranks,
+              level: level.name,
+              points: next.from - points,
+              next: next.name),
       excludeSemantics: true,
       child: Column(
         key: const Key('rank-ladder'),
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('RANKS', style: text.labelMedium?.copyWith(color: t.inkMuted)),
+          Text(l10n.ranksLabel, style: text.labelMedium?.copyWith(color: t.inkMuted)),
           LayoutBuilder(builder: (context, box) {
             final w = box.maxWidth;
             final col = w / levels.length;
@@ -86,8 +92,8 @@ class RankLadder extends StatelessWidget {
                     left: (youX - 32).clamp(0.0, w - 64),
                     width: 64,
                     bottom: 24,
-                    child: const Center(
-                      child: Tape(key: Key('ladder-you'), label: 'YOU'),
+                    child: Center(
+                      child: Tape(key: const Key('ladder-you'), label: l10n.boardYou),
                     ),
                   ),
                 ],
@@ -138,8 +144,9 @@ class RankLadder extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             next == null
-                ? 'THE TOP RANK'
-                : '${next.from - points} PTS TO ${next.name.toUpperCase()}',
+                ? l10n.rankTop
+                : l10n.rankToNext(
+                    points: next.from - points, level: next.name.toUpperCase()),
             key: const Key('ladder-next'),
             textAlign: TextAlign.right,
             style: text.labelMedium?.copyWith(color: t.inkMuted),

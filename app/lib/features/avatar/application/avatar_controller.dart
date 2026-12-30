@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 
 import '../../../core/env/backend.dart';
 import '../../../core/images/image_pipeline.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../data/ai_client/ai_client.dart';
 import '../../../data/supabase/client.dart';
 import '../../../data/users/avatar_repository.dart';
@@ -47,10 +48,10 @@ class AvatarEditState {
       AvatarEditState(uid: uid, bytes: bytes, removed: removed);
 }
 
-const kAvatarRefused = "That photo can't be used on Snoutbook. Try another.";
-const kAvatarFailed = "Your photo didn't upload. Try again.";
-const kAvatarNotOpened = "That photo couldn't be opened. Try another.";
-const kAvatarRemoveFailed = "Your photo wasn't removed. Try again.";
+String get kAvatarRefused => l10n.avatarRefused;
+String get kAvatarFailed => l10n.avatarFailed;
+String get kAvatarNotOpened => l10n.avatarNotOpened;
+String get kAvatarRemoveFailed => l10n.avatarNotRemoved;
 
 class AvatarEdit extends Notifier<AvatarEditState> {
   @override

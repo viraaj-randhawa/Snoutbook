@@ -5,6 +5,9 @@ import '../l10n/l10n.dart';
 /// "3 Mar", in the app's language.
 String shortDate(DateTime d) => _format('d MMM').format(d);
 
+/// "3 Mar 2025", in the app's language.
+String dateWithYear(DateTime d) => _format('d MMM y').format(d);
+
 /// "6 DEC 2026", as a stamp shows it.
 String stampDate(DateTime d) => _format('d MMM y').format(d).toUpperCase();
 
