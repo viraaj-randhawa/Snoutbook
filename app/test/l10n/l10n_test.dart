@@ -29,11 +29,9 @@ void main() {
   final english = _arb(File('lib/l10n/app_en.arb'));
 
   test('every text people see comes from the .arb files', () {
-    final notMoved = _list('not_moved.txt').toSet();
     final notForPeople = _list('not_for_people.txt').toSet();
     final found = <String>[];
     final used = <String>{};
-    final stillThere = <String>{};
     sources.forEach((path, source) {
       for (final text in visibleTexts(source)) {
         final line = '$path | ${text.replaceAll('\n', r'\n')}';
@@ -41,8 +39,6 @@ void main() {
           used.add(line);
         } else if (notForPeople.contains('$path | *')) {
           used.add('$path | *');
-        } else if (notMoved.contains(path)) {
-          stillThere.add(path);
         } else {
           found.add(line);
         }
@@ -54,8 +50,6 @@ void main() {
             'Put these in lib/l10n/app_en.arb and use l10n.<key>. A text that people never '
             'see goes in test/l10n/not_for_people.txt.',
             found) +
-        list('Nothing left to move: take these out of not_moved.txt.',
-            notMoved.difference(stillThere)) +
         list('No longer in the code: take these out of not_for_people.txt.',
             notForPeople.difference(used));
     if (wrong.isNotEmpty) fail(wrong);
@@ -79,6 +73,7 @@ void main() {
             final k = Dog(name: 'A dog');
             final l = Text('$n ${n == 1 ? 'puppy' : 'puppies'}');
             final m = Menu(labels: [if (ok) 'open']);
+            final o = 'dog_id, name, seen_at2';
             void log() => debugPrint('not in a log');
             @override
             String toString() => 'Not for logs $a';

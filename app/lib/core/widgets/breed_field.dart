@@ -142,10 +142,9 @@ class _BreedPickerState extends State<_BreedPicker> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final needle = _query.trim().toLowerCase();
     final entries = [
       for (final entry in kBreedDisplayNames.entries)
-        if (needle.isEmpty || entry.value.toLowerCase().contains(needle)) entry,
+        if (breedMatches(entry.key, _query)) entry,
     ];
 
     return Column(

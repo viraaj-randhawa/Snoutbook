@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 
 import '../../core/env/ai_backend_chooser.dart';
 import '../../core/env/app_env.dart';
+import '../../core/l10n/l10n.dart';
 import '../auth/auth_repository.dart';
 import '../dogs/dog.dart';
 import '../scan/scan_result.dart';
@@ -31,10 +32,18 @@ class AiClientException implements Exception {
   String toString() => 'AiClientException($message)';
 }
 
-/// Too many scans (429). [message] is the service's own sentence: only it
-/// knows whether a minute or a day is meant.
+/// Too many scans (429). The service answers with a sentence in English: only
+/// it knows whether a minute or a day is meant. In another language [message]
+/// is the app's own sentence for the one it means.
 class ScanLimitException extends AiClientException {
   const ScanLimitException(super.message);
+
+  @override
+  String get message {
+    final said = super.message;
+    if (l10n.localeName == 'en') return said;
+    return said.contains('tomorrow') ? l10n.scanLimitDay : l10n.scanLimitMoment;
+  }
 }
 
 /// Why the AI service kept a photo the owner asked to remove (409, sb26).
@@ -73,11 +82,10 @@ class PhotoRejected implements Exception {
 /// or a write named one the filter never passed (Postgres P0451 / P0452). The
 /// message is the app's own copy, shown as it is.
 class PhotoNotAllowedException extends AiClientException {
-  const PhotoNotAllowedException()
-      : super("This photo can't be used on Snoutbook. Please choose another "
-            'photo of the dog.');
+  const PhotoNotAllowedException() : super('');
 
-  const PhotoNotAllowedException._(super.message);
+  @override
+  String get message => l10n.photoRefused;
 
   @override
   String toString() => message;
@@ -86,9 +94,10 @@ class PhotoNotAllowedException extends AiClientException {
 /// The photo meant as the key photo is waiting for review (Postgres P0451):
 /// it stays, but another photo has to be the key photo (H3).
 class KeyPhotoInReviewException extends PhotoNotAllowedException {
-  const KeyPhotoInReviewException()
-      : super._('This photo is waiting for a quick review, so it can’t be '
-            'the key photo yet. Make another photo the key photo.');
+  const KeyPhotoInReviewException();
+
+  @override
+  String get message => l10n.photoInReviewKey;
 }
 
 /// Real [ScanController] backing (F-011/T1 slice): calls the deployed AI
@@ -123,8 +132,8 @@ class AiClient {
       return await _authRepository.idToken(forceRefresh: forceRefresh);
     } on AuthFailure catch (e) {
       if (e.kind != AuthFailureKind.network) rethrow;
-      throw const AiClientException(
-        'Sorry, we couldn’t connect. Check your connection and try again.',
+      throw AiClientException(
+        l10n.commonCouldNotConnect,
         network: true,
       );
     }
@@ -247,9 +256,7 @@ class AiClient {
   }) async {
     final token = await _token(forceRefresh: forceRefreshToken);
     if (token == null) {
-      throw const AiClientException(
-        'You’re signed out. Sign in and try again.',
-      );
+      throw AiClientException(l10n.scanSignedOut);
     }
 
     final uri = Uri.parse('${_envConfig.aiBaseUrl}/v1/analyze');
@@ -279,8 +286,7 @@ class AiClient {
       streamed = await _httpClient.send(request);
     } on Exception catch (e) {
       throw AiClientException(
-        'Sorry, we couldn’t connect. Check your connection and try again. '
-        '(${e.runtimeType})',
+        '${l10n.commonCouldNotConnect} (${e.runtimeType})',
         network: true,
       );
     }
@@ -295,9 +301,7 @@ class AiClient {
       try {
         body = jsonDecode(response.body) as Map<String, dynamic>;
       } on Object {
-        throw const AiClientException(
-          'Sorry, we got a reply we couldn’t read. Try again.',
-        );
+        throw AiClientException(l10n.scanBadReply);
       }
       return _toScanResult(body, await _withRanked(body, candidates, lookup));
     }
@@ -344,8 +348,8 @@ class AiClient {
 
     _throwIfLimited(response);
     throw AiClientException(
-      'Sorry, something went wrong on our side (${response.statusCode}'
-      '${error != null ? ' ${error.code}' : ''}). Try again in a minute.',
+      l10n.scanOurSide(
+          code: [response.statusCode, if (error != null) error.code].join(' ')),
     );
   }
 

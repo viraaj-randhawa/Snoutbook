@@ -102,13 +102,16 @@ Iterable<Expression> _holesOf(StringLiteral node) => switch (node) {
 /// Words with a space between them, one word written like a label, or any
 /// text in another script.
 bool _reads(String text) {
-  if (!_hasLetters(text)) return false;
+  if (!_hasLetters(text) || _columns.hasMatch(text)) return false;
   final t = text.replaceAll(hole, 'X');
   return RegExp(r'\p{L}\P{L}*\s\P{L}*\p{L}', unicode: true).hasMatch(t) ||
       RegExp(r"^\P{L}*(\p{Lu}{2,}|\p{Lu}\p{Ll}+([-'’]\p{L}+)*)\P{L}*$", unicode: true).hasMatch(text) ||
       RegExp(r'\d\s+\p{L}{2}|\p{L}{2}\s+\d', unicode: true).hasMatch(text) ||
       RegExp(r'[\u0900-\u0DFF]').hasMatch(text);
 }
+
+/// Columns of a table: `dog_id, seen_at`, `{}, dogs!inner(status)`.
+final _columns = RegExp(r'^(?=.*[_!])[a-z0-9_{}!()]+(, [a-z0-9_{}!()]+)+$');
 
 /// Two letters together, outside the holes.
 bool _hasLetters(String text) =>
