@@ -5,6 +5,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/around.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/large_text.dart';
 import '../../../core/format/text_limits.dart';
 import '../../../core/icons/phosphor_icons.dart';
@@ -148,12 +150,15 @@ String placeText(String? area, String? city) {
     for (final p in [area?.trim() ?? '', city?.trim() ?? ''])
       if (p.isNotEmpty) p,
   ];
-  return parts.isEmpty ? 'Pinned on the map' : parts.join(', ');
+  return parts.isEmpty ? l10n.placeOnlyPin : parts.join(', ');
 }
+
+/// What is asked about a place: where the dog lives, or where it was seen.
+enum PlaceAsk { lives, seen }
 
 String _nameOr(String? name) {
   final n = name?.trim() ?? '';
-  return n.isEmpty ? 'the dog' : n;
+  return n.isEmpty ? l10n.placeTheDog : n;
 }
 
 // --- The row ------------------------------------------------------------------
@@ -174,7 +179,7 @@ class TrustChip extends StatelessWidget {
       TrustTone.check => t.tomato,
     };
     return Semantics(
-      label: 'Place: ${source.chip.toLowerCase()}',
+      label: l10n.placeSpoken(how: source.chip.toLowerCase()),
       excludeSemantics: true,
       child: AnimatedContainer(
         key: Key('trust-${source.name}'),
@@ -203,7 +208,7 @@ class LocationRow extends StatelessWidget {
     super.key,
     required this.onTap,
     this.dogName,
-    this.verb = 'lives',
+    this.ask = PlaceAsk.lives,
     this.areaLabel = '',
     this.city = '',
     this.cell,
@@ -213,7 +218,7 @@ class LocationRow extends StatelessWidget {
 
   final VoidCallback? onTap;
   final String? dogName;
-  final String verb;
+  final PlaceAsk ask;
   final String areaLabel;
   final String city;
 
@@ -231,16 +236,22 @@ class LocationRow extends StatelessWidget {
     final t = context.snout;
     final text = Theme.of(context).textTheme;
     final hasPlace = cell != null;
+    final name = _nameOr(dogName);
+    final lives = ask == PlaceAsk.lives;
     final words = hasPlace
         ? placeText(areaLabel, city)
         : busy
-            ? 'Finding where you are…'
-            : verb == 'lives'
-                ? 'Where does ${_nameOr(dogName)} live?'
-                : 'Where $verb ${_nameOr(dogName)}?';
+            ? l10n.placeFinding
+            : lives
+                ? l10n.placeWhereLives(name: name)
+                : l10n.placeWhereWas(name: name);
     return Semantics(
       button: true,
-      label: hasPlace ? 'Where ${_nameOr(dogName)} $verb: $words' : words,
+      label: !hasPlace
+          ? words
+          : lives
+              ? l10n.placeWhereSpoken(name: name, place: words)
+              : l10n.placeWhereWasSpoken(name: name, place: words),
       onTap: onTap,
       excludeSemantics: true,
       // A pencil outline on the grid paper (R9-10), no fill of its own.
@@ -455,6 +466,8 @@ class PlaceQuestion extends StatelessWidget {
       );
     }
 
+    final (before, after) = aroundHole(
+        (place) => l10n.placeLivesThere(place: place, name: _nameOr(dogName)));
     return Container(
       key: const Key('place-question'),
       padding: const EdgeInsets.all(12),
@@ -468,11 +481,11 @@ class PlaceQuestion extends StatelessWidget {
         children: [
           Text.rich(
             TextSpan(children: [
-              const TextSpan(text: 'Photo taken in '),
+              TextSpan(text: before),
               TextSpan(
                   text: photoPlace,
                   style: const TextStyle(fontWeight: FontWeight.w700)),
-              TextSpan(text: '. Does ${_nameOr(dogName)} live there?'),
+              TextSpan(text: after),
             ]),
             style: text.bodyLarge?.copyWith(height: 1.35),
           ),
@@ -498,7 +511,7 @@ Future<PickedLocation?> showPlaceSheet(
   BuildContext context, {
   required DogKind kind,
   String? dogName,
-  String verb = 'lives',
+  PlaceAsk ask = PlaceAsk.lives,
   String? startCell,
   PlaceSource? startSource,
   String startArea = '',
@@ -515,7 +528,7 @@ Future<PickedLocation?> showPlaceSheet(
           child: PlaceSheet(
             kind: kind,
             dogName: dogName,
-            verb: verb,
+            ask: ask,
             startCell: startCell,
             startSource: startSource,
             startArea: startArea,
@@ -539,7 +552,7 @@ class PlaceSheet extends ConsumerStatefulWidget {
     super.key,
     required this.kind,
     this.dogName,
-    this.verb = 'lives',
+    this.ask = PlaceAsk.lives,
     this.startCell,
     this.startSource,
     this.startArea = '',
@@ -557,7 +570,7 @@ class PlaceSheet extends ConsumerStatefulWidget {
 
   final DogKind kind;
   final String? dogName;
-  final String verb;
+  final PlaceAsk ask;
 
   /// The dog is on the map, or is being put there.
   final bool onMap;
@@ -715,10 +728,9 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
     setState(() {
       _searching = false;
       if (found == null) {
-        _problem = 'Couldn’t search. Check your connection and try again.';
+        _problem = l10n.placeSearchFailed;
       } else if (found.places.isEmpty) {
-        _problem = 'Couldn’t find “$q”. Try the name of the area or of '
-            'something close by.';
+        _problem = l10n.placeNotFound(text: q);
       } else {
         _asked = q;
         _choices = found;
@@ -939,7 +951,9 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
         children: [
           Positioned.fill(
             child: Semantics(
-              label: 'Map. Move it to put the pin where $name ${widget.verb}.',
+              label: widget.ask == PlaceAsk.lives
+                  ? l10n.placeMapSpoken(name: name)
+                  : l10n.placeMapWasSpoken(name: name),
               child: map,
             ),
           ),
@@ -984,7 +998,7 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
                               key: const Key('place-cancel'),
                               padding: const EdgeInsets.symmetric(horizontal: 12),
                               onPressed: () => Navigator.of(context).pop(),
-                              child: Text('Cancel',
+                              child: Text(l10n.commonCancel,
                                   style: text.bodyLarge?.copyWith(color: t.ink)),
                             ),
                             const Spacer(),
@@ -995,7 +1009,7 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
                               key: const Key('place-done'),
                               padding: const EdgeInsets.symmetric(horizontal: 12),
                               onPressed: canDone ? _done : null,
-                              child: Text('Done',
+                              child: Text(l10n.commonDone,
                                   style: text.bodyLarge?.copyWith(
                                       fontWeight: FontWeight.w600,
                                       color: canDone ? t.ink : t.inkMuted)),
@@ -1005,14 +1019,14 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
                       ),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(10, 4, 10, 0),
-                        child: FieldName('Area or street', hintedBy: _search, child: TextField(
+                        child: FieldName(l10n.placeAreaOrStreet, hintedBy: _search, child: TextField(
                           key: const Key('place-search'),
                           controller: _search,
                           textInputAction: TextInputAction.search,
                           textCapitalization: TextCapitalization.words,
                           maxLength: 80,
                           decoration: InputDecoration(
-                            hintText: 'Area or street',
+                            hintText: l10n.placeAreaOrStreet,
                             counterText: '',
                             filled: true,
                             fillColor: t.raised,
@@ -1072,7 +1086,9 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
                         Padding(
                           padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
                           child: Text(
-                              'Zoom in to where $name ${widget.verb}.',
+                              widget.ask == PlaceAsk.lives
+                                  ? l10n.placeZoomIn(name: name)
+                                  : l10n.placeZoomInWas(name: name),
                               style:
                                   text.bodyMedium?.copyWith(color: t.inkMuted)),
                         ),
@@ -1131,7 +1147,7 @@ class _PlaceSheetState extends ConsumerState<PlaceSheet> {
                                   Icon(PhosphorIcons.crosshair(),
                                       size: 18, color: t.ink),
                                   const SizedBox(width: 8),
-                                  Text(_locating ? 'Finding you…' : 'Use my location',
+                                  Text(_locating ? l10n.placeFindingYou : l10n.placeUseMine,
                                       style: text.bodyLarge?.copyWith(
                                           fontWeight: FontWeight.w600, color: t.ink)),
                                 ],
@@ -1169,11 +1185,11 @@ class _PlaceWordsRow extends StatelessWidget {
     final t = context.snout;
     final text = Theme.of(context).textTheme;
     final shown =
-        words ?? (looking ? 'Finding the name…' : 'Give this place a name');
+        words ?? (looking ? l10n.placeFindingName : l10n.placeGiveName);
     return Semantics(
       button: true,
-      label: words == null ? shown : 'This place is called $words',
-      hint: 'Changes the words, not the pin',
+      label: words == null ? shown : l10n.placeCalled(place: words),
+      hint: l10n.placeCalledHint,
       onTap: onTap,
       excludeSemantics: true,
       child: Material(
@@ -1233,7 +1249,7 @@ class LocationPicker extends ConsumerStatefulWidget {
     required this.kind,
     required this.onChanged,
     this.dogName,
-    this.verb = 'lives',
+    this.ask = PlaceAsk.lives,
     this.initialAreaLabel = '',
     this.initialCity = '',
     this.initialCell,
@@ -1261,8 +1277,8 @@ class LocationPicker extends ConsumerStatefulWidget {
   /// For the words ("Where does Fofo live?"); "the dog" if null or empty.
   final String? dogName;
 
-  /// What the dog does at the place: "where Fofo [verb]".
-  final String verb;
+  /// What the place is to the dog.
+  final PlaceAsk ask;
 
   final String initialAreaLabel;
   final String initialCity;
@@ -1316,7 +1332,7 @@ class _LocationPickerState extends ConsumerState<LocationPicker> {
       context,
       kind: widget.kind,
       dogName: widget.dogName,
-      verb: widget.verb,
+      ask: widget.ask,
       startCell: _cell,
       startSource: _source,
       startArea: _area,
@@ -1351,7 +1367,7 @@ class _LocationPickerState extends ConsumerState<LocationPicker> {
   Widget build(BuildContext context) => LocationRow(
         onTap: _open,
         dogName: widget.dogName,
-        verb: widget.verb,
+        ask: widget.ask,
         areaLabel: clampRunes(_area, kMaxPlaceLength),
         city: clampRunes(_city, kMaxPlaceLength),
         cell: _cell,

@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../data/map/map_pin.dart';
@@ -288,8 +289,8 @@ class _MapScreenState extends ConsumerState<MapScreen>
         _cache.forget(dogId);
         ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
           content: Text(name.isEmpty
-              ? 'That dog isn’t on the map any more.'
-              : '$name isn’t on the map any more.'),
+              ? l10n.mapDogGone
+              : l10n.mapNamedDogGone(name: name)),
         ));
       });
     }
@@ -325,7 +326,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
   void _toggleWalk(String dogId) {
     if (!ref.read(walkPicksProvider.notifier).toggle(dogId)) {
       ScaffoldMessenger.maybeOf(context)
-          ?.showSnackBar(const SnackBar(content: Text(kWalkFull)));
+          ?.showSnackBar(SnackBar(content: Text(kWalkFull)));
       return;
     }
     setState(_replan);
@@ -366,8 +367,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
     }
     if (!ok) {
       messenger?.showSnackBar(SnackBar(
-        content: Text('Couldn’t open $_mapsApp. The walk is still drawn '
-            'on this map.'),
+        content: Text(l10n.walkNoMaps(app: _mapsApp)),
       ));
     }
   }
@@ -381,8 +381,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
       return Padding(
         padding: const EdgeInsets.only(bottom: 6),
         child: Text(
-          'Pets aren’t walk stops: their pin is the area they live in, '
-          'not a street.',
+          l10n.walkNoPets,
           style: Theme.of(context)
               .textTheme
               .bodySmall
@@ -395,7 +394,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
       key: const Key('walk-toggle'),
       onPressed: () => _toggleWalk(dogId),
       icon: Icon(on ? PhosphorIcons.check() : PhosphorIcons.plus()),
-      label: Text(on ? 'On your walk · take off' : 'Add to walk'),
+      label: Text(on ? l10n.walkTakeOff : l10n.walkAdd),
     );
   }
 
@@ -421,14 +420,14 @@ class _MapScreenState extends ConsumerState<MapScreen>
     ref.listen(walkPicksProvider, (_, _) => setState(_replan));
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Map'),
+        title: Text(l10n.mapTitle),
         actions: [
           // The same dogs as a list, nearest first.
           TextButton.icon(
             key: const Key('map-open-list'),
             onPressed: () => context.go('/near'),
             icon: const Icon(Icons.format_list_bulleted),
-            label: const Text('List'),
+            label: Text(l10n.mapList),
           ),
         ],
       ),
@@ -649,12 +648,11 @@ class _WalkCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    (n == 1 ? 'Dog walk · 1 dog' : 'Dog walk · $n dogs')
-                        .toUpperCase(),
+                    l10n.walkCount(count: n).toUpperCase(),
                     style: theme.textTheme.labelSmall?.copyWith(color: t.ink),
                   ),
                 ),
-                TextButton(onPressed: onClear, child: const Text('Clear')),
+                TextButton(onPressed: onClear, child: Text(l10n.walkClear)),
               ],
             ),
             Flexible(
@@ -676,18 +674,20 @@ class _WalkCard extends StatelessWidget {
                     if (walk != null) ...[
                       const SizedBox(height: 6),
                       Text(
-                        '${walkDistanceLabel(walk.walkMetres)} · '
-                        '${walkTimeLabel(walk.minutes)} on foot',
+                        l10n.walkSummary(
+                            distance: walkDistanceLabel(walk.walkMetres),
+                            time: walkTimeLabel(walk.minutes)),
                         key: const Key('walk-summary'),
                         style:
                             theme.textTheme.titleSmall?.copyWith(color: t.ink),
                       ),
                       Text(
-                        '${fromDog ? 'From ${walk.stops.first.name}, as we '
-                                'couldn’t find you. ' : 'From where you are. '}'
-                        'Each stop is where the dog’s person put its pin. The '
-                        'dog is usually somewhere in the 100 m circle around '
-                        'it: look around when you get there.',
+                        [
+                          fromDog
+                              ? l10n.walkFromDog(name: walk.stops.first.name)
+                              : l10n.walkFromYou,
+                          l10n.walkStops,
+                        ].join(' '),
                         style: theme.textTheme.bodySmall
                             ?.copyWith(color: t.inkMuted),
                       ),
@@ -706,7 +706,7 @@ class _WalkCard extends StatelessWidget {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : Icon(PhosphorIcons.mapTrifold()),
-                label: Text(n == 1 ? 'Walk to this dog' : 'Plan the walk'),
+                label: Text(n == 1 ? l10n.walkOne : l10n.walkPlan),
               )
             else
               FilledButton.icon(
@@ -714,7 +714,7 @@ class _WalkCard extends StatelessWidget {
                 icon: Icon(_appleMaps
                     ? PhosphorIcons.appleLogo()
                     : PhosphorIcons.mapTrifold()),
-                label: Text('Open in $_mapsApp'),
+                label: Text(l10n.walkOpenIn(app: _mapsApp)),
               ),
           ],
         ),
@@ -802,18 +802,19 @@ class _CountStrip extends StatelessWidget {
     final t = context.snout;
     final theme = Theme.of(context);
     final label = theme.textTheme.labelSmall?.copyWith(color: t.ink);
-    final where = nearYou ? 'near you' : 'in this area';
     final (text, hint) = switch (state) {
-      _PinsState.finding => ('Finding you…', null),
-      _PinsState.idle || _PinsState.loading => ('Looking for dogs…', null),
-      _PinsState.tooWide => ('Zoom in to see dogs', null),
-      _PinsState.failed => ('Couldn’t load dogs. Are you offline?', null),
+      _PinsState.finding => (l10n.placeFindingYou, null),
+      _PinsState.idle || _PinsState.loading => (l10n.mapLooking, null),
+      _PinsState.tooWide => (l10n.mapZoomToSee, null),
+      _PinsState.failed => (l10n.mapFailed, null),
       _PinsState.ready when count == 0 => (
-          'No dogs here yet',
-          'Register a street dog and it shows up here.',
+          l10n.mapNoDogs,
+          l10n.mapNoDogsHint,
         ),
       _PinsState.ready => (
-          count == 1 ? '1 dog $where' : '$count dogs $where',
+          nearYou
+              ? l10n.mapDogsNear(count: count)
+              : l10n.mapDogsHere(count: count),
           null,
         ),
     };
@@ -855,7 +856,7 @@ class _CountStrip extends StatelessWidget {
                   ),
                 ),
                 if (state == _PinsState.failed)
-                  TextButton(onPressed: onRetry, child: const Text('Try again')),
+                  TextButton(onPressed: onRetry, child: Text(l10n.commonTryAgain)),
               ],
             ),
           ),
@@ -909,22 +910,20 @@ class _NoLocationState extends State<_NoLocation> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('We can’t see where you are',
+                Text(l10n.mapNoPlace,
                     style: theme.textTheme.titleSmall),
                 const SizedBox(height: 2),
                 Text(
                   serviceOff
-                      ? 'Location is off on this phone. Turn it on to see dogs near '
-                          'you. We never keep your exact location.'
-                      : 'Turn on location for Snoutbook in Settings to see dogs '
-                          'near you. We never keep your exact location.',
+                      ? l10n.mapPlaceOff
+                      : l10n.mapPlaceDenied,
                   style: theme.textTheme.bodySmall,
                 ),
                 Wrap(
                   alignment: WrapAlignment.end,
                   children: [
                     if (access == MapAccess.denied)
-                      TextButton(onPressed: widget.onRetry, child: const Text('Try again')),
+                      TextButton(onPressed: widget.onRetry, child: Text(l10n.commonTryAgain)),
                     TextButton.icon(
                       onPressed: () => AppSettings.openAppSettings(
                         type: serviceOff
@@ -932,7 +931,7 @@ class _NoLocationState extends State<_NoLocation> {
                             : AppSettingsType.settings,
                       ),
                       icon: Icon(PhosphorIcons.gear()),
-                      label: const Text('Open Settings'),
+                      label: Text(l10n.commonOpenSettings),
                     ),
                   ],
                 ),

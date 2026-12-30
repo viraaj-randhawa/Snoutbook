@@ -2543,5 +2543,699 @@
   "signInOr": "or",
   "@signInOr": {
     "description": "Between two lines: above it the buttons for Apple and Google, below it email and password."
+  },
+  "placeHere": "HERE NOW",
+  "@placeHere": {
+    "description": "Tiny label: the place is where the phone is now. Very little room. In capitals where the script has them."
+  },
+  "placeFromPhoto": "FROM PHOTO",
+  "@placeFromPhoto": {
+    "description": "Tiny label: the place came with the photo. Very little room. In capitals where the script has them."
+  },
+  "placePinned": "PINNED",
+  "@placePinned": {
+    "description": "Tiny label: a person put the pin there by hand. Very little room. In capitals where the script has them."
+  },
+  "placeTyped": "TYPED",
+  "@placeTyped": {
+    "description": "Tiny label: a person typed the name of the place. Very little room. In capitals where the script has them."
+  },
+  "placeCheck": "CHECK",
+  "@placeCheck": {
+    "description": "Tiny label: the place may be wrong, please look at it. Very little room. In capitals where the script has them."
+  },
+  "placeSpoken": "Place: {how}",
+  "@placeSpoken": {
+    "description": "Read aloud for one of those tiny labels: how we know the place. Not visible.",
+    "placeholders": {
+      "how": {
+        "type": "String",
+        "example": "from photo"
+      }
+    }
+  },
+  "placeOnlyPin": "Pinned on the map",
+  "@placeOnlyPin": {
+    "description": "Instead of the name of a place, when it has none."
+  },
+  "placeTheDog": "the dog",
+  "@placeTheDog": {
+    "description": "Stands where the dog’s name would be ({name}) in placeWhereLives, placeWhereWas, placeWhereSpoken, placeWhereWasSpoken, placeLivesThere, placeMapSpoken, placeMapWasSpoken, placeZoomIn and placeZoomInWas while the dog has no name yet. Write it so that it fits in all of them."
+  },
+  "placeFinding": "Finding where you are…",
+  "@placeFinding": {
+    "description": "While the phone looks for its own place."
+  },
+  "placeWhereLives": "Where does {name} live?",
+  "@placeWhereLives": {
+    "description": "Question: where the dog is usually found. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "placeWhereWas": "Where was {name}?",
+  "@placeWhereWas": {
+    "description": "Question: where the dog was when it was scanned. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "placeWhereSpoken": "Where {name} lives: {place}",
+  "@placeWhereSpoken": {
+    "description": "Read aloud for the place of the dog. Not visible. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "place": {
+        "type": "String",
+        "example": "Indiranagar, Bengaluru"
+      }
+    }
+  },
+  "placeWhereWasSpoken": "Where {name} was: {place}",
+  "@placeWhereWasSpoken": {
+    "description": "Read aloud for the place where the dog was scanned. Not visible. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "place": {
+        "type": "String",
+        "example": "Indiranagar, Bengaluru"
+      }
+    }
+  },
+  "placeLivesThere": "Photo taken in {place}. Does {name} live there?",
+  "@placeLivesThere": {
+    "description": "Question under a photo. The place is in bold. Two buttons with the names of places are under it. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Indiranagar"
+      },
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "placeSearchFailed": "Couldn’t search. Check your connection and try again.",
+  "@placeSearchFailed": {
+    "description": "Short message: searching for a place failed."
+  },
+  "placeNotFound": "Couldn’t find “{text}”. Try the name of the area or of something close by.",
+  "@placeNotFound": {
+    "description": "Short message. {text} is what the person typed.",
+    "placeholders": {
+      "text": {
+        "type": "String",
+        "example": "Indiranagr"
+      }
+    }
+  },
+  "placeMapSpoken": "Map. Move it to put the pin where {name} lives.",
+  "@placeMapSpoken": {
+    "description": "Read aloud for the map: the pin stays in the middle and the map moves under it. Not visible. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "placeMapWasSpoken": "Map. Move it to put the pin where {name} was.",
+  "@placeMapWasSpoken": {
+    "description": "The same as placeMapSpoken, for the place where the dog was scanned. Not visible. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "placeAreaOrStreet": "Area or street",
+  "@placeAreaOrStreet": {
+    "description": "Name of a field, and the grey text in it while it is empty: the part of town or the street."
+  },
+  "placeTownOrCity": "Town or city",
+  "@placeTownOrCity": {
+    "description": "Name of a field."
+  },
+  "placeZoomIn": "Zoom in to where {name} lives.",
+  "@placeZoomIn": {
+    "description": "Hint under the map: make the map bigger first. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "placeZoomInWas": "Zoom in to where {name} was.",
+  "@placeZoomInWas": {
+    "description": "The same as placeZoomIn, for the place where the dog was scanned. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "placeFindingYou": "Finding you…",
+  "@placeFindingYou": {
+    "description": "On a button and above the map, while the phone looks for its own place."
+  },
+  "placeUseMine": "Use my location",
+  "@placeUseMine": {
+    "description": "Button: move the pin to where the phone is."
+  },
+  "placeFindingName": "Finding the name…",
+  "@placeFindingName": {
+    "description": "While the name of the place under the pin is looked up."
+  },
+  "placeGiveName": "Give this place a name",
+  "@placeGiveName": {
+    "description": "Button: the place under the pin has no name yet."
+  },
+  "placeCalled": "This place is called {place}",
+  "@placeCalled": {
+    "description": "Read aloud for the name of the place under the pin. Not visible.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Indiranagar, Bengaluru"
+      }
+    }
+  },
+  "placeCalledHint": "Changes the words, not the pin",
+  "@placeCalledHint": {
+    "description": "Read aloud after placeCalled: what a tap does. Not visible."
+  },
+  "placeWhatCalled": "What is this place called?",
+  "@placeWhatCalled": {
+    "description": "Title of a small page where the person writes the name of a place."
+  },
+  "placePetNote": "Only the words change. The pin stays where it is. Everyone can read them, so leave out your street and house number.",
+  "@placePetNote": {
+    "description": "Under placeWhatCalled, for a pet. PRIVACY: the place may be the person’s home. Must say clearly that everyone can read it."
+  },
+  "placeStreetNote": "Only the words change. The pin stays where it is. Everyone can read them.",
+  "@placeStreetNote": {
+    "description": "Under placeWhatCalled, for a street dog."
+  },
+  "placeRefused": "There are words we don’t allow in this name. Please change them.",
+  "@placeRefused": {
+    "description": "Short message: a bad word in the name of the place."
+  },
+  "placeNothingNear": "Nothing called “{text}” near here. Further away:",
+  "@placeNothingNear": {
+    "description": "Above a list of places. {text} is what the person typed.",
+    "placeholders": {
+      "text": {
+        "type": "String",
+        "example": "Indiranagar"
+      }
+    }
+  },
+  "placeWhichOne": "Which one?",
+  "@placeWhichOne": {
+    "description": "Above a list of places with that name: choose one."
+  },
+  "placeMetres": "{metres} m",
+  "@placeMetres": {
+    "description": "How far a place in the list is, in metres. The space does not break: keep it.",
+    "placeholders": {
+      "metres": {
+        "type": "int",
+        "example": "250"
+      }
+    }
+  },
+  "placeKm": "{km} km",
+  "@placeKm": {
+    "description": "How far a place in the list is, in kilometres. The space does not break: keep it.",
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "1.4"
+      }
+    }
+  },
+  "pinLocationOff": "Location is off on this phone.",
+  "@pinLocationOff": {
+    "description": "Why a dog could not be put on the map. Location: the setting of the phone."
+  },
+  "pinLocationDenied": "Snoutbook can’t use your location. You can allow it in Settings.",
+  "@pinLocationDenied": {
+    "description": "Why a dog could not be put on the map. \"Settings\" is the phone’s own settings app."
+  },
+  "pinLocationRough": "Precise location is off for Snoutbook, so we can’t tell which street you’re on. You can turn it on in Settings.",
+  "@pinLocationRough": {
+    "description": "Why a dog could not be put on the map. \"Precise location\" is a switch in the phone’s settings: use its name on phones in this language."
+  },
+  "pinLocationVague": "We couldn’t get a close enough fix. Try again outdoors.",
+  "@pinLocationVague": {
+    "description": "Why a dog could not be put on the map: the phone does not know well enough where it is."
+  },
+  "mapRowFailed": "Sorry, that didn’t go through. Check your connection and try again.",
+  "@mapRowFailed": {
+    "description": "Short message: saving failed."
+  },
+  "mapRowNoName": "{name}’s place no longer has a name. You can give it one in Edit details.",
+  "@mapRowNoName": {
+    "description": "Short message after the dog was taken off the map. \"Edit details\" is a button on the dog’s page.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "mapRowNowReads": "{name}’s place now reads “{place}”. You can change that in Edit details.",
+  "@mapRowNowReads": {
+    "description": "Short message after the dog was taken off the map: its page now names only the area. \"Edit details\" is a button on the dog’s page.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "place": {
+        "type": "String",
+        "example": "Indiranagar, Bengaluru"
+      }
+    }
+  },
+  "mapRowStillSays": "{name} is off the map, but their page still says “{place}”. You can change that in Edit details.",
+  "@mapRowStillSays": {
+    "description": "Short message. \"Their\": the dog’s. \"Edit details\" is a button on the dog’s page.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "place": {
+        "type": "String",
+        "example": "Indiranagar"
+      }
+    }
+  },
+  "mapRowHeading": "ON THE MAP",
+  "@mapRowHeading": {
+    "description": "Small heading on the dog’s page. In capitals where the script has them."
+  },
+  "mapRowNeedsKind": "Say whether {name} is a street dog or a pet in Edit details, and you can put them on the map.",
+  "@mapRowNeedsKind": {
+    "description": "Under mapRowHeading. \"Edit details\" is a button on the dog’s page. \"Them\": the dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "mapRowMove": "Move the pin",
+  "@mapRowMove": {
+    "description": "Button: change where the dog is on the map."
+  },
+  "mapZoomIn": "Zoom in",
+  "@mapZoomIn": {
+    "description": "Read aloud for the button +. Not visible."
+  },
+  "mapZoomOut": "Zoom out",
+  "@mapZoomOut": {
+    "description": "Read aloud for the button −. Not visible."
+  },
+  "mapBackToYou": "Back to where you are",
+  "@mapBackToYou": {
+    "description": "Read aloud for the button that moves the map to the phone’s place. Not visible."
+  },
+  "dogOpenProfile": "Open full profile",
+  "@dogOpenProfile": {
+    "description": "Button on the small card of a dog: open its page."
+  },
+  "mapDogGone": "That dog isn’t on the map any more.",
+  "@mapDogGone": {
+    "description": "Short message."
+  },
+  "mapNamedDogGone": "{name} isn’t on the map any more.",
+  "@mapNamedDogGone": {
+    "description": "Short message.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "walkNoMaps": "Couldn’t open {app}. The walk is still drawn on this map.",
+  "@walkNoMaps": {
+    "description": "Short message. {app} is Apple Maps or Google Maps.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "Google Maps"
+      }
+    }
+  },
+  "walkNoPets": "Pets aren’t walk stops: their pin is the area they live in, not a street.",
+  "@walkNoPets": {
+    "description": "On the small card of a pet: why it can’t be added to a walk past street dogs."
+  },
+  "walkTakeOff": "On your walk · take off",
+  "@walkTakeOff": {
+    "description": "Button: the dog is one of the stops of the walk; a tap takes it out."
+  },
+  "walkAdd": "Add to walk",
+  "@walkAdd": {
+    "description": "Button: make this dog a stop of the walk. A walk is a round on foot past street dogs."
+  },
+  "mapTitle": "Map",
+  "@mapTitle": {
+    "description": "Title of the page with the map, and the button to it."
+  },
+  "mapList": "List",
+  "@mapList": {
+    "description": "Button: show the dogs as a list instead of on the map."
+  },
+  "walkCount": "{count, plural, =1{Dog walk · 1 dog} other{Dog walk · {count} dogs}}",
+  "@walkCount": {
+    "description": "Heading of the walk past street dogs, with the number of stops. Shown in capitals where the script has them.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "walkClear": "Clear",
+  "@walkClear": {
+    "description": "Button: throw the whole walk away and start again."
+  },
+  "walkSummary": "{distance} · {time} on foot",
+  "@walkSummary": {
+    "description": "How long the walk is. {distance} is aboutMetres or aboutKm, {time} is aboutMinutes, aboutHours or aboutHoursMinutes.",
+    "placeholders": {
+      "distance": {
+        "type": "String",
+        "example": "about 2.4 km"
+      },
+      "time": {
+        "type": "String",
+        "example": "about 25 min"
+      }
+    }
+  },
+  "walkFromDog": "From {name}, as we couldn’t find you.",
+  "@walkFromDog": {
+    "description": "Where the walk starts: at the first dog, because the phone does not know where the person is. walkStops comes after it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "walkFromYou": "From where you are.",
+  "@walkFromYou": {
+    "description": "Where the walk starts. walkStops comes after it."
+  },
+  "walkStops": "Each stop is where the dog’s person put its pin. The dog is usually somewhere in the 100 m circle around it: look around when you get there.",
+  "@walkStops": {
+    "description": "Under the walk. The dog’s person: whoever added the dog."
+  },
+  "walkOne": "Walk to this dog",
+  "@walkOne": {
+    "description": "Button: plan a walk to one dog."
+  },
+  "walkPlan": "Plan the walk",
+  "@walkPlan": {
+    "description": "Button: put the stops in a good order."
+  },
+  "walkOpenIn": "Open in {app}",
+  "@walkOpenIn": {
+    "description": "Button. {app} is Apple Maps or Google Maps.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "Google Maps"
+      }
+    }
+  },
+  "walkFull": "A walk takes up to {max} dogs. Take one off to add another.",
+  "@walkFull": {
+    "description": "Short message: the walk has the most stops it can have.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "mapLooking": "Looking for dogs…",
+  "@mapLooking": {
+    "description": "Above the map, while the dogs are loaded."
+  },
+  "mapZoomToSee": "Zoom in to see dogs",
+  "@mapZoomToSee": {
+    "description": "Above the map: it shows too large an area."
+  },
+  "mapFailed": "Couldn’t load dogs. Are you offline?",
+  "@mapFailed": {
+    "description": "Above the map."
+  },
+  "mapNoDogs": "No dogs here yet",
+  "@mapNoDogs": {
+    "description": "Above the map: nobody added a dog in this area."
+  },
+  "mapNoDogsHint": "Register a street dog and it shows up here.",
+  "@mapNoDogsHint": {
+    "description": "Under mapNoDogs."
+  },
+  "mapDogsNear": "{count, plural, =1{1 dog near you} other{{count} dogs near you}}",
+  "@mapDogsNear": {
+    "description": "Above the map.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "mapDogsHere": "{count, plural, =1{1 dog in this area} other{{count} dogs in this area}}",
+  "@mapDogsHere": {
+    "description": "Above the map, after the person moved it somewhere else.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "mapNoPlace": "We can’t see where you are",
+  "@mapNoPlace": {
+    "description": "Title of a note on the map: the phone does not tell the app where it is."
+  },
+  "mapPlaceOff": "Location is off on this phone. Turn it on to see dogs near you. We never keep your exact location.",
+  "@mapPlaceOff": {
+    "description": "Under mapNoPlace. PRIVACY: a promise. The last sentence must say exactly the same."
+  },
+  "mapPlaceDenied": "Turn on location for Snoutbook in Settings to see dogs near you. We never keep your exact location.",
+  "@mapPlaceDenied": {
+    "description": "Under mapNoPlace. \"Settings\" is the phone’s own settings app. PRIVACY: a promise. The last sentence must say exactly the same."
+  },
+  "mapShow": "Show on the map",
+  "@mapShow": {
+    "description": "Switch: other people see the dog on the map."
+  },
+  "mapShown": "Shown on the map",
+  "@mapShown": {
+    "description": "Next to the switch mapShow when it is on."
+  },
+  "mapHidden": "Hidden from the map",
+  "@mapHidden": {
+    "description": "Next to the switch mapShow when it is off."
+  },
+  "mapPetTitle": "Put your pet on the map?",
+  "@mapPetTitle": {
+    "description": "Question before a pet is shown on the map."
+  },
+  "mapPetText": "The pin marks the spot you choose, with a 100 m circle around it, for anyone signed in to Snoutbook to see. If you pin your home, people can find it. You can pin a park or street you walk your pet in instead.",
+  "@mapPetText": {
+    "description": "PRIVACY and SAFETY: under mapPetTitle. Must say exactly the same: who sees the pin, and that people could find the person’s home."
+  },
+  "mapPetOff": "It stays until you turn it off. Turning it off removes it straight away.",
+  "@mapPetOff": {
+    "description": "Under mapPetText. PRIVACY: a promise, must say exactly the same. \"It\": the pin."
+  },
+  "mapPetShow": "Show the area",
+  "@mapPetShow": {
+    "description": "Button: yes, show the pet on the map."
+  },
+  "mapPetKeepOff": "Keep it off",
+  "@mapPetKeepOff": {
+    "description": "Button: no, do not show the pet on the map."
+  },
+  "aboutMetres": "about {metres} m",
+  "@aboutMetres": {
+    "description": "A distance in metres, not exact.",
+    "placeholders": {
+      "metres": {
+        "type": "int",
+        "example": "300"
+      }
+    }
+  },
+  "aboutKm": "about {km} km",
+  "@aboutKm": {
+    "description": "A distance in kilometres, not exact.",
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "1.2"
+      }
+    }
+  },
+  "aboutMinutes": "about {minutes} min",
+  "@aboutMinutes": {
+    "description": "How long a walk takes, not exact. Short.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "25"
+      }
+    }
+  },
+  "aboutHours": "about {hours} h",
+  "@aboutHours": {
+    "description": "How long a walk takes, not exact. Short.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "aboutHoursMinutes": "about {hours} h {minutes} min",
+  "@aboutHoursMinutes": {
+    "description": "How long a walk takes, not exact. Short.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "1"
+      },
+      "minutes": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "seenToday": "seen today",
+  "@seenToday": {
+    "description": "When somebody last saw this dog. After a distance and a dot: \"about 300 m · seen today\"."
+  },
+  "seenYesterday": "seen yesterday",
+  "@seenYesterday": {
+    "description": "When somebody last saw this dog."
+  },
+  "seenDaysAgo": "seen {days} days ago",
+  "@seenDaysAgo": {
+    "description": "When somebody last saw this dog. Always 2 days or more.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "seenWeeksAgo": "seen {weeks} weeks ago",
+  "@seenWeeksAgo": {
+    "description": "When somebody last saw this dog. Always 2 weeks or more.",
+    "placeholders": {
+      "weeks": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "seenMonthsAgo": "seen {months} months ago",
+  "@seenMonthsAgo": {
+    "description": "When somebody last saw this dog. Always 2 months or more.",
+    "placeholders": {
+      "months": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "nearFailed": "We couldn’t load the dogs around you. Pull down to try again.",
+  "@nearFailed": {
+    "description": "Short message in place of the list."
+  },
+  "nearTitle": "Dogs near you",
+  "@nearTitle": {
+    "description": "Title of the page with the dogs that live near the phone."
+  },
+  "walkTakeOffSpoken": "Take off your walk",
+  "@walkTakeOffSpoken": {
+    "description": "Read aloud: an action for a dog in the list that is a stop of the walk. Not visible."
+  },
+  "walkIsOff": "{name} is off your walk.",
+  "@walkIsOff": {
+    "description": "Short message: the dog is no longer a stop of the walk.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "walkCannot": "{name} can’t go on your walk any more.",
+  "@walkCannot": {
+    "description": "Short message: the dog has moved or is gone.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "walkIsOn": "{name} is on your walk. Open the map to plan it.",
+  "@walkIsOn": {
+    "description": "Short message: the dog is now a stop of the walk.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "nearNoFix": "We couldn’t find where you are. Try again, outdoors if you can.",
+  "@nearNoFix": {
+    "description": "In place of the list."
+  },
+  "nearWhy": "Snoutbook shows the dogs that live around you. Allow location to see them.",
+  "@nearWhy": {
+    "description": "In place of the list, before the phone asks whether the app may know its place."
+  },
+  "nearAllow": "Allow location",
+  "@nearAllow": {
+    "description": "Button: let the app know where the phone is."
+  },
+  "nearNone": "No dogs on the map around you yet.",
+  "@nearNone": {
+    "description": "In place of the list: nobody added a dog near here."
+  },
+  "nearRegister": "Register a dog",
+  "@nearRegister": {
+    "description": "Button: add a dog to Snoutbook."
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../auth/application/auth_controller.dart';
 import '../data/pin_cache.dart';
 import 'dog_walk.dart';
@@ -53,5 +54,4 @@ final walkPicksProvider =
     NotifierProvider<WalkPicks, List<String>>(WalkPicks.new);
 
 /// Said when [WalkPicks.toggle] refuses.
-const kWalkFull =
-    'A walk takes up to $kMaxWalkStops dogs. Take one off to add another.';
+String get kWalkFull => l10n.walkFull(max: kMaxWalkStops);

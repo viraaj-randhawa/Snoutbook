@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../data/ai_client/ai_client.dart' show PhotoNotAllowedException;
 import '../../../data/dogs/dog.dart';
@@ -51,9 +52,8 @@ class _DogMapRowState extends ConsumerState<DogMapRow> {
     } on PhotoNotAllowedException catch (e) {
       messenger?.showSnackBar(SnackBar(content: Text(e.message)));
     } catch (_) {
-      messenger?.showSnackBar(const SnackBar(
-        content: Text('Sorry, that didn’t go through. Check your connection '
-            'and try again.'),
+      messenger?.showSnackBar(SnackBar(
+        content: Text(l10n.mapRowFailed),
       ));
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -96,13 +96,10 @@ class _DogMapRowState extends ConsumerState<DogMapRow> {
       await pins.setWords(dog.id, areaLabel: words.area, city: words.city);
       app.invalidate(dogByIdProvider(dog.id));
       text = words.area.isEmpty
-          ? '${dog.name}’s place no longer has a name. You can give it one in '
-              'Edit details.'
-          : '${dog.name}’s place now reads “${placeText(words.area, words.city)}”. '
-              'You can change that in Edit details.';
+          ? l10n.mapRowNoName(name: dog.name)
+          : l10n.mapRowNowReads(name: dog.name, place: placeText(words.area, words.city));
     } catch (_) {
-      text = '${dog.name} is off the map, but their page still says '
-          '“${saved.area}”. You can change that in Edit details.';
+      text = l10n.mapRowStillSays(name: dog.name, place: saved.area);
     }
     messenger?.showSnackBar(SnackBar(content: Text(text)));
   }
@@ -138,7 +135,7 @@ class _DogMapRowState extends ConsumerState<DogMapRow> {
     final muted =
         theme.textTheme.bodySmall?.copyWith(color: t.inkMuted, height: 1.4);
 
-    final header = Text('ON THE MAP',
+    final header = Text(l10n.mapRowHeading,
         style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted));
 
     if (kind == null) {
@@ -149,8 +146,7 @@ class _DogMapRowState extends ConsumerState<DogMapRow> {
           header,
           const SizedBox(height: 6),
           Text(
-            'Say whether ${_dog.name} is a street dog or a pet in Edit '
-            'details, and you can put them on the map.',
+            l10n.mapRowNeedsKind(name: _dog.name),
             style: muted,
           ),
         ],
@@ -181,7 +177,7 @@ class _DogMapRowState extends ConsumerState<DogMapRow> {
               key: const Key('map-move-pin'),
               onPressed: _busy ? null : () => _place(pinCell: pin.cell),
               icon: Icon(PhosphorIcons.mapPin()),
-              label: const Text('Move the pin'),
+              label: Text(l10n.mapRowMove),
             ),
           ),
       ],
