@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/heading.dart';
@@ -34,12 +35,11 @@ class CheckHomeList extends ConsumerWidget {
       child: ReadApart(child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Heading(Text('CHECK WHERE THEY LIVE',
+          Heading(Text(l10n.homeCheckLabel,
               style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
           const SizedBox(height: 4),
           Text(
-            'We couldn’t find these on the map from their area. A wrong '
-            'place means the wrong people see them nearby.',
+            l10n.homeCheckText,
             style: theme.textTheme.bodyLarge?.copyWith(color: t.inkMuted),
           ),
           for (final dog in check)
@@ -57,14 +57,14 @@ class CheckHomeList extends ConsumerWidget {
                   ),
                   TextButton(
                     onPressed: () => CheckHomeSheet.show(context, dog),
-                    child: const Text('Set it'),
+                    child: Text(l10n.homeSet),
                   ),
                   if (dog.approxGeohash != null)
                     TextButton(
                       onPressed: () => ref
                           .read(homeFixupProvider.notifier)
                           .confirm(dog.id),
-                      child: const Text('It’s right'),
+                      child: Text(l10n.homeRight),
                     ),
                 ],
               ),
@@ -112,9 +112,9 @@ class _CheckHomeSheetState extends ConsumerState<CheckHomeSheet> {
     } catch (_) {
       if (mounted) {
         setState(() => _saving = false);
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(
-                'Sorry, that didn’t save. Check your connection and try again.')));
+                l10n.editNotSaved)));
       }
     }
   }
@@ -130,13 +130,13 @@ class _CheckHomeSheetState extends ConsumerState<CheckHomeSheet> {
           Row(
             children: [
               Expanded(
-                child: Heading(Text('Where ${dog.name} lives',
+                child: Heading(Text(l10n.homeWhere(name: dog.name),
                     style: Theme.of(context).textTheme.titleLarge)),
               ),
               AsyncButton.filled(
                 busy: _saving,
                 onPressed: !(_picked?.ready ?? false) ? null : _save,
-                child: const Text('Save'),
+                child: Text(l10n.commonSave),
               ),
             ],
           ),

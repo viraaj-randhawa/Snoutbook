@@ -6,6 +6,9 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/format/dates.dart';
+import '../../../core/format/dog_words.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/state/told.dart';
 import '../../../core/icons/phosphor_icons.dart';
 
@@ -241,19 +244,19 @@ class DogProfileBody extends ConsumerWidget {
       ))),
       error: (_, _) => scroll(NotebookMessage(
         error: true,
-        title: 'Sorry, we couldn’t load this dog right now.',
-        subtitle: 'Check your connection and try again.',
+        title: l10n.dogNotLoaded,
+        subtitle: l10n.commonCheckConnection,
         action: AsyncButton.outlined(
           buttonKey: const Key('dog-retry'),
           onPressed: () => readAgain(ref, dogByIdProvider(dogId),
               () => ref.invalidate(dogByIdProvider(dogId))),
-          child: const Text('Try again'),
+          child: Text(l10n.commonTryAgain),
         ),
       )),
       data: (d) => d == null
-          ? scroll(const NotebookMessage(
-              title: 'We couldn’t find this dog.',
-              subtitle: 'The link may be old, or the profile was archived.',
+          ? scroll(NotebookMessage(
+              title: l10n.dogNotFound,
+              subtitle: l10n.dogNotFoundText,
             ))
           : _Profile(
               dog: d, scrollController: scrollController, nameKey: nameKey),
@@ -284,9 +287,9 @@ class _Profile extends ConsumerWidget {
         _Gallery(dog: dog),
         const SizedBox(height: 12),
         EntryLine(parts: [
-          'Entry',
+          l10n.dogEntry,
           dogIdShort(dog.id),
-          if (dog.createdAt != null) 'since ${_since(dog.createdAt!)}',
+          if (dog.createdAt case final at?) l10n.dogSince(date: stampMonth(at)),
         ]),
         const SizedBox(height: 4),
         Row(
@@ -305,7 +308,7 @@ class _Profile extends ConsumerWidget {
                       ),
                       if (dog.isArchived) ...[
                         const SizedBox(width: 8),
-                        Text('ARCHIVED',
+                        Text(l10n.dogArchivedTag,
                             style: theme.textTheme.labelSmall
                                 ?.copyWith(color: t.inkMuted)),
                       ],
@@ -324,7 +327,7 @@ class _Profile extends ConsumerWidget {
             ),
             if (isRegistrant)
               IconButton(
-                tooltip: 'Edit details',
+                tooltip: l10n.dogEdit,
                 icon: Icon(PhosphorIcons.pencilSimple(), color: t.ink),
                 onPressed: () => showEditDogSheet(context, ref, dog),
               ),
@@ -347,8 +350,7 @@ class _Profile extends ConsumerWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'People have marked this dog as one to avoid. Please don’t '
-                    'approach them or feed them by hand.',
+                    l10n.dogAvoidNote,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: t.ink,
                       height: 1.4,
@@ -367,7 +369,7 @@ class _Profile extends ConsumerWidget {
             children: [
               for (final tag in dog.temperamentTags)
                 Chip(
-                  label: Text(_tagLabel(tag)),
+                  label: Text(tagLabel(tag)),
                   visualDensity: VisualDensity.compact,
                 ),
             ],
@@ -388,7 +390,7 @@ class _Profile extends ConsumerWidget {
         BreedKnowledgeBlock(dog: dog),
         if (dog.notes != null && dog.notes!.isNotEmpty) ...[
           const SizedBox(height: AppSpace.l),
-          Heading(Text('NOTES',
+          Heading(Text(l10n.dogNotesLabel,
               style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
           const SizedBox(height: 6),
           Text(dog.notes!,
@@ -406,22 +408,6 @@ class _Profile extends ConsumerWidget {
       ],
     );
   }
-
-  /// "JUN 2025": the month and year the entry was made.
-  static String _since(DateTime d) {
-    const months = [
-      'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN',
-      'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC',
-    ];
-    return '${months[d.month - 1]} ${d.year}';
-  }
-
-  static String _tagLabel(String tag) => switch (tag) {
-        'food-loving' => 'Food-loving',
-        'keeps-distance' => 'Keeps distance',
-        'avoid' => 'Avoid',
-        _ => '${tag[0].toUpperCase()}${tag.substring(1)}',
-      };
 }
 
 /// Swipeable photo gallery from the photo docs, falling back to the inline
@@ -581,7 +567,7 @@ class _GalleryState extends ConsumerState<_Gallery>
                     // be a button with no name.
                     child: Semantics(
                       image: !many,
-                      label: many ? null : 'Photo of ${dog.name}',
+                      label: many ? null : l10n.photoOf(name: dog.name),
                       excludeSemantics: true,
                       child: GestureDetector(
                         onTap: i == page ? null : () => _goTo(i),
@@ -626,7 +612,7 @@ class _GalleryState extends ConsumerState<_Gallery>
                     .reportDog(dog, reason, photoId: current.id),
               ),
               icon: Icon(PhosphorIcons.flag(), size: 18),
-              label: const Text('Report photo'),
+              label: Text(l10n.dogReportPhoto),
             ),
           ),
       ],
@@ -816,13 +802,15 @@ class _Attribution extends ConsumerWidget {
         ? null
         : ref.watch(usernameOfProvider(dog.registeredBy)).value;
 
-    final when = dog.createdAt == null
-        ? ''
-        : ' · ${dog.createdAt!.day}/${dog.createdAt!.month}/${dog.createdAt!.year}';
+    final by = name == null
+        ? l10n.dogRegisteredByNeighbor
+        : l10n.dogRegisteredBy(name: handle == null ? name : '$name (@$handle)');
 
     final line = Text(
-      'Registered by ${name ?? 'a neighbor'}'
-      '${handle == null ? '' : ' (@$handle)'}$when',
+      [
+        by,
+        if (dog.createdAt case final at?) '${at.day}/${at.month}/${at.year}',
+      ].join(' · '),
       style: theme.textTheme.bodyMedium
           ?.copyWith(color: context.snout.inkMuted),
     );
@@ -835,7 +823,7 @@ class _Attribution extends ConsumerWidget {
         GestureDetector(
           key: const Key('attribution-avatar'),
           onTap: () => unawaited(showAvatarViewer(context,
-              uid: uid, name: name ?? 'A neighbor', dogId: dog.id)),
+              uid: uid, name: name ?? l10n.neighborName, dogId: dog.id)),
           child: UserAvatar(uid: uid, size: 28, fallback: const SizedBox.square(dimension: 28)),
         ),
         const SizedBox(width: 8),
@@ -858,17 +846,14 @@ class _Facts extends StatelessWidget {
         ?.copyWith(fontWeight: FontWeight.w600);
     // R9-10: the facts as a pencil group, seeded by the dog.
     return Ledger(seed: 'facts-${dog.id}', rows: [
-      ('Sex', Text(_cap(dog.sex), style: value)),
-      ('Age', Text(_cap(dog.ageBand), style: value)),
-      ('Ear notch', Text(_cap(dog.earNotch), style: value)),
-      ('Collar', Text(_cap(dog.collar), style: value)),
+      (l10n.dogSex, Text(sexLabel(dog.sex), style: value)),
+      (l10n.dogAge, Text(ageLabel(dog.ageBand), style: value)),
+      (l10n.dogEarNotch, Text(answerLabel(dog.earNotch), style: value)),
+      (l10n.dogCollar, Text(answerLabel(dog.collar), style: value)),
       if (dog.areaLabel != null && dog.areaLabel!.isNotEmpty)
-        ('Area', Text(dog.areaLabel!, style: value)),
+        (l10n.dogArea, Text(dog.areaLabel!, style: value)),
     ]);
   }
-
-  static String _cap(String s) =>
-      s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
 }
 
 /// The location picker over the dog's saved place. It opens on the map pin's
@@ -1103,30 +1088,30 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
   /// Under the kind: what happened to the place's words, if anything.
   String? get _newWords {
     if (_kind == widget.dog.kind || !_savedWords) return null;
-    if (_rewording) return 'Finding the neighbourhood’s name…';
+    if (_rewording) return l10n.editFindingName;
     final area = _area.trim(), city = _city.trim();
     if (area == (widget.dog.areaLabel ?? '').trim()) return null;
     final words = [area, city].where((w) => w.isNotEmpty).join(', ');
     return words.isEmpty
-        ? 'The place no longer has a name. You can give it one below.'
-        : 'The place now reads “$words”.';
+        ? l10n.editNoPlaceName
+        : l10n.editPlaceReads(place: words);
   }
 
   Future<void> _askThenClose() async {
     final drop = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Discard your changes?'),
+        title: Text(l10n.editDiscardTitle),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Keep editing'),
+            child: Text(l10n.editKeep),
           ),
           TextButton(
             style:
                 TextButton.styleFrom(foregroundColor: context.snout.redPencil),
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Discard'),
+            child: Text(l10n.commonDiscard),
           ),
         ],
       ),
@@ -1188,12 +1173,11 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
         setState(() {
           _saving = false;
           _error = why ??
-              'Sorry, that didn’t save. Check your connection and try again.';
+              l10n.editNotSaved;
         });
       } else {
         messenger?.showSnackBar(SnackBar(
-          content: Text('Your changes to ${dog.name} didn’t save. '
-              '${why ?? 'Check your connection and try again.'}'),
+          content: Text(l10n.editNotSavedFor(name: dog.name, why: why ?? l10n.commonCheckConnection)),
         ));
       }
     }
@@ -1218,13 +1202,13 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
           Row(
             children: [
               Expanded(
-                child: Heading(Text('Edit ${widget.dog.name}',
+                child: Heading(Text(l10n.editTitle(name: widget.dog.name),
                     style: theme.textTheme.titleLarge)),
               ),
               AsyncButton.filled(
                 busy: _saving,
                 onPressed: !_valid ? null : _save,
-                child: const Text('Save'),
+                child: Text(l10n.commonSave),
               ),
             ],
           ),
@@ -1246,14 +1230,14 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
             textCapitalization: TextCapitalization.words,
             inputFormatters: const [RuneLimitFormatter(kMaxNameLength)],
             decoration: InputDecoration(
-              labelText: 'Name *',
+              labelText: l10n.editName,
               counterText: runeCounterText(_name, kMaxNameLength),
             ),
             onChanged: (v) => setState(() => _name = v),
           ),
           const SizedBox(height: AppSpace.m),
           ChoiceField(
-            label: 'Street dog or pet?',
+            label: l10n.editKind,
             value: _kind?.name ?? '',
             options: {
               for (final k in DogKind.values) k.name: kindLabel(k),
@@ -1272,47 +1256,46 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
           if (widget.dog.kind != null && _kind != widget.dog.kind) ...[
             const SizedBox(height: AppSpace.xs),
             Text(
-              'If ${widget.dog.name} is on the map, this takes them off it. '
-              'You can put them back from their profile.',
+              l10n.editKindMoves(name: widget.dog.name),
               style: theme.textTheme.bodySmall?.copyWith(
                   color: context.snout.inkMuted, height: 1.4),
             ),
           ],
           const SizedBox(height: AppSpace.m),
           ChoiceField(
-            label: 'Sex',
+            label: l10n.dogSex,
             value: _sex,
-            options: const {
-              'male': 'Male',
-              'female': 'Female',
-              'unknown': 'Unknown',
+            options: {
+              for (final v in const ['male', 'female', 'unknown']) v: sexLabel(v),
             },
             onChanged: (v) => setState(() => _sex = v),
           ),
           const SizedBox(height: AppSpace.m),
           ChoiceField(
-            label: 'Age',
+            label: l10n.dogAge,
             value: _ageBand,
-            options: const {
-              'puppy': 'Puppy',
-              'adult': 'Adult',
-              'senior': 'Senior',
-              'unknown': 'Unknown',
+            options: {
+              for (final v in const ['puppy', 'adult', 'senior', 'unknown'])
+                v: ageLabel(v),
             },
             onChanged: (v) => setState(() => _ageBand = v),
           ),
           const SizedBox(height: AppSpace.m),
           ChoiceField(
-            label: 'Ear notch (sterilised marker)',
+            label: l10n.editEarNotch,
             value: _earNotch,
-            options: const {'yes': 'Yes', 'no': 'No', 'unsure': 'Unsure'},
+            options: {
+              for (final v in const ['yes', 'no', 'unsure']) v: answerLabel(v),
+            },
             onChanged: (v) => setState(() => _earNotch = v),
           ),
           const SizedBox(height: AppSpace.m),
           ChoiceField(
-            label: 'Collar',
+            label: l10n.dogCollar,
             value: _collar,
-            options: const {'yes': 'Yes', 'no': 'No', 'unsure': 'Unsure'},
+            options: {
+              for (final v in const ['yes', 'no', 'unsure']) v: answerLabel(v),
+            },
             onChanged: (v) => setState(() => _collar = v),
           ),
           const SizedBox(height: AppSpace.m),
@@ -1321,7 +1304,7 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
             onChanged: (v) => setState(() => _breedLabel = v),
           ),
           const SizedBox(height: AppSpace.m),
-          Heading(Text('TEMPERAMENT',
+          Heading(Text(l10n.editTemperament,
               style: theme.textTheme.labelSmall
                   ?.copyWith(color: context.snout.inkMuted))),
           const SizedBox(height: 8),
@@ -1331,7 +1314,7 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
             children: [
               for (final tag in kTemperamentVocab)
                 FilterChip(
-                  label: Text(_Profile._tagLabel(tag)),
+                  label: Text(tagLabel(tag)),
                   selected: _tags.contains(tag),
                   onSelected: (_) {
                     Haptics.selection();
@@ -1343,13 +1326,13 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
             ],
           ),
           const SizedBox(height: AppSpace.m),
-          Heading(Text('WHERE ${widget.dog.name.toUpperCase()} LIVES',
+          Heading(Text(l10n.editWhereLives(name: widget.dog.name.toUpperCase()),
               style: theme.textTheme.labelSmall
                   ?.copyWith(color: context.snout.inkMuted))),
           const SizedBox(height: 8),
           if (_kind == null)
             Text(
-              'Say whether ${widget.dog.name} is a street dog or a pet first.',
+              l10n.editKindFirst(name: widget.dog.name),
               style: theme.textTheme.bodyLarge
                   ?.copyWith(color: context.snout.inkMuted),
             )
@@ -1367,7 +1350,7 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
             inputFormatters: const [RuneLimitFormatter(kMaxNotesLength)],
             maxLines: 3,
             decoration: InputDecoration(
-              labelText: 'Notes',
+              labelText: l10n.detailsNotes,
               counterText: runeCounterText(_notes, kMaxNotesLength),
             ),
             onChanged: (v) => setState(() => _notes = v),

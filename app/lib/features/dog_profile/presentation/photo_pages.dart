@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/notebook/pencil.dart';
 
@@ -73,8 +74,8 @@ class PhotoPageCues extends StatelessWidget {
         reduce ? Duration.zero : const Duration(milliseconds: 220);
     return Semantics(
       container: true,
-      label: 'Photo ${page + 1} of $count',
-      hint: 'Swipe for more photos',
+      label: l10n.photoOfCount(number: page + 1, count: count),
+      hint: l10n.photoSwipe,
       onIncrease: page < count - 1 ? () => onSelect(page + 1) : null,
       onDecrease: page > 0 ? () => onSelect(page - 1) : null,
       child: ExcludeSemantics(

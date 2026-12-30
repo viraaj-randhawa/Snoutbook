@@ -14,6 +14,7 @@ import '../../../core/images/image_pipeline.dart';
 import '../../../core/images/key_frame.dart';
 import '../../../core/images/pick_failed.dart';
 import '../../../core/images/same_photo.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/motion/haptics.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/announced.dart';
@@ -50,9 +51,9 @@ final photoBytesProvider =
 /// (register_screen.dart `verdictTag`), or null when it looks fine or the
 /// phone can't tell.
 String? photoCheckTag(DogVerdict verdict) => switch (verdict) {
-      DogVerdict.noDog => 'NO DOG?',
-      DogVerdict.tooSmall => 'TOO SMALL',
-      DogVerdict.tooBlurry => 'BLURRY',
+      DogVerdict.noDog => l10n.verdictNoDog,
+      DogVerdict.tooSmall => l10n.verdictTooSmall,
+      DogVerdict.tooBlurry => l10n.verdictBlurry,
       _ => null,
     };
 
@@ -188,7 +189,7 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
     final room =
         kMaxDogPhotos - _shown.length - _uploads.where((u) => u.counts).length;
     if (room <= 0) {
-      _warn('A dog has at most $kMaxDogPhotos photos. Remove one first.');
+      _warn(l10n.photosMost(max: kMaxDogPhotos));
       return;
     }
     final source = await showSpringSheet<ImageSource>(
@@ -221,8 +222,8 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
     }
     if (fresh.length < picked.length) {
       _say(picked.length - fresh.length == 1
-          ? 'That photo is already here, so it was left out.'
-          : 'Some photos were already here, so they were left out.');
+          ? l10n.pickSamePhoto
+          : l10n.pickSamePhotos);
     }
     if (fresh.isEmpty) return;
 
@@ -280,7 +281,7 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
           });
           if (mounted) _reload();
         } on PhotoTooLargeException {
-          _failed(next, 'That photo is too large. Try another one.',
+          _failed(next, l10n.photoTooLarge,
               retry: false);
         } on PhotoNotAllowedException catch (e) {
           _failed(next, e.message, retry: false);
@@ -291,7 +292,7 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
           if (why != null) {
             _failed(next, why.message, retry: why.retry);
           } else {
-            _failed(next, "That photo didn't upload. Tap it to try again.");
+            _failed(next, l10n.photoNotUploaded);
           }
         }
       }
@@ -299,9 +300,7 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
       _sending = false;
     }
     if (held > 0) {
-      _say(held == 1
-          ? 'One photo is waiting for a quick review before it shows.'
-          : '$held photos are waiting for a quick review before they show.');
+      _say(l10n.photosInReview(count: held));
     }
   }
 
@@ -312,7 +311,7 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
       u.canRetry = retry;
     });
     // With the sheet closed there is no photo to tap: say what to do.
-    _say(mounted ? why : 'A photo for ${_dog.name} didn’t upload. Add it again.');
+    _say(mounted ? why : l10n.photoNotUploadedFor(name: _dog.name));
   }
 
   void _retry(_Upload u) {
@@ -333,9 +332,8 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
   /// the next photo the key first (its hero and map thumbnail are cut here,
   /// on the phone), then removes it.
   Future<void> _remove(DogPhotoDoc doc, {required bool isKey}) async {
-    final tooFew = '${_dog.name} needs at least $kMinDogPhotos photos. '
-        'Add one before you remove one.';
-    const keyFirst = 'Make another photo the key photo first.';
+    final tooFew = l10n.photosFewest(name: _dog.name, min: kMinDogPhotos);
+    final keyFirst = l10n.photoKeyFirst;
     if (_shown.length - _removing.length <= kMinDogPhotos) {
       _warn(tooFew);
       return;
@@ -377,10 +375,9 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
           PhotoKeptException(reason: PhotoKeptReason.keyPhoto) => keyFirst,
           PhotoKeptException() => tooFew,
           PhotoNotAllowedException(:final message) => message,
-          _ => 'Try removing it again.',
+          _ => l10n.photoRemoveAgain,
         };
-        _warn('Another photo is the key photo now, but this one wasn’t '
-            'removed. $why');
+        _warn(l10n.photoKeyMovedNotRemoved(why: why));
         return;
       }
     } on PhotoKeptException catch (e) {
@@ -393,7 +390,7 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
       return;
     } catch (_) {
       _set(() => _removing.remove(doc.id));
-      _warn("That didn't save. Try again.");
+      _warn(l10n.photoNotSaved);
       return;
     }
     _set(() {
@@ -402,7 +399,7 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
     });
     if (!mounted) return;
     _reload();
-    _say('Photo removed.');
+    _say(l10n.photoRemoved);
   }
 
   /// The largest frame of [bytes]' orientation centred on the dog's face
@@ -443,7 +440,7 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
     } on PhotoNotAllowedException catch (e) {
       _warn(e.message);
     } catch (_) {
-      _warn("That didn't save. Try again.");
+      _warn(l10n.photoNotSaved);
     }
   }
 
@@ -455,7 +452,7 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
       bytes = await whileBusy(context, () => _bytesOf(doc));
       fallback = await _defaultFrame(bytes);
     } catch (_) {
-      _warn("Sorry, we couldn't open that photo. Try again.");
+      _warn(l10n.photoNotOpened);
       return;
     }
     if (fallback == null || !mounted) return;
@@ -529,7 +526,7 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
     return ReadApart(child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Heading(Text('PHOTOS',
+        Heading(Text(l10n.addDogPhotosLabel,
             style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
         const SizedBox(height: 8),
         Wrap(
@@ -558,7 +555,7 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
               ),
             Semantics(
               button: true,
-              label: 'Add photo',
+              label: l10n.photoAddOne,
               child: InkWell(
                 key: const Key('add-photo'),
                 onTap: listed == null ? null : _add,
@@ -577,8 +574,7 @@ class _DogPhotoEditorState extends ConsumerState<DogPhotoEditor> {
         ),
         const SizedBox(height: 6),
         Text(
-          'Tap a photo to frame it, make it the key photo or remove it. '
-          'Photo changes save straight away.',
+          l10n.photosHelp,
           style: small,
         ),
         if (notice != null) ...[
@@ -637,7 +633,7 @@ class _PhotoTileState extends State<_PhotoTile> {
     const decode = 240;
     return Semantics(
       button: true,
-      label: widget.isKey ? 'Key photo' : 'Photo ${widget.number}',
+      label: widget.isKey ? l10n.photoKey : l10n.photoNumber(number: widget.number),
       child: InkWell(
         onTap: widget.busy ? null : widget.onTap,
         child: SizedBox(
@@ -673,7 +669,7 @@ class _PhotoTileState extends State<_PhotoTile> {
                       color: Colors.black54,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: Text('KEY',
+                        child: Text(l10n.photoKeyTag,
                             semanticsLabel: '',
                             style: theme.textTheme.labelSmall
                                 ?.copyWith(color: Colors.white)),
@@ -696,7 +692,7 @@ class _PhotoSlot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-        label: 'Loading photo',
+        label: l10n.photoLoading,
         child: Container(
           width: _PhotoTile.size,
           height: _PhotoTile.size,
@@ -750,9 +746,9 @@ class _UploadTile extends StatelessWidget {
     return Semantics(
       label: switch (u.state) {
         _UploadState.failed =>
-          u.canRetry ? 'Photo did not upload. Retry' : 'Photo refused. Remove',
-        _UploadState.done => 'Photo',
-        _ => 'Uploading photo',
+          u.canRetry ? l10n.photoRetrySpoken : l10n.photoRefusedSpoken,
+        _UploadState.done => l10n.photoSpoken,
+        _ => l10n.photoUploadingSpoken,
       },
       button: failed,
       child: SizedBox(
@@ -783,7 +779,7 @@ class _UploadTile extends StatelessWidget {
                             color: Colors.white,
                             size: 20),
                         const SizedBox(height: 2),
-                        Text(u.canRetry ? 'Retry' : 'Remove', style: white),
+                        Text(u.canRetry ? l10n.photoRetry : l10n.commonRemove, style: white),
                       ],
                     ),
                   ),
@@ -793,7 +789,7 @@ class _UploadTile extends StatelessWidget {
                   alignment: Alignment.topRight,
                   child: Semantics(
                     button: true,
-                    label: 'Drop this photo',
+                    label: l10n.photoDrop,
                     child: InkWell(
                       key: Key('upload-discard-${u.n}'),
                       onTap: onDiscard,
@@ -842,19 +838,19 @@ class _PhotoActionSheet extends StatelessWidget {
           ListTile(
             key: const Key('photo-make-key'),
             leading: Icon(PhosphorIcons.checkCircle()),
-            title: const Text('Make key photo'),
+            title: Text(l10n.cameraMakeKey),
             onTap: () => pick(_PhotoAction.makeKey),
           ),
         ListTile(
           key: const Key('photo-frame'),
           leading: Icon(PhosphorIcons.crosshair()),
-          title: const Text('Frame'),
+          title: Text(l10n.photoFrame),
           onTap: () => pick(_PhotoAction.frame),
         ),
         ListTile(
           key: const Key('remove-photo'),
           leading: Icon(PhosphorIcons.trash(), color: t.redPencil),
-          title: Text('Remove photo', style: TextStyle(color: t.redPencil)),
+          title: Text(l10n.photoRemoveOne, style: TextStyle(color: t.redPencil)),
           onTap: () => pick(_PhotoAction.remove),
         ),
       ],
@@ -878,13 +874,13 @@ class _PhotoSourceSheet extends StatelessWidget {
         ListTile(
           key: const Key('add-photo-camera'),
           leading: Icon(PhosphorIcons.camera()),
-          title: const Text('Take a photo'),
+          title: Text(l10n.photoTakeOne),
           onTap: () => Navigator.of(context).pop(ImageSource.camera),
         ),
         ListTile(
           key: const Key('add-photo-library'),
           leading: Icon(PhosphorIcons.images()),
-          title: const Text('Choose from library'),
+          title: Text(l10n.photoFromLibrary),
           onTap: () => Navigator.of(context).pop(ImageSource.gallery),
         ),
       ],
@@ -905,21 +901,18 @@ class AddFlaggedPhotoDialog extends StatelessWidget {
     final one = count == 1;
     return AlertDialog(
       scrollable: true,
-      title: Text(one ? 'Add this photo?' : 'Add these photos?'),
+      title: Text(one ? l10n.photoAddTitle : l10n.photosAddTitle),
       content: Text(one
-          ? 'It may not show the dog clearly (${tags.first}). '
-              'People know a dog by its photos, so clear ones help.'
-          : '${tags.length} of them may not show the dog clearly '
-              '(${tags.toSet().join(', ')}). People know a dog by its '
-              'photos, so clear ones help.'),
+          ? l10n.photoUnclear(why: tags.first)
+          : l10n.photosUnclear(count: tags.length, why: tags.toSet().join(', '))),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(true),
-          child: const Text('Add anyway'),
+          child: Text(l10n.photoAddAnyway),
         ),
       ],
     );
@@ -939,21 +932,21 @@ class RemovePhotoDialog extends StatelessWidget {
     final t = context.snout;
     return AlertDialog(
       scrollable: true,
-      title: const Text('Remove this photo?'),
+      title: Text(l10n.learnedRemoveTitle),
       content: Text([
-        "It goes from $dogName's page.",
-        if (isKey) 'The next photo becomes the key photo.',
+        l10n.photoGoesFrom(name: dogName),
+        if (isKey) l10n.photoNextIsKey,
       ].join(' ')),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
         TextButton(
           key: const Key('remove-photo-confirm'),
           style: TextButton.styleFrom(foregroundColor: t.redPencil),
           onPressed: () => Navigator.of(context).pop(true),
-          child: const Text('Remove'),
+          child: Text(l10n.commonRemove),
         ),
       ],
     );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/icons/phosphor_icons.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/heading.dart';
@@ -94,7 +95,7 @@ class _BlockState extends State<_Block> {
     final name = widget.generic ? widget.labelName : entry.name;
     final heading = widget.confirmed
         ? name
-        : widget.guessText ?? 'Looks mostly $name';
+        : widget.guessText ?? l10n.breedLooksMostly(breed: name);
 
     // A ledger-style section: a 1 pt ink rule on top, no fill. The dog's own
     // facts above it are the only accent on the screen.
@@ -121,8 +122,7 @@ class _BlockState extends State<_Block> {
                     if (widget.generic) ...[
                       const SizedBox(height: 2),
                       Text(
-                        'No guide for this breed yet. These tips apply to any '
-                        'dog.',
+                        l10n.guideNone,
                         style: theme.textTheme.bodyMedium
                             ?.copyWith(color: t.inkMuted),
                       ),
@@ -130,8 +130,7 @@ class _BlockState extends State<_Block> {
                     if (!widget.confirmed) ...[
                       const SizedBox(height: 2),
                       Text(
-                        'Guessed from the photos. Breed estimates are rough, '
-                        'especially for Indies.',
+                        l10n.guideGuessed,
                         style: theme.textTheme.bodyMedium
                             ?.copyWith(color: t.inkMuted),
                       ),
@@ -155,7 +154,7 @@ class _BlockState extends State<_Block> {
             _List(
               icon: PhosphorIcons.checkCircle(),
               color: t.greenInk,
-              title: 'Do',
+              title: l10n.guideDo,
               items: entry.approach,
             ),
           ],
@@ -175,7 +174,7 @@ class _BlockState extends State<_Block> {
               _List(
                 icon: PhosphorIcons.warning(),
                 color: t.redPencil,
-                title: 'Back away if you see',
+                title: l10n.guideBackAway,
                 items: entry.warningSigns,
               ),
             ],
@@ -184,13 +183,13 @@ class _BlockState extends State<_Block> {
               _List(
                 icon: PhosphorIcons.shieldCheck(),
                 color: t.ink,
-                title: 'Safety',
+                title: l10n.guideSafety,
                 items: entry.safetyNotes,
               ),
             ],
             if (entry.traits.isNotEmpty) ...[
               const SizedBox(height: AppSpace.m),
-              Heading(Text('TRAITS', style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
+              Heading(Text(l10n.guideTraits, style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
               const SizedBox(height: 6),
               Wrap(
                 spacing: 8,
@@ -206,7 +205,7 @@ class _BlockState extends State<_Block> {
             ],
             if (entry.indiaContext.isNotEmpty) ...[
               const SizedBox(height: AppSpace.m),
-              Heading(Text('IN INDIA', style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
+              Heading(Text(l10n.guideIndia, style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
               const SizedBox(height: 6),
               Text(
                 entry.indiaContext,
@@ -218,13 +217,13 @@ class _BlockState extends State<_Block> {
               _List(
                 icon: PhosphorIcons.sparkle(),
                 color: t.ink,
-                title: 'Did you know',
+                title: l10n.guideDidYouKnow,
                 items: entry.funFacts,
               ),
             ],
             if (entry.sources.isNotEmpty) ...[
               const SizedBox(height: AppSpace.m),
-              Heading(Text('SOURCES', style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
+              Heading(Text(l10n.guideSources, style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
               const SizedBox(height: 6),
               // Shown, not just recorded: advice about behaving around an
               // animal that can hurt you should be checkable by whoever is
@@ -255,7 +254,7 @@ class _BlockState extends State<_Block> {
                     : PhosphorIcons.caretDown(),
                 size: 18,
               ),
-              label: Text(_expanded ? 'Less' : 'Warning signs & safety'),
+              label: Text(_expanded ? l10n.guideLess : l10n.guideMore),
             ),
           ),
         ],
