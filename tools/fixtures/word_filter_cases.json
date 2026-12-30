@@ -2,6 +2,7 @@
  "about": "Run against every copy of the word filter: app/test/comment_filter_test.dart, ai-service/tests/test_name_filter.py and ai-service/tests/test_supabase_word_filter.py. database_allows: refused by the app and the service, allowed as a name by name_blocked.",
  "blocked": [
   "fuck off",
+  "k y s ও",
   "F U C K",
   "fuuuuuck",
   "motherfucker",
@@ -541,6 +542,8 @@
   "Gandhinagar",
   "गांधीनगर",
   "मण्डी हाउस",
-  "लॅंडमार्क"
+  "लॅंडमार्क",
+  "Chamarवाड़ा",
+  "Lundमें"
  ]
 }

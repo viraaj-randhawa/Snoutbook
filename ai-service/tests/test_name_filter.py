@@ -39,8 +39,9 @@ SQL = [
 ][-1]
 
 
-def _sql_list(name: str) -> tuple[str, ...]:
-    body = re.search(rf"{name} text\[\] := array\[(.*?)\];", SQL.read_text(), re.S)
+def _sql_list(name: str, function: str = "name_blocked") -> tuple[str, ...]:
+    text = SQL.read_text(encoding="utf-8").split(f"function public.{function}(")[1]
+    body = re.search(rf"{name} text\[\] := array\[(.*?)\];", text, re.S)
     assert body, name
     return tuple(re.findall(r"'([^']*)'", body.group(1)))
 
@@ -52,6 +53,16 @@ def _sql_list(name: str) -> tuple[str, ...]:
 def test_the_display_name_filter_has_the_same_lists(sql: str, python: str) -> None:
     # name_blocked() in SQL (Duet L14) drops "randi", a real first name (Duet L13).
     assert _sql_list(sql) == tuple(w for w in getattr(name_filter, python) if w != "randi")
+
+
+def test_the_username_check_has_the_same_latin_entries() -> None:
+    words = [w for w in name_filter._WORDS if w.isascii() and w != "randi"]
+    assert _sql_list("words", "username_problem") == tuple(words)
+    # A username holds a phrase only run together.
+    fragments = [f for f in name_filter._FRAGMENTS if f.isascii()]
+    phrases = [p.replace(" ", "") for p in name_filter._PHRASES if p.isascii()]
+    fragments += [p for p in phrases if p not in fragments]
+    assert _sql_list("fragments", "username_problem") == tuple(fragments)
 
 
 def test_the_display_name_filter_has_the_same_leet_map() -> None:

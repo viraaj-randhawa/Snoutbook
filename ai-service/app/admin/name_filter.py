@@ -90,16 +90,16 @@ def _tokenise(text: str, *, leet: bool) -> list[str]:
     out: list[str] = []
     run = ""
     for w in _WORD.findall(s):
-        # "f u c k": single letters in a row join into one word.
+        # "f u c k": single letters in a row join into one word per kind of letter.
         if len(w) == 1:
             run += w
             continue
         if run:
-            out.append(run)
+            out.extend(_WORD.findall(run))
             run = ""
         out.append(w)
     if run:
-        out.append(run)
+        out.extend(_WORD.findall(run))
     return out
 
 

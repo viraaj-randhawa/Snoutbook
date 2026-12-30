@@ -125,7 +125,7 @@ String _normalise(String s) => _tokenise(s, leet: false).join(' ');
 
 /// Splits [text] into lower-case words of letters ([_word]).
 /// Runs of single letters are joined, so "f u c k" and "f.u.c.k" are read as
-/// one word.
+/// one word (one per kind of letter).
 List<String> _tokenise(String text, {required bool leet}) {
   var s = text.toLowerCase().replaceAll(_silent, '');
   if (leet) s = s.split('').map((c) => _leet[c] ?? c).join();
@@ -135,21 +135,21 @@ List<String> _tokenise(String text, {required bool leet}) {
       .join()
       .replaceAll(_halfNasal, '\u0902')
       .replaceAllMapped(_chandrabindu, (m) => '${m[1]}\u0902');
-  final raw = _word.allMatches(s).map((m) => m[0]!);
+  Iterable<String> wordsIn(String t) => _word.allMatches(t).map((m) => m[0]!);
   final out = <String>[];
   final run = StringBuffer();
-  for (final w in raw) {
+  for (final w in wordsIn(s)) {
     if (w.length == 1) {
       run.write(w);
       continue;
     }
     if (run.isNotEmpty) {
-      out.add(run.toString());
+      out.addAll(wordsIn(run.toString()));
       run.clear();
     }
     out.add(w);
   }
-  if (run.isNotEmpty) out.add(run.toString());
+  if (run.isNotEmpty) out.addAll(wordsIn(run.toString()));
   return out;
 }
 

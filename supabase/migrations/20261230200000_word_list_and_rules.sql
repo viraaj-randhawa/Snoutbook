@@ -2,9 +2,10 @@
 -- the app's comment_filter.dart, the service's name_filter.py and name_blocked here.
 -- tools/fixtures/word_filter_cases.json is run against each of them.
 --
--- Same signatures, so the grants and everything that calls these stay as they are:
--- display_name_reserved (people's names), place_blocked and tg_dog_words (dogs). They check
--- only what is new or changed; nothing stored is touched.
+-- place_blocked and username_problem follow. Same signatures, so the grants and everything
+-- that calls these stay as they are: display_name_reserved (people's names), tg_dog_words
+-- (dogs), set_username and username_status. They check only what is new or changed; nothing
+-- stored is touched.
 --
 -- What name_blocked does differently from the other two copies is unchanged, see
 -- 20261215190100: "randi" and "chutia" as whole words, and initials.
@@ -67,7 +68,7 @@ begin
     toks := _name_tokens(p, leet);
     -- Only initials ("f u c k", "K Y S"): no real full name is that, so read them joined.
     if cardinality(toks) > 1 and not exists (select 1 from unnest(toks) t where char_length(t) > 1) then
-      toks := toks || array_to_string(toks, '');
+      toks := toks || _name_tokens(array_to_string(toks, ''), false);
     end if;
     if exists (select 1 from unnest(phrase_list) ph
                 where position(ph in ' ' || array_to_string(toks, ' ') || ' ') > 0) then
@@ -82,4 +83,73 @@ begin
     end loop;
   end loop;
   return false;
+end $$;
+
+-- As in 20261225180000, but a word ends where its Latin letters end, as in the app's _placeWords.
+create or replace function public.place_blocked(p text) returns boolean
+language sql immutable set search_path = public, pg_temp as $$
+  select name_blocked(regexp_replace(p,
+    '(?<![a-z0-9_])(bhangi|chamar|lund)(?![a-z0-9_])|भंगी|चमार', ' ', 'gi'))
+$$;
+
+-- As in 20261215190000, with the list's new entries.
+create or replace function public.username_problem(p text) returns text
+language plpgsql immutable set search_path = public as $$
+declare
+  v text := btrim(coalesce(p, ''));
+  leet text;
+  plain text;
+  t text;
+  -- The comment filter's whole words (app/lib/features/comments/application/
+  -- comment_filter.dart), less "randi" (a name) and "katwa" (a town) (Duet L13).
+  words text[] := array[
+    'cunt','cunts','bitch','bitches','whore','whores','slut','sluts','fag','fags','faggot',
+    'faggots','retard','retards','retarded','kike','kikes','spic','spics','tranny','trannies',
+    'paki','pakis','asshole','assholes','bastard','bastards','dickhead','twat','twats','wanker',
+    'wankers','kys','fuk','fuking','fck','fcking','fking',
+    'gandu','gaandu','randwa','lund','lauda','lavda','loda','lodu','harami','haramzada',
+    'haramzade','haramkhor','chamar','bhangi','katua','chinki','bsdk'];
+  -- Its fragments (never inside an innocent word) and phrases, which a username can
+  -- only hold run together.
+  fragments text[] := array[
+    'fuck','nigger','nigga','motherfuck','madarchod','maderchod','behenchod','bhenchod',
+    'benchod','behanchod','bahenchod','bahanchod','bhosdi','bhosad','chutiya','chutiye','chutia',
+    'killyourself','killurself','hopeyoudie'];
+  reserved text[] := array[
+    'snoutbook','pawid','admin','administrator','support','help','helpdesk','official','mod',
+    'mods','moderator','staff','team','root','system','sysadmin','null','undefined','none',
+    'nobody','me','you','anonymous','neighbor','neighbour','aneighbor','everyone','here',
+    'settings','account','accounts','security','privacy','legal','terms','api','www','mail',
+    'email','info','contact','abuse','report','reports','owner','dev','test','bot','app',
+    'apple','google','verified','delete','deleted'];
+begin
+  if v = '' or octet_length(v) <> char_length(v) then return 'invalid'; end if;  -- ASCII only
+  v := lower(v);
+  if v !~ '^[a-z][a-z0-9_.]{2,19}$' or v ~ '\.\.' or v ~ '\.$' then return 'invalid'; end if;
+  -- Also with digits read as letters and every break and other digit dropped, so
+  -- snoutb00k, snout.book, adm1n and admin_ are caught too (sb15's review).
+  t := regexp_replace(translate(v, '013457', 'oieast'), '[^a-z]', '', 'g');
+  -- snoutbook anywhere; pawid only at the start or as a part of its own, since it
+  -- runs across real names (deepa_widanage).
+  if v = any(reserved) or t = any(reserved) or v ~ 'snoutbook' or t ~ 'snoutbook' or t ~ '^pawid'
+     or exists (select 1 from regexp_split_to_table(v, '[._]+') w
+                 where regexp_replace(translate(w, '013457', 'oieast'), '[^a-z]', '', 'g') = 'pawid')
+  then return 'reserved'; end if;
+  -- Two readings, as the comment filter: digits as letters ("b1tch"), and digits as breaks.
+  leet := translate(v, '013457', 'oieast');
+  plain := regexp_replace(v, '[^a-z]+', '.', 'g');
+  foreach t in array regexp_split_to_array(leet, '[._]+') || regexp_split_to_array(plain, '\.') loop
+    -- as written or with stretched letters squeezed ("fuuuk"), against each word as
+    -- written and fully collapsed ("faggggot" -> "fagot"); "pakki" stays "pakki".
+    if exists (select 1 from unnest(words) w
+                where w = t or w = regexp_replace(t, '(.)\1{2,}', '\1', 'g')
+                   or regexp_replace(w, '(.)\1+', '\1', 'g') in (t, regexp_replace(t, '(.)\1{2,}', '\1', 'g')))
+    then return 'reserved'; end if;
+  end loop;
+  foreach t in array array[replace(replace(leet, '.', ''), '_', ''), replace(plain, '.', '')] loop
+    if exists (select 1 from unnest(fragments) f
+                where position(f in t) > 0 or position(f in regexp_replace(t, '(.)\1{2,}', '\1', 'g')) > 0)
+    then return 'reserved'; end if;
+  end loop;
+  return null;
 end $$;
