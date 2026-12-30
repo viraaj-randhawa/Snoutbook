@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/notebook/notebook_message.dart';
 
 /// Shown when an email sign-in / sign-up link is expired or already used
@@ -17,31 +18,30 @@ class EmailLinkErrorScreen extends StatelessWidget {
     final signIn = TextButton(
       key: const Key('email-link-sign-in'),
       onPressed: () => context.go('/signin'),
-      child: const Text('Go to sign in'),
+      child: Text(l10n.linkGoToSignIn),
     );
     return Scaffold(
-      appBar: AppBar(title: Text(offline ? 'No connection' : 'Link expired')),
+      appBar: AppBar(title: Text(offline ? l10n.linkNoConnection : l10n.linkExpired)),
       body: SingleChildScrollView(
         child: offline
             ? NotebookMessage(
                 key: const Key('email-link-offline'),
                 error: true,
-                title: 'We couldn’t check this link',
-                subtitle: 'Your link may still work. Check your connection, '
-                    'then open it from your email again.',
+                title: l10n.linkNotChecked,
+                subtitle: l10n.linkNotCheckedNote,
                 action: signIn,
               )
             : NotebookMessage(
                 key: const Key('email-link-expired'),
                 error: true,
-                title: 'This link has expired',
-                subtitle: 'Email links work once and expire after an hour.',
+                title: l10n.linkHasExpired,
+                subtitle: l10n.linkHasExpiredNote,
                 action: Column(
                   children: [
                     FilledButton(
                       key: const Key('email-link-resend'),
                       onPressed: () => unawaited(context.push('/signup')),
-                      child: const Text('Send a new link'),
+                      child: Text(l10n.linkSendNew),
                     ),
                     const SizedBox(height: 8),
                     signIn,

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/announced.dart';
@@ -66,15 +67,14 @@ class _FinishingSetupScreenState extends ConsumerState<FinishingSetupScreen> {
                 children: [
                   Icon(PhosphorIcons.dog(), size: 56, color: context.snout.ink),
                   const SizedBox(height: 18),
-                  Heading(Text(failed ? 'Setup isn’t finished' : 'Finishing setup',
+                  Heading(Text(failed ? l10n.setupNotFinished : l10n.setupFinishing,
                       textAlign: TextAlign.center,
                       style: theme.textTheme.headlineMedium)),
                   const SizedBox(height: AppSpace.s),
                   Text(
                     failed
-                        ? 'Your account from the old app hasn’t moved over '
-                            'yet. Check your connection and try again.'
-                        : 'Moving your account over from the old app.',
+                        ? l10n.setupNotFinishedNote
+                        : l10n.setupFinishingNote,
                     textAlign: TextAlign.center,
                     style: muted,
                   ),
@@ -88,13 +88,13 @@ class _FinishingSetupScreenState extends ConsumerState<FinishingSetupScreen> {
                           ref.read(claimGateProvider.notifier).retry(),
                       style: FilledButton.styleFrom(
                           minimumSize: const Size.fromHeight(48)),
-                      child: const Text('Try again'),
+                      child: Text(l10n.commonTryAgain),
                     ),
                     const SizedBox(height: AppSpace.s),
                     TextButton(
                       onPressed: () => unawaited(
                           ref.read(authControllerProvider.notifier).signOut()),
-                      child: const Text('Sign out'),
+                      child: Text(l10n.commonSignOut),
                     ),
                   ],
                 ],

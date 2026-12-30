@@ -20,7 +20,6 @@ lib/data/board/pack_board.dart
 lib/data/breeds/breed_labels.dart
 lib/data/comments/report.dart
 lib/data/confirmations/scan_confirmation.dart
-lib/data/supabase/legacy_claim.dart
 lib/data/supabase/native_google.dart
 lib/data/supabase/refusal.dart
 lib/data/supabase/supabase_board_repository.dart
@@ -29,14 +28,6 @@ lib/data/supabase/supabase_dog_repository.dart
 lib/data/supabase/supabase_map_pin_repository.dart
 lib/data/supabase/supabase_push_repository.dart
 lib/data/users/user_repository.dart
-lib/features/auth/presentation/account_sheet.dart
-lib/features/auth/presentation/age_gate_screen.dart
-lib/features/auth/presentation/create_account_screen.dart
-lib/features/auth/presentation/email_link_error_screen.dart
-lib/features/auth/presentation/finishing_setup_screen.dart
-lib/features/auth/presentation/set_password_screen.dart
-lib/features/auth/presentation/sign_in_screen.dart
-lib/features/auth/presentation/splash_screen.dart
 lib/features/avatar/application/avatar_controller.dart
 lib/features/avatar/presentation/avatar_sheet.dart
 lib/features/board/presentation/board_widgets.dart
@@ -81,9 +72,7 @@ lib/features/scan/presentation/pick_view.dart
 lib/features/scan/presentation/scan_result_view.dart
 lib/features/scan/presentation/scan_screen.dart
 lib/features/scan/presentation/scan_wait.dart
-lib/features/settings/presentation/settings_screen.dart
 lib/features/shell/application/policy_notice.dart
-lib/features/shell/presentation/main_shell.dart
 lib/features/shell/presentation/name_edit.dart
 lib/features/shell/presentation/name_sheet.dart
 lib/features/shell/presentation/policy_notice_card.dart

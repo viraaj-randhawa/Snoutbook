@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/icons/phosphor_icons.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/announced.dart';
@@ -57,8 +58,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     final email = _email.text.trim();
     if (email.isEmpty || !email.contains('@')) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Enter your email first.'),
+        SnackBar(
+          content: Text(l10n.accountEmailFirst),
         ),
       );
       return;
@@ -78,11 +79,11 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   }
 
   Future<void> _resendConfirmation(String email) async {
-    var message = 'Sent. Check your email.';
+    var message = l10n.signInSent;
     try {
       await ref.read(authControllerProvider.notifier).resendConfirmation(email);
     } catch (_) {
-      message = 'Sorry, we couldn’t send it. Try again in a few minutes.';
+      message = l10n.signInNotSent;
     }
     if (!mounted) return;
     ScaffoldMessenger.of(context)
@@ -140,7 +141,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                   const SizedBox(height: 6),
                   Center(
                     child: Text(
-                      'Add community dogs and see who lives near you.',
+                      l10n.signInIntro,
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyLarge
                           ?.copyWith(color: context.snout.inkMuted),
@@ -183,7 +184,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                         ),
                         side: BorderSide.none,
                       ),
-                      child: const Text('Sign in with Apple'),
+                      child: Text(l10n.accountWithApple),
                     ),
                     const SizedBox(height: AppSpace.s),
                   ],
@@ -207,14 +208,14 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       ),
                       side: BorderSide(color: context.snout.rule, width: 1.5),
                     ),
-                    child: const Text('Continue with Google'),
+                    child: Text(l10n.accountWithGoogle),
                   ),
                   if (pending == SignInMethod.google)
                     TextButton(
                       onPressed: () => ref
                           .read(authControllerProvider.notifier)
                           .cancelSignIn(),
-                      child: const Text('Cancel'),
+                      child: Text(l10n.commonCancel),
                     ),
                   const SizedBox(height: AppSpace.m),
                   Row(
@@ -222,7 +223,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       const Expanded(child: PencilSeparator(seed: 'or-left')),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Text('or',
+                        child: Text(l10n.signInOr,
                             style: theme.textTheme.bodySmall
                                 ?.copyWith(color: context.snout.inkMuted)),
                       ),
@@ -234,15 +235,15 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                     controller: _email,
                     keyboardType: TextInputType.emailAddress,
                     autofillHints: const [AutofillHints.email],
-                    decoration: const InputDecoration(
-                      labelText: 'Email',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.accountEmail,
+                      border: const OutlineInputBorder(),
                     ),
                     validator: (v) {
                       final email = v?.trim() ?? '';
-                      if (email.isEmpty) return 'Enter your email';
+                      if (email.isEmpty) return l10n.accountEmailRequired;
                       if (!email.contains('@')) {
-                        return 'That doesn’t look like an email address';
+                        return l10n.accountEmailInvalid;
                       }
                       return null;
                     },
@@ -252,12 +253,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                     controller: _password,
                     obscureText: true,
                     autofillHints: const [AutofillHints.password],
-                    decoration: const InputDecoration(
-                      labelText: 'Password',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.commonPassword,
+                      border: const OutlineInputBorder(),
                     ),
                     validator: (v) =>
-                        (v == null || v.isEmpty) ? 'Enter your password' : null,
+                        (v == null || v.isEmpty) ? l10n.accountPasswordRequired : null,
                     onFieldSubmitted: (_) => busy ? null : _signInWithEmail(),
                   ),
                   const SizedBox(height: AppSpace.m),
@@ -267,7 +268,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                     style: FilledButton.styleFrom(
                       minimumSize: const Size.fromHeight(52),
                     ),
-                    child: const Text('Sign in'),
+                    child: Text(l10n.accountSignIn),
                   ),
                   const SizedBox(height: 4),
                   OverflowBar(
@@ -275,11 +276,11 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                     children: [
                       AsyncButton.text(
                         onPressed: busy ? null : _resetPassword,
-                        child: const Text('Forgot password?'),
+                        child: Text(l10n.accountForgotPassword),
                       ),
                       TextButton(
                         onPressed: busy ? null : () => context.push('/signup'),
-                        child: const Text('Create account'),
+                        child: Text(l10n.accountCreate),
                       ),
                     ],
                   ),
@@ -287,7 +288,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                     TextButton(
                       key: const Key('look-around'),
                       onPressed: busy ? null : () => context.go('/map'),
-                      child: Text('Look around first',
+                      child: Text(l10n.signInLookAround,
                           style: TextStyle(color: context.snout.inkMuted)),
                     ),
                 ],
@@ -323,30 +324,30 @@ class AuthErrorCard extends StatelessWidget {
       // their afternoon.
       AuthFailureKind.signInDisabled => (
           PhosphorIcons.plug(),
-          'Sorry, this sign-in option isn’t available right now. Try another one.',
+          l10n.signInUnavailable,
         ),
       AuthFailureKind.invalidCredentials => (
           PhosphorIcons.lockKey(),
-          'That email and password don’t match.',
+          l10n.signInWrong,
         ),
       AuthFailureKind.emailInUse => (
           PhosphorIcons.user(),
-          'There’s already an account with that email. Sign in instead.',
+          l10n.signInEmailInUse,
         ),
       AuthFailureKind.weakPassword => (
           PhosphorIcons.lock(),
-          'Passwords need at least 8 characters.',
+          l10n.signInWeakPassword,
         ),
       AuthFailureKind.invalidEmail => (
           PhosphorIcons.envelope(),
-          'That doesn’t look like an email address.',
+          l10n.signInEmailInvalid,
         ),
       // Cancelled never reaches state (controller resets), but the switch is
       // total so a future path can't fall through to a lie.
-      AuthFailureKind.cancelled => (PhosphorIcons.info(), 'Sign-in was cancelled.'),
+      AuthFailureKind.cancelled => (PhosphorIcons.info(), l10n.signInCancelled),
       AuthFailureKind.network => (
           PhosphorIcons.wifiSlash(),
-          'Sorry, we couldn’t reach Snoutbook. Check your connection and try again.',
+          l10n.signInOffline,
         ),
       // Only account deletion asks for a recent login, and that flow handles
       // this kind itself with its own re-auth screen. It cannot reach sign-in —
@@ -354,26 +355,27 @@ class AuthErrorCard extends StatelessWidget {
       // than a fall-through to "something went wrong signing in".
       AuthFailureKind.requiresRecentLogin => (
           PhosphorIcons.clock(),
-          'Sign in again to continue.',
+          l10n.signInAgain,
         ),
       AuthFailureKind.useEarlierSignIn => (
           PhosphorIcons.user(),
-          'This phone’s Snoutbook account used '
-              '${earlierSignInLabel((error! as AuthFailure).providers) ?? 'another sign-in'}. '
-              'Sign in with that to keep your dogs.',
+          switch (earlierSignInLabel((error! as AuthFailure).providers)) {
+            final way? => l10n.signInUseEarlier(way: way),
+            null => l10n.signInUseEarlierUnknown,
+          },
         ),
       // The sign-in screen shows its own card for this, with a resend.
       AuthFailureKind.confirmEmail => (
           PhosphorIcons.envelope(),
-          'Open the link we emailed you, then sign in.',
+          l10n.signInConfirmFirst,
         ),
       AuthFailureKind.tooSoon => (
           PhosphorIcons.clock(),
-          'That was a bit quick. Wait a minute, then try again.',
+          l10n.signInTooSoon,
         ),
       AuthFailureKind.unknown => (
           PhosphorIcons.warning(),
-          'Sorry, something went wrong signing in. Try again.',
+          l10n.signInFailed,
         ),
     };
 
@@ -436,15 +438,13 @@ class ConfirmEmailNote extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Check your email. Open the link we sent to $email, then '
-                  'sign in here. Nothing there? If you’ve used Google or Apple '
-                  'with this address, sign in that way.',
+                  l10n.signInConfirmNote(email: email),
                   style: theme.textTheme.bodyMedium
                       ?.copyWith(color: t.ink, height: 1.4),
                 ),
                 AsyncButton.text(
                   onPressed: onResend,
-                  child: const Text('Send it again'),
+                  child: Text(l10n.signInSendAgain),
                 ),
               ],
             ),
@@ -490,8 +490,7 @@ class _EarlierSignInNote extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'Welcome back. Snoutbook has moved. Sign in with $label, as before, '
-                    'to keep your dogs.',
+                    l10n.signInWelcomeBack(way: label),
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: t.ink,
                           height: 1.4,
@@ -512,6 +511,5 @@ class _EarlierSignInNote extends StatelessWidget {
 /// coming whoever asked (L16).
 String resetAnswer(Object? error) =>
     error is AuthFailure && error.kind == AuthFailureKind.network
-        ? 'We couldn’t connect, so no email was sent. Check your connection '
-            'and try again.'
-        : 'If that address has an account, a reset email is on its way.';
+        ? l10n.signInResetOffline
+        : l10n.signInResetSent;

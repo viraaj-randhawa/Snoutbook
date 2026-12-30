@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/format/text_limits.dart';
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/motion/springs.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/snout_tokens.dart';
@@ -23,11 +24,9 @@ import 'sign_in_screen.dart' show AuthErrorCard, ConfirmEmailNote, resetAnswer;
 
 /// Before anything that needs an account: true when the person may go on.
 /// Signed out, a sheet over the page offers Apple, Google or email (and the
-/// 18+ question), and the caller carries on where it was. [toDo] finishes
-/// "Create an account to …" and "Sign in to …"; [signInTo] is for when the
-/// second needs other words.
-Future<bool> requireAccount(BuildContext context, String toDo,
-    {String? signInTo}) async {
+/// 18+ question), and the caller carries on where it was. [need] is the title:
+/// "Create an account to scan a dog".
+Future<bool> requireAccount(BuildContext context, AccountNeed need) async {
   final container = ProviderScope.containerOf(context, listen: false);
   // Without signed-out browsing the router lets nobody get this far.
   if (!container.read(signedOutBrowsingProvider)) return true;
@@ -41,7 +40,7 @@ Future<bool> requireAccount(BuildContext context, String toDo,
       useSafeArea: true,
       builder: (_) => FractionallySizedBox(
         heightFactor: 0.92,
-        child: AccountSheet(toDo: toDo, signInTo: signInTo),
+        child: AccountSheet(need: need),
       ),
     );
   } finally {
@@ -60,11 +59,45 @@ Future<bool> requireAccount(BuildContext context, String toDo,
   return container.read(ageConfirmedProvider(user.uid)).value == true;
 }
 
-class AccountSheet extends ConsumerStatefulWidget {
-  const AccountSheet({super.key, required this.toDo, this.signInTo});
+/// What an account is asked for. A whole title each: "to scan a dog" does not
+/// stand at the end in every language.
+enum AccountNeed {
+  scan,
+  addDog,
+  keepDogs,
+  comment,
+  reportDog,
+  reportOrBlock,
+  board,
+  everything;
 
-  final String toDo;
-  final String? signInTo;
+  String get createTitle => switch (this) {
+        scan => l10n.accountCreateToScan,
+        addDog => l10n.accountCreateToAddDog,
+        keepDogs => l10n.accountCreateToKeepDogs,
+        comment => l10n.accountCreateToComment,
+        reportDog => l10n.accountCreateToReportDog,
+        reportOrBlock => l10n.accountCreateToReportOrBlock,
+        board => l10n.accountCreateToJoinBoard,
+        everything => l10n.accountCreateToUseAll,
+      };
+
+  String get signInTitle => switch (this) {
+        scan => l10n.accountSignInToScan,
+        addDog => l10n.accountSignInToAddDog,
+        keepDogs => l10n.accountSignInToSeeDogs,
+        comment => l10n.accountSignInToComment,
+        reportDog => l10n.accountSignInToReportDog,
+        reportOrBlock => l10n.accountSignInToReportOrBlock,
+        board => l10n.accountSignInToJoinBoard,
+        everything => l10n.accountSignInToUseAll,
+      };
+}
+
+class AccountSheet extends ConsumerStatefulWidget {
+  const AccountSheet({super.key, required this.need});
+
+  final AccountNeed need;
 
   @override
   ConsumerState<AccountSheet> createState() => _AccountSheetState();
@@ -143,7 +176,7 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
   Future<void> _reset() async {
     final email = _email.text.trim();
     if (!email.contains('@')) {
-      setState(() => _note = 'Enter your email first.');
+      setState(() => _note = l10n.accountEmailFirst);
       return;
     }
     Object? failed;
@@ -202,7 +235,7 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
             : null;
     final controller = ref.read(authControllerProvider.notifier);
     String? emailRule(String? v) =>
-        (v ?? '').contains('@') ? null : 'Enter your email';
+        (v ?? '').contains('@') ? null : l10n.accountEmailRequired;
 
     // On top of the keyboard while that is up: a short phone can't show the
     // first field and a button below the last one together. Not where that
@@ -214,7 +247,7 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
       busy: pending == SignInMethod.create || pending == SignInMethod.email,
       onPressed: busy ? null : _submit,
       style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-      child: Text(_create ? 'Create account' : 'Sign in'),
+      child: Text(_create ? l10n.accountCreate : l10n.accountSignIn),
     );
     return Scaffold(
       body: LayoutBuilder(
@@ -237,8 +270,8 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
                       children: [
                         Heading(Text(
                             _create
-                                ? 'Create an account to ${widget.toDo}'
-                                : 'Sign in to ${widget.signInTo ?? widget.toDo}',
+                                ? widget.need.createTitle
+                                : widget.need.signInTitle,
                             key: const Key('account-sheet-title'),
                             style: theme.textTheme.titleLarge)),
                         const SizedBox(height: AppSpace.m),
@@ -267,7 +300,7 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
                               minimumSize: const Size.fromHeight(52),
                               side: BorderSide.none,
                             ),
-                            child: const Text('Sign in with Apple'),
+                            child: Text(l10n.accountWithApple),
                           ),
                           const SizedBox(height: AppSpace.s),
                         ],
@@ -276,12 +309,12 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
                           onPressed: busy ? null : controller.signInWithGoogle,
                           style: OutlinedButton.styleFrom(
                               minimumSize: const Size.fromHeight(52)),
-                          child: const Text('Continue with Google'),
+                          child: Text(l10n.accountWithGoogle),
                         ),
                         if (pending == SignInMethod.google)
                           TextButton(
                               onPressed: controller.cancelSignIn,
-                              child: const Text('Cancel')),
+                              child: Text(l10n.commonCancel)),
                         const SizedBox(height: AppSpace.m),
                         if (_create) ...[
                           TextFormField(
@@ -293,11 +326,11 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
                             textCapitalization: TextCapitalization.words,
                             onChanged: (_) => setState(() {}),
                             decoration: InputDecoration(
-                                labelText: 'Your name',
+                                labelText: l10n.accountName,
                                 counterText:
                                     runeCounterText(_name.text, kMaxNameLength)),
                             validator: (v) => (v ?? '').trim().isEmpty
-                                ? 'A name is required'
+                                ? l10n.accountNameRequired
                                 : null,
                           ),
                           const SizedBox(height: 12),
@@ -307,7 +340,7 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
                           controller: _email,
                           keyboardType: TextInputType.emailAddress,
                           autofillHints: const [AutofillHints.email],
-                          decoration: const InputDecoration(labelText: 'Email'),
+                          decoration: InputDecoration(labelText: l10n.accountEmail),
                           validator: emailRule,
                         ),
                         const SizedBox(height: 12),
@@ -318,15 +351,15 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
                           controller: _password,
                           obscureText: true,
                           decoration: InputDecoration(
-                            labelText: 'Password',
-                            helperText: _create ? 'At least 8 characters' : null,
+                            labelText: l10n.commonPassword,
+                            helperText: _create ? l10n.accountPasswordHelp : null,
                             helperMaxLines: 3,
                             errorMaxLines: 4,
                           ),
                           validator: (v) => (v ?? '').length < (_create ? 8 : 1)
                               ? (_create
-                                  ? 'Passwords need at least 8 characters'
-                                  : 'Enter your password')
+                                  ? l10n.accountPasswordTooShort
+                                  : l10n.accountPasswordRequired)
                               : null,
                           onFieldSubmitted: (_) => busy ? null : _submit(),
                         ),
@@ -341,15 +374,15 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
                         if (!_create)
                           AsyncButton.text(
                               onPressed: busy ? null : _reset,
-                              child: const Text('Forgot password?')),
+                              child: Text(l10n.accountForgotPassword)),
                         TextButton(
                           key: const Key('account-sheet-mode'),
                           onPressed: busy
                               ? null
                               : () => setState(() => _create = !_create),
                           child: Text(_create
-                              ? 'I already have an account'
-                              : 'Create a new account'),
+                              ? l10n.accountHaveOne
+                              : l10n.accountMakeNew),
                         ),
                       ],
                     ),

@@ -22,7 +22,7 @@ Future<void> _open(WidgetTester tester, FakeAuthRepository auth) async {
         resizeToAvoidBottomInset: false,
         body: Align(
           alignment: Alignment.bottomCenter,
-          child: FractionallySizedBox(heightFactor: 0.92, child: AccountSheet(toDo: 'add dogs')),
+          child: FractionallySizedBox(heightFactor: 0.92, child: AccountSheet(need: AccountNeed.addDog)),
         ),
       ),
     ),
@@ -51,7 +51,7 @@ Future<void> _openOver(WidgetTester tester, FakeAuthRepository auth,
       home: Scaffold(
         body: Builder(
           builder: (context) => TextButton(
-            onPressed: () => requireAccount(context, 'keep your dogs'),
+            onPressed: () => requireAccount(context, AccountNeed.keepDogs),
             child: const Text('Open'),
           ),
         ),
@@ -229,13 +229,13 @@ void main() {
     await _open(tester, FakeAuthRepository());
     String title() => tester.widget<Text>(find.byKey(const Key('account-sheet-title'))).data!;
     Future<void> toTop() => _reach(tester, find.byKey(const Key('account-sheet-title')));
-    expect(title(), 'Create an account to add dogs');
+    expect(title(), 'Create an account to add a dog');
     await _switchMode(tester);
     await toTop();
-    expect(title(), 'Sign in to add dogs');
+    expect(title(), 'Sign in to add a dog');
     await _switchMode(tester);
     await toTop();
-    expect(title(), 'Create an account to add dogs');
+    expect(title(), 'Create an account to add a dog');
   }, variant: phone);
 
   testWidgets('what is typed stays in its field when the name goes and comes', (tester) async {
