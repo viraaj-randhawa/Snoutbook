@@ -1,102 +1,141 @@
 #!/usr/bin/env python3
-"""Tell Vortex's phone about new Android beta sign-ups (sb41, 2026-12-17).
+"""Email Snoutbook's own inbox about new Android beta sign-ups.
 
-join_android_waitlist (20261217100000) writes one ops_alerts event of kind
-'waitlist' per new address, with only the source in it. This reads the new ones
-and sends one quiet ntfy notice (priority 2, no sound) to the topic vping uses:
+Play Console has no API for a tester email list, so Vortex adds each address by
+hand. This sends one branded email with the new addresses and a button to the
+tester page (Vortex, 2026-12-30; before that it was a quiet phone notice without
+the address). It goes only to the inbox in the config, through Resend, like the
+notices of new accounts.
 
-    Snoutbook Android waitlist: new sign-up (from ig). 5 on the list.
-    Snoutbook Android waitlist: 3 new sign-ups (2 from ig, 1 from direct). 8 on the list.
+Runs every minute as vortex: snoutbook-waitlist-notify.timer. Nothing is sent
+23:00-08:00; the 08:00 run sends the night's sign-ups in one email. After
+BURST emails in a day the rest go at most once an hour, because Resend's 100 a
+day are shared with the sign-up and password emails.
 
-Each run (every minute) sends at most one notice, for what is new since the last.
-Not through vping: its 12 a day would drop sign-ups on a busy day. Nothing is sent
-23:00-08:00; the 08:00 run sends the night's sign-ups as one notice. The first run
-after install starts from event 0, so the sign-ups before it arrive as one
-catch-up notice. No email address is ever read: the event holds only the source,
-and the list size is a count. The topic is read with sudo from
-/etc/berry-ntfy-topic, as vping does, and never printed or stored.
-
-Runs every minute as vortex: snoutbook-waitlist-notify.timer. Reads the service
-key the AI container uses (/srv/appdata/snoutbook-ai/supabase/service-key) and
-never prints it. State: ~/.local/state/snoutbook-waitlist-notify/state.json, the
-last event id told and when, rewritten only after a notice.
+Config, mode 600, never in the repo: ~/.config/snoutbook-ops/waitlist-notify.json
+    {"to": "<inbox>", "testers_url": "https://play.google.com/console/..."}
+Reads the service key and the Resend key beside it, and never prints them or an
+address. State: ~/.local/state/snoutbook-waitlist-notify/state.json, the last
+waitlist id told, rewritten only after an email was accepted.
 
     waitlist_notify.py          run once (what the timer does)
-    waitlist_notify.py --dry    print what would be sent; send and record nothing
+    waitlist_notify.py --dry    say how many would be sent; send and record nothing
+
+Install (install.sh does it): this file and ai-service/app/mail/layout.py go to
+~/.local/share/snoutbook-waitlist-notify/, so a checkout's branch doesn't matter.
 """
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import pathlib
-import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
-from collections import Counter
+
+HERE = pathlib.Path(__file__).resolve().parent
+for _p in (HERE, HERE.parents[2] / "ai-service" / "app" / "mail"):  # installed, else the repo
+    if (_p / "layout.py").exists():
+        sys.path.insert(0, str(_p))
+        break
+import layout  # noqa: E402
 
 URL = "https://lyjpasohztmhrnvsmomr.supabase.co/rest/v1"
-KEY_FILE = pathlib.Path(
-    os.environ.get("WAITLIST_KEY_FILE", "/srv/appdata/snoutbook-ai/supabase/service-key")
-)
-TOPIC_FILE = "/etc/berry-ntfy-topic"
+RESEND_URL = "https://api.resend.com/emails"
+FROM = "Snoutbook <no-reply@snoutbook.in>"
+KEYS = pathlib.Path(os.environ.get("WAITLIST_KEYS", "/srv/appdata/snoutbook-ai/supabase"))
+CONFIG = pathlib.Path.home() / ".config/snoutbook-ops/waitlist-notify.json"
 STATE = pathlib.Path.home() / ".local/state/snoutbook-waitlist-notify/state.json"
 QUIET = (23, 8)  # local hours: from 23:00 to 08:00 nothing is sent
+MAX_ROWS = 25  # addresses in one email; the next run sends the rest
+BURST = 10  # emails a day before the hourly limit starts
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
 
-def title(sources: list[str], total: int) -> str:
-    """The notice. Sources come from the page's ?src= (a-z0-9_-, at most 20)."""
-    head = "Snoutbook Android waitlist"
-    if len(sources) == 1:
-        return f"{head}: new sign-up (from {sources[0]}). {total} on the list."
-    by = ", ".join(f"{n} from {s}" for s, n in sorted(Counter(sources).items(), key=lambda x: (-x[1], x[0])))
-    return f"{head}: {len(sources)} new sign-ups ({by}). {total} on the list."
+def compose(rows: list[dict], total: int, testers_url: str) -> layout.Email:
+    """The email. ``rows`` are waitlist rows: id, email, source, created_at."""
+    n = len(rows)
+    who = "1 new Android tester" if n == 1 else f"{n} new Android testers"
 
+    def note(r: dict) -> layout.Note:
+        at = dt.datetime.fromisoformat(r["created_at"]).astimezone(IST)
+        return layout.Note(r["email"], f"Signed up {at:%d %b, %H:%M}, from {r['source'] or 'direct'}.")
 
-def due(now: float) -> bool:
-    """May a notice go now? Not in quiet hours."""
-    h = time.localtime(now).tm_hour
-    return QUIET[1] <= h < QUIET[0]
-
-
-def ntfy(text: str) -> None:
-    topic = subprocess.run(
-        ["sudo", "-n", "cat", TOPIC_FILE], capture_output=True, text=True, timeout=10
-    ).stdout.strip()
-    if not topic:
-        raise RuntimeError("no ntfy topic readable")
-    msg = {"topic": topic, "title": "Snoutbook waitlist", "message": text, "priority": 2, "tags": ["dog"]}
-    req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(msg).encode(), method="POST")
-    urllib.request.urlopen(req, timeout=15).read()
-
-
-def _get(path: str, key: str, count: bool = False) -> tuple[list, str]:
-    req = urllib.request.Request(URL + path, headers={"apikey": key, "Authorization": f"Bearer {key}"})
-    if count:
-        req.add_header("Prefer", "count=exact")
-        req.add_header("Range", "0-0")
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return json.loads(r.read() or b"[]"), r.headers.get("Content-Range", "")
-
-
-def fetch(key: str, cursor: int) -> tuple[list[tuple[int, str]], int]:
-    """New waitlist events after `cursor` as (id, source), and how many are on the list now."""
-    rows, _ = _get(
-        f"/ops_alerts?select=id,detail&kind=eq.waitlist&id=gt.{int(cursor)}&order=id&limit=1000", key
+    return layout.Email(
+        subject=f"{who} to add",
+        preheader=f"Add {'this address' if n == 1 else 'these addresses'} to the testers in Play Console.",
+        label="Android beta",
+        title=f"{who}.",
+        blocks=(
+            layout.Para(f"Add {'this address' if n == 1 else 'these addresses'} to the tester list:"),
+            *(note(r) for r in rows),
+            layout.Button("Open the tester list", testers_url),
+            layout.Para(
+                "Then tell General it's added, and the link to join goes out. "
+                f"There {'is 1 person' if total == 1 else f'are {total} people'} on the waitlist."
+            ),
+        ),
+        why="Sent to Snoutbook's own inbox because someone joined the Android beta list.",
     )
-    events = [(int(r["id"]), str((r.get("detail") or {}).get("source") or "direct")) for r in rows]
-    if not events:
+
+
+def due(now: float, state: dict) -> bool:
+    """May an email go now? Not in quiet hours, and hourly after the day's first BURST."""
+    t = time.localtime(now)
+    if not QUIET[1] <= t.tm_hour < QUIET[0]:
+        return False
+    sent = state.get("sent", 0) if state.get("day") == time.strftime("%Y-%m-%d", t) else 0
+    return sent < BURST or now - state.get("last", 0) >= 3600
+
+
+def fetch(key: str, after: int) -> tuple[list[dict], int]:
+    """Waitlist rows after id ``after``, oldest first, and how many are on the list."""
+    req = urllib.request.Request(
+        f"{URL}/android_waitlist?select=id,email,source,created_at&order=id&id=gt.{int(after)}&limit={MAX_ROWS}",
+        headers={"apikey": key, "Authorization": f"Bearer {key}"},
+    )
+    with urllib.request.urlopen(req, timeout=20) as r:
+        rows = json.loads(r.read())
+    if not rows:
         return [], 0
-    _, rng = _get("/android_waitlist?select=id", key, count=True)
-    return events, int(rng.rsplit("/", 1)[-1])
+    req = urllib.request.Request(
+        f"{URL}/android_waitlist?select=id",
+        headers={"apikey": key, "Authorization": f"Bearer {key}", "Prefer": "count=exact", "Range": "0-0"},
+    )
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return rows, int(r.headers["Content-Range"].rsplit("/", 1)[-1])
+
+
+def send(mail: layout.Email, to: str, key: str, idempotency: str) -> None:
+    body = {
+        "from": FROM,
+        "to": [to],
+        "subject": mail.subject,
+        "html": layout.html(mail),
+        "text": layout.text(mail),
+    }
+    req = urllib.request.Request(
+        RESEND_URL,
+        data=json.dumps(body).encode(),
+        headers={
+            "Authorization": f"Bearer {key}",
+            "Content-Type": "application/json",
+            "Idempotency-Key": idempotency,
+            "User-Agent": "snoutbook-waitlist-notify",  # urllib's own is refused
+        },
+        method="POST",
+    )
+    urllib.request.urlopen(req, timeout=20).read()
 
 
 def load() -> dict:
     try:
         return json.loads(STATE.read_text())
-    except (OSError, ValueError):
-        return {"cursor": 0, "last": 0}
+    except FileNotFoundError:
+        return {}
 
 
 def main(argv: list[str]) -> int:
@@ -104,26 +143,33 @@ def main(argv: list[str]) -> int:
     if argv and not dry:
         print(__doc__)
         return 2
+    # A broken state file stops here: starting over would send every address again.
     state, now = load(), time.time()
-    if not dry and not due(now):
+    if not dry and not due(now, state):
         return 0
-    events, total = fetch(KEY_FILE.read_text().strip(), state["cursor"])
-    if not events:
+    cfg = json.loads(CONFIG.read_text())
+    rows, total = fetch((KEYS / "service-key").read_text().strip(), state.get("row", 0))
+    if not rows:
         return 0
-    text = title([s for _, s in events], total)
+    mail = compose(rows, total, cfg["testers_url"])
     if dry:
-        print(f"would send (due now: {due(now)}): {text}")
+        print(f"would send {len(rows)} (due now: {due(now, state)}): {mail.subject}")
         return 0
+    first, last = rows[0]["id"], rows[-1]["id"]
     try:
-        ntfy(text)
-    except Exception as e:  # ntfy down: keep the cursor, the next run's notice carries these
-        print(f"not sent: {type(e).__name__}", file=sys.stderr)
+        send(mail, cfg["to"], (KEYS / "resend-key").read_text().strip(), f"waitlist-new-{first}-{last}")
+    except Exception as e:  # keep the state: the next run's email carries these
+        code = f" {e.code}" if isinstance(e, urllib.error.HTTPError) else ""
+        print(f"not sent: {type(e).__name__}{code}", file=sys.stderr)
         return 1
-    state["cursor"], state["last"] = events[-1][0], now
+    day = time.strftime("%Y-%m-%d", time.localtime(now))
+    state["sent"] = state.get("sent", 0) + 1 if state.get("day") == day else 1
+    state["row"], state["day"], state["last"] = last, day, now
     STATE.parent.mkdir(parents=True, exist_ok=True)
     tmp = STATE.with_suffix(".tmp")
     tmp.write_text(json.dumps(state))
     tmp.replace(STATE)
+    print(f"sent {len(rows)}")
     return 0
 
 
