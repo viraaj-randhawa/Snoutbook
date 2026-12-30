@@ -148,11 +148,11 @@
   },
   "commonPrivacyPolicy": "Privacy Policy",
   "@commonPrivacyPolicy": {
-    "description": "Name of the legal document, as a link. The document itself is in English."
+    "description": "Name of the legal document, as a link. The document itself is in English, so other languages add \"(in English)\"."
   },
   "commonTermsOfService": "Terms of Service",
   "@commonTermsOfService": {
-    "description": "Name of the legal document, as a link. The document itself is in English."
+    "description": "Name of the legal document, as a link. The document itself is in English, so other languages add \"(in English)\"."
   },
   "settingsSignUp": "Create an account or sign in",
   "@settingsSignUp": {
@@ -1064,7 +1064,7 @@
   },
   "policyRead": "Read the Privacy Policy",
   "@policyRead": {
-    "description": "Button: open the Privacy Policy on our website."
+    "description": "Button: open the Privacy Policy on our website. It is in English, so other languages add \"(in English)\"."
   },
   "introNotebookStamp": "FIELD NOTEBOOK",
   "@introNotebookStamp": {
