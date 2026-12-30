@@ -322,7 +322,7 @@ class _CommentTile extends ConsumerWidget {
                 handle: handle,
                 child: comment.isDeleted
                     ? Text(l10n.commentDeleted,
-                        style: quiet?.copyWith(fontStyle: FontStyle.italic))
+                        style: quiet?.copyWith(fontStyle: slanted))
                     : Text(comment.body,
                         style: text.bodyLarge?.lines(1.45)),
               ),
