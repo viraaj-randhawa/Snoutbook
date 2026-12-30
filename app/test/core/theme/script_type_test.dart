@@ -134,7 +134,7 @@ void main() {
     useL10n(lookupAppL10n(const Locale('hi')));
     final hindi = notebookTextTheme(SnoutTokens.light, ScriptType.devanagari).displayLarge!.headAt(48, height: 1);
     expect(hindi.fontSize, closeTo(48 * .92, .001));
-    expect(hindi.height, closeTo(1.18, .001));
+    expect(hindi.height, ScriptType.devanagari.reach, reason: 'the signs of two lines must not touch');
     expect(hindi.wordSpacing, closeTo(48 * .92 * .14, .001));
   });
 

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/painting.dart';
 
 import '../l10n/l10n.dart';
@@ -9,10 +11,10 @@ import '../l10n/l10n.dart';
 /// email address and a dog called Biscuit look the same in every language.
 /// The files are in assets/fonts, declared in pubspec.yaml under these names.
 enum ScriptType {
-  devanagari(head: 'Amita', text: 'IBM Plex Sans Devanagari', headScale: 0.92, leading: 1.18, headSpace: 0.14),
-  bengali(head: 'Atma', text: 'Hind Siliguri', headScale: 1, leading: 1.18, headSpace: 0.06),
-  telugu(head: 'Suranna', text: 'Hind Guntur', headScale: 1.12, leading: 1.2, headSpace: 0.06),
-  kannada(head: 'Benne', text: 'Noto Sans Kannada', headScale: 1.1, leading: 1.18, headSpace: 0.08);
+  devanagari(head: 'Amita', text: 'IBM Plex Sans Devanagari', headScale: 0.92, leading: 1.18, headSpace: 0.14, reach: 1.46),
+  bengali(head: 'Atma', text: 'Hind Siliguri', headScale: 1, leading: 1.18, headSpace: 0.06, reach: 1.3),
+  telugu(head: 'Suranna', text: 'Hind Guntur', headScale: 1.12, leading: 1.2, headSpace: 0.06, reach: 1.42),
+  kannada(head: 'Benne', text: 'Noto Sans Kannada', headScale: 1.1, leading: 1.18, headSpace: 0.08, reach: 1.45);
 
   const ScriptType({
     required this.head,
@@ -20,6 +22,7 @@ enum ScriptType {
     required this.headScale,
     required this.leading,
     required this.headSpace,
+    required this.reach,
   });
 
   /// The drawn face, for headings, and the plain one, for everything else.
@@ -35,6 +38,13 @@ enum ScriptType {
   /// Added between the words of a heading, in parts of its size. The space
   /// itself comes from the Latin serif, whose words need less.
   final double headSpace;
+
+  /// The least line height of a heading: from the lowest sign below to the
+  /// highest above, so those of two lines don't touch.
+  final double reach;
+
+  /// A heading's line height, where the Latin one has [latin].
+  double headHeight(double latin) => math.max(latin * leading, reach);
 
   static const _languages = {
     'hi': devanagari,
@@ -65,7 +75,7 @@ extension ScriptStyle on TextStyle {
     final own = size * script.headScale;
     return copyWith(
       fontSize: own,
-      height: height == null ? null : height * script.leading,
+      height: height == null ? null : script.headHeight(height),
       wordSpacing: own * script.headSpace,
     );
   }

@@ -1636,15 +1636,20 @@ class _Print extends StatelessWidget {
                   left: 0,
                   right: 0,
                   bottom: -18,
+                  height: 18,
                   // The print's label already says "Key photo".
                   child: ExcludeSemantics(
-                    child: Text(
-                      l10n.photoKeyTag,
-                      textAlign: TextAlign.center,
-                      style: (Theme.of(context).textTheme.labelSmall ?? const TextStyle()).copyWith(
-                        color: t.inkMuted,
-                        fontSize: 10,
-                        letterSpacing: tracking(0.8),
+                    // Large text stays below the print, not over its edge.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.bottomCenter,
+                      child: Text(
+                        l10n.photoKeyTag,
+                        style: (Theme.of(context).textTheme.labelSmall ?? const TextStyle()).copyWith(
+                          color: t.inkMuted,
+                          fontSize: 10,
+                          letterSpacing: tracking(0.8),
+                        ),
                       ),
                     ),
                   ),
