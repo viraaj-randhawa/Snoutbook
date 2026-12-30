@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/format/dates.dart';
+import '../../../core/format/dog_words.dart';
 import '../../../core/icons/phosphor_icons.dart';
 
 import '../../../core/l10n/l10n.dart';
@@ -221,8 +222,8 @@ class _DogRow extends StatelessWidget {
     final t = context.snout;
     final theme = Theme.of(context);
     final facts = [
-      if (dog.ageBand != 'unknown') dog.ageBand,
-      if (dog.sex != 'unknown') dog.sex,
+      if (dog.ageBand != 'unknown') ageLabel(dog.ageBand),
+      if (dog.sex != 'unknown') sexLabel(dog.sex),
     ].join(' · ').toUpperCase();
     final area = dog.areaLabel?.trim() ?? '';
     final largeText = MediaQuery.textScalerOf(context).scale(10) > 13;
