@@ -1,9 +1,8 @@
-# A user unit (vortex): a quiet vping for new Android beta sign-ups (sb41, 2026-12-17).
-# Install: cp both units to ~/.config/systemd/user/, then
-#   systemctl --user daemon-reload && systemctl --user enable --now snoutbook-waitlist-notify.timer
+# A user unit (vortex): an email to the Snoutbook inbox for new Android beta sign-ups.
+# Install or update: deploy/berry/waitlist-notify/install.sh
 [Unit]
-Description=Snoutbook: tell Vortex about new Android waitlist sign-ups
+Description=Snoutbook: email new Android waitlist sign-ups to the Snoutbook inbox
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 -I %h/PawID/deploy/berry/waitlist-notify/waitlist_notify.py
+ExecStart=/usr/bin/python3 -I %h/.local/share/snoutbook-waitlist-notify/waitlist_notify.py
