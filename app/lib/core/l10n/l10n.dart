@@ -13,5 +13,5 @@ AppL10n _current = lookupAppL10n(const Locale('en'));
 /// `lib/l10n/app_en.arb` (docs/04-engineering/localisation.md).
 AppL10n get l10n => _current;
 
-/// Called by the app's root whenever the language is known or changes.
+/// Called by `FollowLanguage`, at the app's root.
 void useL10n(AppL10n texts) => _current = texts;

@@ -19,10 +19,13 @@ Map<String, dynamic> _arb(File f) => jsonDecode(f.readAsStringSync()) as Map<Str
 Set<String> _keys(Map<String, dynamic> arb) => {...arb.keys.where((k) => !k.startsWith('@'))};
 
 void main() {
-  final sources = {
-    for (final f in Directory('lib').listSync(recursive: true).whereType<File>())
-      if (f.path.endsWith('.dart') && !f.path.startsWith('lib/l10n/')) f.path: f.readAsStringSync(),
-  };
+  final sources = <String, String>{};
+  for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
+    final path = f.path.replaceAll(r'\', '/'); // Windows
+    if (path.endsWith('.dart') && !path.startsWith('lib/l10n/')) {
+      sources[path] = f.readAsStringSync();
+    }
+  }
   final english = _arb(File('lib/l10n/app_en.arb'));
 
   test('every text people see comes from the .arb files', () {
