@@ -18,6 +18,7 @@ import 'core/motion/phone_motion.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/font_licenses.dart';
+import 'core/theme/system_bars.dart';
 import 'core/widgets/notebook/notebook_paper.dart';
 import 'data/auth/auth_repository.dart';
 import 'data/auth/firebase_auth_repository.dart';
@@ -203,8 +204,10 @@ class PawIdApp extends ConsumerWidget {
       ],
       // The grid paper sits behind every screen; scaffolds stay transparent.
       builder: (context, child) => FollowLanguage(
-        child: PhoneMotion(
-            child: NotebookPaper(child: child ?? const SizedBox.shrink())),
+        child: AndroidSystemBars(
+          child: PhoneMotion(
+              child: NotebookPaper(child: child ?? const SizedBox.shrink())),
+        ),
       ),
       routerConfig: router,
     );

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import '../motion/haptics.dart';
 import '../theme/snout_tokens.dart';
+import '../theme/system_bars.dart';
 import 'heading.dart';
 import 'notebook/pencil.dart';
 
@@ -258,9 +259,7 @@ class _RootTitleDelegate extends SliverPersistentHeaderDelegate {
       ),
     );
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: Theme.of(context).brightness == Brightness.dark
-          ? SystemUiOverlayStyle.light
-          : SystemUiOverlayStyle.dark,
+      value: systemBars(Theme.of(context).brightness),
       child: under
           ? ClipRect(
               child: BackdropFilter(
