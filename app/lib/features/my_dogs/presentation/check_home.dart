@@ -48,24 +48,30 @@ class CheckHomeList extends ConsumerWidget {
               decoration: BoxDecoration(
                   border: Border(bottom: BorderSide(color: t.rule))),
               padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Row(
+              // The buttons go under the name when they don't fit beside it.
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Expanded(
-                    child: Text(dog.name,
-                        style: theme.textTheme.bodyLarge
-                            ?.copyWith(fontWeight: FontWeight.w600)),
+                  Text(dog.name,
+                      style: theme.textTheme.bodyLarge
+                          ?.copyWith(fontWeight: FontWeight.w600)),
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      TextButton(
+                        onPressed: () => CheckHomeSheet.show(context, dog),
+                        child: Text(l10n.homeSet),
+                      ),
+                      if (dog.approxGeohash != null)
+                        TextButton(
+                          onPressed: () => ref
+                              .read(homeFixupProvider.notifier)
+                              .confirm(dog.id),
+                          child: Text(l10n.homeRight),
+                        ),
+                    ],
                   ),
-                  TextButton(
-                    onPressed: () => CheckHomeSheet.show(context, dog),
-                    child: Text(l10n.homeSet),
-                  ),
-                  if (dog.approxGeohash != null)
-                    TextButton(
-                      onPressed: () => ref
-                          .read(homeFixupProvider.notifier)
-                          .confirm(dog.id),
-                      child: Text(l10n.homeRight),
-                    ),
                 ],
               ),
             ),

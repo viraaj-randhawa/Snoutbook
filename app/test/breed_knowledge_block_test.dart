@@ -6,6 +6,7 @@ import 'package:pawid/data/breeds/breed_labels.dart';
 import 'package:pawid/data/dogs/dog.dart';
 import 'package:pawid/features/dog_profile/presentation/breed_knowledge_block.dart';
 
+import 'fakes/small_phone.dart';
 import 'fakes/spoken.dart';
 
 /// The knowledge block as rendered (F012-T7): what a person actually sees after
@@ -28,7 +29,10 @@ const _content = '''
     "indie": {
       "name": "Indie (Indian Pariah Dog)",
       "summary": "India's own dog.",
-      "traits": {"heatTolerance": "Excellent"},
+      "traits": {
+        "heatTolerance": "Excellent",
+        "typicalLook": "Curled tail, large upright ears, short coat"
+      },
       "approach": ["Let the dog notice you first"],
       "avoid": ["Reaching over the head"],
       "warningSigns": ["Barking that moves with you"],
@@ -219,11 +223,30 @@ void main() {
     expect(find.text('Mixed or unknown'), findsNothing);
   });
 
+  testWidgets('a long detail is whole on a small phone', (tester) async {
+    smallPhoneLargestText(tester);
+    tester.platformDispatcher.textScaleFactorTestValue = 1;
+    await tester.pumpWidget(_app(_dog(breedLabel: 'indie')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Warning signs & safety'));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expectWhole(tester, 'Heat tolerance: Excellent');
+    expectWhole(
+        tester, 'Typical look: Curled tail, large upright ears, short coat');
+
+    // With large text the heading over the warning signs takes a second line.
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expectWhole(tester, 'BACK AWAY IF YOU SEE');
+  });
+
   testWidgets('a dog with no breed at all renders nothing', (tester) async {
     await tester.pumpWidget(_app(_dog()));
     await tester.pumpAndSettle();
 
     expect(find.text('DO'), findsNothing);
-    expect(find.byType(Chip), findsNothing);
   });
 }

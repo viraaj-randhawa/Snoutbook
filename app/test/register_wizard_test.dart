@@ -1798,6 +1798,17 @@ void main() {
       expect(find.text('NO DOG?'), findsNWidgets(2));
       expect(find.text('KEY'), findsOneWidget);
 
+      // The tag stays on its photo when the phone's text is large.
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      await tester.pumpAndSettle();
+      final photo = tester.getRect(find.byKey(const Key('strip-photo-0')));
+      final tag = tester.getRect(find.descendant(
+          of: find.byKey(const Key('strip-photo-0')),
+          matching: find.text('NO DOG?')));
+      expect(photo.expandToInclude(tag), photo);
+      tester.platformDispatcher.clearTextScaleFactorTestValue();
+      await tester.pumpAndSettle();
+
       await tester.longPress(find.byKey(const Key('strip-photo-1')));
       await tester.pumpAndSettle();
       await tap(tester, find.byKey(const Key('photo-make-key')));

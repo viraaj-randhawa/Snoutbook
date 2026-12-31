@@ -7,6 +7,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/heading.dart';
+import '../../../core/widgets/notebook/pencil.dart';
 import '../../../data/breeds/breed_knowledge.dart';
 import '../../../data/breeds/breed_labels.dart';
 import '../../../data/dogs/dog.dart';
@@ -194,13 +195,10 @@ class _BlockState extends State<_Block> {
               const SizedBox(height: 6),
               Wrap(
                 spacing: 8,
-                runSpacing: 4,
+                runSpacing: 8,
                 children: [
                   for (final trait in entry.traits.entries)
-                    Chip(
-                      label: Text('${trait.key}: ${trait.value}'),
-                      visualDensity: VisualDensity.compact,
-                    ),
+                    _Trait('${trait.key}: ${trait.value}'),
                 ],
               ),
             ],
@@ -265,6 +263,34 @@ class _BlockState extends State<_Block> {
   }
 }
 
+/// One detail of the breed in the pencil box of a chip. Not a [Chip]: that
+/// keeps its label on one line and fades out what is left, and "Typical look:
+/// …" is wider than a small phone.
+class _Trait extends StatelessWidget {
+  const _Trait(this.words);
+
+  final String words;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.snout;
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        shape: PencilRRectBorder(
+          side: BorderSide(color: t.inkMuted, width: 1.2),
+          radius: 8,
+          seed: 'chip',
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Text(words,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: t.ink)),
+      ),
+    );
+  }
+}
+
 class _List extends StatelessWidget {
   const _List({
     required this.icon,
@@ -288,8 +314,10 @@ class _List extends StatelessWidget {
           children: [
             Icon(icon, size: 18, color: color),
             const SizedBox(width: 8),
-            Heading(Text(title.toUpperCase(),
-                style: theme.textTheme.labelSmall?.copyWith(color: color))),
+            Expanded(
+              child: Heading(Text(title.toUpperCase(),
+                  style: theme.textTheme.labelSmall?.copyWith(color: color))),
+            ),
           ],
         ),
         const SizedBox(height: 6),

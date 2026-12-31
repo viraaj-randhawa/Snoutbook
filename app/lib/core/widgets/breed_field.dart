@@ -75,7 +75,6 @@ class BreedField extends StatelessWidget {
         : Text(
             v == null ? l10n.breedChoose : breedDisplayName(v),
             textAlign: large ? TextAlign.start : TextAlign.end,
-            overflow: large ? null : TextOverflow.ellipsis,
             style: theme.textTheme.bodyLarge
                 ?.copyWith(color: v == null ? t.inkMuted : t.ink),
           );

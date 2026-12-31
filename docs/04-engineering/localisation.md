@@ -4,7 +4,7 @@
 > **Class:** Stable · **Status:** Active
 > **Up:** [Index](../INDEX.md) · **Related:** [Coding Standards](coding-standards.md) · [Testing Strategy](testing-strategy.md) · [Dependencies](dependencies.md)
 
-The app is in English. Hindi, Bengali, Marathi, Telugu and Kannada are being prepared on `next/l10n` (since 2026-12-30).
+The app is in English, Hindi, Bengali, Marathi, Telugu and Kannada.
 
 ## Adding or changing a text
 
@@ -23,11 +23,11 @@ The app is in English. Hindi, Bengali, Marathi, Telugu and Kannada are being pre
 
 ## Languages
 
-The app follows the phone. Once a second language is released, Settings has a row to pick another (`app/lib/core/l10n/app_language.dart`).
+The app follows the phone. Once a second language is released, Settings has a row to pick another (`app/lib/core/l10n/app_language.dart`). Both phones have a setting for one app's language too; the newer choice counts: when the phone's language changes after a pick, the app follows the phone again. The app doesn't notice when somebody picks, in the phone's setting, the language the phone already has: a pick made in Snoutbook then stays until it is changed there.
 
-A language is `app/lib/l10n/app_<code>.arb` and `app/assets/breeds/breed_knowledge_<code>.json`. People get it when its code is in `_released`, and that happens only after someone who speaks it has read every text and the comment filter has its words. A build with `--dart-define=ALL_LANGUAGES=true` shows every language there is a file for.
+A language is `app/lib/l10n/app_<code>.arb` and `app/assets/breeds/breed_knowledge_<code>.json`. People get it when its code is in `_released`. Before that: every text and the breed guide are there, all of it was translated back into English by a reader who didn't see the original, the safety, legal, privacy and deletion texts were checked a second time, every screen was looked at, and the comment filter has its words. A build with `--dart-define=ALL_LANGUAGES=true` shows every language there is a file for.
 
-Together with `_released`, and not before, because the phone shows these to everyone: the permission texts (`ios/Runner/<code>.lproj/InfoPlist.strings`), the names of the Android notification channels, and the lists of languages both phones read (`CFBundleLocalizations`, `localeConfig`).
+Together with `_released`, and not before, because the phone shows these to everyone: the permission texts (`ios/Runner/<code>.lproj/InfoPlist.strings`, also in the Xcode project), the names of the Android notification channels (`res/values-<code>/strings.xml`), and the lists of languages both phones read (`CFBundleLocalizations` in `Info.plist`, `res/xml/locales_config.xml`). `released_test.dart` fails when one of them is missing, or when the comment filter has no words in the language's letters.
 
 Digits are 0-9 in every language.
 

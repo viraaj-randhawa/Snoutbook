@@ -27,6 +27,15 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>hi</string>
+		<string>bn</string>
+		<string>mr</string>
+		<string>te</string>
+		<string>kn</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>Snoutbook</string>
 	<!-- Snoutbook uses only HTTPS (Firebase + the AI service), which is exempt

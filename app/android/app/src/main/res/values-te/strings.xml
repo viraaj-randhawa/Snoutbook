@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_nearby">మీ దగ్గర్లోని కుక్కలు</string>
+    <string name="channel_nearby_note">మీ దగ్గర్లో ఒక కుక్కను చేర్చారు లేదా చూశారు</string>
+    <string name="channel_dogs">మీ కుక్కలు</string>
+    <string name="channel_dogs_note">ఎవరో మీ కుక్కను చూశారు</string>
+</resources>
