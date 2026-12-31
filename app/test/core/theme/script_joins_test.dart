@@ -30,6 +30,21 @@ const _words = {
 /// The sign that takes a letter's vowel away, in each script.
 final _sign = RegExp('[\u094D\u09CD\u0C4D\u0CCD]');
 
+/// A page of the app in the language [code].
+Widget _page(String code, WidgetBuilder page) => MaterialApp(
+      key: ValueKey(code),
+      theme: buildLightTheme(),
+      locale: Locale(code),
+      supportedLocales: AppL10n.supportedLocales,
+      localizationsDelegates: AppL10n.localizationsDelegates,
+      builder: (context, child) => FollowLanguage(child: ScriptTheme(child: child!)),
+      home: Builder(builder: page),
+    );
+
+/// [word] kept apart by a zero-width non-joiner: what a font without the rule
+/// draws.
+String _apart(String word) => word.replaceFirstMapped(_sign, (m) => '${m[0]}\u200C');
+
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -56,45 +71,36 @@ void main() {
     expect(_words.keys, unorderedEquals(others), reason: 'a new language needs its word here');
 
     for (final MapEntry(key: code, value: word) in _words.entries) {
-      // Kept apart by a zero-width non-joiner: what a font without the rule draws.
-      final apart = word.replaceFirstMapped(_sign, (m) => '${m[0]}\u200C');
+      final apart = _apart(word);
       expect(apart, isNot(word));
       late Map<String, TextStyle> styles;
-      await tester.pumpWidget(MaterialApp(
-        key: ValueKey(code),
-        theme: buildLightTheme(),
-        locale: Locale(code),
-        supportedLocales: AppL10n.supportedLocales,
-        localizationsDelegates: AppL10n.localizationsDelegates,
-        builder: (context, child) => FollowLanguage(child: ScriptTheme(child: child!)),
-        home: Builder(builder: (context) {
-          final theme = Theme.of(context), t = theme.textTheme;
-          final bars = CupertinoTheme.of(context).textTheme;
-          styles = {
-            'displayLarge': t.displayLarge!,
-            'displayMedium': t.displayMedium!,
-            'displaySmall': t.displaySmall!,
-            'headlineLarge': t.headlineLarge!,
-            'headlineMedium': t.headlineMedium!,
-            'headlineSmall': t.headlineSmall!,
-            'headAt': t.headlineSmall!.headAt(22, height: 1.2),
-            'note': notebookNote(SnoutTokens.light),
-            'title of a bar': theme.appBarTheme.titleTextStyle!,
-            'title of an iOS bar': bars.navTitleTextStyle,
-            'large title of an iOS bar': bars.navLargeTitleTextStyle,
-            'titleLarge': t.titleLarge!,
-            'bodyLarge': t.bodyLarge!,
-            'bodySmall': t.bodySmall!,
-            'labelLarge': t.labelLarge!,
-            'labelSmall': t.labelSmall!,
-            'data': notebookData(SnoutTokens.light),
-          };
-          return SingleChildScrollView(child: Column(children: [
-            for (final MapEntry(key: name, value: style) in styles.entries)
-              Row(key: ValueKey(name), children: [Text(word, style: style), Text(apart, style: style)]),
-          ]));
-        }),
-      ));
+      await tester.pumpWidget(_page(code, (context) {
+        final theme = Theme.of(context), t = theme.textTheme;
+        final bars = CupertinoTheme.of(context).textTheme;
+        styles = {
+          'displayLarge': t.displayLarge!,
+          'displayMedium': t.displayMedium!,
+          'displaySmall': t.displaySmall!,
+          'headlineLarge': t.headlineLarge!,
+          'headlineMedium': t.headlineMedium!,
+          'headlineSmall': t.headlineSmall!,
+          'headAt': t.headlineSmall!.headAt(22, height: 1.2),
+          'note': notebookNote(SnoutTokens.light),
+          'title of a bar': theme.appBarTheme.titleTextStyle!,
+          'title of an iOS bar': bars.navTitleTextStyle,
+          'large title of an iOS bar': bars.navLargeTitleTextStyle,
+          'titleLarge': t.titleLarge!,
+          'bodyLarge': t.bodyLarge!,
+          'bodySmall': t.bodySmall!,
+          'labelLarge': t.labelLarge!,
+          'labelSmall': t.labelSmall!,
+          'data': notebookData(SnoutTokens.light),
+        };
+        return SingleChildScrollView(child: Column(children: [
+          for (final MapEntry(key: name, value: style) in styles.entries)
+            Row(key: ValueKey(name), children: [Text(word, style: style), Text(apart, style: style)]),
+        ]));
+      }));
       await tester.pumpAndSettle();
       expect(l10n.localeName, code);
       for (final name in styles.keys) {
@@ -106,6 +112,39 @@ void main() {
         // Without the rule the two are drawn alike. Telugu's are wider joined.
         expect((joined - loose).abs(), greaterThan(1), reason: '$code, $name: the letters stand apart');
       }
+    }
+  });
+
+  testWidgets('letters join in a name somebody types, and in a part of a heading', (tester) async {
+    for (final MapEntry(key: code, value: word) in _words.entries) {
+      await tester.pumpWidget(_page(code, (context) {
+        final heading = Theme.of(context).textTheme.headlineSmall!;
+        return Scaffold(
+          body: Column(children: [
+            for (final name in [word, _apart(word)]) ...[
+              TextFormField(initialValue: name, style: heading),
+              Text.rich(
+                TextSpan(children: [TextSpan(text: name, style: const TextStyle(color: Color(0xFFB00020)))]),
+                key: ValueKey(name),
+                style: heading,
+              ),
+            ],
+          ]),
+        );
+      }));
+      await tester.pumpAndSettle();
+      final [typed, typedLoose] = [
+        for (final e in tester.stateList<EditableTextState>(find.byType(EditableText)))
+          e.renderEditable.getMaxIntrinsicWidth(double.infinity),
+      ];
+      expect((typed - typedLoose).abs(), greaterThan(1), reason: '$code: the letters stand apart in the field');
+      final [part, partLoose] = [
+        for (final name in [word, _apart(word)])
+          tester
+              .renderObject<RenderParagraph>(find.descendant(of: find.byKey(ValueKey(name)), matching: find.byType(RichText)))
+              .getMaxIntrinsicWidth(double.infinity),
+      ];
+      expect((part - partLoose).abs(), greaterThan(1), reason: '$code: the letters stand apart in the heading');
     }
   });
 }
