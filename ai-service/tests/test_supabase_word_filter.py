@@ -47,7 +47,7 @@ def test_username_problem() -> None:
     import psycopg
 
     def problems(key: str) -> set[str | None]:
-        names = [t for t in CASES[key] if re.fullmatch("[A-Za-z]{3,20}", t)]
+        names = [t for t in CASES[key] if re.fullmatch("[A-Za-z][A-Za-z_.]{1,18}[A-Za-z_]", t)]
         assert names
         with psycopg.connect(DSN) as c:
             rows = c.execute(

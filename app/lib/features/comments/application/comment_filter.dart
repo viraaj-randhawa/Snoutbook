@@ -69,13 +69,15 @@ const _words = <String>[
   // Kannada
   'ಸೂಳೆ', 'ತುಲ್ಲು', 'ತುಣ್ಣೆ', 'ಗಾಂಡು', 'ಚಿನಾಲಿ', 'ಛಿನಾಲಿ',
   // More spellings of the Hindi words
-  'lawda', 'lawde', 'lavde', 'haraami', 'haraamkhor', 'haraamzada',
-  'haraamzade', 'haraamzadi', 'haramiyo', 'haramiyon', 'haramkhoro',
-  'haramkhoron', 'haramkhoor', 'chutiyo', 'chutye', 'chutyo', 'chutyapa',
-  'chutyape', 'randwe', 'randiyo', 'randiyon', 'bhadwe', 'bhadwo', 'katue',
-  'bsdka', 'bsdke', 'bsdwale', 'bosdk', 'bosdike', 'bosdiwala', 'bosdiwale',
-  'bosdiwalo', 'betichod', 'madarjaat', 'madarchood', 'bhenchood', 'bhosrike',
-  'bhosrika', 'bhosriwala', 'bhosriwale',
+  'lawda', 'lawde', 'haraami', 'haraamkhor', 'haraamzada', 'haraamzade',
+  'haraamzadi', 'haramiyo', 'haramiyon', 'haramkhoro', 'haramkhoron',
+  'haramkhoor', 'chutiyo', 'chutye', 'chutyo', 'chutyapa', 'chutyape', 'randwe',
+  'randiyo', 'randiyon', 'bhadwe', 'bhadwo', 'katue', 'bsdka', 'bsdke',
+  'bsdwale', 'bosdk', 'bosdike', 'bosdiwala', 'bosdiwale', 'bosdiwalo',
+  'betichod', 'madarjaat', 'madarchood', 'bhenchood', 'bhosrike', 'bhosrika',
+  'bhosriwala', 'bhosriwale', 'bhosda', 'bhosde', 'bhosdk', 'madharchod',
+  'maadharchod', 'madrchod', 'madherchod', 'maadherchod', 'maadarchod',
+  'motherchod', 'behnchod', 'bahnchod',
 ];
 
 /// Strings blocked anywhere inside a word. Only ones that never occur inside
@@ -84,7 +86,7 @@ const _fragments = <String>[
   'fuck', 'nigger', 'nigga', 'motherfuck',
   'madarchod', 'maderchod', 'behenchod', 'bhenchod', 'benchod',
   'behanchod', 'bahenchod', 'bahanchod',
-  'bhosd', 'bhosad', 'chutiya', 'chutiye', 'chutia',
+  'bhosdi', 'bhosad', 'chutiya', 'chutiye', 'chutia',
   'मादरचोद', 'बहनचोद', 'भेनचोद', 'भोसड़', 'भोसडी',
   // Bengali, Marathi, Telugu and Kannada in Latin letters
   'bokachoda', 'chutmarani', 'chudmarani', 'bhikarchot',
@@ -101,8 +103,7 @@ const _fragments = <String>[
   // Kannada
   'ಸೂಳೆಮಗ', 'ಸೂಳೇಮಗ', 'ಸೂಳೆಮುಂಡ', 'ಬೋಳಿಮಗ', 'ಮಾದರ್ಚೋದ',
   // More spellings of the Hindi words
-  'madharchod', 'maadharchod', 'madrchod', 'madherchod', 'maadherchod',
-  'maadarchod', 'motherchod', 'behnchod', 'bahnchod', 'मादर्चोद',
+  'मादर्चोद',
 ];
 
 /// Phrases, matched on whole words.
@@ -170,7 +171,10 @@ bool commentIsBlocked(String text) {
     _tokenise(text, leet: false),
   ]) {
     final joined = ' ${words.join(' ')} ';
-    if (_phraseList.any(joined.contains)) return true;
+    final calm = ' ${words.map(_squeeze).join(' ')} ';
+    if (_phraseList.any((p) => joined.contains(p) || calm.contains(p))) {
+      return true;
+    }
     for (final w in words) {
       final squeezed = _squeeze(w);
       if (_wordSet.contains(w) || _wordSet.contains(squeezed)) return true;

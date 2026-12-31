@@ -49,19 +49,20 @@ _WORDS = (
     "లంజ", "లంజా", "లంజలు", "పూకు", "పూకులో", "మొడ్డ", "మొడ్డని", "గుద్ద", "గుద్దలో", "కొజ్జా",
     "దెంగు", "దెంగెయ్", "దెంగేయ్", "దెంగి", "దెంగే", "దెంగిన", "దెంగడం", "దెంగాలి",
     "ಸೂಳೆ", "ತುಲ್ಲು", "ತುಣ್ಣೆ", "ಗಾಂಡು", "ಚಿನಾಲಿ", "ಛಿನಾಲಿ",
-    "lawda", "lawde", "lavde", "haraami", "haraamkhor", "haraamzada", "haraamzade", "haraamzadi",
+    "lawda", "lawde", "haraami", "haraamkhor", "haraamzada", "haraamzade", "haraamzadi",
     "haramiyo", "haramiyon", "haramkhoro", "haramkhoron", "haramkhoor", "chutiyo", "chutye",
     "chutyo", "chutyapa", "chutyape", "randwe", "randiyo", "randiyon", "bhadwe", "bhadwo",
     "katue", "bsdka", "bsdke", "bsdwale", "bosdk", "bosdike", "bosdiwala", "bosdiwale",
     "bosdiwalo", "betichod", "madarjaat", "madarchood", "bhenchood", "bhosrike", "bhosrika",
-    "bhosriwala", "bhosriwale",
+    "bhosriwala", "bhosriwale", "bhosda", "bhosde", "bhosdk", "madharchod", "maadharchod",
+    "madrchod", "madherchod", "maadherchod", "maadarchod", "motherchod", "behnchod", "bahnchod",
 )
 
 _FRAGMENTS = (
     "fuck", "nigger", "nigga", "motherfuck",
     "madarchod", "maderchod", "behenchod", "bhenchod", "benchod",
     "behanchod", "bahenchod", "bahanchod",
-    "bhosd", "bhosad", "chutiya", "chutiye", "chutia",
+    "bhosdi", "bhosad", "chutiya", "chutiye", "chutia",
     "मादरचोद", "बहनचोद", "भेनचोद", "भोसड़", "भोसडी",
     "bokachoda", "chutmarani", "chudmarani", "bhikarchot",
     "हरामज़ाद", "हरामखोर", "भैनचोद", "बहिनचोद", "चूतिय", "चूतिए", "चुतिय", "चुतिए", "आईघाल्य",
@@ -70,8 +71,7 @@ _FRAGMENTS = (
     "বাইনচোদ", "বাইনচোত", "মাদারচোদ", "মাদারচোত", "হারামজাদ",
     "లంజకొడ", "లంజాకొడ", "లంజోడ", "లంజముండ", "ఎర్రిపూక", "దెంగుతా", "దెంగించ", "మాదర్చోద",
     "ಸೂಳೆಮಗ", "ಸೂಳೇಮಗ", "ಸೂಳೆಮುಂಡ", "ಬೋಳಿಮಗ", "ಮಾದರ್ಚೋದ",
-    "madharchod", "maadharchod", "madrchod", "madherchod", "maadherchod", "maadarchod",
-    "motherchod", "behnchod", "bahnchod", "मादर्चोद",
+    "मादर्चोद",
 )
 
 _PHRASES = (
@@ -175,7 +175,8 @@ def is_blocked(text: str) -> bool:
     """True when [text] holds a word the app would refuse in a comment."""
     for words in (_tokenise(text, leet=True), _tokenise(text, leet=False)):
         joined = f" {' '.join(words)} "
-        if any(p in joined for p in _PHRASE_LIST):
+        calm = f" {' '.join(map(_squeeze, words))} "
+        if any(p in joined or p in calm for p in _PHRASE_LIST):
             return True
         for w in words:
             squeezed = _squeeze(w)

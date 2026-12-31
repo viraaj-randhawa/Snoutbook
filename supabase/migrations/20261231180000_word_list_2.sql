@@ -1,9 +1,10 @@
 -- The word filter's list updated, the same in all three copies: the app's comment_filter.dart,
 -- the service's name_filter.py and name_blocked here (General, 12-31). username_problem has the
--- same Latin entries. Same rules and signatures as in 20261231090000, so the grants and
--- everything that calls these stay as they are. Nothing stored is touched.
+-- same Latin entries. Same signatures as in 20261231090000, so the grants and everything
+-- that calls these stay as they are. Nothing stored is touched.
 
--- As in 20261231090000, with the new list, which is prepared with less work than before.
+-- As in 20261231090000, with the new list, which is prepared with less work than before, and
+-- phrases found with stretched letters too, as words are.
 create or replace function public.name_blocked(p text) returns boolean
 language plpgsql immutable set search_path = public, pg_temp as $$
 declare
@@ -29,21 +30,22 @@ declare
     'বেজন্মা','চুদি','চুদির','চুদা','চুদে','চুদতে','চুদবো','চোদা','চোদার','চোদন','లంజ','లంజా',
     'లంజలు','పూకు','పూకులో','మొడ్డ','మొడ్డని','గుద్ద','గుద్దలో','కొజ్జా','దెంగు','దెంగెయ్',
     'దెంగేయ్','దెంగి','దెంగే','దెంగిన','దెంగడం','దెంగాలి','ಸೂಳೆ','ತುಲ್ಲು','ತುಣ್ಣೆ','ಗಾಂಡು',
-    'ಚಿನಾಲಿ','ಛಿನಾಲಿ','lawda','lawde','lavde','haraami','haraamkhor','haraamzada','haraamzade',
+    'ಚಿನಾಲಿ','ಛಿನಾಲಿ','lawda','lawde','haraami','haraamkhor','haraamzada','haraamzade',
     'haraamzadi','haramiyo','haramiyon','haramkhoro','haramkhoron','haramkhoor','chutiyo','chutye',
     'chutyo','chutyapa','chutyape','randwe','randiyo','randiyon','bhadwe','bhadwo','katue','bsdka',
     'bsdke','bsdwale','bosdk','bosdike','bosdiwala','bosdiwale','bosdiwalo','betichod','madarjaat',
-    'madarchood','bhenchood','bhosrike','bhosrika','bhosriwala','bhosriwale'];
+    'madarchood','bhenchood','bhosrike','bhosrika','bhosriwala','bhosriwale','bhosda','bhosde',
+    'bhosdk','madharchod','maadharchod','madrchod','madherchod','maadherchod','maadarchod',
+    'motherchod','behnchod','bahnchod'];
   fragments text[] := array[
     'fuck','nigger','nigga','motherfuck','madarchod','maderchod','behenchod','bhenchod','benchod',
-    'behanchod','bahenchod','bahanchod','bhosd','bhosad','chutiya','chutiye','chutia','मादरचोद',
+    'behanchod','bahenchod','bahanchod','bhosdi','bhosad','chutiya','chutiye','chutia','मादरचोद',
     'बहनचोद','भेनचोद','भोसड़','भोसडी','bokachoda','chutmarani','chudmarani','bhikarchot',
     'हरामज़ाद','हरामखोर','भैनचोद','बहिनचोद','चूतिय','चूतिए','चुतिय','चुतिए','आईघाल्य','आयघाल्य',
     'आईझव','आयझव','येडझव','चुतमार','भिकारचोट','বোকাচোদ','চুদাচুদ','চোদাচুদ','চুদমার','চুতমার',
     'বানচোদ','বানচোত','বাঞ্চোদ','বাঞ্চোত','বাইনচোদ','বাইনচোত','মাদারচোদ','মাদারচোত','হারামজাদ',
     'లంజకొడ','లంజాకొడ','లంజోడ','లంజముండ','ఎర్రిపూక','దెంగుతా','దెంగించ','మాదర్చోద','ಸೂಳೆಮಗ',
-    'ಸೂಳೇಮಗ','ಸೂಳೆಮುಂಡ','ಬೋಳಿಮಗ','ಮಾದರ್ಚೋದ','madharchod','maadharchod','madrchod','madherchod',
-    'maadherchod','maadarchod','motherchod','behnchod','bahnchod','मादर्चोद'];
+    'ಸೂಳೇಮಗ','ಸೂಳೆಮುಂಡ','ಬೋಳಿಮಗ','ಮಾದರ್ಚೋದ','मादर्चोद'];
   phrases text[] := array[
     'kill yourself','kill urself','hope you die','madar chod','मादर चोद','बहन चोद','lanja kodaka',
     'lanja koduku','sule magane','boli magane','ಬೋಳಿ ಮಗ','ಬೋಳಿ ಮಗನೆ','ಬೋಳಿ ಮಗನೇ','gaand','gandoo',
@@ -53,6 +55,7 @@ declare
   phrase_list text[];
   leet boolean;
   toks text[];
+  joined text;
   w text;
   sq text;
 begin
@@ -74,8 +77,11 @@ begin
     if cardinality(toks) > 1 and not exists (select 1 from unnest(toks) t where char_length(t) > 1) then
       toks := toks || _name_tokens(array_to_string(toks, ''), false);
     end if;
+    -- Phrases as typed, or with stretched letters squeezed.
+    joined := ' ' || array_to_string(toks, ' ') || ' ';
+    sq := regexp_replace(joined, '(.)\1{2,}', '\1', 'g');
     if exists (select 1 from unnest(phrase_list) ph
-                where position(ph in ' ' || array_to_string(toks, ' ') || ' ') > 0) then
+                where position(ph in joined) > 0 or position(ph in sq) > 0) then
       return true;
     end if;
     foreach w in array toks loop
@@ -112,19 +118,19 @@ declare
     'ayzavadya','zavadya','zhavadya','yedzava','yedzavya','lavdya','lavdyachya','bhadvya',
     'bhadvyano','bhadkhau','chutya','chutyano','sulemaga','sulemagane','bolimaga','bolimagane',
     'bolimagne','lanjakodaka','lanjakoduku','lanjodaka','erripuku','erripooku','madarchot',
-    'madarchut','lawda','lawde','lavde','haraami','haraamkhor','haraamzada','haraamzade',
-    'haraamzadi','haramiyo','haramiyon','haramkhoro','haramkhoron','haramkhoor','chutiyo','chutye',
-    'chutyo','chutyapa','chutyape','randwe','randiyo','randiyon','bhadwe','bhadwo','katue','bsdka',
-    'bsdke','bsdwale','bosdk','bosdike','bosdiwala','bosdiwale','bosdiwalo','betichod','madarjaat',
-    'madarchood','bhenchood','bhosrike','bhosrika','bhosriwala','bhosriwale'];
+    'madarchut','lawda','lawde','haraami','haraamkhor','haraamzada','haraamzade','haraamzadi',
+    'haramiyo','haramiyon','haramkhoro','haramkhoron','haramkhoor','chutiyo','chutye','chutyo',
+    'chutyapa','chutyape','randwe','randiyo','randiyon','bhadwe','bhadwo','katue','bsdka','bsdke',
+    'bsdwale','bosdk','bosdike','bosdiwala','bosdiwale','bosdiwalo','betichod','madarjaat',
+    'madarchood','bhenchood','bhosrike','bhosrika','bhosriwala','bhosriwale','bhosda','bhosde',
+    'bhosdk','madharchod','maadharchod','madrchod','madherchod','maadherchod','maadarchod',
+    'motherchod','behnchod','bahnchod'];
   -- Its fragments (never inside an innocent word) and phrases, which a username can
   -- only hold run together.
   fragments text[] := array[
     'fuck','nigger','nigga','motherfuck','madarchod','maderchod','behenchod','bhenchod','benchod',
-    'behanchod','bahenchod','bahanchod','bhosd','bhosad','chutiya','chutiye','chutia','bokachoda',
-    'chutmarani','chudmarani','bhikarchot','madharchod','maadharchod','madrchod','madherchod',
-    'maadherchod','maadarchod','motherchod','behnchod','bahnchod','killyourself','killurself',
-    'hopeyoudie'];
+    'behanchod','bahenchod','bahanchod','bhosdi','bhosad','chutiya','chutiye','chutia','bokachoda',
+    'chutmarani','chudmarani','bhikarchot','killyourself','killurself','hopeyoudie'];
   -- Its single-word phrases: matched as written, never with a double collapsed.
   exact text[] := array['gaand', 'gandoo', 'gaandoo', 'chootiya', 'chootiye'];
   reserved text[] := array[
