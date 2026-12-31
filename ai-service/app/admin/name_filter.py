@@ -49,13 +49,19 @@ _WORDS = (
     "లంజ", "లంజా", "లంజలు", "పూకు", "పూకులో", "మొడ్డ", "మొడ్డని", "గుద్ద", "గుద్దలో", "కొజ్జా",
     "దెంగు", "దెంగెయ్", "దెంగేయ్", "దెంగి", "దెంగే", "దెంగిన", "దెంగడం", "దెంగాలి",
     "ಸೂಳೆ", "ತುಲ್ಲು", "ತುಣ್ಣೆ", "ಗಾಂಡು", "ಚಿನಾಲಿ", "ಛಿನಾಲಿ",
+    "lawda", "lawde", "lavde", "haraami", "haraamkhor", "haraamzada", "haraamzade", "haraamzadi",
+    "haramiyo", "haramiyon", "haramkhoro", "haramkhoron", "haramkhoor", "chutiyo", "chutye",
+    "chutyo", "chutyapa", "chutyape", "randwe", "randiyo", "randiyon", "bhadwe", "bhadwo",
+    "katue", "bsdka", "bsdke", "bsdwale", "bosdk", "bosdike", "bosdiwala", "bosdiwale",
+    "bosdiwalo", "betichod", "madarjaat", "madarchood", "bhenchood", "bhosrike", "bhosrika",
+    "bhosriwala", "bhosriwale",
 )
 
 _FRAGMENTS = (
     "fuck", "nigger", "nigga", "motherfuck",
     "madarchod", "maderchod", "behenchod", "bhenchod", "benchod",
     "behanchod", "bahenchod", "bahanchod",
-    "bhosdi", "bhosad", "chutiya", "chutiye", "chutia",
+    "bhosd", "bhosad", "chutiya", "chutiye", "chutia",
     "मादरचोद", "बहनचोद", "भेनचोद", "भोसड़", "भोसडी",
     "bokachoda", "chutmarani", "chudmarani", "bhikarchot",
     "हरामज़ाद", "हरामखोर", "भैनचोद", "बहिनचोद", "चूतिय", "चूतिए", "चुतिय", "चुतिए", "आईघाल्य",
@@ -64,6 +70,8 @@ _FRAGMENTS = (
     "বাইনচোদ", "বাইনচোত", "মাদারচোদ", "মাদারচোত", "হারামজাদ",
     "లంజకొడ", "లంజాకొడ", "లంజోడ", "లంజముండ", "ఎర్రిపూక", "దెంగుతా", "దెంగించ", "మాదర్చోద",
     "ಸೂಳೆಮಗ", "ಸೂಳೇಮಗ", "ಸೂಳೆಮುಂಡ", "ಬೋಳಿಮಗ", "ಮಾದರ್ಚೋದ",
+    "madharchod", "maadharchod", "madrchod", "madherchod", "maadherchod", "maadarchod",
+    "motherchod", "behnchod", "bahnchod", "मादर्चोद",
 )
 
 _PHRASES = (
@@ -71,6 +79,8 @@ _PHRASES = (
     "madar chod", "मादर चोद", "बहन चोद",
     "lanja kodaka", "lanja koduku", "sule magane", "boli magane", "ಬೋಳಿ ಮಗ", "ಬೋಳಿ ಮಗನೆ",
     "ಬೋಳಿ ಮಗನೇ",
+    # Single words, matched as written: without the double letter they are ordinary.
+    "gaand", "gandoo", "gaandoo", "chootiya", "chootiye",
 )
 # fmt: on
 

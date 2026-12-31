@@ -68,6 +68,14 @@ const _words = <String>[
   'దెంగిన', 'దెంగడం', 'దెంగాలి',
   // Kannada
   'ಸೂಳೆ', 'ತುಲ್ಲು', 'ತುಣ್ಣೆ', 'ಗಾಂಡು', 'ಚಿನಾಲಿ', 'ಛಿನಾಲಿ',
+  // More spellings of the Hindi words
+  'lawda', 'lawde', 'lavde', 'haraami', 'haraamkhor', 'haraamzada',
+  'haraamzade', 'haraamzadi', 'haramiyo', 'haramiyon', 'haramkhoro',
+  'haramkhoron', 'haramkhoor', 'chutiyo', 'chutye', 'chutyo', 'chutyapa',
+  'chutyape', 'randwe', 'randiyo', 'randiyon', 'bhadwe', 'bhadwo', 'katue',
+  'bsdka', 'bsdke', 'bsdwale', 'bosdk', 'bosdike', 'bosdiwala', 'bosdiwale',
+  'bosdiwalo', 'betichod', 'madarjaat', 'madarchood', 'bhenchood', 'bhosrike',
+  'bhosrika', 'bhosriwala', 'bhosriwale',
 ];
 
 /// Strings blocked anywhere inside a word. Only ones that never occur inside
@@ -76,7 +84,7 @@ const _fragments = <String>[
   'fuck', 'nigger', 'nigga', 'motherfuck',
   'madarchod', 'maderchod', 'behenchod', 'bhenchod', 'benchod',
   'behanchod', 'bahenchod', 'bahanchod',
-  'bhosdi', 'bhosad', 'chutiya', 'chutiye', 'chutia',
+  'bhosd', 'bhosad', 'chutiya', 'chutiye', 'chutia',
   'मादरचोद', 'बहनचोद', 'भेनचोद', 'भोसड़', 'भोसडी',
   // Bengali, Marathi, Telugu and Kannada in Latin letters
   'bokachoda', 'chutmarani', 'chudmarani', 'bhikarchot',
@@ -92,6 +100,9 @@ const _fragments = <String>[
   'మాదర్చోద',
   // Kannada
   'ಸೂಳೆಮಗ', 'ಸೂಳೇಮಗ', 'ಸೂಳೆಮುಂಡ', 'ಬೋಳಿಮಗ', 'ಮಾದರ್ಚೋದ',
+  // More spellings of the Hindi words
+  'madharchod', 'maadharchod', 'madrchod', 'madherchod', 'maadherchod',
+  'maadarchod', 'motherchod', 'behnchod', 'bahnchod', 'मादर्चोद',
 ];
 
 /// Phrases, matched on whole words.
@@ -100,6 +111,9 @@ const _phrases = <String>[
   'madar chod', 'मादर चोद', 'बहन चोद',
   'lanja kodaka', 'lanja koduku', 'sule magane', 'boli magane', 'ಬೋಳಿ ಮಗ',
   'ಬೋಳಿ ಮಗನೆ', 'ಬೋಳಿ ಮಗನೇ',
+  // Single words, matched as written: without the double letter they are
+  // ordinary words or names.
+  'gaand', 'gandoo', 'gaandoo', 'chootiya', 'chootiye',
 ];
 
 /// Leetspeak and symbol stand-ins for letters.

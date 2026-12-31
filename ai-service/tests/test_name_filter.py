@@ -61,9 +61,12 @@ def test_the_username_check_has_the_same_latin_entries() -> None:
     assert _sql_list("words", "username_problem") == tuple(words)
     # A username holds a phrase only run together.
     fragments = [f for f in name_filter._FRAGMENTS if f.isascii()]
-    phrases = [p.replace(" ", "") for p in name_filter._PHRASES if p.isascii()]
+    latin = [p for p in name_filter._PHRASES if p.isascii()]
+    phrases = [p.replace(" ", "") for p in latin if " " in p]
     fragments += [p for p in phrases if p not in fragments + words]
     assert _sql_list("fragments", "username_problem") == tuple(fragments)
+    # One of a single word is matched as written, so it has a list of its own there.
+    assert _sql_list("exact", "username_problem") == tuple(p for p in latin if " " not in p)
 
 
 def test_the_display_name_filter_has_the_same_leet_map() -> None:
