@@ -214,6 +214,7 @@ class _Reauth extends StatelessWidget {
           decoration: InputDecoration(
             labelText: l10n.commonPassword,
             helperText: l10n.deletePasswordHelp,
+            helperMaxLines: 3,
           ),
         ),
         const SizedBox(height: AppSpace.m),

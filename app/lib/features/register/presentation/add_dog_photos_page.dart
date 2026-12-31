@@ -218,7 +218,10 @@ class _AddDogPhotosPageState extends ConsumerState<AddDogPhotosPage> {
               child: Text(AddDogPhotosWords.cancel),
             ),
             centerTitle: true,
-            title: Text(AddDogPhotosWords.title, style: notebookNavTitle(t)),
+            title: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(AddDogPhotosWords.title,
+                    style: notebookNavTitle(t))),
           )),
           body: SafeArea(
             top: false,

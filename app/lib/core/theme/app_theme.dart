@@ -221,6 +221,8 @@ ThemeData _buildTheme(SnoutTokens t, [ScriptType? script]) {
       disabledBorder: field(t.rule, 1.2),
       labelStyle: text.labelSmall?.copyWith(color: t.inkMuted),
       floatingLabelStyle: text.labelSmall?.copyWith(color: t.ink),
+      // Without it an error is one line and then "…".
+      errorMaxLines: 4,
     ),
     dialogTheme: DialogThemeData(
       backgroundColor: t.raised,
