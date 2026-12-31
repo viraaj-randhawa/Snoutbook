@@ -45,6 +45,7 @@ SCENARIOS: list[tuple[str, ...]] = [
 START = 90  # seconds until the test inside the app asks what to do
 CRASH = 240  # seconds for macOS to write a crash report
 TIMEOUT = 150  # seconds for one launch; the slowest is well under half of it
+CALM, PATIENCE = 100, 300  # the Mac's load to start at, and seconds to wait for it
 
 
 def sim(*args: str, check: bool = True, timeout: int = 60) -> str:
@@ -75,6 +76,16 @@ def boot(udid: str) -> None:
         "--batteryLevel", "100", "--wifiBars", "3", timeout=300)
     sim("location", udid, "set", "28.6293,77.2335", timeout=300)
     print(f"run: booted after {time.time() - started:.0f} s", flush=True)
+
+
+def calm(limit: float = CALM, most: float = PATIENCE) -> None:
+    """Waits for a freshly booted system to finish its own work. Started at a
+    load of 240 and more, a tap waited 20 s for a page that was all there
+    (runs 52836443186 and 52840296297); green runs were at 80 to 90 by then."""
+    started = time.time()
+    while (load := os.getloadavg()[0]) > limit and time.time() - started < most:
+        time.sleep(5)
+    print(f"run: load {load:.0f} after waiting {time.time() - started:.0f} s", flush=True)
 
 
 class Wire:
@@ -395,6 +406,7 @@ def main() -> None:
     serve(run)
     boot(run.udid)
     run.listen()
+    calm()
     lines, failed = ["| Scenario | Result | Seconds |", "|---|---|---|"], 0
     for scenario in todo:
         for wire in run.wires.values():
