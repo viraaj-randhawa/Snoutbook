@@ -11,7 +11,7 @@ not on `main`: version 1.0 is with Apple. The Android release build of 1.1 went 
 - **Letters (#372, #380, #386).** Two faces for each script, a drawn one for headings and a plain one.
 - **The switch (#378, #382).** The app follows the phone, and Settings has a Language row. The phone's own questions and the names of the
   notification groups are translated too.
-- **The comment filter (#370, #381, #385)** has words in all of these languages. Three migrations and the service's new list wait for a go.
+- **The word list and rules were updated (#370, #381, #385).**
 - **Long texts (#383)** wrap where they were cut, in English too.
 
 How it works and how to add a language: [Localisation](../../04-engineering/localisation.md).
@@ -19,15 +19,17 @@ How it works and how to add a language: [Localisation](../../04-engineering/loca
 Worth remembering:
 
 - **The text engine picks a font's rules by the page's language.** The heading font has rules of its own for Marathi that don't join
-  letters. All our pictures looked right, because the tests showed Marathi words on a page in English. A phone in Marathi showed it. Test
-  a language on a page in that language, with the real fonts.
+  letters. All our pictures looked right, because the tests showed Marathi words on a page in English. An Android emulator set to
+  Marathi showed it. Test a language on a page in that language, with the real fonts.
 - **Pull requests don't run the release-only steps.** The Android release tested something before `flutter pub get`, which now also makes
   the app's texts. Reading the workflow didn't find it; the first real run did. The tests in release mode (`STORE_BUILD=true`) run only
   there as well.
 - **Test fonts hide what is cut.** Widths have to be measured with the real faces.
 - **Apple names stations in the phone's language,** also for an app that is English only. We look for the English word "station".
-- **A busy Mac may be why the simulator walk fails, but most walks on one pass.** Of 13 measured, 7 of 7 passed on a calm Mac and 4 of 6
-  on a busy one. The walk now waits for a calm one (#384). A frozen clipboard service stops the first text field in the same way.
+- **The walk's stop at "Your name" is not our code.** The first text field of a launch makes Flutter ask iOS's clipboard service, and the
+  app stands still until it answers. With the service frozen for 30 s, the field stood still for 30.6 s in 4 of 4 launches, on a plain
+  test sheet too. Load alone did not do it in 63 openings of our sheet, at loads up to 590. That the red runs waited for the same thing
+  is likely, not proven. Of 13 walks, 7 of 7 passed on a calm Mac and 4 of 6 on a busy one; the walk now waits for a calm one (#384).
 
 Left, with the reason:
 
