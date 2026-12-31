@@ -11,6 +11,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/motion/haptics.dart';
 import '../../../core/motion/springs.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/heading.dart';
 import '../../../core/widgets/key_photo_framer.dart' show FramedPhoto;
@@ -226,10 +227,13 @@ class _CelebrationScreenState extends ConsumerState<CelebrationScreen>
       appBar: AppBar(
         automaticallyImplyLeading: false,
         actions: [
-          TextButton(
-            key: const Key('celebration-done'),
-            onPressed: widget.onDone,
-            child: Text(l10n.commonDone),
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: barScale,
+            child: TextButton(
+              key: const Key('celebration-done'),
+              onPressed: widget.onDone,
+              child: Text(l10n.commonDone),
+            ),
           ),
         ],
       ),

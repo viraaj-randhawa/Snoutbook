@@ -69,6 +69,10 @@ double tracking(double latin) => scriptType == null ? latin : 0;
 /// copy of the upright looks broken.
 FontStyle get slanted => scriptType == null ? FontStyle.italic : FontStyle.normal;
 
+/// How large the words of a button in a bar of 56 may get. A taller script
+/// fills it sooner; English fits at the phone's largest text.
+double get barScale => scriptType == null ? double.infinity : 2.5;
+
 /// Sizes and line heights of a screen's own, written as they are for Latin
 /// letters; the other scripts keep their proportions.
 extension ScriptStyle on TextStyle {
