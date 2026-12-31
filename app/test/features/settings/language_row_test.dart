@@ -57,6 +57,33 @@ void main() {
     expect(await readLanguageChoice(), isNull);
   });
 
+  testWidgets("the phone's own setting counts when it is newer than the choice", (tester) async {
+    final phone = tester.platformDispatcher;
+    addTearDown(phone.clearLocalesTestValue);
+    phone.localesTestValue = const [Locale('hi', 'IN')];
+    final app = await show(tester, const {'en': 'English', 'hi': 'हिन्दी'});
+    app.listen(phoneLanguageListenerProvider, (_, _) {});
+    final choice = app.read(languageChoiceProvider.notifier);
+
+    await choice.pick('en');
+    expect(await readLanguageChoice(), 'en', reason: 'older setting on the phone');
+    // Another region is not another language.
+    phone.localesTestValue = const [Locale('hi')];
+    await tester.pumpAndSettle();
+    expect(app.read(appLocaleProvider), const Locale('en'));
+
+    // Changed while the app runs.
+    phone.localesTestValue = const [Locale('mr')];
+    await tester.pumpAndSettle();
+    expect(app.read(appLocaleProvider), isNull);
+
+    // Changed while it does not run, and back again: the choice stays gone.
+    SharedPreferences.setMockInitialValues({kLanguageKey: 'en', kLanguagePhoneKey: 'hi'});
+    expect(await readLanguageChoice(), isNull);
+    phone.localesTestValue = const [Locale('hi')];
+    expect(await readLanguageChoice(), isNull);
+  });
+
   test('a picked language this build does not have follows the phone', () {
     final app = ProviderContainer(overrides: [
       languagesProvider.overrideWithValue(const {'en': 'English'}),

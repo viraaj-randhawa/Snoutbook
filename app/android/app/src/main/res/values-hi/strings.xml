@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_nearby">आपके आस-पास के कुत्ते</string>
+    <string name="channel_nearby_note">आपके आस-पास कोई कुत्ता जोड़ा गया या दिखा</string>
+    <string name="channel_dogs">आपके कुत्ते</string>
+    <string name="channel_dogs_note">किसी ने आपके कुत्ते को देखा</string>
+</resources>

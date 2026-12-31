@@ -186,6 +186,7 @@ class PawIdApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     ref.watch(emailLinkListenerProvider);
+    ref.watch(phoneLanguageListenerProvider);
     // Reports name the screen by its route's pattern (/dog/:dogId), never
     // an id.
     crashReporter?.route = () => router.routerDelegate.currentConfiguration.fullPath;
