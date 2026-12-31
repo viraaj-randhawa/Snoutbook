@@ -4,8 +4,10 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 
+import '../l10n/l10n.dart';
 import '../motion/haptics.dart';
 import '../motion/springs.dart';
+import '../theme/script_type.dart';
 import '../theme/snout_tokens.dart';
 import 'notebook/pencil.dart';
 
@@ -74,9 +76,10 @@ class _PointsPopState extends State<PointsPop>
       gained ? text : text.toUpperCase(),
       style: TextStyle(
         fontFamily: Theme.of(context).textTheme.labelSmall!.fontFamily,
+        fontFamilyFallback: Theme.of(context).textTheme.labelSmall!.fontFamilyFallback,
         fontSize: gained ? widget.size : 13,
         fontWeight: FontWeight.w600,
-        letterSpacing: gained ? 0 : 0.8,
+        letterSpacing: gained ? 0 : tracking(0.8),
         color: gained ? t.onHighlighter : t.inkMuted,
       ),
     );
@@ -137,7 +140,7 @@ class _PointsPopState extends State<PointsPop>
           );
     return Semantics(
       liveRegion: true,
-      label: gained ? '${widget.points} points' : text,
+      label: gained ? l10n.commonPoints(points: widget.points!) : text,
       excludeSemantics: true,
       child: AnimatedBuilder(
         animation: _c,

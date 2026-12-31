@@ -12,7 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 const _me = AppUser(uid: 'u1', displayName: 'Sunny Neighbour');
 const _date = '2026-12-05';
-const _title = kPolicyNoticeTitle;
+final _title = kPolicyNoticeTitle;
 
 class _Users implements UserRepository {
   @override

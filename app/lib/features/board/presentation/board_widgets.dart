@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/motion/springs.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/count_up.dart';
 import '../../../core/widgets/dog_photo.dart';
@@ -11,6 +13,24 @@ import '../../../core/widgets/notebook/tape.dart';
 import '../../avatar/presentation/user_avatar.dart';
 import '../../dog_profile/presentation/dog_profile_screen.dart'
     show dogByIdProvider;
+
+/// What a number on the board counts.
+enum BoardUnit {
+  points,
+  scans;
+
+  /// Right after the number [n]: `PTS`, `SCAN` or `SCANS`.
+  String tag(int n) => switch (this) {
+        points => l10n.boardPointsTag,
+        scans => l10n.boardScansTag(count: n),
+      };
+
+  /// The number [n] with its unit, read aloud.
+  String spoken(int n) => switch (this) {
+        points => l10n.commonPoints(points: n),
+        scans => l10n.boardScansSpoken(count: n),
+      };
+}
 
 /// One of the top three on the board.
 class DialEntry {
@@ -36,8 +56,7 @@ class DialEntry {
   /// Set on the people board: the dial shows their profile photo, if any.
   final String? uid;
 
-  /// `PTS` or `SCANS`.
-  final String unit;
+  final BoardUnit unit;
   final bool you;
 
   /// Set on the dog board: the dial shows the dog's photo.
@@ -120,7 +139,7 @@ class _Dial extends StatelessWidget {
     final marked = first || entry.you;
     final reduced = AppMotion.reduced(context);
     final base = first
-        ? text.titleMedium?.copyWith(fontSize: 20, height: 25 / 20)
+        ? text.titleMedium?.copyWith(fontSize: 20).lines(25 / 20)
         : text.titleMedium;
     // The whole name, wrapping onto as many lines as it needs (R9-3); the
     // winner's, and yours, marked in highlighter line by line.
@@ -136,9 +155,13 @@ class _Dial extends StatelessWidget {
     );
     return Semantics(
       button: entry.onTap != null,
-      label: 'Number $rank${first ? ', Top Dog' : ''}, ${entry.name}, '
-          '${entry.handle == null ? '' : 'at ${entry.handle}, '}'
-          '${entry.value} ${entry.unit == 'PTS' ? 'points' : 'scans'}',
+      label: [
+        l10n.boardNumber(rank: rank),
+        if (first) l10n.boardTopDog,
+        entry.name,
+        if (entry.handle case final h?) l10n.boardAt(username: h),
+        entry.unit.spoken(entry.value),
+      ].join(', '),
       onTap: entry.onTap,
       excludeSemantics: true,
       child: GestureDetector(
@@ -148,9 +171,9 @@ class _Dial extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (first)
-              const Padding(
-                padding: EdgeInsets.only(bottom: 10),
-                child: Tape(key: Key('dial-top-dog'), label: 'TOP DOG'),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Tape(key: const Key('dial-top-dog'), label: l10n.boardTopDogTag),
               ),
             SizedBox.square(
               dimension: size,
@@ -207,7 +230,7 @@ class _Dial extends StatelessWidget {
             const SizedBox(height: 4),
             CountUp(
               value: entry.value,
-              suffix: ' ${entry.unit}',
+              suffix: ' ${entry.unit.tag(entry.value)}',
               delay: delay + const Duration(milliseconds: 250),
               pop: true,
               style: text.labelMedium?.copyWith(color: t.inkMuted),
@@ -319,13 +342,17 @@ class InitialDisc extends StatelessWidget {
         border: fill == null && border ? Border.all(color: t.rule) : null,
       ),
       child: ExcludeSemantics(
-        child: Text(
-          initial,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontSize: size * 0.44,
-                height: 1,
-                color: fill == null ? t.ink : t.onHighlighter,
-              ),
+        // Large text, or a script's taller line, stays in the middle.
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            initial,
+            style: Theme.of(context)
+                .textTheme
+                .headlineSmall
+                ?.headAt(size * 0.44, height: 1)
+                .copyWith(color: fill == null ? t.ink : t.onHighlighter),
+          ),
         ),
       ),
     );
@@ -352,7 +379,7 @@ class LedgerRow extends StatelessWidget {
   final int rank;
   final String name;
   final int value;
-  final String unit;
+  final BoardUnit unit;
 
   /// `4 MET · 1 ADDED` for people; nothing for dogs.
   final String? sub;
@@ -430,7 +457,7 @@ class LedgerRow extends StatelessWidget {
                 const SizedBox(width: 8),
                 CountUp(
                   value: value,
-                  suffix: ' $unit',
+                  suffix: ' ${unit.tag(value)}',
                   delay: delay,
                   style: text.labelMedium
                       ?.copyWith(color: ink, fontWeight: FontWeight.w600),

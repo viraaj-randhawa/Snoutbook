@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/toggle_row.dart';
 import '../../../data/map/map_pin.dart';
@@ -9,7 +11,7 @@ import '../../../core/widgets/spring_sheet.dart';
 
 /// How a dog's kind reads on screen.
 String kindLabel(DogKind kind) =>
-    kind == DogKind.street ? 'Street dog' : 'Pet';
+    kind == DogKind.street ? l10n.dogStreet : l10n.dogPet;
 
 /// "Show on the map": the one map switch, on Add dog and on the dog's page.
 /// A plain row with no line under it (round 8, R7): what the pin shows is
@@ -33,11 +35,11 @@ class MapShowToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ToggleRow(
-        label: 'Show on the map',
+        label: l10n.mapShow,
         value: value,
         onChanged: onChanged,
-        onText: 'Shown on the map',
-        offText: 'Hidden from the map',
+        onText: l10n.mapShown,
+        offText: l10n.mapHidden,
         busy: busy,
         switchKey: switchKey,
       );
@@ -51,7 +53,7 @@ Future<bool> confirmPetOnMap(BuildContext context) async {
     builder: (sheetContext, _) {
       final theme = Theme.of(sheetContext);
       final t = sheetContext.snout;
-      final body = theme.textTheme.bodyMedium?.copyWith(height: 1.45);
+      final body = theme.textTheme.bodyMedium?.lines(1.45);
       return SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
@@ -64,23 +66,19 @@ Future<bool> confirmPetOnMap(BuildContext context) async {
                   Icon(PhosphorIcons.warning(), color: t.redPencil, size: 22),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text('Put your pet on the map?',
+                    child: Text(l10n.mapPetTitle,
                         style: theme.textTheme.titleMedium),
                   ),
                 ],
               ),
               const SizedBox(height: AppSpace.m),
               Text(
-                'The pin marks the spot you choose, with a 100 m circle '
-                'around it, for anyone signed in to Snoutbook to see. If you '
-                'pin your home, people can find it. You can pin a park or '
-                'street you walk your pet in instead.',
+                l10n.mapPetText,
                 style: body,
               ),
               const SizedBox(height: AppSpace.s),
               Text(
-                'It stays until you turn it off. Turning it off removes it '
-                'straight away.',
+                l10n.mapPetOff,
                 style: body,
               ),
               const SizedBox(height: AppSpace.l),
@@ -88,12 +86,12 @@ Future<bool> confirmPetOnMap(BuildContext context) async {
                 onPressed: () => Navigator.pop(sheetContext, true),
                 style:
                     FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                child: const Text('Show the area'),
+                child: Text(l10n.mapPetShow),
               ),
               const SizedBox(height: 4),
               TextButton(
                 onPressed: () => Navigator.pop(sheetContext, false),
-                child: const Text('Keep it off'),
+                child: Text(l10n.mapPetKeepOff),
               ),
             ],
           ),

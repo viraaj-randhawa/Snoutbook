@@ -10,7 +10,9 @@ import 'package:pawid/core/camera/camera_shot.dart';
 import 'package:pawid/core/camera/dog_album_page.dart';
 import 'package:pawid/core/camera/dog_library.dart';
 import 'package:pawid/core/camera/snout_camera.dart';
+import 'package:pawid/core/l10n/l10n.dart';
 import 'package:pawid/core/theme/app_theme.dart';
+import 'package:pawid/l10n/gen/app_l10n_en.dart';
 
 import '../../fakes/bad_names.dart';
 import '../../fakes/small_phone.dart';
@@ -22,6 +24,11 @@ final _png = Uint8List.fromList(base64Decode(
 LibraryPhoto _photo(String id, {bool dog = true}) => LibraryPhoto(id: id, thumb: _png, dog: dog);
 
 CameraShot _shot() => CameraShot(bytes: _png, source: ShotSource.library);
+
+class _LongManage extends AppL10nEn {
+  @override
+  String get albumManage => 'Choose which photos the app can see';
+}
 
 class _Harness {
   List<CameraShot>? next;
@@ -114,7 +121,7 @@ void main() {
     final cancel = tester.renderObject<RenderParagraph>(find.descendant(
         of: find.text(AlbumWords.cancel), matching: find.byType(RichText)));
     expect(
-        cancel.getBoxesForSelection(const TextSelection(
+        cancel.getBoxesForSelection(TextSelection(
             baseOffset: 0, extentOffset: AlbumWords.cancel.length)),
         hasLength(1));
     final bar = tester.getRect(find.byType(AppBar));
@@ -192,6 +199,18 @@ void main() {
     await tester.tap(find.text(AlbumWords.manage));
     await tester.pumpAndSettle();
     expect(library.manages, 1);
+  });
+
+  testWidgets('limited access: Manage and the words beside it are whole', (tester) async {
+    useL10n(_LongManage());
+    addTearDown(() => useL10n(AppL10nEn()));
+    smallPhoneLargestText(tester);
+    await _pump(tester, FakeDogLibrary(access: LibraryAccess.limited, photos: [_photo('a')]));
+    expect(tester.takeException(), isNull);
+    expectWhole(tester, AlbumWords.dogPhotos);
+    expectWhole(tester, AlbumWords.manage);
+    final button = tester.getRect(find.widgetWithText(TextButton, AlbumWords.manage));
+    expect(button.right, lessThanOrEqualTo(390));
   });
 
   testWidgets('no library (Android): live tile and Choose a photo', (tester) async {

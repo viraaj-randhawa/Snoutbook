@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import 'large_text.dart';
 import '../icons/phosphor_icons.dart';
 
@@ -65,16 +66,15 @@ class BreedField extends StatelessWidget {
     final t = context.snout;
     final v = value;
     final large = largeText(context);
-    final name = Text('Breed', style: theme.textTheme.bodyLarge);
+    final name = Text(l10n.breedLabel, style: theme.textTheme.bodyLarge);
     final breed = loading && v == null
         ? Align(
             alignment: large ? Alignment.centerLeft : Alignment.centerRight,
             child: const SkeletonBlock(width: 96, height: 14, radius: 7),
           )
         : Text(
-            v == null ? 'Choose a breed' : breedDisplayName(v),
+            v == null ? l10n.breedChoose : breedDisplayName(v),
             textAlign: large ? TextAlign.start : TextAlign.end,
-            overflow: large ? null : TextOverflow.ellipsis,
             style: theme.textTheme.bodyLarge
                 ?.copyWith(color: v == null ? t.inkMuted : t.ink),
           );
@@ -110,7 +110,7 @@ class BreedField extends StatelessWidget {
                     border: Border.all(color: t.inkMuted),
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child: Text('GUESS',
+                  child: Text(l10n.breedGuessTag,
                       style: theme.textTheme.labelSmall
                           ?.copyWith(fontSize: 10, color: t.inkMuted)),
                 ),
@@ -141,10 +141,9 @@ class _BreedPickerState extends State<_BreedPicker> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final needle = _query.trim().toLowerCase();
     final entries = [
       for (final entry in kBreedDisplayNames.entries)
-        if (needle.isEmpty || entry.value.toLowerCase().contains(needle)) entry,
+        if (breedMatches(entry.key, _query)) entry,
     ];
 
     return Column(
@@ -154,10 +153,10 @@ class _BreedPickerState extends State<_BreedPicker> {
             child: ReadApart(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Heading(Text('Breed', style: theme.textTheme.headlineMedium)),
+                Heading(Text(l10n.breedLabel, style: theme.textTheme.headlineMedium)),
                 const SizedBox(height: 4),
                 Text(
-                  'A best guess is fine.',
+                  l10n.breedGuessIsFine,
                   style: theme.textTheme.bodySmall
                       ?.copyWith(color: context.snout.inkMuted),
                 ),
@@ -165,12 +164,12 @@ class _BreedPickerState extends State<_BreedPicker> {
                 Semantics(
                   container: true,
                   // The hint says it while the field is empty.
-                  label: _query.isEmpty ? null : 'Search breeds',
+                  label: _query.isEmpty ? null : l10n.breedSearch,
                   child: TextField(
                   autofocus: false,
                   decoration: InputDecoration(
                     prefixIcon: Icon(PhosphorIcons.magnifyingGlass()),
-                    hintText: 'Search breeds',
+                    hintText: l10n.breedSearch,
                   ),
                   onChanged: (v) => setState(() => _query = v),
                 )),
@@ -183,7 +182,7 @@ class _BreedPickerState extends State<_BreedPicker> {
                     child: Padding(
                       padding: const EdgeInsets.all(24),
                       child: Text(
-                        'No breed by that name. Try “Mixed / unsure”.',
+                        l10n.breedNotFound,
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodyMedium
                             ?.copyWith(color: context.snout.inkMuted),

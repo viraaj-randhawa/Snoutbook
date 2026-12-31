@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:pawid/core/l10n/l10n.dart';
 import 'package:pawid/core/motion/haptics.dart';
 import 'package:pawid/core/theme/app_theme.dart';
+import 'package:pawid/core/theme/script_type.dart';
+import 'package:pawid/core/theme/snout_tokens.dart';
 import 'package:pawid/data/auth/app_user.dart';
 import 'package:pawid/data/auth/auth_repository.dart';
 import 'package:pawid/data/board/board_repository.dart';
 import 'package:pawid/data/board/pack_board.dart';
 import 'package:pawid/features/register/presentation/celebration.dart';
+import 'package:pawid/l10n/gen/app_l10n.dart' show lookupAppL10n;
 
 import '../../fakes/fake_board_repository.dart';
 import '../../fakes/spoken.dart';
@@ -40,15 +45,20 @@ Widget _app(
   List<String>? taps,
   double textScale = 1,
   bool dark = false,
+  Key? key,
 }) =>
     ProviderScope(
+      key: key,
       overrides: [
         authRepositoryProvider
             .overrideWithValue(FakeAuthRepository(initialUser: _me)),
         boardRepositoryProvider.overrideWithValue(board),
       ],
       child: MaterialApp(
-        theme: dark ? buildDarkTheme() : buildLightTheme(),
+        theme: switch (scriptType) {
+          null => dark ? buildDarkTheme() : buildLightTheme(),
+          final script => buildScriptTheme(SnoutTokens.light, script),
+        },
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context).copyWith(
             disableAnimations: reduceMotion,
@@ -99,6 +109,19 @@ void main() {
   tearDown(() {
     messenger.setMockMethodCallHandler(SystemChannels.platform, null);
     messenger.setMockMethodCallHandler(Haptics.channel, null);
+  });
+
+  testWidgets("a taller script's Done stays whole in the bar at the largest text", (tester) async {
+    addTearDown(() => useL10n(lookupAppL10n(const Locale('en'))));
+    for (final code in AppL10n.supportedLocales.map((l) => l.languageCode)) {
+      useL10n(lookupAppL10n(Locale(code)));
+      await tester.pumpWidget(_app(_board, reduceMotion: true, textScale: 3.1, key: ValueKey(code)));
+      await tester.pump(const Duration(seconds: 1));
+      final word = tester.renderObject<RenderParagraph>(find.descendant(
+          of: find.byKey(const Key('celebration-done')), matching: find.byType(RichText)));
+      expect(word.getMinIntrinsicHeight(word.size.width), lessThanOrEqualTo(word.size.height), reason: code);
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   test('entryCode is the first six letters and digits, upper case', () {

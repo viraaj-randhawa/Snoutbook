@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 import '../../core/errors/crash_reporter.dart' show reportFailure;
+import '../../core/l10n/l10n.dart';
 import '../auth/auth_repository.dart';
 
 // The cutover build's one job left on Firebase (ADR-0049 § 8): take over the
@@ -276,12 +277,12 @@ String? earlierSignInLabel(List<String> providers) {
       switch (p) {
         'apple.com' => 'Apple',
         'google.com' => 'Google',
-        'password' => 'your email',
+        'password' => l10n.signInYourEmail,
         _ => '',
       },
   ].where((n) => n.isNotEmpty).toSet().toList();
   if (names.isEmpty) return null;
-  return names.join(' or ');
+  return names.reduce((a, b) => l10n.signInEither(first: a, second: b));
 }
 
 /// The claim, in the cutover build only (main() overrides it).

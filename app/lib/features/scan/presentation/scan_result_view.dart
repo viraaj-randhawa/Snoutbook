@@ -9,11 +9,14 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/location/geohash.dart';
 import '../../../core/motion/haptics.dart';
 import '../../../core/motion/springs.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
+import '../../../core/l10n/around.dart';
 import '../../../core/widgets/decode_width.dart';
 import '../../../core/widgets/dog_photo.dart';
 import '../../../core/widgets/entrance.dart';
@@ -97,24 +100,24 @@ class ScanResultView extends StatelessWidget {
     if (result.outcome == ScanOutcome.rejected) {
       final (stamp, title, subtitle) = switch (result.rejectionReason) {
         RejectionReason.noDog => (
-          'NO DOG FOUND',
-          'We can’t see a dog',
-          'We couldn’t find a dog in that photo. Try getting a little closer.',
+          l10n.scanNoDogTag,
+          l10n.scanNoDogTitle,
+          l10n.scanNoDogText,
         ),
         RejectionReason.tooBlurry => (
-          'TOO BLURRY',
-          'That’s a bit blurry',
-          'Hold your phone steady and try again.',
+          l10n.scanBlurryTag,
+          l10n.scanBlurryTitle,
+          l10n.scanBlurryText,
         ),
         RejectionReason.tooSmall => (
-          'TOO FAR AWAY',
-          'That’s a bit far away',
-          'Get closer so the dog fills more of the frame.',
+          l10n.scanFarTag,
+          l10n.scanFarTitle,
+          l10n.scanFarText,
         ),
         _ => (
-          'CAN’T READ',
-          'We couldn’t read that photo',
-          'Try again.',
+          l10n.scanUnreadTag,
+          l10n.scanUnreadTitle,
+          l10n.commonTryAgainText,
         ),
       };
       return ScanStampView(
@@ -146,11 +149,10 @@ class ScanResultView extends StatelessWidget {
       return result.serviceHadCandidates
           ? ScanStampView(
               photo: photo,
-              stamp: 'NOT LOADED',
+              stamp: l10n.scanNotLoadedTag,
               alarming: false,
-              title: 'Sorry, we couldn’t load the match',
-              subtitle: 'We found dogs that might be them but couldn’t load '
-                  'their profiles. Check your connection and try again.',
+              title: l10n.scanNotLoadedTitle,
+              subtitle: l10n.scanNotLoadedText,
               onReset: onReset,
             )
           : _UnknownDogView(photo: photo, closest: null, onReset: onReset);
@@ -247,7 +249,7 @@ class ScanStampView extends StatelessWidget {
               FilledButton.icon(
                 onPressed: onReset,
                 icon: Icon(PhosphorIcons.arrowClockwise()),
-                label: const Text('Try again'),
+                label: Text(l10n.commonTryAgain),
               ),
               if (extraAction case final extra?) ...[
                 const SizedBox(height: AppSpace.s),
@@ -286,7 +288,9 @@ class _DogRevealView extends StatelessWidget {
     final t = context.snout;
     final theme = Theme.of(context);
     final dog = candidate.dog;
-    final big = theme.textTheme.displayLarge?.copyWith(fontSize: 48, height: 1);
+    final big = theme.textTheme.displayLarge?.headAt(48, height: 1);
+    final (before, after) = aroundHole((name) => l10n.scanItIs(name: name));
+    final wordsAfter = after.contains(' ');
 
     return _Reveal(
       builder: (context, beat) => ListView(
@@ -304,7 +308,7 @@ class _DogRevealView extends StatelessWidget {
                 icon: confident
                     ? PhosphorIcons.checkCircle()
                     : PhosphorIcons.question(),
-                text: confident ? 'We know this dog' : 'Looks like a match',
+                text: confident ? l10n.scanWeKnow : l10n.scanLooksLike,
                 color: confident ? t.greenInk : t.ink,
               ),
             ),
@@ -317,24 +321,33 @@ class _DogRevealView extends StatelessWidget {
               // Only a confident match gets the highlighter: it marks a fact,
               // and a question is not one.
               child: _Said(
-                confident ? 'It’s ${dog.name}.' : 'Is it ${dog.name}?',
+                confident ? l10n.scanItIs(name: dog.name) : l10n.scanIsIt(name: dog.name),
                 child: confident
                   ? Text.rich(
                       TextSpan(children: [
-                        const TextSpan(text: 'It’s '),
+                        TextSpan(text: before),
                         WidgetSpan(
                           alignment: PlaceholderAlignment.baseline,
                           baseline: TextBaseline.alphabetic,
-                          child: HighlighterSwipe(
-                            active: beat.highlight,
-                            seed: 'match-${dog.id}',
-                            child: Text('${dog.name}.', style: big),
+                          // The wider space of another script isn't given
+                          // to the last one before a widget.
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                                left: before.endsWith(' ') ? big?.wordSpacing ?? 0 : 0),
+                            child: HighlighterSwipe(
+                              active: beat.highlight,
+                              seed: 'match-${dog.id}',
+                              // A full stop stays with the name.
+                              child: Text(wordsAfter ? dog.name : '${dog.name}$after',
+                                  style: big),
+                            ),
                           ),
                         ),
+                        if (wordsAfter) TextSpan(text: after),
                       ]),
                       style: big,
                     )
-                  : Text('Is it ${dog.name}?', style: big),
+                  : Text(l10n.scanIsIt(name: dog.name), style: big),
               ),
             ),
           ),
@@ -343,15 +356,15 @@ class _DogRevealView extends StatelessWidget {
             children: [
               Text(
                 confident
-                    ? 'This is very likely ${dog.name}.'
-                    : 'This might be ${dog.name}. Compare the photos to be '
-                        'sure.',
+                    ? l10n.scanVeryLikely(name: dog.name)
+                    : l10n.scanMightBe(name: dog.name),
                 style: theme.textTheme.bodyMedium?.copyWith(color: t.inkMuted),
               ),
               const SizedBox(height: AppSpace.s),
               _ScoreBar(
                 score: candidate.score,
-                label: confident ? 'MATCH' : 'SIMILAR',
+                label: confident ? l10n.scanMatchLabel : l10n.scanSimilarLabel,
+                spoken: (percent) => confident ? l10n.scanMatchSpoken(percent: percent) : l10n.scanSimilar(percent: percent),
                 color: confident ? t.greenInk : t.ink,
               ),
               const SizedBox(height: AppSpace.s),
@@ -384,7 +397,7 @@ class _DogRevealView extends StatelessWidget {
                     Expanded(
                       child: _ActionTile(
                         icon: PhosphorIcons.dog(),
-                        label: confident ? 'Open page' : 'Compare',
+                        label: confident ? l10n.scanOpenPage : l10n.scanCompare,
                         filled: true,
                         onTap: () => context.push('/dog/${dog.id}'),
                       ),
@@ -393,7 +406,7 @@ class _DogRevealView extends StatelessWidget {
                     Expanded(
                       child: _ActionTile(
                         icon: PhosphorIcons.pencilSimple(),
-                        label: 'Comment',
+                        label: l10n.scanComment,
                         onTap: () => showScanComments(context, dog),
                       ),
                     ),
@@ -401,7 +414,7 @@ class _DogRevealView extends StatelessWidget {
                     Expanded(
                       child: _ActionTile(
                         icon: PhosphorIcons.arrowClockwise(),
-                        label: 'Scan again',
+                        label: l10n.scanAgain,
                         onTap: onReset,
                       ),
                     ),
@@ -467,7 +480,7 @@ class _SeveralDogsView extends StatelessWidget {
               opacity: beat.stamp,
               child: _StampLine(
                 icon: PhosphorIcons.question(),
-                text: 'A few look alike',
+                text: l10n.scanFewAlike,
                 color: t.ink,
               ),
             ),
@@ -475,10 +488,10 @@ class _SeveralDogsView extends StatelessWidget {
           _Body(
             beat: beat,
             children: [
-              const _Headline('A few dogs look like this'),
+              _Headline(l10n.scanFewTitle),
               const SizedBox(height: AppSpace.xs),
               Text(
-                'None is a sure match. Open one to compare.',
+                l10n.scanFewText,
                 style: theme.textTheme.bodyMedium?.copyWith(color: t.inkMuted),
               ),
               const SizedBox(height: AppSpace.m),
@@ -498,8 +511,7 @@ class _SeveralDogsView extends StatelessWidget {
               ],
               const SizedBox(height: AppSpace.m),
               Text(
-                'None of them? Register this dog so they’re recognised next '
-                'time.',
+                l10n.scanNoneOfThem,
                 style: theme.textTheme.bodyMedium?.copyWith(color: t.inkMuted),
               ),
               const SizedBox(height: AppSpace.s),
@@ -529,6 +541,18 @@ class _UnknownDogView extends StatelessWidget {
   final VoidCallback onReset;
   final ConfirmationTicket? ticket;
 
+  static List<InlineSpan> _footnote(ScanCandidate c, SnoutTokens t) {
+    final (before, after) = aroundHole((name) => switch (_percent(c.score)) {
+          final percent? => l10n.scanClosestScore(name: name, percent: percent),
+          null => l10n.scanClosest(name: name),
+        });
+    return [
+      TextSpan(text: before),
+      TextSpan(text: c.dog.name, style: TextStyle(color: t.ink)),
+      TextSpan(text: after),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.snout;
@@ -549,7 +573,7 @@ class _UnknownDogView extends StatelessWidget {
               opacity: beat.stamp,
               child: _StampLine(
                 icon: PhosphorIcons.dog(),
-                text: 'Not on file yet',
+                text: l10n.scanNotOnFile,
                 color: t.inkMuted,
               ),
             ),
@@ -558,9 +582,9 @@ class _UnknownDogView extends StatelessWidget {
             beat: beat,
             children: [
               const SizedBox(height: AppSpace.s),
-              const _Headline('We don’t know this one yet'),
+              _Headline(l10n.scanUnknownTitle),
               const SizedBox(height: AppSpace.xs),
-              Text('Register them so others can find them.', style: quiet),
+              Text(l10n.scanUnknownText, style: quiet),
               if (closest case final c?) ...[
                 const SizedBox(height: AppSpace.m),
                 Semantics(
@@ -579,16 +603,7 @@ class _UnknownDogView extends StatelessWidget {
                           const SizedBox(width: AppSpace.s),
                           Expanded(
                             child: Text.rich(
-                              TextSpan(children: [
-                                const TextSpan(text: 'Closest we have is '),
-                                TextSpan(
-                                  text: c.dog.name,
-                                  style: TextStyle(color: t.ink),
-                                ),
-                                if (_percent(c.score) case final pct?)
-                                  TextSpan(text: ' ($pct% similar)'),
-                                const TextSpan(text: ', probably not them.'),
-                              ]),
+                              TextSpan(children: _footnote(c, t)),
                               style: quiet,
                             ),
                           ),
@@ -608,7 +623,7 @@ class _UnknownDogView extends StatelessWidget {
                 const SizedBox(height: AppSpace.s),
                 OutlinedButton(
                   onPressed: () => context.push('/dog/${c.dog.id}'),
-                  child: Text('See ${c.dog.name}'),
+                  child: Text(l10n.scanSee(name: c.dog.name)),
                 ),
               ],
               const SizedBox(height: AppSpace.s),
@@ -649,13 +664,13 @@ int? _percent(double? score) =>
 Widget _registerButton(BuildContext context) => FilledButton.icon(
       onPressed: () => context.push('/register'),
       icon: Icon(PhosphorIcons.heart()),
-      label: const Text('Register this dog'),
+      label: Text(l10n.scanRegister),
     );
 
 Widget _scanAgainButton(VoidCallback onReset) => OutlinedButton.icon(
       onPressed: onReset,
       icon: Icon(PhosphorIcons.arrowClockwise()),
-      label: const Text('Scan another dog'),
+      label: Text(l10n.scanAnother),
     );
 
 /// Your photo, full width, with an optional [badge] hanging half over its
@@ -693,7 +708,7 @@ class _PhotoHeader extends StatelessWidget {
                 cacheWidth: decodeWidth(context),
                 fit: BoxFit.cover,
                 gaplessPlayback: true,
-                semanticLabel: 'The photo you just took',
+                semanticLabel: l10n.scanYourPhoto,
                 errorBuilder: (_, _, _) => ColoredBox(color: t.raised),
               ),
             ),
@@ -749,7 +764,7 @@ class _DogBadge extends StatelessWidget {
       child: ClipOval(
         child: Semantics(
           container: true,
-          label: '${dog.name}’s photo on file',
+          label: l10n.scanPhotoOnFile(name: dog.name),
           image: true,
           child: DogPhoto(dog: dog, size: size - ring * 2, borderRadius: 0),
         ),
@@ -777,7 +792,7 @@ class _UnknownBadge extends StatelessWidget {
             style: Theme.of(context)
                 .textTheme
                 .displayLarge
-                ?.copyWith(fontSize: 56, color: t.inkMuted),
+                ?.headAt(56).copyWith(color: t.inkMuted),
           ),
         ),
       ),
@@ -834,7 +849,7 @@ class _StampLine extends StatelessWidget {
             text.toUpperCase(),
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
                   fontSize: 12,
-                  letterSpacing: 1.5,
+                  letterSpacing: tracking(1.5),
                   color: color,
                 ),
           ),
@@ -868,7 +883,7 @@ class _RubberStamp extends StatelessWidget {
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
-                letterSpacing: 3,
+                letterSpacing: tracking(3),
                 color: color,
               ),
         ),
@@ -883,11 +898,13 @@ class _ScoreBar extends StatelessWidget {
   const _ScoreBar({
     required this.score,
     required this.label,
+    required this.spoken,
     required this.color,
   });
 
   final double? score;
   final String label;
+  final String Function(int percent) spoken;
   final Color color;
 
   static const _ticks = 20;
@@ -903,11 +920,11 @@ class _ScoreBar extends StatelessWidget {
         .labelMedium
         ?.copyWith(fontSize: 12, color: t.inkMuted);
     return Semantics(
-      label: '$pct% ${label.toLowerCase()}',
+      label: spoken(pct),
       excludeSemantics: true,
       child: Row(
         children: [
-          Text(label, style: mono?.copyWith(letterSpacing: 1)),
+          Text(label, style: mono?.copyWith(letterSpacing: tracking(1))),
           const SizedBox(width: AppSpace.s),
           Expanded(
             child: SizedBox(
@@ -956,7 +973,7 @@ class _DogFacts extends StatelessWidget {
                 : breedGuessText(breed.label),
           // Only when the service positively confirmed it: a null `nearby`
           // means nobody knew, and silence is the honest rendering (ADR-0008).
-          if (candidate.nearby == true) 'Usually seen around here',
+          if (candidate.nearby == true) l10n.scanUsuallyHere,
         ]),
       ],
     );
@@ -996,15 +1013,15 @@ class _CandidateRow extends StatelessWidget {
                   children: [
                     Text(dog.name,
                         style: theme.textTheme.headlineMedium
-                            ?.copyWith(fontSize: 26)),
+                            ?.headAt(26)),
                     const SizedBox(height: 4),
                     EntryLine(parts: [
-                      if (pct != null) '$pct% similar',
+                      if (pct != null) l10n.scanSimilar(percent: pct),
                       if (dog.breed case final breed?)
                         breed.confirmed
                             ? breedDisplayName(breed.label)
-                            : 'Mostly ${breedDisplayName(breed.label)}',
-                      if (candidate.nearby == true) 'Seen around here',
+                            : l10n.breedMostly(breed: breedDisplayName(breed.label)),
+                      if (candidate.nearby == true) l10n.scanSeenHere,
                     ]),
                   ],
                 ),
@@ -1218,7 +1235,7 @@ class MeetSlipCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return Semantics(
       container: true,
-      label: '${meet.points} points on the pack board',
+      label: l10n.scanMeetSpoken(points: meet.points),
       child: Container(
         padding: const EdgeInsets.all(AppSpace.m),
         decoration: BoxDecoration(
@@ -1237,8 +1254,8 @@ class MeetSlipCard extends StatelessWidget {
             Expanded(
               child: Text(
                 meet.first
-                    ? 'You’re the first to meet $dogName'
-                    : 'You met $dogName',
+                    ? l10n.scanMeetFirst(name: dogName)
+                    : l10n.scanMeet(name: dogName),
                 style: text.bodyMedium,
               ),
             ),
@@ -1296,7 +1313,7 @@ class _ConfirmMeetState extends State<_ConfirmMeet> {
       return meet != null
           ? MeetSlipCard(meet: meet, dogName: widget.dog.name)
           : Text(
-              'Thanks. No points for this one.',
+              l10n.scanNoPoints,
               style: text.bodyMedium?.copyWith(color: t.inkMuted),
             );
     }
@@ -1306,13 +1323,13 @@ class _ConfirmMeetState extends State<_ConfirmMeet> {
         AsyncButton.outlined(
           onPressed: _busy ? null : _confirm,
           icon: Icon(PhosphorIcons.checkCircle(), size: 18),
-          child: Text('Yes, it’s ${widget.dog.name}'),
+          child: Text(l10n.scanYesItIs(name: widget.dog.name)),
         ),
         if (_failed)
           Padding(
             padding: const EdgeInsets.only(top: AppSpace.xs),
             child: Text(
-              'We couldn’t reach Snoutbook. Try again.',
+              l10n.scanNoReach,
               style: text.bodySmall?.copyWith(color: t.redPencil),
             ),
           ),

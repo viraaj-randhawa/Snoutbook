@@ -65,7 +65,7 @@ class ShellTabScope extends InheritedWidget {
 /// Opens Add dog, the full-screen modal over the tabs (round 8, G3): first
 /// makes sure the person has a name to add it under (R12).
 Future<void> openAddDog(BuildContext context) async {
-  if (!await requireAccount(context, 'add a dog') || !context.mounted) return;
+  if (!await requireAccount(context, AccountNeed.addDog) || !context.mounted) return;
   final container = ProviderScope.containerOf(context, listen: false);
   if (!await ensureDisplayNameIn(context, container)) return;
   // What a scan handed Add dog, left behind when it was cancelled there, is

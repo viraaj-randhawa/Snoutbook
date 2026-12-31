@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/format/text_limits.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/motion/haptics.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/announced.dart';
@@ -12,21 +13,19 @@ import '../../../data/map/map_pin.dart';
 import '../../comments/application/comment_filter.dart';
 import '../data/place_namer.dart';
 
-const kPlaceWordsTitle = 'What is this place called?';
+String get kPlaceWordsTitle => l10n.placeWhatCalled;
 
 /// Under the title. A pet's place may be a home.
 String placeWordsNote(DogKind kind) => kind == DogKind.pet
-    ? 'Only the words change. The pin stays where it is. Everyone can read '
-        'them, so leave out your street and house number.'
-    : 'Only the words change. The pin stays where it is. Everyone can read '
-        'them.';
+    ? l10n.placePetNote
+    : l10n.placeStreetNote;
 
-const kPlaceWordsRefused =
-    'There are words we don’t allow in this name. Please change them.';
+String get kPlaceWordsRefused =>
+    l10n.placeRefused;
 
-/// Real places are called Bhangi Colony, Chamar Mohalla and Lund, as the
-/// server knows too (`place_blocked`).
-final _placeWords = RegExp(r'\b(bhangi|chamar|lund)\b|भंगी|चमार',
+/// Real places are called Bhangi Colony, Chamar Mohalla, Lund and ಸೂಳೆ ಕೆರೆ, as
+/// the server knows too (`place_blocked`).
+final _placeWords = RegExp(r'\b(bhangi|chamar|lund)\b|भंगी|चमार|ಸೂಳೆ +ಕೆರೆ',
     caseSensitive: false);
 
 /// Whether a place can't be called [words] in public.
@@ -123,10 +122,10 @@ class _PlaceWordsSheetState extends State<PlaceWordsSheet> {
               key: const Key('place-words-note'),
               style: text.bodySmall?.copyWith(color: t.inkMuted)),
           const SizedBox(height: 16),
-          field('Area or street', _area, const Key('place-words-area'),
+          field(l10n.placeAreaOrStreet, _area, const Key('place-words-area'),
               last: false),
           const SizedBox(height: 12),
-          field('Town or city', _city, const Key('place-words-city'),
+          field(l10n.placeTownOrCity, _city, const Key('place-words-city'),
               last: true),
           if (_error case final e?) ...[
             const SizedBox(height: 8),
@@ -140,7 +139,7 @@ class _PlaceWordsSheetState extends State<PlaceWordsSheet> {
             child: FilledButton(
               key: const Key('place-words-save'),
               onPressed: _area.text.trim().isEmpty ? null : _save,
-              child: const Text('Save'),
+              child: Text(l10n.commonSave),
             ),
           ),
         ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/icons/phosphor_icons.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/notebook/highlighter.dart';
 import '../../../core/widgets/notebook/pencil.dart';
@@ -38,12 +39,12 @@ class ShellMenu extends StatelessWidget {
   /// side. Above it, holding one shows it large ([_HoldForLarge]).
   static const maxLabelScale = 1.2;
 
-  static final _items = <({int branch, IconData icon, String label})>[
-    (branch: ShellTab.map, icon: PhosphorIcons.mapTrifold(), label: 'Near you'),
-    (branch: ShellTab.myDogs, icon: PhosphorIcons.dog(), label: 'My dogs'),
-    (branch: ShellTab.scan, icon: PhosphorIcons.scan(), label: 'Scan'),
-    (branch: ShellTab.addDog, icon: PhosphorIcons.plusCircle(), label: 'Add dog'),
-    (branch: ShellTab.you, icon: PhosphorIcons.user(), label: 'You'),
+  static List<({int branch, IconData icon, String label})> get _items => [
+    (branch: ShellTab.map, icon: PhosphorIcons.mapTrifold(), label: l10n.tabNearYou),
+    (branch: ShellTab.myDogs, icon: PhosphorIcons.dog(), label: l10n.tabMyDogs),
+    (branch: ShellTab.scan, icon: PhosphorIcons.scan(), label: l10n.tabScan),
+    (branch: ShellTab.addDog, icon: PhosphorIcons.plusCircle(), label: l10n.tabAddDog),
+    (branch: ShellTab.you, icon: PhosphorIcons.user(), label: l10n.tabYou),
   ];
 
   @override
@@ -221,7 +222,7 @@ class _MenuItem extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: badge ? '$label, new' : label,
+      label: badge ? l10n.tabSpokenNew(tab: label) : label,
       onTap: onTap,
       excludeSemantics: true,
       child: _HoldForLarge(icon: icon, label: label, onTap: onTap, child: InkWell(

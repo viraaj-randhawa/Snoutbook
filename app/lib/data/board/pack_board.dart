@@ -6,6 +6,7 @@
 /// India time, so "this week" means the same Monday to Sunday on both sides.
 library;
 
+import '../../core/l10n/l10n.dart';
 import '../auth/app_user.dart' show realName;
 
 enum BoardPeriod { week, allTime }
@@ -140,19 +141,26 @@ List<BoardRow> namedRows(Iterable<BoardRow> rows) =>
     [for (final r in rows) if (realName(r.score.name) != null) r];
 
 class Level {
-  const Level(this.number, this.name, this.from);
+  const Level(this.number, this.from);
 
   final int number;
-  final String name;
   final int from; // points
+
+  String get name => switch (number) {
+        1 => l10n.rankPup,
+        2 => l10n.rankSniffer,
+        3 => l10n.rankTracker,
+        4 => l10n.rankRanger,
+        _ => l10n.rankPackLeader,
+      };
 }
 
 const levels = [
-  Level(1, 'Pup', 0),
-  Level(2, 'Sniffer', 50),
-  Level(3, 'Tracker', 150),
-  Level(4, 'Ranger', 400),
-  Level(5, 'Pack leader', 1000),
+  Level(1, 0),
+  Level(2, 50),
+  Level(3, 150),
+  Level(4, 400),
+  Level(5, 1000),
 ];
 
 Level levelFor(int points) => levels.lastWhere((l) => points >= l.from);
@@ -191,10 +199,10 @@ String resetsInLabel(DateTime now) {
   final left = weekLeft(now);
   final d = left.inDays;
   final h = left.inHours % 24;
-  if (d > 0) return 'RESETS IN ${d}D ${h}H';
-  if (h > 0) return 'RESETS IN ${h}H';
+  if (d > 0) return l10n.boardResetsDays(days: d, hours: h);
+  if (h > 0) return l10n.boardResetsHours(hours: h);
   final m = left.inMinutes < 1 ? 1 : left.inMinutes;
-  return 'RESETS IN ${m}M';
+  return l10n.boardResetsMinutes(minutes: m);
 }
 
 /// Points [mine] needs to pass [theirs]: one more than the gap.
@@ -204,12 +212,13 @@ int pointsToPass(int mine, int theirs) => theirs - mine + 1;
 /// 3.7). [rank] is null when you aren't among the rows read; [above] is the
 /// row to pass, null at the top.
 String youLine({int? rank, required int mine, BoardRow? above, required int Function(Score) value}) {
-  final parts = <String>['YOU', if (rank != null) '#$rank'];
+  final parts = <String>[l10n.boardYou, if (rank != null) '#$rank'];
   if (above == null) {
-    parts.add(rank == 1 ? 'TOP DOG' : '$mine PTS');
+    parts.add(rank == 1 ? l10n.boardTopDogTag : l10n.pointsShort(points: mine));
   } else {
-    parts.add('${pointsToPass(mine, value(above.score))} PTS TO PASS '
-        '${(above.score.name ?? '').toUpperCase()}');
+    parts.add(l10n.boardToPass(
+        points: pointsToPass(mine, value(above.score)),
+        name: (above.score.name ?? '').toUpperCase()));
   }
   return parts.join(' · ');
 }

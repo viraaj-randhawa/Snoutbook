@@ -63,7 +63,11 @@ void main() {
     messenger.setMockMethodCallHandler(Haptics.channel, null);
     Haptics.success();
     Haptics.warning();
-    await pumpEventQueue();
+    // "No such channel" comes from the engine, on a busy machine later than
+    // the event queue is empty.
+    for (var i = 0; i < 100 && platform.length < 2; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
     expect(platform, [
       'HapticFeedbackType.mediumImpact',
       'HapticFeedbackType.heavyImpact',

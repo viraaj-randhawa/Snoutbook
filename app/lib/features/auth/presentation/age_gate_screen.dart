@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/legal/legal_links.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/snout_tokens.dart';
@@ -44,8 +45,8 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('That didn’t save. Please try again.'),
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(l10n.commonDidNotSave),
       ));
     }
   }
@@ -71,12 +72,12 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
                       size: 56, color: context.snout.ink),
                 ),
                 const SizedBox(height: 18),
-                Heading(Text('Confirm your age',
+                Heading(Text(l10n.ageTitle,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.headlineMedium)),
                 const SizedBox(height: AppSpace.s),
                 Text(
-                  'Snoutbook may be used only by persons aged 18 or over.',
+                  l10n.ageRule,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyLarge
                       ?.copyWith(color: context.snout.inkMuted),
@@ -88,12 +89,11 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
                   seed: 'age',
                   onChanged:
                       _busy ? null : (v) => setState(() => _ticked = v),
-                  label: 'I am 18 or older',
+                  label: l10n.ageTick,
                 ),
                 const SizedBox(height: AppSpace.s),
                 Text(
-                    'By continuing, you agree to the Terms of Service and the '
-                    'Privacy Policy.',
+                    l10n.ageAgree,
                     style: muted),
                 Wrap(
                   spacing: AppSpace.s,
@@ -101,14 +101,14 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
                     TextButton(
                       onPressed: () => openLink(context, ref, kTermsUrl,
                           fallback: kTermsUrl.toString()),
-                      child: const PencilUnderline(
-                          seed: 'terms', child: Text('Terms of Service')),
+                      child: PencilUnderline(
+                          seed: 'terms', child: Text(l10n.commonTermsOfService)),
                     ),
                     TextButton(
                       onPressed: () => openLink(context, ref, kPrivacyPolicyUrl,
                           fallback: kPrivacyPolicyUrl.toString()),
-                      child: const PencilUnderline(
-                          seed: 'privacy', child: Text('Privacy Policy')),
+                      child: PencilUnderline(
+                          seed: 'privacy', child: Text(l10n.commonPrivacyPolicy)),
                     ),
                   ],
                 ),
@@ -117,16 +117,16 @@ class _AgeGateScreenState extends ConsumerState<AgeGateScreen> {
                   onPressed: _ticked && !_busy ? _continue : null,
                   style: FilledButton.styleFrom(
                       minimumSize: const Size.fromHeight(48)),
-                  child: const Text('Continue'),
+                  child: Text(l10n.commonContinue),
                 ),
                 const SizedBox(height: AppSpace.l),
-                Text('Persons under 18 must not use Snoutbook.',
+                Text(l10n.ageUnder,
                     textAlign: TextAlign.center, style: muted),
                 TextButton(
                   onPressed: _busy
                       ? null
                       : () => ref.read(authControllerProvider.notifier).signOut(),
-                  child: const Text('Sign out'),
+                  child: Text(l10n.commonSignOut),
                 ),
               ],
             ),

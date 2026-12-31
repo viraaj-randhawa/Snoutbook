@@ -7,10 +7,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawid/core/camera/camera_session.dart';
 import 'package:pawid/core/camera/camera_shot.dart';
+import 'package:pawid/core/camera/dog_album_page.dart';
 import 'package:pawid/core/camera/dog_library.dart';
 import 'package:pawid/core/camera/snout_camera.dart';
+import 'package:pawid/core/l10n/l10n.dart';
 import 'package:pawid/core/theme/app_theme.dart';
 import 'package:pawid/features/register/presentation/add_dog_photos_page.dart';
+import 'package:pawid/l10n/gen/app_l10n_en.dart';
 
 /// The photo screens on a small phone at 200 % text (sb47): with the camera
 /// refused, the way on is a button that must stay on the screen.
@@ -20,6 +23,11 @@ final _png = Uint8List.fromList(base64Decode(
 
 CameraShot _shot() => CameraShot(
     bytes: Uint8List.fromList(_png), source: ShotSource.library);
+
+class _LongTitle extends AppL10nEn {
+  @override
+  String get cameraNewDog => 'A dog that is new';
+}
 
 Future<void> _show(WidgetTester tester, Widget home) async {
   CameraLock.reset();
@@ -132,6 +140,26 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
   });
 
+  testWidgets('a longer title of the bar is made smaller, not cut',
+      (tester) async {
+    useL10n(_LongTitle());
+    addTearDown(() => useL10n(AppL10nEn()));
+    camera('CameraInUse');
+    await _show(tester,
+        SnoutCamera(mode: CameraMode.add, initial: [_shot(), _shot()]));
+    expect(tester.takeException(), isNull);
+    _whole(tester, CameraWords.newDog, [CameraWords.cancel, CameraWords.next]);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+
+    await _show(tester,
+        DogAlbumPage(onNext: (_) {}, onCancel: () {}, onChanged: (_) {}));
+    expect(tester.takeException(), isNull);
+    _whole(tester, AlbumWords.title, [AlbumWords.cancel, CameraWords.next]);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
   testWidgets('Add dog’s photo page: Next and both ways to add can be reached',
       (tester) async {
     camera('CameraAccessDenied');
@@ -153,7 +181,7 @@ void main() {
         of: find.text(AddDogPhotosWords.optional),
         matching: find.byType(RichText)))) {
       expect(
-          box.getBoxesForSelection(const TextSelection(
+          box.getBoxesForSelection(TextSelection(
               baseOffset: 0, extentOffset: AddDogPhotosWords.optional.length)),
           hasLength(1),
           reason: 'Optional is on one line');

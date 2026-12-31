@@ -21,8 +21,9 @@ class MainActivity : FlutterActivity() {
     /**
      * The two channels the service sends to (round 7): "nearby" for a dog added
      * or seen near you, "dogs" for your own dog scanned. Each can be silenced
-     * on its own in the phone's settings. Creating an existing channel is a
-     * no-op, so this runs on every start.
+     * on its own in the phone's settings. Creating an existing channel only
+     * changes its name and description, so this runs on every start and the
+     * names follow the phone's language.
      */
     private fun createNotificationChannels() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
@@ -30,16 +31,16 @@ class MainActivity : FlutterActivity() {
         manager.createNotificationChannel(
             NotificationChannel(
                 "nearby",
-                "Dogs near you",
+                getString(R.string.channel_nearby),
                 NotificationManager.IMPORTANCE_DEFAULT,
-            ).apply { description = "A dog added or seen near you" },
+            ).apply { description = getString(R.string.channel_nearby_note) },
         )
         manager.createNotificationChannel(
             NotificationChannel(
                 "dogs",
-                "Your dogs",
+                getString(R.string.channel_dogs),
                 NotificationManager.IMPORTANCE_DEFAULT,
-            ).apply { description = "Someone spotted your dog" },
+            ).apply { description = getString(R.string.channel_dogs_note) },
         )
     }
 }

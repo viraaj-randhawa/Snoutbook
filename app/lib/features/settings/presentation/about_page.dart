@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/large_title_scaffold.dart';
 import '../../../data/board/pack_board.dart' show levels;
@@ -8,15 +9,21 @@ import '../../../data/board/pack_board.dart' show levels;
 /// old Settings page and pack board carried, word for word, now one topic a
 /// page; only "below" became "in Settings" where the switch moved.
 enum AboutTopic {
-  map('map', 'How the map works'),
-  points('points', 'How points work'),
-  photos('photos', 'Scans and your photos'),
-  safety('safety', 'Safety tips');
+  map('map'),
+  points('points'),
+  photos('photos'),
+  safety('safety');
 
-  const AboutTopic(this.slug, this.title);
+  const AboutTopic(this.slug);
 
   final String slug;
-  final String title;
+
+  String get title => switch (this) {
+        AboutTopic.map => l10n.aboutMapTitle,
+        AboutTopic.points => l10n.aboutPointsTitle,
+        AboutTopic.photos => l10n.aboutPhotosTitle,
+        AboutTopic.safety => l10n.aboutSafetyTitle,
+      };
 
   static AboutTopic? bySlug(String slug) {
     for (final t in values) {
@@ -26,51 +33,28 @@ enum AboutTopic {
   }
 
   List<String> get paragraphs => switch (this) {
-        AboutTopic.map => const [
-            'On the map, a dog shows at the spot its person picks, with a '
-                '100 m circle around it (a pet only if you choose; you can pin '
-                'a park instead). Photos lose their location data on your '
-                'phone before upload.',
+        AboutTopic.map => [
+            l10n.aboutMapBody,
           ],
         AboutTopic.points => [
-            'Add a dog: 10 points, for up to 20 dogs a day. Meet a dog someone '
-                'else added: 5 points, and 10 more if you’re the first person '
-                'to meet it. Someone new meets a dog you added: 3 points for '
-                'you. Each dog counts once per person.',
-            'Resets Monday.',
-            'The dog board counts scans. Each person counts once a day per dog.',
-            'Levels: ${[
-              for (final l in levels) '${l.name} from ${l.from}',
-            ].join(', ')} points.',
+            l10n.aboutPointsBody,
+            l10n.aboutPointsReset,
+            l10n.aboutPointsDogBoard,
+            l10n.aboutLevels(levels: [
+              for (final l in levels) l10n.aboutLevelFrom(level: l.name, points: l.from),
+            ].join(', ')),
           ],
-        AboutTopic.photos => const [
-            'We never keep your exact location. A scan sends only a rough 5 km '
-                'area, which isn’t stored. To check your pick, a record of the '
-                'dogs the scan offered is kept for 24 hours and deleted within '
-                'about a day after that. It shows roughly where you scanned, '
-                'and no other user sees it. While notifications about dogs near '
-                'you are on, we also store the rough areas around you. We delete '
-                'them when you turn those notifications off in Snoutbook. The '
-                'scan photo isn’t kept unless '
-                'you pick a dog: then the part with the dog is kept until the '
-                'pick is checked, and a checked photo stays to teach Snoutbook '
-                'to recognise dogs (Privacy Policy, sections 5 and 7).',
+        AboutTopic.photos => [
+            l10n.aboutPhotosBody,
             // Vortex dropped the teaching switch on 2026-12-19.
-            'We keep your pick, and this crop of the dog until Snoutbook has '
-                'checked it. A checked photo then stays to teach Snoutbook to '
-                'recognise dogs. The dog’s owner never sees who picked. It’s '
-                'never sold or used for ads.',
+            l10n.aboutPhotosPick,
           ],
         // KEPT ON PURPOSE when the "unvalidated AI" banner was removed for
         // release (2026-08-01): a *safety* notice about rabies and dogs that
         // bite when startled. Every fact in it stays true after launch, and it
         // answers Apple's and Google's health-and-safety review questions.
-        AboutTopic.safety => const [
-            'The tips in Snoutbook are general guidance, not veterinary or '
-                'medical advice. Please give a dog space if they’re eating, '
-                'sleeping, hurt or with puppies. If you’re bitten or scratched, '
-                'wash the wound well and go to an anti-rabies clinic or a doctor '
-                'straight away.',
+        AboutTopic.safety => [
+            l10n.aboutSafetyBody,
           ],
       };
 }
@@ -87,13 +71,13 @@ class AboutPage extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final topic = AboutTopic.bySlug(page);
     return LargeTitleScaffold(
-      title: topic?.title ?? 'About',
+      title: topic?.title ?? l10n.aboutTitle,
       slivers: [
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
           sliver: SliverList.list(
             children: [
-              for (final p in topic?.paragraphs ?? const ['Nothing here.'])
+              for (final p in topic?.paragraphs ?? [l10n.aboutNothing])
                 Padding(
                   padding: const EdgeInsets.only(bottom: 14),
                   child: Text(p, style: text.bodyLarge?.copyWith(color: t.ink)),

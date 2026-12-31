@@ -12,7 +12,7 @@ import 'backend.dart';
 /// duplication, chosen over adding `package_info_plus` for one string
 /// (dependencies.md rule 1: a dependency needs to earn its place). A release
 /// bumps both — ADR-0015's versioning step names this file.
-const kAppVersion = '1.0.0';
+const kAppVersion = '1.1.0';
 
 /// The build-time environment the app was compiled for, selected by
 /// `--dart-define=ENV=dev|prod` (environments-and-secrets.md). Everything that

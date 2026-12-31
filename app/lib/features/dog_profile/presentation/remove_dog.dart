@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/field_name.dart';
 import '../../../core/widgets/large_text.dart';
 import '../../../core/theme/app_theme.dart';
@@ -60,7 +61,7 @@ class OwnerDogMenu extends ConsumerWidget {
     }
     final t = context.snout;
     return PopupMenuButton<_OwnerAction>(
-      tooltip: 'Options for ${dog.name}',
+      tooltip: l10n.dogOptions(name: dog.name),
       onSelected: (action) async {
         var gone = false;
         switch (action) {
@@ -84,23 +85,23 @@ class OwnerDogMenu extends ConsumerWidget {
       },
       itemBuilder: (_) => [
         if (showEdit && !dog.isArchived)
-          const PopupMenuItem(
+          PopupMenuItem(
             value: _OwnerAction.edit,
-            child: Text('Edit'),
+            child: Text(l10n.dogMenuEdit),
           ),
         if (dog.isArchived)
-          const PopupMenuItem(
+          PopupMenuItem(
             value: _OwnerAction.restore,
-            child: Text('Restore dog'),
+            child: Text(l10n.dogMenuRestore),
           )
         else
-          const PopupMenuItem(
+          PopupMenuItem(
             value: _OwnerAction.archive,
-            child: Text('Archive'),
+            child: Text(l10n.dogMenuArchive),
           ),
         PopupMenuItem(
           value: _OwnerAction.delete,
-          child: Text('Delete', style: TextStyle(color: t.redPencil)),
+          child: Text(l10n.commonDelete, style: TextStyle(color: t.redPencil)),
         ),
       ],
     );
@@ -126,7 +127,7 @@ Future<bool> confirmAndArchiveDog(
     await whileBusy(context, () => repo.archiveDog(dog.id));
   } catch (_) {
     messenger?.showSnackBar(SnackBar(
-      content: Text('Couldn’t archive ${dog.name}. Check your connection and try again.'),
+      content: Text(l10n.archiveFailed(name: dog.name)),
     ));
     return false;
   }
@@ -135,17 +136,17 @@ Future<bool> confirmAndArchiveDog(
   // screen has gone.
   final pins = app.read(pinCacheProvider)..forget(dog.id);
   messenger?.showSnackBar(SnackBar(
-    content: Text('${dog.name} was archived.'),
+    content: Text(l10n.archiveDone(name: dog.name)),
     persist: messageStays(messenger),
     action: SnackBarAction(
-      label: 'Undo',
+      label: l10n.commonUndo,
       onPressed: () =>
           repo.restoreDog(dog.id).then((_) {
         pins.remember(dog.id);
         app.invalidate(dogByIdProvider(dog.id));
       }, onError: (_) {
         messenger.showSnackBar(SnackBar(
-          content: Text('Couldn’t undo. Restore ${dog.name} from My Dogs.'),
+          content: Text(l10n.archiveUndoFailed(name: dog.name)),
         ));
       }),
     ),
@@ -165,7 +166,7 @@ Future<bool> restoreArchivedDog(
     await whileBusy(context, () => repo.restoreDog(dog.id));
   } catch (_) {
     messenger?.showSnackBar(SnackBar(
-      content: Text('Couldn’t restore ${dog.name}. Check your connection and try again.'),
+      content: Text(l10n.restoreFailed(name: dog.name)),
     ));
     return false;
   }
@@ -184,9 +185,9 @@ Future<bool> restoreArchivedDog(
   }
   messenger?.showSnackBar(SnackBar(
     content: Text(switch (onMap) {
-      true => '${dog.name} is back, and on the map again.',
-      false => '${dog.name} is back. You can put them on the map from their page.',
-      null => '${dog.name} is back.',
+      true => l10n.restoreDoneMap(name: dog.name),
+      false => l10n.restoreDoneNoMap(name: dog.name),
+      null => l10n.restoreDone(name: dog.name),
     }),
   ));
   return true;
@@ -209,7 +210,7 @@ Future<bool> confirmAndDeleteDog(
     await whileBusy(context, () => repo.deleteDog(dog.id));
   } catch (_) {
     messenger?.showSnackBar(SnackBar(
-      content: Text('Couldn’t delete ${dog.name}. Check your connection and try again.'),
+      content: Text(l10n.dogDeleteFailed(name: dog.name)),
     ));
     return false;
   }
@@ -217,7 +218,7 @@ Future<bool> confirmAndDeleteDog(
   app.read(pinCacheProvider).forget(dog.id);
   app.invalidate(dogByIdProvider(dog.id));
   refreshMyDogs(app);
-  messenger?.showSnackBar(SnackBar(content: Text('${dog.name} was deleted.')));
+  messenger?.showSnackBar(SnackBar(content: Text(l10n.dogDeleted(name: dog.name))));
   return true;
 }
 
@@ -260,25 +261,25 @@ class ArchiveDogDialog extends StatelessWidget {
     final name = dog.name;
     return AlertDialog(
       scrollable: true,
-      title: Heading(Text('Archive $name?')),
+      title: Heading(Text(l10n.archiveTitle(name: name))),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const _LedgerLine('RIGHT AWAY',
-              'Hidden from everyone else. Off the map and out of scans.'),
-          _LedgerLine('KEPT',
-              'In your Archive at the bottom of My Dogs. Restore $name any time.'),
+          _LedgerLine(l10n.archiveNowLabel,
+              l10n.archiveNow),
+          _LedgerLine(l10n.archiveKeptLabel,
+              l10n.archiveKept(name: name)),
         ],
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(true),
-          child: Text('Archive $name'),
+          child: Text(l10n.archiveButton(name: name)),
         ),
       ],
     );
@@ -317,7 +318,7 @@ class _DeleteDogDialogState extends State<DeleteDogDialog> {
     final t = context.snout;
     final name = widget.dog.name;
     final phrase = DeleteDogDialog.phraseFor(widget.dog);
-    final ask = 'Type $phrase to confirm';
+    final ask = l10n.deleteTypeToConfirm(word: phrase);
     final large = largeText(context);
     final field = TextField(
       controller: _typed,
@@ -330,15 +331,15 @@ class _DeleteDogDialogState extends State<DeleteDogDialog> {
     );
     return AlertDialog(
       scrollable: true,
-      title: Heading(Text('Delete $name for good?')),
+      title: Heading(Text(l10n.dogDeleteTitle(name: name))),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const _LedgerLine('GONE AT ONCE',
-              'The profile, photos, comments and map pin. Scans never offer it again.'),
-          const _LedgerLine('NO UNDO',
-              'To hide a dog for now, archive it instead.'),
+          _LedgerLine(l10n.dogDeleteGoneLabel,
+              l10n.dogDeleteGone),
+          _LedgerLine(l10n.dogDeleteNoUndoLabel,
+              l10n.dogDeleteNoUndo),
           const SizedBox(height: AppSpace.m),
           // Inside the field the words have one line, so large text stands
           // above it.
@@ -352,12 +353,12 @@ class _DeleteDogDialogState extends State<DeleteDogDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
         TextButton(
           style: TextButton.styleFrom(foregroundColor: t.redPencil),
           onPressed: _matches ? () => Navigator.of(context).pop(true) : null,
-          child: const Text('Delete for good'),
+          child: Text(l10n.dogDeleteForGood),
         ),
       ],
     );

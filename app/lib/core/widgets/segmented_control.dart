@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../motion/haptics.dart';
 import '../motion/springs.dart';
 import '../theme/snout_tokens.dart';
@@ -43,7 +44,7 @@ class NotebookSegmented<T> extends StatelessWidget {
 
   /// The word on screen first, which is what Voice Control goes by.
   String _spoken(String label) =>
-      [label == '?' ? 'Not sure' : label, ?question].join(', ');
+      [label == '?' ? l10n.commonNotSure : label, ?question].join(', ');
 
   static const height = 44.0;
   static const _inset = 3.0;

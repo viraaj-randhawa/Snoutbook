@@ -1,12 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 
 import '../widgets/notebook/notebook_paper.dart';
 import '../widgets/notebook/pencil.dart';
 import '../widgets/notebook/pencil_input_border.dart';
 import 'notebook_type.dart';
+import 'script_type.dart';
 import 'snout_tokens.dart';
+import 'system_bars.dart';
 
 /// Corner radii (DESIGN-notebook.md, Shape): 2 pt photos, rows and tags, 4 pt
 /// buttons and fields. Sheets take 14 pt top corners (see [_buildTheme]).
@@ -36,8 +37,11 @@ ThemeData buildDarkTheme() => _buildTheme(SnoutTokens.dark);
 ThemeData buildLightContrastTheme() => _buildTheme(SnoutTokens.lightStrong);
 ThemeData buildDarkContrastTheme() => _buildTheme(SnoutTokens.darkStrong);
 
+/// Any of them for a language in another script (script_theme.dart).
+ThemeData buildScriptTheme(SnoutTokens t, ScriptType script) => _buildTheme(t, script);
+
 /// Colours come only from [SnoutTokens]; nothing here hardcodes one.
-ThemeData _buildTheme(SnoutTokens t) {
+ThemeData _buildTheme(SnoutTokens t, [ScriptType? script]) {
   final scheme = ColorScheme(
     brightness: t.brightness,
     primary: t.ink,
@@ -75,7 +79,7 @@ ThemeData _buildTheme(SnoutTokens t) {
 
   final base = ThemeData(colorScheme: scheme, useMaterial3: true);
 
-  final text = notebookTextTheme(t);
+  final text = notebookTextTheme(t, script);
 
   // R9-10 (notes/r9-mockups/handdrawn.html): buttons, chips and fields are
   // drawn in pencil, here once so every screen gets them unchanged.
@@ -112,9 +116,11 @@ ThemeData _buildTheme(SnoutTokens t) {
       textTheme: CupertinoTextThemeData(
         primaryColor: t.ink,
         textStyle: text.bodyLarge,
-        navTitleTextStyle: notebookNavTitle(t),
-        navLargeTitleTextStyle: text.headlineLarge,
-        navActionTextStyle: text.bodyLarge,
+        navTitleTextStyle: navTitleIn(t, script),
+        navLargeTitleTextStyle: largeTitleIn(text.headlineLarge!, script),
+        // Only the back arrow uses it: a sign of its own font, which a taller
+        // script's line would push down.
+        navActionTextStyle: text.bodyLarge!.copyWith(height: 24 / 17),
       ),
     ),
     appBarTheme: AppBarTheme(
@@ -130,13 +136,11 @@ ThemeData _buildTheme(SnoutTokens t) {
       surfaceTintColor: Colors.transparent,
       // A clear bar can't tell the status bar which icons show on the
       // paper, so say it: dark icons by day, light by night.
-      systemOverlayStyle: t.brightness == Brightness.light
-          ? SystemUiOverlayStyle.dark
-          : SystemUiOverlayStyle.light,
+      systemOverlayStyle: systemBars(t.brightness),
       foregroundColor: t.ink,
       elevation: 0,
       scrolledUnderElevation: 0,
-      titleTextStyle: notebookNavTitle(t),
+      titleTextStyle: navTitleIn(t, script),
     ),
     cardTheme: CardThemeData(
       color: t.raised,
@@ -215,6 +219,8 @@ ThemeData _buildTheme(SnoutTokens t) {
       disabledBorder: field(t.rule, 1.2),
       labelStyle: text.labelSmall?.copyWith(color: t.inkMuted),
       floatingLabelStyle: text.labelSmall?.copyWith(color: t.ink),
+      // Without it an error is one line and then "…".
+      errorMaxLines: 4,
     ),
     dialogTheme: DialogThemeData(
       backgroundColor: t.raised,

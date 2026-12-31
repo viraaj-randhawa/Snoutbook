@@ -1,5 +1,9 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pawid/features/comments/application/comment_filter.dart';
+import 'package:pawid/features/map/presentation/place_words_sheet.dart';
 
 // F-016 word filter. The second group matters as much as the first: a filter
 // that stops ordinary comments is worse than none.
@@ -48,6 +52,26 @@ void main() {
       test(text.isEmpty ? '(empty)' : text,
           () => expect(commentIsBlocked(text), isFalse));
     }
+  });
+
+  // The same cases run against the service's copy and the database's.
+  group('shared cases', () {
+    final cases = jsonDecode(
+            File('../tools/fixtures/word_filter_cases.json').readAsStringSync())
+        as Map<String, dynamic>;
+    List<String> texts(String key) => (cases[key] as List).cast<String>();
+
+    test('blocked', () {
+      final all = [...texts('blocked'), ...texts('database_allows')];
+      expect(all.where((t) => !commentIsBlocked(t)), isEmpty);
+    });
+    test('allowed', () {
+      expect(texts('allowed').where(commentIsBlocked), isEmpty);
+    });
+    test('places', () {
+      expect(texts('places_blocked').where((t) => !placeIsBlocked(t)), isEmpty);
+      expect(texts('places_allowed').where(placeIsBlocked), isEmpty);
+    });
   });
 
   test('the message does not repeat the word', () {

@@ -14,6 +14,7 @@ library;
 
 import 'dart:math' as math;
 
+import '../l10n/l10n.dart';
 import 'geohash.dart';
 
 /// Where a dog's place came from: the dog document's `placeSource`.
@@ -48,11 +49,11 @@ enum PlaceSource {
 
   /// The chip's words (spec §3.5).
   String get chip => switch (this) {
-        here => 'HERE NOW',
-        photo => 'FROM PHOTO',
-        pinned => 'PINNED',
-        typed => 'TYPED',
-        upload || conflict => 'CHECK',
+        here => l10n.placeHere,
+        photo => l10n.placeFromPhoto,
+        pinned => l10n.placePinned,
+        typed => l10n.placeTyped,
+        upload || conflict => l10n.placeCheck,
       };
 
   /// The chip's colour, as a tone the theme maps to mint, yellow or tomato.

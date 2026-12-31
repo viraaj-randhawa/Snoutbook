@@ -11,10 +11,15 @@ import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 import 'core/env/app_env.dart';
 import 'core/env/backend.dart';
 import 'core/errors/crash_reporter.dart';
+import 'core/l10n/app_language.dart';
+import 'core/l10n/follow_language.dart';
+import 'core/l10n/l10n.dart';
 import 'core/motion/phone_motion.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/font_licenses.dart';
+import 'core/theme/script_theme.dart';
+import 'core/theme/system_bars.dart';
 import 'core/widgets/notebook/notebook_paper.dart';
 import 'data/auth/auth_repository.dart';
 import 'data/auth/firebase_auth_repository.dart';
@@ -105,6 +110,7 @@ Future<void> _main() async {
     await Firebase.initializeApp(options: firebaseOptionsFor(EnvConfig.fromEnvironment().env));
   }
   final introSeen = await readIntroSeen();
+  final language = await readLanguageChoice();
   final pendingPassword = await readPendingPassword();
   runApp(
     ProviderScope(
@@ -127,6 +133,7 @@ Future<void> _main() async {
         legacyClaimProvider.overrideWithValue(claim),
         signedOutBrowsingProvider.overrideWithValue(kSupabase),
         introSeenProvider.overrideWith(() => IntroSeen(introSeen)),
+        languageChoiceProvider.overrideWith(() => LanguageChoice(language)),
         pendingPasswordProvider
             .overrideWith(() => PendingPassword(pendingPassword)),
         if (kSupabase)
@@ -180,6 +187,7 @@ class PawIdApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     ref.watch(emailLinkListenerProvider);
+    ref.watch(phoneLanguageListenerProvider);
     // Reports name the screen by its route's pattern (/dog/:dogId), never
     // an id.
     crashReporter?.route = () => router.routerDelegate.currentConfiguration.fullPath;
@@ -191,9 +199,20 @@ class PawIdApp extends ConsumerWidget {
       highContrastTheme: buildLightContrastTheme(),
       highContrastDarkTheme: buildDarkContrastTheme(),
       themeMode: ThemeMode.system,
+      localizationsDelegates: AppL10n.localizationsDelegates,
+      locale: ref.watch(appLocaleProvider),
+      supportedLocales: [
+        for (final code in ref.watch(languagesProvider).keys) Locale(code),
+      ],
       // The grid paper sits behind every screen; scaffolds stay transparent.
-      builder: (context, child) => PhoneMotion(
-          child: NotebookPaper(child: child ?? const SizedBox.shrink())),
+      builder: (context, child) => FollowLanguage(
+        child: ScriptTheme(
+          child: AndroidSystemBars(
+            child: PhoneMotion(
+                child: NotebookPaper(child: child ?? const SizedBox.shrink())),
+          ),
+        ),
+      ),
       routerConfig: router,
     );
   }

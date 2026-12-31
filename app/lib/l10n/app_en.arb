@@ -1,0 +1,4799 @@
+{
+  "@@locale": "en",
+  "commonSave": "Save",
+  "@commonSave": {
+    "description": "Button that saves what was typed or changed. Used in several sheets."
+  },
+  "commonNotNow": "Not now",
+  "@commonNotNow": {
+    "description": "Button that closes a question without doing it; the app may ask again or it can be done later in Settings."
+  },
+  "usernamePick": "Pick a username",
+  "@usernamePick": {
+    "description": "Title of the sheet where a person chooses their username, and the link under their name on the You tab when they have none yet."
+  },
+  "usernameLabel": "Username",
+  "@usernameLabel": {
+    "description": "Name of the field where a username is typed. A username is unique, written like @priya_k; it is not the person’s display name."
+  },
+  "usernameExample": "e.g. priya_k",
+  "@usernameExample": {
+    "description": "Grey example inside the empty username field. The example itself must stay in a–z letters, because only those are allowed."
+  },
+  "usernameRules": "a–z, 0–9, _ and . · only yours",
+  "@usernameRules": {
+    "description": "Small line under the empty username field: the characters that are allowed, and that nobody else can have the same username."
+  },
+  "usernameChecking": "Checking…",
+  "@usernameChecking": {
+    "description": "Under the username field while the app asks the server whether the name is free."
+  },
+  "usernameFree": "Free to use.",
+  "@usernameFree": {
+    "description": "Under the username field: nobody has this username yet, the person can take it. Not about money."
+  },
+  "usernameYours": "This one is yours.",
+  "@usernameYours": {
+    "description": "Under the username field: the username typed is the one this person already has."
+  },
+  "usernameTaken": "Someone already has that one.",
+  "@usernameTaken": {
+    "description": "Under the username field: another person has this username."
+  },
+  "usernameInvalid": "Use 3 to 20 of a–z, 0–9, _ and ., starting with a letter.",
+  "@usernameInvalid": {
+    "description": "Under the username field: the server refused the username because of its characters or length."
+  },
+  "usernameReserved": "That one can't be used. Try another.",
+  "@usernameReserved": {
+    "description": "Under the username field: the username is on a list nobody may have (for example \"admin\")."
+  },
+  "usernameTooSoon": "You can change your username once every 30 days.",
+  "@usernameTooSoon": {
+    "description": "In the username sheet when it was changed less than 30 days ago and the next date is not known."
+  },
+  "usernameTooSoonUntil": "You can change it again on {date}.",
+  "@usernameTooSoonUntil": {
+    "description": "In the username sheet when the username was changed less than 30 days ago.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "3 Mar"
+      }
+    }
+  },
+  "usernameRateLimited": "Too many tries. Wait a minute and try again.",
+  "@usernameRateLimited": {
+    "description": "In the username sheet after many tries in a short time."
+  },
+  "usernameCheckFailed": "Couldn't check. Try again.",
+  "@usernameCheckFailed": {
+    "description": "Under the username field: the server answered, but not in a way the app understands."
+  },
+  "usernameCheckOffline": "Couldn't check. Check your connection.",
+  "@usernameCheckOffline": {
+    "description": "Under the username field: the server could not be reached. \"Connection\" is the internet connection."
+  },
+  "usernameOnlyTheseCharacters": "Use only a–z, 0–9, _ and .",
+  "@usernameOnlyTheseCharacters": {
+    "description": "Under the username field while typing: a character that is not allowed. The last dot is the character \".\", not the end of the sentence."
+  },
+  "usernameStartWithLetter": "Start with a letter.",
+  "@usernameStartWithLetter": {
+    "description": "Under the username field while typing: a username may not start with a digit, _ or a dot."
+  },
+  "usernameTooShort": "At least 3 characters.",
+  "@usernameTooShort": {
+    "description": "Under the username field while typing: too short."
+  },
+  "usernameTooLong": "At most {max} characters.",
+  "@usernameTooLong": {
+    "description": "Under the username field while typing: too long.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "usernameTwoDots": "No two dots in a row.",
+  "@usernameTwoDots": {
+    "description": "Under the username field while typing: \"..\" is not allowed."
+  },
+  "usernameEndsWithDot": "It can't end with a dot.",
+  "@usernameEndsWithDot": {
+    "description": "Under the username field while typing. \"It\" is the username."
+  },
+  "usernameSheetNote": "Your name can be the same as someone else's. Your username is only yours, and shows as @name next to it.",
+  "@usernameSheetNote": {
+    "description": "Under the title of the username sheet, explaining the difference between a name and a username. Keep the @ in front of the example."
+  },
+  "usernameChangeTitle": "Change your username",
+  "@usernameChangeTitle": {
+    "description": "Title of the username sheet for a person who already has a username."
+  },
+  "usernameChangeNote": "You can change it once every 30 days. Your old one becomes free for others.",
+  "@usernameChangeNote": {
+    "description": "Under the title \"Change your username\". \"Free\" means others can take it."
+  },
+  "usernameSaveOffline": "Couldn't save. Check your connection and try again.",
+  "@usernameSaveOffline": {
+    "description": "In the username sheet when saving failed because the server could not be reached."
+  },
+  "usernameYoursSpoken": "Your username, {username}. Change",
+  "@usernameYoursSpoken": {
+    "description": "Read aloud by a screen reader (VoiceOver, TalkBack) for the username on the You tab; tapping it changes the username. Not visible.",
+    "placeholders": {
+      "username": {
+        "type": "String",
+        "example": "priya_k"
+      }
+    }
+  },
+  "commonSettings": "Settings",
+  "@commonSettings": {
+    "description": "Title of the Settings page, and the button on a message that opens the phone’s settings."
+  },
+  "commonNotSaved": "Couldn’t save that. Try again.",
+  "@commonNotSaved": {
+    "description": "Short message at the bottom of the screen when a change could not be saved."
+  },
+  "commonPassword": "Password",
+  "@commonPassword": {
+    "description": "Name of a password field."
+  },
+  "commonSignOut": "Sign out",
+  "@commonSignOut": {
+    "description": "Button: leave the account on this phone."
+  },
+  "commonPrivacyPolicy": "Privacy Policy",
+  "@commonPrivacyPolicy": {
+    "description": "Name of the legal document, as a link. The document itself is in English, so other languages add \"(in English)\"."
+  },
+  "commonTermsOfService": "Terms of Service",
+  "@commonTermsOfService": {
+    "description": "Name of the legal document, as a link. The document itself is in English, so other languages add \"(in English)\"."
+  },
+  "settingsSignUp": "Create an account or sign in",
+  "@settingsSignUp": {
+    "description": "First row in Settings for a person who looks around without an account."
+  },
+  "settingsName": "Name",
+  "@settingsName": {
+    "description": "Row in Settings: the name other people see. Next to it stands the name itself."
+  },
+  "settingsNameNotSet": "Not set",
+  "@settingsNameNotSet": {
+    "description": "Next to \"Name\" in Settings when the person has not given a name yet."
+  },
+  "settingsUsernamePickOne": "Pick one",
+  "@settingsUsernamePickOne": {
+    "description": "Next to \"Username\" in Settings when the person has none yet: tap to choose a username."
+  },
+  "settingsUsernameNotLoaded": "Couldn’t load",
+  "@settingsUsernameNotLoaded": {
+    "description": "Next to \"Username\" in Settings when it could not be fetched; tapping tries again."
+  },
+  "settingsDogUpdates": "Dog updates",
+  "@settingsDogUpdates": {
+    "description": "Row in Settings and title of its page: the notifications about dogs."
+  },
+  "settingsAboutHeader": "ABOUT",
+  "@settingsAboutHeader": {
+    "description": "Small heading in Settings above the rows about Snoutbook itself (policy, how things work, contact). In a script with capitals it is written in capitals."
+  },
+  "settingsGrievanceContact": "Grievance contact",
+  "@settingsGrievanceContact": {
+    "description": "Row in Settings: the person to write to with a formal complaint, as Indian law (IT Rules 2021) requires. The email address stands under it."
+  },
+  "settingsContactSupport": "Contact support",
+  "@settingsContactSupport": {
+    "description": "Row in Settings: write to us for help. The email address stands under it."
+  },
+  "settingsWriteTo": "Write to {email}",
+  "@settingsWriteTo": {
+    "description": "Shown when the phone has no mail app to open: the address to write to.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "support@example.com"
+      }
+    }
+  },
+  "settingsDeleteAccount": "Delete my account",
+  "@settingsDeleteAccount": {
+    "description": "Red row in Settings, and the red button on its page."
+  },
+  "settingsVersion": "SNOUTBOOK {version}",
+  "@settingsVersion": {
+    "description": "Last line in Settings: the name of the app and its version. \"Snoutbook\" is never translated.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "aboutTitle": "About",
+  "@aboutTitle": {
+    "description": "Title of an About page that no longer exists (an old link)."
+  },
+  "aboutNothing": "Nothing here.",
+  "@aboutNothing": {
+    "description": "On an About page that no longer exists (an old link)."
+  },
+  "aboutMapTitle": "How the map works",
+  "@aboutMapTitle": {
+    "description": "Row in Settings and title of its page."
+  },
+  "aboutMapBody": "On the map, a dog shows at the spot its person picks, with a 100 m circle around it (a pet only if you choose; you can pin a park instead). Photos lose their location data on your phone before upload.",
+  "@aboutMapBody": {
+    "description": "The page \"How the map works\". \"Its person\": whoever added the dog. The circle shows that the spot is not exact. \"Location data\": the place a phone saves inside a photo. Must stay exact: it is a promise about privacy."
+  },
+  "aboutPointsTitle": "How points work",
+  "@aboutPointsTitle": {
+    "description": "Row in Settings and title of its page."
+  },
+  "aboutPointsBody": "Add a dog: 10 points, for up to 20 dogs a day. Meet a dog someone else added: 5 points, and 10 more if you’re the first person to meet it. Someone new meets a dog you added: 3 points for you. Each dog counts once per person.",
+  "@aboutPointsBody": {
+    "description": "The page \"How points work\". \"Meet a dog\": see it on the street and pick it in the app after a scan. The numbers must stay the same."
+  },
+  "aboutPointsReset": "Resets Monday.",
+  "@aboutPointsReset": {
+    "description": "The page \"How points work\": the points of the week start at zero again every Monday."
+  },
+  "aboutPointsDogBoard": "The dog board counts scans. Each person counts once a day per dog.",
+  "@aboutPointsDogBoard": {
+    "description": "The page \"How points work\". The dog board is the list of dogs that were scanned most."
+  },
+  "aboutLevels": "Levels: {levels} points.",
+  "@aboutLevels": {
+    "description": "The page \"How points work\". {levels} is a list of the ranks, each written as in aboutLevelFrom, with commas between them.",
+    "placeholders": {
+      "levels": {
+        "type": "String",
+        "example": "Pup from 0, Sniffer from 50"
+      }
+    }
+  },
+  "aboutLevelFrom": "{level} from {points}",
+  "@aboutLevelFrom": {
+    "description": "One rank in the list of aboutLevels: the rank’s name and the points it starts at.",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "Sniffer"
+      },
+      "points": {
+        "type": "int",
+        "example": "50"
+      }
+    }
+  },
+  "aboutPhotosTitle": "Scans and your photos",
+  "@aboutPhotosTitle": {
+    "description": "Row in Settings and title of its page."
+  },
+  "aboutPhotosBody": "We never keep your exact location. A scan sends only a rough 5 km area, which isn’t stored. To check your pick, a record of the dogs the scan offered is kept for 24 hours and deleted within about a day after that. It shows roughly where you scanned, and no other user sees it. While notifications about dogs near you are on, we also store the rough areas around you. We delete them when you turn those notifications off in Snoutbook. The scan photo isn’t kept unless you pick a dog: then the part with the dog is kept until the pick is checked, and a checked photo stays to teach Snoutbook to recognise dogs (Privacy Policy, sections 5 and 7).",
+  "@aboutPhotosBody": {
+    "description": "The page \"Scans and your photos\". Every sentence is a promise about privacy and must say exactly the same: what is kept, how long, who sees it. \"Your pick\": the dog the person chose after a scan."
+  },
+  "aboutPhotosPick": "We keep your pick, and this crop of the dog until Snoutbook has checked it. A checked photo then stays to teach Snoutbook to recognise dogs. The dog’s owner never sees who picked. It’s never sold or used for ads.",
+  "@aboutPhotosPick": {
+    "description": "The page \"Scans and your photos\", second part. \"Crop\": the part of the photo with the dog in it. A promise about privacy: must say exactly the same."
+  },
+  "aboutSafetyTitle": "Safety tips",
+  "@aboutSafetyTitle": {
+    "description": "Row in Settings and title of its page: how to be safe around dogs."
+  },
+  "aboutSafetyBody": "The tips in Snoutbook are general guidance, not veterinary or medical advice. Please give a dog space if they’re eating, sleeping, hurt or with puppies. If you’re bitten or scratched, wash the wound well and go to an anti-rabies clinic or a doctor straight away.",
+  "@aboutSafetyBody": {
+    "description": "The page \"Safety tips\". SAFETY: a wrong word can hurt somebody. \"They\" is the dog. \"Straight away\": at once, the same day, without waiting."
+  },
+  "deleteTitle": "Delete account",
+  "@deleteTitle": {
+    "description": "Title of the page where a person deletes their account."
+  },
+  "deleteNoUndo": "You can’t undo this.",
+  "@deleteNoUndo": {
+    "description": "First line of the page \"Delete account\"."
+  },
+  "deleteWhatGoes": "What gets deleted",
+  "@deleteWhatGoes": {
+    "description": "Heading above a list on the page \"Delete account\"."
+  },
+  "deleteGoesSignIn": "Your sign-in. You won’t be able to sign in to this account again.",
+  "@deleteGoesSignIn": {
+    "description": "In the list \"What gets deleted\"."
+  },
+  "deleteGoesProfile": "Your display name, block list and 18+ confirmation.",
+  "@deleteGoesProfile": {
+    "description": "In the list \"What gets deleted\". Block list: the people this person blocked. 18+ confirmation: that they said they are 18 or older."
+  },
+  "deleteGoesPins": "Your map pins.",
+  "@deleteGoesPins": {
+    "description": "In the list \"What gets deleted\": the marks on the map for this person’s dogs."
+  },
+  "deleteGoesComments": "Your comments. The dog’s page shows “Comment deleted.”",
+  "@deleteGoesComments": {
+    "description": "In the list \"What gets deleted\". The words in quotes are the message commentDeleted and must be the same."
+  },
+  "deleteGoesBoard": "Your pack board score, and the list of dogs you met and added.",
+  "@deleteGoesBoard": {
+    "description": "In the list \"What gets deleted\". The pack board is the list of people with the most points."
+  },
+  "deleteGoesAnswers": "Your answers about scans, and the pictures kept with them.",
+  "@deleteGoesAnswers": {
+    "description": "In the list \"What gets deleted\"."
+  },
+  "deleteGoesApple": "If you used Sign in with Apple, we also ask Apple to cut the link. If that fails, remove Snoutbook in your Apple Account settings.",
+  "@deleteGoesApple": {
+    "description": "In the list \"What gets deleted\". \"Sign in with Apple\" is Apple’s name for its button. The link: the connection between the Apple Account and Snoutbook."
+  },
+  "deleteWhatStays": "What stays",
+  "@deleteWhatStays": {
+    "description": "Heading above the second list on the page \"Delete account\"."
+  },
+  "deleteStaysDogs": "The dogs you registered stay with their photos, so people can still find them. Your name comes off and they’ll show “Registered by a neighbor”.",
+  "@deleteStaysDogs": {
+    "description": "In the list \"What stays\". The words in quotes are what the dog’s page then says and must be the same as there."
+  },
+  "deleteStaysNoEdit": "After that, nobody can edit them. If you don’t want a dog to stay, archive or delete it first.",
+  "@deleteStaysNoEdit": {
+    "description": "In the list \"What stays\". \"Them\": the dogs from the line above."
+  },
+  "deleteStaysScans": "Records of your last scans. Each is kept for 24 hours after its scan and deleted within about a day after that.",
+  "@deleteStaysScans": {
+    "description": "In the list \"What stays\". A promise about privacy: the times must stay the same."
+  },
+  "deleteStaysReport": "An open report that involves you, until it’s settled.",
+  "@deleteStaysReport": {
+    "description": "In the list \"What stays\": a report somebody made about this person, or that they made."
+  },
+  "deleteTypeToConfirm": "Type {word} to confirm",
+  "@deleteTypeToConfirm": {
+    "description": "Above a text field, before something is deleted for good. {word} is what the person must type, exactly as shown: DELETE in Latin letters for an account, or the dog’s own name, in any script. Do not say in which letters to type it.",
+    "placeholders": {
+      "word": {
+        "type": "String",
+        "example": "DELETE"
+      }
+    }
+  },
+  "deleteKeep": "Keep my account",
+  "@deleteKeep": {
+    "description": "Button on the page \"Delete account\": go back, nothing is deleted."
+  },
+  "deleteLastCheck": "One last check",
+  "@deleteLastCheck": {
+    "description": "Title when the person must sign in once more before the account is closed."
+  },
+  "deleteLastCheckNote": "Your data is deleted. Confirm it’s you and we’ll close your account.",
+  "@deleteLastCheckNote": {
+    "description": "Under \"One last check\". Everything but the sign-in is already deleted."
+  },
+  "deletePasswordHelp": "Leave blank if you signed in with Google or Apple.",
+  "@deletePasswordHelp": {
+    "description": "Under the password field of \"One last check\"."
+  },
+  "deleteConfirm": "Confirm and finish",
+  "@deleteConfirm": {
+    "description": "Button of \"One last check\": closes the account for good."
+  },
+  "deleteDone": "Done. Signing you out…",
+  "@deleteDone": {
+    "description": "While the app signs out after the account was deleted."
+  },
+  "deleteStepData": "Deleting your data…",
+  "@deleteStepData": {
+    "description": "Progress while the account is being deleted, first step."
+  },
+  "deleteStepDogs": "Removing your map pins, and your name from your dogs…",
+  "@deleteStepDogs": {
+    "description": "Progress while the account is being deleted."
+  },
+  "deleteStepComments": "Deleting your comments…",
+  "@deleteStepComments": {
+    "description": "Progress while the account is being deleted."
+  },
+  "deleteStepProfile": "Deleting your profile, points and scan answers…",
+  "@deleteStepProfile": {
+    "description": "Progress while the account is being deleted."
+  },
+  "deleteStepAccount": "Closing your account…",
+  "@deleteStepAccount": {
+    "description": "Progress while the account is being deleted, last step."
+  },
+  "commonCouldNotConnect": "Sorry, we couldn’t connect. Check your connection and try again.",
+  "@commonCouldNotConnect": {
+    "description": "When the server could not be reached. \"Connection\": the internet connection."
+  },
+  "deleteNotSignedIn": "You’re not signed in.",
+  "@deleteNotSignedIn": {
+    "description": "On the page \"Delete account\" when the session has ended meanwhile."
+  },
+  "deleteAppleClosed": "You closed Apple’s confirmation. Your account hasn’t been deleted.",
+  "@deleteAppleClosed": {
+    "description": "The person closed Apple’s own window that asks them to confirm. Nothing was deleted."
+  },
+  "deleteOffline": "Sorry, we couldn’t connect. Your account hasn’t been deleted. Check your connection and try again.",
+  "@deleteOffline": {
+    "description": "Deleting the account failed before anything was deleted."
+  },
+  "deleteNotFinished": "Sorry, something went wrong. Your account isn’t fully deleted yet. Try again.",
+  "@deleteNotFinished": {
+    "description": "Deleting the account stopped half way."
+  },
+  "deleteNotFinishedContinue": "Sorry, something went wrong. Your account isn’t fully deleted yet. Try again and it will continue where it stopped.",
+  "@deleteNotFinishedContinue": {
+    "description": "Deleting the account stopped half way; trying again goes on from there."
+  },
+  "deleteNoMatch": "That didn’t match. Your account hasn’t been deleted.",
+  "@deleteNoMatch": {
+    "description": "The password or the account given in \"One last check\" was not the right one."
+  },
+  "pushRefused": "Notifications are off for Snoutbook in your phone’s settings.",
+  "@pushRefused": {
+    "description": "The person turned a notification on, but the phone blocks them. Next to it a \"Settings\" button."
+  },
+  "pushNearNew": "New dogs near you",
+  "@pushNearNew": {
+    "description": "Switch: a notification when somebody adds a dog near this person."
+  },
+  "pushNearSeen": "Dogs seen near you",
+  "@pushNearSeen": {
+    "description": "Switch: a notification when a dog near this person was seen."
+  },
+  "pushDogScanned": "Your dog was scanned",
+  "@pushDogScanned": {
+    "description": "Switch: a notification when somebody scans a dog this person added."
+  },
+  "pushComments": "Notes and replies",
+  "@pushComments": {
+    "description": "Switch: a notification when somebody writes a comment on this person’s dog, or after theirs."
+  },
+  "pushWeekly": "Weekly recap and check-ins",
+  "@pushWeekly": {
+    "description": "Switch: a summary once a week, and a question how a dog is doing when nobody has seen it for two weeks."
+  },
+  "pushAllow": "Allow notifications",
+  "@pushAllow": {
+    "description": "Button above the switches when the phone does not allow notifications yet."
+  },
+  "pushAskTitle": "Hear about dogs near you?",
+  "@pushAskTitle": {
+    "description": "Title of a card that asks once whether to turn notifications on."
+  },
+  "pushAskBody": "We’ll tell you when a dog is added or seen near you, and when someone spots yours. Change it any time in Settings.",
+  "@pushAskBody": {
+    "description": "On the card \"Hear about dogs near you?\". \"Yours\": a dog this person added."
+  },
+  "pushAskYes": "Turn on",
+  "@pushAskYes": {
+    "description": "Button on the card \"Hear about dogs near you?\"."
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Button that closes a question or a page without doing anything."
+  },
+  "commonTryAgain": "Try again",
+  "@commonTryAgain": {
+    "description": "Button that repeats what just failed."
+  },
+  "commonContinue": "Continue",
+  "@commonContinue": {
+    "description": "Button that goes on to the next step."
+  },
+  "accountCreate": "Create account",
+  "@accountCreate": {
+    "description": "Button and page title: make a new Snoutbook account."
+  },
+  "accountSignIn": "Sign in",
+  "@accountSignIn": {
+    "description": "Button: enter an account that exists."
+  },
+  "accountCreateToScan": "Create an account to scan a dog",
+  "@accountCreateToScan": {
+    "description": "Title of the account sheet when a person without an account taps Scan."
+  },
+  "accountSignInToScan": "Sign in to scan a dog",
+  "@accountSignInToScan": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountCreateToAddDog": "Create an account to add a dog",
+  "@accountCreateToAddDog": {
+    "description": "Title of the account sheet when a person without an account wants to add a dog."
+  },
+  "accountSignInToAddDog": "Sign in to add a dog",
+  "@accountSignInToAddDog": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountCreateToKeepDogs": "Create an account to keep your dogs",
+  "@accountCreateToKeepDogs": {
+    "description": "Title of the account sheet opened from My dogs: with an account, the dogs a person adds stay theirs."
+  },
+  "accountSignInToSeeDogs": "Sign in to see your dogs",
+  "@accountSignInToSeeDogs": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountCreateToComment": "Create an account to comment",
+  "@accountCreateToComment": {
+    "description": "Title of the account sheet when a person without an account wants to write a comment on a dog."
+  },
+  "accountSignInToComment": "Sign in to comment",
+  "@accountSignInToComment": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountCreateToReportDog": "Create an account to report a dog",
+  "@accountCreateToReportDog": {
+    "description": "Title of the account sheet when a person without an account wants to report a dog’s page to us (because something on it breaks the rules)."
+  },
+  "accountSignInToReportDog": "Sign in to report a dog",
+  "@accountSignInToReportDog": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountCreateToReportOrBlock": "Create an account to report or block",
+  "@accountCreateToReportOrBlock": {
+    "description": "Title of the account sheet when a person without an account wants to report a comment or block the person who wrote it."
+  },
+  "accountSignInToReportOrBlock": "Sign in to report or block",
+  "@accountSignInToReportOrBlock": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountCreateToJoinBoard": "Create an account to join the pack board",
+  "@accountCreateToJoinBoard": {
+    "description": "Title of the account sheet opened from the pack board, the list of people with the most points."
+  },
+  "accountSignInToJoinBoard": "Sign in to join the pack board",
+  "@accountSignInToJoinBoard": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountCreateToUseAll": "Create an account to use all of Snoutbook",
+  "@accountCreateToUseAll": {
+    "description": "Title of the account sheet opened from Settings."
+  },
+  "accountSignInToUseAll": "Sign in to use all of Snoutbook",
+  "@accountSignInToUseAll": {
+    "description": "The same sheet for a person who already has an account."
+  },
+  "accountWithApple": "Sign in with Apple",
+  "@accountWithApple": {
+    "description": "Apple’s own button. Use Apple’s official wording in this language."
+  },
+  "accountWithGoogle": "Continue with Google",
+  "@accountWithGoogle": {
+    "description": "Google’s own button. Use Google’s official wording in this language."
+  },
+  "accountName": "Your name",
+  "@accountName": {
+    "description": "Name of the field for the name other people see."
+  },
+  "accountNameRequired": "A name is required",
+  "@accountNameRequired": {
+    "description": "Under the empty name field."
+  },
+  "accountEmail": "Email",
+  "@accountEmail": {
+    "description": "Name of the email address field."
+  },
+  "accountEmailRequired": "Enter your email",
+  "@accountEmailRequired": {
+    "description": "Under the empty email field."
+  },
+  "accountEmailFirst": "Enter your email first.",
+  "@accountEmailFirst": {
+    "description": "After tapping \"Forgot password?\" with an empty email field."
+  },
+  "accountEmailInvalid": "That doesn’t look like an email address",
+  "@accountEmailInvalid": {
+    "description": "Under the email field when what was typed is not an email address."
+  },
+  "accountPasswordHelp": "At least 8 characters",
+  "@accountPasswordHelp": {
+    "description": "Small line under a field for a new password."
+  },
+  "accountPasswordTooShort": "Passwords need at least 8 characters",
+  "@accountPasswordTooShort": {
+    "description": "Under the field when the new password is too short."
+  },
+  "accountPasswordRequired": "Enter your password",
+  "@accountPasswordRequired": {
+    "description": "Under the empty password field."
+  },
+  "accountForgotPassword": "Forgot password?",
+  "@accountForgotPassword": {
+    "description": "Button: get an email to choose a new password."
+  },
+  "accountHaveOne": "I already have an account",
+  "@accountHaveOne": {
+    "description": "Button that changes the sheet from \"create an account\" to \"sign in\"."
+  },
+  "accountMakeNew": "Create a new account",
+  "@accountMakeNew": {
+    "description": "Button that changes the sheet from \"sign in\" to \"create an account\"."
+  },
+  "commonDidNotSave": "That didn’t save. Please try again.",
+  "@commonDidNotSave": {
+    "description": "Short message when an answer could not be saved."
+  },
+  "ageTitle": "Confirm your age",
+  "@ageTitle": {
+    "description": "Title of the page that asks whether the person is 18 or older."
+  },
+  "ageRule": "Snoutbook may be used only by persons aged 18 or over.",
+  "@ageRule": {
+    "description": "On the page \"Confirm your age\". LEGAL: must say exactly what the English says; ask before changing it."
+  },
+  "ageTick": "I am 18 or older",
+  "@ageTick": {
+    "description": "Next to a box to tick, spoken by the person themself. LEGAL: must say exactly what the English says; ask before changing it."
+  },
+  "ageAgree": "By continuing, you agree to the Terms of Service and the Privacy Policy.",
+  "@ageAgree": {
+    "description": "On the page \"Confirm your age\", above links to both documents. LEGAL: must say exactly what the English says; ask before changing it."
+  },
+  "ageUnder": "Persons under 18 must not use Snoutbook.",
+  "@ageUnder": {
+    "description": "On the page \"Confirm your age\", above \"Sign out\". LEGAL: must say exactly what the English says; ask before changing it."
+  },
+  "signUpLinkTooSoon": "We just sent you a link. Wait a minute before asking for another.",
+  "@signUpLinkTooSoon": {
+    "description": "After asking twice in a short time for the email with the link."
+  },
+  "signUpTooManyTries": "Too many tries right now. Wait a few minutes and try again.",
+  "@signUpTooManyTries": {
+    "description": "After asking too often for the email with the link."
+  },
+  "signUpLinkNotSent": "Couldn’t send the link. Check your connection and try again.",
+  "@signUpLinkNotSent": {
+    "description": "The email with the link could not be sent."
+  },
+  "signUpCheckEmail": "Check your email",
+  "@signUpCheckEmail": {
+    "description": "Title after we sent an email with a link: the person should open their inbox."
+  },
+  "signUpLinkSent": "We sent a sign-in link to {email}. Open it on this phone to come back here and set your password.",
+  "@signUpLinkSent": {
+    "description": "Under \"Check your email\". \"It\": the link.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "asha@example.com"
+      }
+    }
+  },
+  "signUpResend": "Resend link",
+  "@signUpResend": {
+    "description": "Button: send the email with the link again."
+  },
+  "signUpOtherEmail": "Use a different email",
+  "@signUpOtherEmail": {
+    "description": "Button: go back and type another email address."
+  },
+  "signUpIntro": "Enter your email. We’ll send a link that opens Snoutbook so you can set your password here.",
+  "@signUpIntro": {
+    "description": "First text on the page \"Create account\"."
+  },
+  "signUpSendLink": "Send link",
+  "@signUpSendLink": {
+    "description": "Button: send the email with the link."
+  },
+  "signUpNameNote": "Your name is shown on dogs you register.",
+  "@signUpNameNote": {
+    "description": "On the page \"Create account\"."
+  },
+  "linkGoToSignIn": "Go to sign in",
+  "@linkGoToSignIn": {
+    "description": "Button on the page about a link that did not work."
+  },
+  "linkNoConnection": "No connection",
+  "@linkNoConnection": {
+    "description": "Page title: the phone is not on the internet."
+  },
+  "linkExpired": "Link expired",
+  "@linkExpired": {
+    "description": "Page title: the link from the email is too old or was used already."
+  },
+  "linkNotChecked": "We couldn’t check this link",
+  "@linkNotChecked": {
+    "description": "Heading when the link from the email could not be checked because the phone is offline."
+  },
+  "linkNotCheckedNote": "Your link may still work. Check your connection, then open it from your email again.",
+  "@linkNotCheckedNote": {
+    "description": "Under \"We couldn’t check this link\"."
+  },
+  "linkHasExpired": "This link has expired",
+  "@linkHasExpired": {
+    "description": "Heading when the link from the email is too old or was used already."
+  },
+  "linkHasExpiredNote": "Email links work once and expire after an hour.",
+  "@linkHasExpiredNote": {
+    "description": "Under \"This link has expired\"."
+  },
+  "linkSendNew": "Send a new link",
+  "@linkSendNew": {
+    "description": "Button under \"This link has expired\"."
+  },
+  "setupNotFinished": "Setup isn’t finished",
+  "@setupNotFinished": {
+    "description": "Heading: the account from the old version of the app has not moved over yet."
+  },
+  "setupFinishing": "Finishing setup",
+  "@setupFinishing": {
+    "description": "Heading while the account from the old version of the app is moved over."
+  },
+  "setupNotFinishedNote": "Your account from the old app hasn’t moved over yet. Check your connection and try again.",
+  "@setupNotFinishedNote": {
+    "description": "Under \"Setup isn’t finished\"."
+  },
+  "setupFinishingNote": "Moving your account over from the old app.",
+  "@setupFinishingNote": {
+    "description": "Under \"Finishing setup\"."
+  },
+  "passwordTooEasy": "That password is too easy to guess. Choose a different one.",
+  "@passwordTooEasy": {
+    "description": "The new password was refused."
+  },
+  "passwordNotSavedOffline": "Couldn’t save your password. Check your connection and try again.",
+  "@passwordNotSavedOffline": {
+    "description": "The new password could not be saved."
+  },
+  "passwordNotSaved": "Couldn’t save your password. Try again, or sign out and ask for a new link.",
+  "@passwordNotSaved": {
+    "description": "The new password could not be saved. The link is the one from the email."
+  },
+  "passwordSetTitle": "Set a password",
+  "@passwordSetTitle": {
+    "description": "Page title: choose a password for the new account."
+  },
+  "passwordSetNote": "Email confirmed. Choose a password so you can sign in anytime.",
+  "@passwordSetNote": {
+    "description": "On the page \"Set a password\": the link from the email worked."
+  },
+  "passwordConfirm": "Confirm password",
+  "@passwordConfirm": {
+    "description": "Name of the second field, where the same password is typed again."
+  },
+  "passwordsDiffer": "Passwords don’t match",
+  "@passwordsDiffer": {
+    "description": "Under the second field: the two passwords are not the same."
+  },
+  "signInSent": "Sent. Check your email.",
+  "@signInSent": {
+    "description": "Short message: the confirmation email was sent again."
+  },
+  "signInNotSent": "Sorry, we couldn’t send it. Try again in a few minutes.",
+  "@signInNotSent": {
+    "description": "Short message: the confirmation email could not be sent."
+  },
+  "signInIntro": "Add community dogs and see who lives near you.",
+  "@signInIntro": {
+    "description": "Under the name Snoutbook on the sign-in page. \"Community dogs\": the street dogs a neighbourhood looks after. \"Who\": which dogs."
+  },
+  "signInLookAround": "Look around first",
+  "@signInLookAround": {
+    "description": "Button: use the app without an account."
+  },
+  "signInUnavailable": "Sorry, this sign-in option isn’t available right now. Try another one.",
+  "@signInUnavailable": {
+    "description": "Signing in failed: this way (Apple, Google or email) does not work now."
+  },
+  "signInWrong": "That email and password don’t match.",
+  "@signInWrong": {
+    "description": "Signing in failed: wrong email or password."
+  },
+  "signInEmailInUse": "There’s already an account with that email. Sign in instead.",
+  "@signInEmailInUse": {
+    "description": "Creating an account failed."
+  },
+  "signInWeakPassword": "Passwords need at least 8 characters.",
+  "@signInWeakPassword": {
+    "description": "Creating an account failed: the password is too short."
+  },
+  "signInEmailInvalid": "That doesn’t look like an email address.",
+  "@signInEmailInvalid": {
+    "description": "Signing in failed: what was typed is not an email address."
+  },
+  "signInCancelled": "Sign-in was cancelled.",
+  "@signInCancelled": {
+    "description": "The person closed Apple’s or Google’s window."
+  },
+  "signInOffline": "Sorry, we couldn’t reach Snoutbook. Check your connection and try again.",
+  "@signInOffline": {
+    "description": "Signing in failed: no internet, or our server did not answer."
+  },
+  "signInAgain": "Sign in again to continue.",
+  "@signInAgain": {
+    "description": "The session is too old for what the person wants to do."
+  },
+  "signInUseEarlier": "This phone’s Snoutbook account used {way}. Sign in with that to keep your dogs.",
+  "@signInUseEarlier": {
+    "description": "The person had an account in the old version of the app and now signs in another way. {way} is Apple, Google, signInYourEmail, or two of them joined by signInEither.",
+    "placeholders": {
+      "way": {
+        "type": "String",
+        "example": "Apple"
+      }
+    }
+  },
+  "signInUseEarlierUnknown": "This phone’s Snoutbook account used another sign-in. Sign in with that to keep your dogs.",
+  "@signInUseEarlierUnknown": {
+    "description": "As signInUseEarlier, when the app does not know which way it was."
+  },
+  "signInYourEmail": "your email",
+  "@signInYourEmail": {
+    "description": "Stands in signInUseEarlier or signInWelcomeBack for {way}: signing in with an email address and password."
+  },
+  "signInEither": "{first} or {second}",
+  "@signInEither": {
+    "description": "Joins two ways to sign in, for example \"Apple or Google\". Stands in signInUseEarlier or signInWelcomeBack for {way}.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Apple"
+      },
+      "second": {
+        "type": "String",
+        "example": "Google"
+      }
+    }
+  },
+  "signInConfirmFirst": "Open the link we emailed you, then sign in.",
+  "@signInConfirmFirst": {
+    "description": "Signing in failed: the email address is not confirmed yet."
+  },
+  "signInTooSoon": "That was a bit quick. Wait a minute, then try again.",
+  "@signInTooSoon": {
+    "description": "Too many tries in a short time."
+  },
+  "signInFailed": "Sorry, something went wrong signing in. Try again.",
+  "@signInFailed": {
+    "description": "Signing in failed for a reason the app does not know."
+  },
+  "signInConfirmNote": "Check your email. Open the link we sent to {email}, then sign in here. Nothing there? If you’ve used Google or Apple with this address, sign in that way.",
+  "@signInConfirmNote": {
+    "description": "After creating an account with an email address. \"Nothing there?\": no email from us in the inbox.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "asha@example.com"
+      }
+    }
+  },
+  "signInSendAgain": "Send it again",
+  "@signInSendAgain": {
+    "description": "Button under signInConfirmNote: send the confirmation email again."
+  },
+  "signInWelcomeBack": "Welcome back. Snoutbook has moved. Sign in with {way}, as before, to keep your dogs.",
+  "@signInWelcomeBack": {
+    "description": "For a person who had an account in the old version of the app.",
+    "placeholders": {
+      "way": {
+        "type": "String",
+        "example": "Apple"
+      }
+    }
+  },
+  "signInResetOffline": "We couldn’t connect, so no email was sent. Check your connection and try again.",
+  "@signInResetOffline": {
+    "description": "After \"Forgot password?\" without internet."
+  },
+  "signInResetSent": "If that address has an account, a reset email is on its way.",
+  "@signInResetSent": {
+    "description": "After \"Forgot password?\". It must not say whether the address has an account: keep the \"if\". A reset email lets the person choose a new password."
+  },
+  "splashOffline": "You appear to be offline",
+  "@splashOffline": {
+    "description": "Heading when the app starts without internet."
+  },
+  "commonCheckConnection": "Check your connection and try again.",
+  "@commonCheckConnection": {
+    "description": "Under a heading that says what could not be loaded, for example \"You appear to be offline\"."
+  },
+  "commonDone": "Done",
+  "@commonDone": {
+    "description": "Button: finished, close this."
+  },
+  "commonNext": "Next",
+  "@commonNext": {
+    "description": "Button: go to the next page or step."
+  },
+  "commonReset": "Reset",
+  "@commonReset": {
+    "description": "Button: put it back as it was at first."
+  },
+  "commonClose": "Close",
+  "@commonClose": {
+    "description": "Read aloud for the button that closes a sheet. Not visible."
+  },
+  "commonInProgress": "In progress",
+  "@commonInProgress": {
+    "description": "Read aloud while a button is working. Not visible."
+  },
+  "commonLoading": "Loading",
+  "@commonLoading": {
+    "description": "Read aloud while something loads. Not visible."
+  },
+  "commonFailed": "Sorry, that didn’t work. Try again.",
+  "@commonFailed": {
+    "description": "Short message when an action failed for a reason the app does not know."
+  },
+  "commonSlow": "This is taking longer than usual. Check your connection.",
+  "@commonSlow": {
+    "description": "Under a button that has been working for a long time."
+  },
+  "commonOutsideSheet": "Outside the sheet",
+  "@commonOutsideSheet": {
+    "description": "Read aloud for the area around an open sheet; tapping it closes the sheet. Not visible."
+  },
+  "commonNotSure": "Not sure",
+  "@commonNotSure": {
+    "description": "Read aloud for the answer \"?\" in a row of answers such as Male, Female, ?. Not visible."
+  },
+  "commonPoints": "{points} points",
+  "@commonPoints": {
+    "description": "Read aloud for the points just won. Not visible.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "commonOk": "OK",
+  "@commonOk": {
+    "description": "Button: understood."
+  },
+  "breedLabel": "Breed",
+  "@breedLabel": {
+    "description": "Name of the row and title of the list where a dog’s breed is chosen."
+  },
+  "breedChoose": "Choose a breed",
+  "@breedChoose": {
+    "description": "In the row \"Breed\" while none is chosen."
+  },
+  "breedGuessIsFine": "A best guess is fine.",
+  "@breedGuessIsFine": {
+    "description": "Under the title \"Breed\": the person need not be sure."
+  },
+  "breedSearch": "Search breeds",
+  "@breedSearch": {
+    "description": "In the empty search field above the list of breeds."
+  },
+  "breedNotFound": "No breed by that name. Try “Mixed / unsure”.",
+  "@breedNotFound": {
+    "description": "When the search found no breed. The words in quotes are the name of a choice in the list (breed \"mixed\") and must be the same as there."
+  },
+  "frameTitle": "Frame the photo",
+  "@frameTitle": {
+    "description": "Title of the sheet where a person chooses which part of a photo is shown."
+  },
+  "frameNote": "The bright box is what the profile shows.",
+  "@frameNote": {
+    "description": "On the sheet \"Frame the photo\". The part of the photo inside the bright box will be on the dog’s page."
+  },
+  "frameSpoken": "Photo frame",
+  "@frameSpoken": {
+    "description": "Read aloud for the photo on the sheet \"Frame the photo\". Not visible."
+  },
+  "frameSpokenHint": "Drag to move the photo, pinch to zoom",
+  "@frameSpokenHint": {
+    "description": "Read aloud after \"Photo frame\". Pinch: with two fingers. Not visible."
+  },
+  "nameReserved": "That name can't be used. Pick another.",
+  "@nameReserved": {
+    "description": "Under the name field: a name that looks like it is the app or its team, for example \"Admin\"."
+  },
+  "namePickYourOwn": "Pick a name of your own.",
+  "@namePickYourOwn": {
+    "description": "Under the name field when the name typed is a made-up stand-in such as \"Someone\"."
+  },
+  "nameSheetTitle": "What should people call you?",
+  "@nameSheetTitle": {
+    "description": "Title of the sheet that asks for the name other people see."
+  },
+  "nameSheetShownNote": "Your name now shows on the leaderboard. Keep it, or pick the one people should see.",
+  "@nameSheetShownNote": {
+    "description": "Under \"What should people call you?\" for a person whose name was hidden before. The leaderboard is the pack board."
+  },
+  "nameExample": "e.g. Priya",
+  "@nameExample": {
+    "description": "Grey example inside the empty name field. A common first name where this language is spoken."
+  },
+  "tabNearYou": "Near you",
+  "@tabNearYou": {
+    "description": "In the menu at the bottom of the screen: the map and list of dogs around the person. Very little room: two short words at most."
+  },
+  "tabMyDogs": "My dogs",
+  "@tabMyDogs": {
+    "description": "In the menu at the bottom of the screen: the dogs this person added. Very little room."
+  },
+  "tabScan": "Scan",
+  "@tabScan": {
+    "description": "In the menu at the bottom of the screen, the big round button: photograph a dog to find out which one it is. Very little room."
+  },
+  "tabAddDog": "Add dog",
+  "@tabAddDog": {
+    "description": "In the menu at the bottom of the screen: add a new dog. Very little room."
+  },
+  "tabYou": "You",
+  "@tabYou": {
+    "description": "In the menu at the bottom of the screen: the person’s own page with points and settings. Very little room."
+  },
+  "tabSpokenNew": "{tab}, new",
+  "@tabSpokenNew": {
+    "description": "Read aloud for a menu item with a red dot: there is something new. Not visible.",
+    "placeholders": {
+      "tab": {
+        "type": "String",
+        "example": "You"
+      }
+    }
+  },
+  "policyTitle": "Privacy Policy updated",
+  "@policyTitle": {
+    "description": "Row at the top of Settings: the Privacy Policy has changed."
+  },
+  "policyShort": "Your area, backups and picks.",
+  "@policyShort": {
+    "description": "Under \"Privacy Policy updated\": what the changes are about."
+  },
+  "policyArea": "While notifications about dogs near you are on, we store the rough area you’re in and the eight around it.",
+  "@policyArea": {
+    "description": "What changed in the Privacy Policy. \"The eight\": the eight areas around that one. Must say exactly the same."
+  },
+  "policyBackups": "We keep our own backups for about 14 days.",
+  "@policyBackups": {
+    "description": "What changed in the Privacy Policy: copies of all data in case something breaks. Must say exactly the same."
+  },
+  "policyPicks": "When we approve a pick, its picture can teach Snoutbook to recognise dogs. The switch for this is gone. If you turned it off, it stays off for this account on this phone.",
+  "@policyPicks": {
+    "description": "What changed in the Privacy Policy. \"Pick\": the dog a person chose after a scan. Must say exactly the same."
+  },
+  "policyErrors": "When the app runs into an error, it sends us a report.",
+  "@policyErrors": {
+    "description": "What changed in the Privacy Policy. Must say exactly the same."
+  },
+  "policyPlaces": "We save and show the name of a dog’s place. For a street dog on the map it can be a landmark or a street. When you search for a place, your phone sends the words and the rough area on the map to its own map service (on iPhone, Apple’s). We don’t get the search.",
+  "@policyPlaces": {
+    "description": "What changed in the Privacy Policy. Must say exactly the same."
+  },
+  "policyVisitors": "People without an account can see dog pages, the pins of street dogs, comments and the pack board, with the names shown on them.",
+  "@policyVisitors": {
+    "description": "What changed in the Privacy Policy. Must say exactly the same."
+  },
+  "policyRead": "Read the Privacy Policy",
+  "@policyRead": {
+    "description": "Button: open the Privacy Policy on our website. It is in English, so other languages add \"(in English)\"."
+  },
+  "introNotebookStamp": "FIELD NOTEBOOK",
+  "@introNotebookStamp": {
+    "description": "Small label at the top of the first intro page, before the page number. The app looks like a notebook a person takes outside to write down what they see. In capitals where the script has them."
+  },
+  "introNotebookTitle": "A notebook for street dogs",
+  "@introNotebookTitle": {
+    "description": "Title of the first intro page."
+  },
+  "introNotebookBody": "Give every dog on your street a page with photos, a name, and where it hangs out.",
+  "@introNotebookBody": {
+    "description": "First intro page. \"Where it hangs out\": the place where the dog usually is."
+  },
+  "introScanStamp": "SCAN",
+  "@introScanStamp": {
+    "description": "Small label at the top of the second intro page. In capitals where the script has them."
+  },
+  "introScanTitle": "Which dog is it?",
+  "@introScanTitle": {
+    "description": "Title of the second intro page."
+  },
+  "introScanBody": "Take a photo of a dog. Snoutbook shows you the dogs that live nearby. Pick the one you see, or add a new one.",
+  "@introScanBody": {
+    "description": "Second intro page."
+  },
+  "introExploreStamp": "EXPLORE",
+  "@introExploreStamp": {
+    "description": "Small label at the top of the third intro page. In capitals where the script has them."
+  },
+  "introExploreTitle": "Look around first",
+  "@introExploreTitle": {
+    "description": "Title of the third intro page: no account is needed to look."
+  },
+  "introExploreBody": "Browse the map freely. Make an account whenever you want to scan, add a dog, or leave a note.",
+  "@introExploreBody": {
+    "description": "Third intro page. \"Freely\": without an account. \"A note\": a comment on a dog’s page."
+  },
+  "introExploreAge": "18+ REQUIRED TO CREATE AN ACCOUNT",
+  "@introExploreAge": {
+    "description": "Small label on the third intro page: only people of 18 or older may have an account. In capitals where the script has them."
+  },
+  "introUpdatesStamp": "DOG UPDATES",
+  "@introUpdatesStamp": {
+    "description": "Small label at the top of the fourth intro page. In capitals where the script has them."
+  },
+  "introUpdatesTitle": "Want updates near you?",
+  "@introUpdatesTitle": {
+    "description": "Title of the fourth intro page: notifications about dogs near the person."
+  },
+  "introUpdatesBody": "We’ll only ask once. You can pick which updates you want later in Settings → Dog updates.",
+  "@introUpdatesBody": {
+    "description": "Fourth intro page. \"Settings\" and \"Dog updates\" are names of pages in the app and must be the same as there."
+  },
+  "introUpdatesMeta": "NO SPAM · CHANGE ANYTIME",
+  "@introUpdatesMeta": {
+    "description": "Small label on the fourth intro page. In capitals where the script has them."
+  },
+  "introSkip": "Skip",
+  "@introSkip": {
+    "description": "Button at the top of the intro: go straight to the app."
+  },
+  "introPageSpoken": "Page {page} of {pages}",
+  "@introPageSpoken": {
+    "description": "Read aloud for the dots that show which intro page this is. Not visible.",
+    "placeholders": {
+      "page": {
+        "type": "int",
+        "example": "1"
+      },
+      "pages": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "introTurnOn": "Turn on notifications",
+  "@introTurnOn": {
+    "description": "Button on the last intro page."
+  },
+  "introLookAround": "Look around",
+  "@introLookAround": {
+    "description": "Button on the last intro page: start using the app."
+  },
+  "introKey": "KEY",
+  "@introKey": {
+    "description": "Tiny label on the main photo in a drawing of a dog’s page: this is the key photo, the one shown first. Very little room."
+  },
+  "introDogBiscuit": "Biscuit",
+  "@introDogBiscuit": {
+    "description": "Name of a dog in the drawings of the intro. Use a dog name people really give street dogs where this language is spoken."
+  },
+  "introDogMilo": "Milo",
+  "@introDogMilo": {
+    "description": "Name of another dog in the drawings of the intro."
+  },
+  "introDogKalu": "Kalu",
+  "@introDogKalu": {
+    "description": "Name of another dog in the drawings of the intro."
+  },
+  "introEntryNumber": "NO. 014",
+  "@introEntryNumber": {
+    "description": "In a drawing of a dog’s page: number 14 in the notebook."
+  },
+  "introPlace": "INDIRANAGAR · 12TH MAIN",
+  "@introPlace": {
+    "description": "In a drawing of a dog’s page: a neighbourhood and a street in Bengaluru, as an example."
+  },
+  "introTagFriendly": "Friendly",
+  "@introTagFriendly": {
+    "description": "In a drawing of a dog’s page: a trait of the dog."
+  },
+  "introTagEarNotch": "Ear notch",
+  "@introTagEarNotch": {
+    "description": "In a drawing of a dog’s page: the small cut in the ear that shows the dog was sterilised."
+  },
+  "introNote": "Usually sleeps near the bakery gate.",
+  "@introNote": {
+    "description": "In a drawing of a dog’s page: a note somebody wrote about the dog."
+  },
+  "introNewEntry": "NEW ENTRY",
+  "@introNewEntry": {
+    "description": "In a drawing of the camera: a new page in the notebook. In capitals where the script has them."
+  },
+  "introDogInFrame": "DOG IN FRAME",
+  "@introDogInFrame": {
+    "description": "In a drawing of the camera: the dog can be seen well. In capitals where the script has them."
+  },
+  "introAway": "120 M AWAY",
+  "@introAway": {
+    "description": "In a drawing of the scan result: the dog lives 120 metres from here."
+  },
+  "introPick": "Pick",
+  "@introPick": {
+    "description": "Button in a drawing of the scan result: choose this dog. Very little room."
+  },
+  "introWhatYouGet": "WHAT YOU’D GET",
+  "@introWhatYouGet": {
+    "description": "Above examples of notifications in a drawing. In capitals where the script has them."
+  },
+  "introPushNewTitle": "New dog on 12th Main",
+  "@introPushNewTitle": {
+    "description": "Example of a notification: 12th Main is a street in Bengaluru."
+  },
+  "introPushNewBody": "Someone added Biscuit near your usual area.",
+  "@introPushNewBody": {
+    "description": "Example of a notification. The dog’s name is introDogBiscuit."
+  },
+  "introPushNewTime": "2m",
+  "@introPushNewTime": {
+    "description": "Next to an example of a notification: it came two minutes ago. Very little room."
+  },
+  "introPushNoteTitle": "Update on Kalu",
+  "@introPushNoteTitle": {
+    "description": "Example of a notification: somebody wrote about the dog Kalu (introDogKalu)."
+  },
+  "introPushNoteBody": "“Fed and asleep outside the metro gate.”",
+  "@introPushNoteBody": {
+    "description": "Example of a notification: what somebody wrote about the dog. With this language’s own quotation marks."
+  },
+  "introPushNoteTime": "1h",
+  "@introPushNoteTime": {
+    "description": "Next to an example of a notification: it came an hour ago. Very little room."
+  },
+  "introPushWeekTitle": "Weekly pack recap",
+  "@introPushWeekTitle": {
+    "description": "Example of a notification: the summary of the week."
+  },
+  "introPushWeekBody": "3 dogs spotted near Indiranagar this week.",
+  "@introPushWeekBody": {
+    "description": "Example of a notification. Indiranagar is a neighbourhood in Bengaluru."
+  },
+  "introPushWeekTime": "Mon",
+  "@introPushWeekTime": {
+    "description": "Next to an example of a notification: it came on Monday. Short form of the day."
+  },
+  "breedGuessTag": "GUESS",
+  "@breedGuessTag": {
+    "description": "Tiny label next to a breed the app worked out from the photo and no person has confirmed. In capitals where the script has them. Very little room."
+  },
+  "cameraDogInFrame": "Dog in frame",
+  "@cameraDogInFrame": {
+    "description": "On the camera picture: the dog can be seen well, now is a good moment. Changes while the camera moves, so keep it short."
+  },
+  "cameraNoDogYet": "No dog yet",
+  "@cameraNoDogYet": {
+    "description": "On the camera picture: no dog is seen yet. Keep it short."
+  },
+  "cameraDogLeft": "Dog on the left",
+  "@cameraDogLeft": {
+    "description": "Read aloud while aiming the camera, for a person who can’t see the picture. Not visible."
+  },
+  "cameraDogRight": "Dog on the right",
+  "@cameraDogRight": {
+    "description": "Read aloud while aiming the camera, for a person who can’t see the picture. Not visible."
+  },
+  "cameraDogHigh": "Dog near the top",
+  "@cameraDogHigh": {
+    "description": "Read aloud while aiming the camera: near the top edge of the picture. Not visible."
+  },
+  "cameraDogLow": "Dog near the bottom",
+  "@cameraDogLow": {
+    "description": "Read aloud while aiming the camera: near the bottom edge of the picture. Not visible."
+  },
+  "cameraDogFar": "Dog far away, move closer",
+  "@cameraDogFar": {
+    "description": "Read aloud while aiming the camera. Not visible."
+  },
+  "cameraDogShort": "Dog",
+  "@cameraDogShort": {
+    "description": "On a very small camera picture: a dog is seen. One short word."
+  },
+  "cameraNeeded": "Snoutbook needs the camera to see the dog.",
+  "@cameraNeeded": {
+    "description": "When the phone does not let the app use the camera. Above a button to the phone’s settings."
+  },
+  "commonOpenSettings": "Open Settings",
+  "@commonOpenSettings": {
+    "description": "Button: open the phone’s own settings."
+  },
+  "cameraChoosePhoto": "Choose a photo",
+  "@cameraChoosePhoto": {
+    "description": "Button: take a photo that is already on the phone instead."
+  },
+  "cameraAnother": "Take another photo",
+  "@cameraAnother": {
+    "description": "Read aloud for the button that takes one more photo of the same dog. Not visible."
+  },
+  "cameraDiscardTitle": "Discard this dog?",
+  "@cameraDiscardTitle": {
+    "description": "Question when a person leaves \"New dog\" with photos taken but not added. It is about throwing away what was entered in the app, not about the animal: say it so that nobody can misread it."
+  },
+  "commonDiscard": "Discard",
+  "@commonDiscard": {
+    "description": "Red button: throw away what was entered and not saved."
+  },
+  "cameraKeepAdding": "Keep adding",
+  "@cameraKeepAdding": {
+    "description": "Button: do not leave, go on adding the dog."
+  },
+  "cameraScan": "Scan",
+  "@cameraScan": {
+    "description": "Title of the scan camera."
+  },
+  "cameraNewDog": "New dog",
+  "@cameraNewDog": {
+    "description": "Title of the camera, the photo page and the form for adding a dog; also the choice \"this is a new dog\" after a scan."
+  },
+  "commonBack": "Back",
+  "@commonBack": {
+    "description": "Button: go back to the page before."
+  },
+  "cameraTwoPhotos": "Add two photos of this dog, from different angles.",
+  "@cameraTwoPhotos": {
+    "description": "After tapping Next without a photo. \"Angles\": sides, for example from the front and from the side."
+  },
+  "cameraOneMore": "Add one more photo. A second angle helps tell this dog apart.",
+  "@cameraOneMore": {
+    "description": "After tapping Next with only one photo. \"Tell apart\": not confuse it with another dog."
+  },
+  "cameraPointAtFace": "POINT AT A DOG'S FACE",
+  "@cameraPointAtFace": {
+    "description": "Above the camera button. In capitals where the script has them."
+  },
+  "cameraEntryStamp": "NEW ENTRY · {date}",
+  "@cameraEntryStamp": {
+    "description": "Like a rubber stamp in the corner of the camera picture: a new page in the notebook. In capitals where the script has them.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "6 DEC 2026"
+      }
+    }
+  },
+  "cameraPhotoFailed": "That photo didn’t take. Try again.",
+  "@cameraPhotoFailed": {
+    "description": "Short message: the camera gave no picture."
+  },
+  "cameraMakeKey": "Make key photo",
+  "@cameraMakeKey": {
+    "description": "Button: this photo becomes the key photo, the main photo of the dog, shown first."
+  },
+  "commonRemove": "Remove",
+  "@commonRemove": {
+    "description": "Button: take this away (a photo)."
+  },
+  "cameraFlashOff": "Flash off",
+  "@cameraFlashOff": {
+    "description": "Read aloud for the button that changes the camera flash. Not visible."
+  },
+  "cameraFlashAuto": "Flash auto",
+  "@cameraFlashAuto": {
+    "description": "Read aloud for the button that changes the camera flash: the phone decides. Not visible."
+  },
+  "cameraFlashAlways": "Flash always",
+  "@cameraFlashAlways": {
+    "description": "Read aloud for the button that changes the camera flash. Not visible."
+  },
+  "cameraFlashTorch": "Flash torch",
+  "@cameraFlashTorch": {
+    "description": "Read aloud for the button that changes the camera flash: the light stays on. Not visible."
+  },
+  "cameraZoom": "Zoom {level}",
+  "@cameraZoom": {
+    "description": "Read aloud for a zoom button, for example \"Zoom 2×\". Not visible.",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "2×"
+      }
+    }
+  },
+  "cameraTakePhoto": "Take photo",
+  "@cameraTakePhoto": {
+    "description": "Button: take a picture with the camera."
+  },
+  "cameraNextSpoken": "Next, {count} photos",
+  "@cameraNextSpoken": {
+    "description": "Read aloud for the button \"Next\" with the number of photos taken. Not visible.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "photoKey": "Key photo",
+  "@photoKey": {
+    "description": "The main photo of the dog, shown first. Read aloud for that photo."
+  },
+  "photoNumber": "Photo {number}",
+  "@photoNumber": {
+    "description": "Read aloud for a photo in a row of photos. Not visible.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "photoDogNumber": "Dog photo {number}",
+  "@photoDogNumber": {
+    "description": "Read aloud for a photo with a dog in it. Not visible.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "photoKeyDog": "Key photo, Dog photo",
+  "@photoKeyDog": {
+    "description": "Read aloud for the main photo in the form for a new dog. Not visible."
+  },
+  "photoPicked": "{photo}, picked as photo {number}",
+  "@photoPicked": {
+    "description": "Read aloud for a photo that was chosen. {photo} is photoNumber or photoDogNumber. Not visible.",
+    "placeholders": {
+      "photo": {
+        "type": "String",
+        "example": "Dog photo 4"
+      },
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "albumDogPhotos": "Recent photos with a dog",
+  "@albumDogPhotos": {
+    "description": "Heading above photos from the phone in which a dog was found."
+  },
+  "albumRecent": "Recent photos",
+  "@albumRecent": {
+    "description": "Heading above the newest photos from the phone."
+  },
+  "albumAll": "All photos",
+  "@albumAll": {
+    "description": "Button: open all photos on the phone."
+  },
+  "albumManage": "Manage",
+  "@albumManage": {
+    "description": "Button: choose which photos the app may see."
+  },
+  "albumAllow": "Allow Photos",
+  "@albumAllow": {
+    "description": "Button: let the app see the photos on the phone."
+  },
+  "albumOpenCamera": "Open the camera",
+  "@albumOpenCamera": {
+    "description": "Read aloud for the small camera picture among the photos. Not visible."
+  },
+  "pickNoCamera": "Snoutbook can’t use the camera. Allow it in Settings › Snoutbook, or choose from your library.",
+  "@pickNoCamera": {
+    "description": "Short message. \"Settings\" is the phone’s own settings app: use its name on phones in this language. Library: the photos on the phone."
+  },
+  "pickNoPhotos": "Snoutbook can’t see your photos. Allow it in Settings › Snoutbook, or take a photo.",
+  "@pickNoPhotos": {
+    "description": "Short message. \"Settings\" is the phone’s own settings app: use its name on phones in this language."
+  },
+  "pickFailed": "Couldn’t open that. Try again.",
+  "@pickFailed": {
+    "description": "Short message: the photo chosen could not be opened."
+  },
+  "pickSamePhoto": "That photo is already here, so it was left out.",
+  "@pickSamePhoto": {
+    "description": "Short message: the same photo was chosen twice."
+  },
+  "pickSamePhotos": "Some photos were already here, so they were left out.",
+  "@pickSamePhotos": {
+    "description": "Short message: some photos were chosen twice."
+  },
+  "addDogTitle": "Add dog",
+  "@addDogTitle": {
+    "description": "Title of the first page for adding a dog."
+  },
+  "addDogTwoPhotos": "Add 2 photos",
+  "@addDogTwoPhotos": {
+    "description": "Heading on the first page for adding a dog."
+  },
+  "addDogAngles": "Different angles help people tell this dog apart. Add up to 5.",
+  "@addDogAngles": {
+    "description": "Under \"Add 2 photos\". Angles: sides of the dog. \"Tell apart\": not confuse it with another dog. 5 photos at most."
+  },
+  "addDogLibrary": "Library",
+  "@addDogLibrary": {
+    "description": "Button: choose photos that are on the phone."
+  },
+  "addDogPhotosLabel": "PHOTOS",
+  "@addDogPhotosLabel": {
+    "description": "Small label above the photos chosen. In capitals where the script has them."
+  },
+  "addDogOptional": "Optional",
+  "@addDogOptional": {
+    "description": "In an empty place for a third, fourth or fifth photo: not needed."
+  },
+  "photoKeyTag": "KEY",
+  "@photoKeyTag": {
+    "description": "Tiny label on the main photo of a dog. Very little room. In capitals where the script has them."
+  },
+  "photoMakeKey": "Make key",
+  "@photoMakeKey": {
+    "description": "Button: this photo becomes the main photo (\"key photo\") of the dog. Short."
+  },
+  "photoShowsOptions": "Shows the options",
+  "@photoShowsOptions": {
+    "description": "Read aloud after a photo: tapping it shows what can be done with it. Not visible."
+  },
+  "detailsNotes": "Notes",
+  "@detailsNotes": {
+    "description": "Name of the field for anything else about the dog."
+  },
+  "detailsNotesHint": "Markings, feeding spot…",
+  "@detailsNotesHint": {
+    "description": "Grey example inside the empty field \"Notes\". Markings: spots or patterns in the coat. Feeding spot: where the dog is fed."
+  },
+  "detailsEarNotchInfo": "A small V cut in one ear: the dog has been sterilised.",
+  "@detailsEarNotchInfo": {
+    "description": "Explains \"Ear notch\". In India a sterilised street dog gets a small cut in the ear."
+  },
+  "detailsAbout": "ABOUT {name}",
+  "@detailsAbout": {
+    "description": "Small heading above the questions about the dog. In capitals where the script has them.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "BISCUIT"
+      }
+    }
+  },
+  "detailsAboutThisDog": "ABOUT THIS DOG",
+  "@detailsAboutThisDog": {
+    "description": "The same heading while the dog has no name yet. In capitals where the script has them."
+  },
+  "dogStreet": "Street dog",
+  "@dogStreet": {
+    "description": "What kind of dog: one that lives on the street. Kind and neutral, not \"stray\" as something bad."
+  },
+  "dogPet": "Pet",
+  "@dogPet": {
+    "description": "What kind of dog: one that lives with a person."
+  },
+  "dogSex": "Sex",
+  "@dogSex": {
+    "description": "Question about the dog: male or female."
+  },
+  "dogMale": "Male",
+  "@dogMale": {
+    "description": "Sex of the dog."
+  },
+  "dogFemale": "Female",
+  "@dogFemale": {
+    "description": "Sex of the dog."
+  },
+  "dogAge": "Age",
+  "@dogAge": {
+    "description": "Question about the dog: puppy, adult or senior."
+  },
+  "dogPuppy": "Puppy",
+  "@dogPuppy": {
+    "description": "Age of the dog: under about one year."
+  },
+  "dogAdult": "Adult",
+  "@dogAdult": {
+    "description": "Age of the dog: grown up."
+  },
+  "dogSenior": "Senior",
+  "@dogSenior": {
+    "description": "Age of the dog: old."
+  },
+  "dogEarNotch": "Ear notch",
+  "@dogEarNotch": {
+    "description": "Question about the dog: does it have the small cut in the ear that shows it was sterilised?"
+  },
+  "dogCollar": "Collar",
+  "@dogCollar": {
+    "description": "Question about the dog: does it wear a collar?"
+  },
+  "commonYes": "Yes",
+  "@commonYes": {
+    "description": "Answer."
+  },
+  "commonNo": "No",
+  "@commonNo": {
+    "description": "Answer."
+  },
+  "tagFriendly": "Friendly",
+  "@tagFriendly": {
+    "description": "Trait of a dog: likes people."
+  },
+  "tagShy": "Shy",
+  "@tagShy": {
+    "description": "Trait of a dog: timid."
+  },
+  "tagPlayful": "Playful",
+  "@tagPlayful": {
+    "description": "Trait of a dog: likes to play."
+  },
+  "tagFoodLoving": "Food-loving",
+  "@tagFoodLoving": {
+    "description": "Trait of a dog: always wants to eat."
+  },
+  "tagKeepsDistance": "Keeps distance",
+  "@tagKeepsDistance": {
+    "description": "Trait of a dog: does not let people come close."
+  },
+  "tagAvoid": "Avoid",
+  "@tagAvoid": {
+    "description": "Trait of a dog. SAFETY: people should stay away from this dog, it may bite. Must be clear at a glance."
+  },
+  "verdictNoDog": "NO DOG?",
+  "@verdictNoDog": {
+    "description": "Tiny label on a photo in which the app found no dog. In capitals where the script has them."
+  },
+  "verdictTooSmall": "TOO SMALL",
+  "@verdictTooSmall": {
+    "description": "Tiny label on a photo in which the dog is too small. In capitals where the script has them."
+  },
+  "verdictBlurry": "BLURRY",
+  "@verdictBlurry": {
+    "description": "Tiny label on a photo that is not sharp. In capitals where the script has them."
+  },
+  "photoFrame": "Frame",
+  "@photoFrame": {
+    "description": "Button: choose which part of the photo is shown. A verb."
+  },
+  "photoActions": "Make key, frame or remove",
+  "@photoActions": {
+    "description": "Read aloud for a photo: what can be done with it. Not visible."
+  },
+  "photoAdd": "Add photos",
+  "@photoAdd": {
+    "description": "Read aloud for the \"+\" after the photos. Not visible."
+  },
+  "uploadRunning": "Uploading",
+  "@uploadRunning": {
+    "description": "Read aloud for a photo that is being sent. Not visible."
+  },
+  "uploadDone": "Uploaded",
+  "@uploadDone": {
+    "description": "Read aloud for a photo that has been sent. Not visible."
+  },
+  "uploadLater": "Will upload when you add the dog",
+  "@uploadLater": {
+    "description": "Read aloud for a photo that could not be sent yet. Not visible."
+  },
+  "addButton": "Add",
+  "@addButton": {
+    "description": "Button that adds the dog, while it has no name yet."
+  },
+  "addButtonNamed": "Add {name}",
+  "@addButtonNamed": {
+    "description": "Button that adds the dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "registerSomePhotos": "Only {saved} of {total} photos were saved. You can add the rest from {name}’s page.",
+  "@registerSomePhotos": {
+    "description": "Short message after adding a dog.",
+    "placeholders": {
+      "saved": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      },
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "registerStillAdding": "Your last dog is still being added. Wait a moment, then tap Add.",
+  "@registerStillAdding": {
+    "description": "Short message: the dog added just before is not finished. \"Add\" is the button addButton."
+  },
+  "registerKeyInReview": "{name}’s key photo is waiting for a quick review. Make another photo the key photo, then tap Add.",
+  "@registerKeyInReview": {
+    "description": "Short message: we have to look at the main photo first, so it can’t be the main photo now.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "registerChangesUnsure": "{name} is added. Your last changes may not be saved yet. {why}",
+  "@registerChangesUnsure": {
+    "description": "Short message. {why} is a whole sentence: registerTapAddAgain, or the reason the server gave.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "why": {
+        "type": "String",
+        "example": "Check your connection and tap Add again."
+      }
+    }
+  },
+  "registerTapAddAgain": "Check your connection and tap Add again, or make them on {name}’s page.",
+  "@registerTapAddAgain": {
+    "description": "The end of registerChangesUnsure. \"Them\": the last changes.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "registerChangesLost": "{name} is added, but your last changes may not be saved. Check them on {name}’s page.",
+  "@registerChangesLost": {
+    "description": "Short message after leaving the form.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "registerFailed": "Couldn’t add {name}. Check your connection, or try again in a few minutes. Your photos are still here.",
+  "@registerFailed": {
+    "description": "Short message: the dog could not be added; nothing is lost.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "celebrationTitle": "{name} is in the book",
+  "@celebrationTitle": {
+    "description": "Title after adding a dog: it has its page in the notebook now. Warm, a small celebration.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "pointsCounted": "Already counted",
+  "@pointsCounted": {
+    "description": "Instead of points: this dog was counted before, so there are no new points."
+  },
+  "celebrationOpen": "Open {name}’s page",
+  "@celebrationOpen": {
+    "description": "Button after adding a dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "celebrationAnother": "Add another",
+  "@celebrationAnother": {
+    "description": "Button after adding a dog: add one more dog."
+  },
+  "photoOf": "Photo of {name}",
+  "@photoOf": {
+    "description": "Read aloud for a photo of the dog. Not visible.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "celebrationEntry": "ENTRY {code}",
+  "@celebrationEntry": {
+    "description": "Like a rubber stamp: the number of the dog’s page in the notebook. In capitals where the script has them.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "7KQ2XD"
+      }
+    }
+  },
+  "levelTop": "TOP LEVEL",
+  "@levelTop": {
+    "description": "Next to the points bar: there is no higher rank. In capitals where the script has them."
+  },
+  "levelToNext": "{points} TO {level}",
+  "@levelToNext": {
+    "description": "Next to the points bar: how many points are missing until the next rank. In capitals where the script has them.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "example": "35"
+      },
+      "level": {
+        "type": "String",
+        "example": "SNIFFER"
+      }
+    }
+  },
+  "rankThisWeek": "#{rank} THIS WEEK",
+  "@rankThisWeek": {
+    "description": "The person’s place on the pack board this week. In capitals where the script has them.",
+    "placeholders": {
+      "rank": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "pointsShort": "{points} PTS",
+  "@pointsShort": {
+    "description": "Points, written short, in a list. In capitals where the script has them.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "example": "120"
+      }
+    }
+  },
+  "photoInReviewTag": "IN REVIEW",
+  "@photoInReviewTag": {
+    "description": "Tiny label on a photo that we have to look at before others can see it. In capitals where the script has them."
+  },
+  "scanNoDogTag": "NO DOG FOUND",
+  "@scanNoDogTag": {
+    "description": "Like a rubber stamp over the photo: the photo has no dog in it. In capitals where the script has them."
+  },
+  "scanNoDogTitle": "We can’t see a dog",
+  "@scanNoDogTitle": {
+    "description": "Title when the photo has no dog in it."
+  },
+  "scanNoDogText": "We couldn’t find a dog in that photo. Try getting a little closer.",
+  "@scanNoDogText": {
+    "description": "Under scanNoDogTitle."
+  },
+  "scanBlurryTag": "TOO BLURRY",
+  "@scanBlurryTag": {
+    "description": "Like a rubber stamp over the photo: not sharp. In capitals where the script has them."
+  },
+  "scanBlurryTitle": "That’s a bit blurry",
+  "@scanBlurryTitle": {
+    "description": "Title when the photo is not sharp. Friendly."
+  },
+  "scanBlurryText": "Hold your phone steady and try again.",
+  "@scanBlurryText": {
+    "description": "Under scanBlurryTitle."
+  },
+  "scanFarTag": "TOO FAR AWAY",
+  "@scanFarTag": {
+    "description": "Like a rubber stamp over the photo: the dog is too small in it. In capitals where the script has them."
+  },
+  "scanFarTitle": "That’s a bit far away",
+  "@scanFarTitle": {
+    "description": "Title when the dog is too small in the photo. Friendly."
+  },
+  "scanFarText": "Get closer so the dog fills more of the frame.",
+  "@scanFarText": {
+    "description": "Under scanFarTitle. SAFETY: it is about the picture; do not make it sound like an order to go right up to a dog."
+  },
+  "scanUnreadTag": "CAN’T READ",
+  "@scanUnreadTag": {
+    "description": "Like a rubber stamp over the photo: the file could not be opened. In capitals where the script has them."
+  },
+  "scanUnreadTitle": "We couldn’t read that photo",
+  "@scanUnreadTitle": {
+    "description": "Title when the photo could not be opened."
+  },
+  "commonTryAgainText": "Try again.",
+  "@commonTryAgainText": {
+    "description": "A whole sentence after a problem."
+  },
+  "scanNotLoadedTag": "NOT LOADED",
+  "@scanNotLoadedTag": {
+    "description": "Like a rubber stamp over the photo: the answer did not arrive. In capitals where the script has them."
+  },
+  "scanNotLoadedTitle": "Sorry, we couldn’t load the match",
+  "@scanNotLoadedTitle": {
+    "description": "Title: the matching dog could not be shown."
+  },
+  "scanNotLoadedText": "We found dogs that might be them but couldn’t load their profiles. Check your connection and try again.",
+  "@scanNotLoadedText": {
+    "description": "Under scanNotLoadedTitle. \"Them\" is the dog in the photo."
+  },
+  "scanWeKnow": "We know this dog",
+  "@scanWeKnow": {
+    "description": "Small line next to the photo: the app is sure which dog it is."
+  },
+  "scanLooksLike": "Looks like a match",
+  "@scanLooksLike": {
+    "description": "Small line next to the photo: the app thinks it knows the dog but is not sure."
+  },
+  "scanItIs": "It’s {name}.",
+  "@scanItIs": {
+    "description": "Big answer of a scan. The name is marked with a highlighter, the words before and after it are not.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanIsIt": "Is it {name}?",
+  "@scanIsIt": {
+    "description": "Big question after a scan, when the app is not sure.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanVeryLikely": "This is very likely {name}.",
+  "@scanVeryLikely": {
+    "description": "Under scanItIs.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanMightBe": "This might be {name}. Compare the photos to be sure.",
+  "@scanMightBe": {
+    "description": "Under scanIsIt.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanMatchLabel": "MATCH",
+  "@scanMatchLabel": {
+    "description": "Before a bar and a percentage: how alike the two dogs are, for a sure answer. In capitals where the script has them."
+  },
+  "scanSimilarLabel": "SIMILAR",
+  "@scanSimilarLabel": {
+    "description": "Before a bar and a percentage: how alike the two dogs are, for an unsure answer. In capitals where the script has them."
+  },
+  "scanMatchSpoken": "{percent}% match",
+  "@scanMatchSpoken": {
+    "description": "Read aloud for the bar with the percentage. Not visible.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "74"
+      }
+    }
+  },
+  "scanSimilar": "{percent}% similar",
+  "@scanSimilar": {
+    "description": "How alike a dog in the list is to the dog in the photo.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "74"
+      }
+    }
+  },
+  "scanOpenPage": "Open page",
+  "@scanOpenPage": {
+    "description": "Button: open the page of this dog."
+  },
+  "scanCompare": "Compare",
+  "@scanCompare": {
+    "description": "Button: open the page of this dog to compare the photos."
+  },
+  "scanComment": "Comment",
+  "@scanComment": {
+    "description": "Button: write a comment about this dog. A verb."
+  },
+  "scanAgain": "Scan again",
+  "@scanAgain": {
+    "description": "Button: take a new photo of the same dog."
+  },
+  "scanFewAlike": "A few look alike",
+  "@scanFewAlike": {
+    "description": "Small line next to the photo: several dogs could be the one in it."
+  },
+  "scanFewTitle": "A few dogs look like this",
+  "@scanFewTitle": {
+    "description": "Title above a list of dogs that could be the one in the photo."
+  },
+  "scanFewText": "None is a sure match. Open one to compare.",
+  "@scanFewText": {
+    "description": "Under scanFewTitle."
+  },
+  "scanNoneOfThem": "None of them? Register this dog so they’re recognised next time.",
+  "@scanNoneOfThem": {
+    "description": "Under the list of dogs. \"They\" is the dog in the photo."
+  },
+  "scanNotOnFile": "Not on file yet",
+  "@scanNotOnFile": {
+    "description": "Small line next to the photo: this dog is not in Snoutbook yet."
+  },
+  "scanUnknownTitle": "We don’t know this one yet",
+  "@scanUnknownTitle": {
+    "description": "Title: the dog in the photo is not in Snoutbook yet."
+  },
+  "scanUnknownText": "Register them so others can find them.",
+  "@scanUnknownText": {
+    "description": "Under scanUnknownTitle. \"Them\" is the dog."
+  },
+  "scanClosest": "Closest we have is {name}, probably not them.",
+  "@scanClosest": {
+    "description": "Under scanUnknownText: the dog in Snoutbook that looks most like the one in the photo, though it is probably another dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanClosestScore": "Closest we have is {name} ({percent}% similar), probably not them.",
+  "@scanClosestScore": {
+    "description": "The same as scanClosest, with how alike they are.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "percent": {
+        "type": "int",
+        "example": "74"
+      }
+    }
+  },
+  "scanSee": "See {name}",
+  "@scanSee": {
+    "description": "Button: open the page of that dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanRegister": "Register this dog",
+  "@scanRegister": {
+    "description": "Button: add the dog in the photo to Snoutbook."
+  },
+  "scanAnother": "Scan another dog",
+  "@scanAnother": {
+    "description": "Button: start a new scan."
+  },
+  "scanYourPhoto": "The photo you just took",
+  "@scanYourPhoto": {
+    "description": "Read aloud for the photo of the scan. Not visible."
+  },
+  "scanPhotoOnFile": "{name}’s photo on file",
+  "@scanPhotoOnFile": {
+    "description": "Read aloud for the photo of a dog that is in Snoutbook. Not visible.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanUsuallyHere": "Usually seen around here",
+  "@scanUsuallyHere": {
+    "description": "A fact about the dog: people often see it near this place."
+  },
+  "scanSeenHere": "Seen around here",
+  "@scanSeenHere": {
+    "description": "A fact about the dog in a list: people see it near this place. Short."
+  },
+  "breedMostly": "Mostly {breed}",
+  "@breedMostly": {
+    "description": "The breed the app guessed from the photo, not confirmed by a person.",
+    "placeholders": {
+      "breed": {
+        "type": "String",
+        "example": "Labrador"
+      }
+    }
+  },
+  "scanMeetSpoken": "{points} points on the pack board",
+  "@scanMeetSpoken": {
+    "description": "Read aloud: the points for meeting this dog. Not visible.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "scanMeetFirst": "You’re the first to meet {name}",
+  "@scanMeetFirst": {
+    "description": "Next to the points: nobody else has scanned this dog before.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanMeet": "You met {name}",
+  "@scanMeet": {
+    "description": "Next to the points for meeting this dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanNoPoints": "Thanks. No points for this one.",
+  "@scanNoPoints": {
+    "description": "After saying yes to a dog that brings no points."
+  },
+  "scanYesItIs": "Yes, it’s {name}",
+  "@scanYesItIs": {
+    "description": "Button: the dog in the photo is this dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "scanNoReach": "We couldn’t reach Snoutbook. Try again.",
+  "@scanNoReach": {
+    "description": "Short message: no answer from our server."
+  },
+  "pickStillSaving": "Still saving. Check your connection.",
+  "@pickStillSaving": {
+    "description": "Short message: saving takes longer than it should."
+  },
+  "pickWontCount": "This scan won’t count. {why}",
+  "@pickWontCount": {
+    "description": "Short message. {why} is a whole sentence with the reason, for example that there were too many scans today.",
+    "placeholders": {
+      "why": {
+        "type": "String",
+        "example": "Try again tomorrow."
+      }
+    }
+  },
+  "commonNotSavedShort": "Couldn’t save that.",
+  "@commonNotSavedShort": {
+    "description": "Short message: saving failed."
+  },
+  "pickSavedAsNew": "This scan is already saved as a new dog.",
+  "@pickSavedAsNew": {
+    "description": "Short message: the answer was given before."
+  },
+  "pickSavedAsAnother": "This scan is already saved as another dog.",
+  "@pickSavedAsAnother": {
+    "description": "Short message: the answer was given before."
+  },
+  "pickSavedAs": "This scan is already saved as {name}.",
+  "@pickSavedAs": {
+    "description": "Short message: the answer was given before.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "pickTooLate": "This pick can’t be changed any more.",
+  "@pickTooLate": {
+    "description": "Short message. Pick: the dog the person chose as the one in the photo."
+  },
+  "commonNoReach": "Couldn’t reach Snoutbook. Try again.",
+  "@commonNoReach": {
+    "description": "Short message: no answer from our server."
+  },
+  "pickDogGone": "{name} is no longer on Snoutbook.",
+  "@pickDogGone": {
+    "description": "Short message: the page of this dog was removed.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "pickNewTitle": "Start a new dog?",
+  "@pickNewTitle": {
+    "description": "Question: a dog the person was adding before is not finished."
+  },
+  "pickNewText": "You were already adding a dog. Starting this one clears it.",
+  "@pickNewText": {
+    "description": "Under pickNewTitle. \"It\": what was entered for the other dog. It is about the form, not the animal: say it so that nobody can misread it."
+  },
+  "pickKeep": "Keep it",
+  "@pickKeep": {
+    "description": "Button: go on with the dog that was being added before."
+  },
+  "pickStartNew": "Start this one",
+  "@pickStartNew": {
+    "description": "Button: throw away the unfinished form and add the dog in the photo."
+  },
+  "pickWhich": "Which dog?",
+  "@pickWhich": {
+    "description": "Title above photos of dogs that live near here: tap the one in your photo."
+  },
+  "pickNotAllLoaded": "We couldn’t load all the dogs around here, so this one may be missing.",
+  "@pickNotAllLoaded": {
+    "description": "Under pickWhich."
+  },
+  "pickAgreed": "Snoutbook thought so too",
+  "@pickAgreed": {
+    "description": "After the person chose a dog: the app had guessed the same dog."
+  },
+  "pickGuessed": "Snoutbook guessed {name}",
+  "@pickGuessed": {
+    "description": "After the person chose a dog: the app had guessed another one.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "pickGuessedOther": "Snoutbook guessed another dog",
+  "@pickGuessedOther": {
+    "description": "After the person chose a dog: the app had guessed another one, whose name is not known."
+  },
+  "pickNoMorePoints": "No more points today",
+  "@pickNoMorePoints": {
+    "description": "Instead of points: the person has had the most points for one day."
+  },
+  "pickNotKept": "We couldn’t keep this pick, so it doesn’t count. {why}",
+  "@pickNotKept": {
+    "description": "Short message. {why} is a whole sentence: pickRetryLater, or the reason, for example that there were too many scans today.",
+    "placeholders": {
+      "why": {
+        "type": "String",
+        "example": "Try scanning again in a few minutes."
+      }
+    }
+  },
+  "pickRetryLater": "Try scanning again in a few minutes.",
+  "@pickRetryLater": {
+    "description": "The end of pickNotKept."
+  },
+  "pickNotThisDog": "Not {name}?",
+  "@pickNotThisDog": {
+    "description": "Button: take back the choice of this dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "pickUnknownTitle": "A dog we don’t know yet",
+  "@pickUnknownTitle": {
+    "description": "Title after the person said that none of the dogs shown is the one."
+  },
+  "pickWhereTitle": "Where did you see this dog?",
+  "@pickWhereTitle": {
+    "description": "Title when the app does not know the place."
+  },
+  "pickNoneToShow": "No dogs we can show here",
+  "@pickNoneToShow": {
+    "description": "Title: there may be dogs near here, but the app can’t show them."
+  },
+  "pickNoneOnFile": "No dogs on file here",
+  "@pickNoneOnFile": {
+    "description": "Title: no dog near here is in Snoutbook."
+  },
+  "pickNoGuess": "Snoutbook had no guess either.",
+  "@pickNoGuess": {
+    "description": "Under pickUnknownTitle."
+  },
+  "pickClosest": "Snoutbook’s closest was {name}.",
+  "@pickClosest": {
+    "description": "Under pickUnknownTitle: the dog the app thought was most alike.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "pickWhereText": "We show the dogs that live where you saw this one. Turn on location, or put the spot on the map.",
+  "@pickWhereText": {
+    "description": "Under pickWhereTitle. \"This one\": this dog. Spot: the place."
+  },
+  "pickNoneToShowText": "Some dogs may be registered around here that we can’t show. Scan again, or register this dog if you’re sure they’re new.",
+  "@pickNoneToShowText": {
+    "description": "Under pickNoneToShow. \"They\": the dog in the photo."
+  },
+  "pickRegisterText": "Register this dog so people nearby can name them next time. Your photo is already added.",
+  "@pickRegisterText": {
+    "description": "Under pickUnknownTitle or pickNoneOnFile. \"Name them\": say which dog it is."
+  },
+  "pickPutOnMap": "Put the spot on the map",
+  "@pickPutOnMap": {
+    "description": "Button: choose the place on a map."
+  },
+  "distanceMetres": "{metres} M",
+  "@distanceMetres": {
+    "description": "How far away a dog lives, in metres. Very little room: use the short sign for metre. In capitals where the script has them.",
+    "placeholders": {
+      "metres": {
+        "type": "int",
+        "example": "120"
+      }
+    }
+  },
+  "distanceKm": "{km} KM",
+  "@distanceKm": {
+    "description": "How far away a dog lives, in kilometres. Very little room: use the short sign for kilometre. In capitals where the script has them.",
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "1.2"
+      }
+    }
+  },
+  "scanPhotoNotOpened": "That photo couldn’t be opened. Try another one, or take a photo.",
+  "@scanPhotoNotOpened": {
+    "description": "Short message: the photo chosen could not be opened."
+  },
+  "scanFailedTag": "NOT CHECKED",
+  "@scanFailedTag": {
+    "description": "Like a rubber stamp over the photo: the scan did not work. In capitals where the script has them."
+  },
+  "scanFailedTitle": "Sorry, something went wrong",
+  "@scanFailedTitle": {
+    "description": "Title when the scan did not work. The reason is under it."
+  },
+  "scanOtherPhoto": "Use another photo",
+  "@scanOtherPhoto": {
+    "description": "Button: leave this photo and take or choose another one."
+  },
+  "scanCheckAnyway": "Check it anyway",
+  "@scanCheckAnyway": {
+    "description": "Button: the phone saw no dog in the photo, but look for one all the same."
+  },
+  "scanTooLong": "Snoutbook took too long to answer. Check your connection and try again.",
+  "@scanTooLong": {
+    "description": "Why the scan did not work."
+  },
+  "scanAreaUnread": "We couldn’t load the dogs around here. Check your connection and try again.",
+  "@scanAreaUnread": {
+    "description": "Why the scan did not work."
+  },
+  "scanBadPhoto": "This photo couldn’t be read. Try another one.",
+  "@scanBadPhoto": {
+    "description": "Why the scan did not work."
+  },
+  "waitLooking": "Looking for the dog…",
+  "@waitLooking": {
+    "description": "While a scan is checked: finding the dog in the photo."
+  },
+  "waitAround": "Finding the dogs around here…",
+  "@waitAround": {
+    "description": "While a scan is checked."
+  },
+  "waitStill": "Still checking…",
+  "@waitStill": {
+    "description": "While a scan is checked and it takes a while."
+  },
+  "waitReading": "Reading their face and coat…",
+  "@waitReading": {
+    "description": "While a scan is checked. \"Their\": the dog’s. Coat: the fur."
+  },
+  "waitWaking": "Waking up the matcher…",
+  "@waitWaking": {
+    "description": "While a scan is checked: the computer that compares the dogs is starting. A little playful."
+  },
+  "waitComparing": "Comparing with dogs we know…",
+  "@waitComparing": {
+    "description": "While a scan is checked."
+  },
+  "waitSlow": "Taking longer than usual…",
+  "@waitSlow": {
+    "description": "While a scan is checked and it takes long."
+  },
+  "confirmThanksNo": "Thanks for telling us.",
+  "@confirmThanksNo": {
+    "description": "After answering no to confirmIsThis."
+  },
+  "confirmThanks": "Thanks.",
+  "@confirmThanks": {
+    "description": "After answering yes about one’s own dog."
+  },
+  "confirmThanksReview": "Thanks. Sent for review.",
+  "@confirmThanksReview": {
+    "description": "After answering yes about somebody else’s dog: we look at it first."
+  },
+  "confirmIsThis": "Is this {name}?",
+  "@confirmIsThis": {
+    "description": "Question with a photo of the dog: is it the same dog?",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "confirmBefore": "Before you say yes",
+  "@confirmBefore": {
+    "description": "Title of a note shown once, before the first yes."
+  },
+  "confirmNote": "We keep this crop of the dog until Snoutbook has checked it, and don’t use it to teach Snoutbook. {name}’s owner never sees who sent it. It’s never sold or used for ads.",
+  "@confirmNote": {
+    "description": "LEGAL: a promise about the person’s photo, the same as in the Privacy Policy. Must say exactly the same. Crop: the part of the photo with the dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "reviewTitle": "Sightings to review",
+  "@reviewTitle": {
+    "description": "Title of a page only the people who run Snoutbook see. Sighting: somebody said they saw this dog."
+  },
+  "reviewNone": "Nothing waiting",
+  "@reviewNone": {
+    "description": "Under reviewTitle in the menu. Only for the people who run Snoutbook."
+  },
+  "reviewCount": "{count} waiting",
+  "@reviewCount": {
+    "description": "Under reviewTitle in the menu. Only for the people who run Snoutbook.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "reviewNotLoaded": "Couldn’t load these.",
+  "@reviewNotLoaded": {
+    "description": "Short message on that page."
+  },
+  "reviewEmpty": "Nothing to review.",
+  "@reviewEmpty": {
+    "description": "On that page when it is empty."
+  },
+  "reviewUnknownDog": "A dog",
+  "@reviewUnknownDog": {
+    "description": "On that page, for a dog whose name can’t be shown."
+  },
+  "reviewSighting": "SIGHTING",
+  "@reviewSighting": {
+    "description": "Above the photo somebody sent. In capitals where the script has them."
+  },
+  "reviewOnFile": "ON FILE",
+  "@reviewOnFile": {
+    "description": "Above the photo Snoutbook has of the dog. In capitals where the script has them."
+  },
+  "reviewMatch": "Match {percent}%",
+  "@reviewMatch": {
+    "description": "On that page: how alike the two dogs are.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "74"
+      }
+    }
+  },
+  "reviewMayTeach": "May teach Snoutbook",
+  "@reviewMayTeach": {
+    "description": "On that page: the person allowed us to use the photo to teach the app."
+  },
+  "reviewSameBreed": "Same breed",
+  "@reviewSameBreed": {
+    "description": "On that page: both photos show the same breed."
+  },
+  "reviewBreedsDiffer": "Breeds differ",
+  "@reviewBreedsDiffer": {
+    "description": "On that page: the photos show different breeds."
+  },
+  "reviewBreedUnknown": "Breed unknown",
+  "@reviewBreedUnknown": {
+    "description": "On that page."
+  },
+  "reviewApprove": "Approve",
+  "@reviewApprove": {
+    "description": "Button on that page: yes, it is the same dog."
+  },
+  "reviewReject": "Reject",
+  "@reviewReject": {
+    "description": "Button on that page: no, it is not the same dog."
+  },
+  "learnedHeading": "LEARNED PHOTOS",
+  "@learnedHeading": {
+    "description": "Heading above the photos from a person’s scans that taught Snoutbook what their dog looks like. In capitals where the script has them."
+  },
+  "learnedText": "Photos from your scans that Snoutbook keeps for {name}.",
+  "@learnedText": {
+    "description": "Under learnedHeading.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "learnedPhoto": "Learned photo {number} of {total}",
+  "@learnedPhoto": {
+    "description": "Read aloud for one of those photos. Not visible.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "learnedRemoveSpoken": "Remove learned photo {number}",
+  "@learnedRemoveSpoken": {
+    "description": "Read aloud for the button \"Remove\" under one of those photos. Not visible.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "learnedRemoveTitle": "Remove this photo?",
+  "@learnedRemoveTitle": {
+    "description": "Question before a photo is removed."
+  },
+  "learnedRemoveText": "Snoutbook stops using it and deletes it.",
+  "@learnedRemoveText": {
+    "description": "LEGAL: a promise about the person’s photo. Must say exactly the same. \"It\": the photo."
+  },
+  "commonNotRemoved": "Couldn’t remove that.",
+  "@commonNotRemoved": {
+    "description": "Short message: removing failed."
+  },
+  "signInOr": "or",
+  "@signInOr": {
+    "description": "Between two lines: above it the buttons for Apple and Google, below it email and password."
+  },
+  "placeHere": "HERE NOW",
+  "@placeHere": {
+    "description": "Tiny label: the place is where the phone is now. Very little room. In capitals where the script has them."
+  },
+  "placeFromPhoto": "FROM PHOTO",
+  "@placeFromPhoto": {
+    "description": "Tiny label: the place came with the photo. Very little room. In capitals where the script has them."
+  },
+  "placePinned": "PINNED",
+  "@placePinned": {
+    "description": "Tiny label: a person put the pin there by hand. Very little room. In capitals where the script has them."
+  },
+  "placeTyped": "TYPED",
+  "@placeTyped": {
+    "description": "Tiny label: a person typed the name of the place. Very little room. In capitals where the script has them."
+  },
+  "placeCheck": "CHECK",
+  "@placeCheck": {
+    "description": "Tiny label: the place may be wrong, please look at it. Very little room. In capitals where the script has them."
+  },
+  "placeSpoken": "Place: {how}",
+  "@placeSpoken": {
+    "description": "Read aloud for one of those tiny labels: how we know the place. Not visible.",
+    "placeholders": {
+      "how": {
+        "type": "String",
+        "example": "from photo"
+      }
+    }
+  },
+  "placeOnlyPin": "Pinned on the map",
+  "@placeOnlyPin": {
+    "description": "Instead of the name of a place, when it has none."
+  },
+  "placeTheDog": "the dog",
+  "@placeTheDog": {
+    "description": "Stands where the dog’s name would be ({name}) in placeWhereLives, placeWhereWas, placeWhereSpoken, placeWhereWasSpoken, placeLivesThere, placeMapSpoken, placeMapWasSpoken, placeZoomIn and placeZoomInWas while the dog has no name yet. Write it so that it fits in all of them."
+  },
+  "placeFinding": "Finding where you are…",
+  "@placeFinding": {
+    "description": "While the phone looks for its own place."
+  },
+  "placeWhereLives": "Where does {name} live?",
+  "@placeWhereLives": {
+    "description": "Question: where the dog is usually found. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "placeWhereWas": "Where was {name}?",
+  "@placeWhereWas": {
+    "description": "Question: where the dog was when it was scanned. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "placeWhereSpoken": "Where {name} lives: {place}",
+  "@placeWhereSpoken": {
+    "description": "Read aloud for the place of the dog. Not visible. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "place": {
+        "type": "String",
+        "example": "Indiranagar, Bengaluru"
+      }
+    }
+  },
+  "placeWhereWasSpoken": "Where {name} was: {place}",
+  "@placeWhereWasSpoken": {
+    "description": "Read aloud for the place where the dog was scanned. Not visible. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "place": {
+        "type": "String",
+        "example": "Indiranagar, Bengaluru"
+      }
+    }
+  },
+  "placeLivesThere": "Photo taken in {place}. Does {name} live there?",
+  "@placeLivesThere": {
+    "description": "Question under a photo. The place is in bold. Two buttons with the names of places are under it. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Indiranagar"
+      },
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "placeSearchFailed": "Couldn’t search. Check your connection and try again.",
+  "@placeSearchFailed": {
+    "description": "Short message: searching for a place failed."
+  },
+  "placeNotFound": "Couldn’t find “{text}”. Try the name of the area or of something close by.",
+  "@placeNotFound": {
+    "description": "Short message. {text} is what the person typed.",
+    "placeholders": {
+      "text": {
+        "type": "String",
+        "example": "Indiranagr"
+      }
+    }
+  },
+  "placeMapSpoken": "Map. Move it to put the pin where {name} lives.",
+  "@placeMapSpoken": {
+    "description": "Read aloud for the map: the pin stays in the middle and the map moves under it. Not visible. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "placeMapWasSpoken": "Map. Move it to put the pin where {name} was.",
+  "@placeMapWasSpoken": {
+    "description": "The same as placeMapSpoken, for the place where the dog was scanned. Not visible. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "placeAreaOrStreet": "Area or street",
+  "@placeAreaOrStreet": {
+    "description": "Name of a field, and the grey text in it while it is empty: the part of town or the street."
+  },
+  "placeTownOrCity": "Town or city",
+  "@placeTownOrCity": {
+    "description": "Name of a field."
+  },
+  "placeZoomIn": "Zoom in to where {name} lives.",
+  "@placeZoomIn": {
+    "description": "Hint under the map: make the map bigger first. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "placeZoomInWas": "Zoom in to where {name} was.",
+  "@placeZoomInWas": {
+    "description": "The same as placeZoomIn, for the place where the dog was scanned. {name} is the dog’s name, or placeTheDog when it has none yet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "placeFindingYou": "Finding you…",
+  "@placeFindingYou": {
+    "description": "On a button and above the map, while the phone looks for its own place."
+  },
+  "placeUseMine": "Use my location",
+  "@placeUseMine": {
+    "description": "Button: move the pin to where the phone is."
+  },
+  "placeFindingName": "Finding the name…",
+  "@placeFindingName": {
+    "description": "While the name of the place under the pin is looked up."
+  },
+  "placeGiveName": "Give this place a name",
+  "@placeGiveName": {
+    "description": "Button: the place under the pin has no name yet."
+  },
+  "placeCalled": "This place is called {place}",
+  "@placeCalled": {
+    "description": "Read aloud for the name of the place under the pin. Not visible.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Indiranagar, Bengaluru"
+      }
+    }
+  },
+  "placeCalledHint": "Changes the words, not the pin",
+  "@placeCalledHint": {
+    "description": "Read aloud after placeCalled: what a tap does. Not visible."
+  },
+  "placeWhatCalled": "What is this place called?",
+  "@placeWhatCalled": {
+    "description": "Title of a small page where the person writes the name of a place."
+  },
+  "placePetNote": "Only the words change. The pin stays where it is. Everyone can read them, so leave out your street and house number.",
+  "@placePetNote": {
+    "description": "Under placeWhatCalled, for a pet. PRIVACY: the place may be the person’s home. Must say clearly that everyone can read it."
+  },
+  "placeStreetNote": "Only the words change. The pin stays where it is. Everyone can read them.",
+  "@placeStreetNote": {
+    "description": "Under placeWhatCalled, for a street dog."
+  },
+  "placeRefused": "There are words we don’t allow in this name. Please change them.",
+  "@placeRefused": {
+    "description": "Short message: a bad word in the name of the place."
+  },
+  "placeNothingNear": "Nothing called “{text}” near here. Further away:",
+  "@placeNothingNear": {
+    "description": "Above a list of places. {text} is what the person typed.",
+    "placeholders": {
+      "text": {
+        "type": "String",
+        "example": "Indiranagar"
+      }
+    }
+  },
+  "placeWhichOne": "Which one?",
+  "@placeWhichOne": {
+    "description": "Above a list of places with that name: choose one."
+  },
+  "placeMetres": "{metres} m",
+  "@placeMetres": {
+    "description": "How far a place in the list is, in metres. The space does not break: keep it.",
+    "placeholders": {
+      "metres": {
+        "type": "int",
+        "example": "250"
+      }
+    }
+  },
+  "placeKm": "{km} km",
+  "@placeKm": {
+    "description": "How far a place in the list is, in kilometres. The space does not break: keep it.",
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "1.4"
+      }
+    }
+  },
+  "pinLocationOff": "Location is off on this phone.",
+  "@pinLocationOff": {
+    "description": "Why a dog could not be put on the map. Location: the setting of the phone."
+  },
+  "pinLocationDenied": "Snoutbook can’t use your location. You can allow it in Settings.",
+  "@pinLocationDenied": {
+    "description": "Why a dog could not be put on the map. \"Settings\" is the phone’s own settings app."
+  },
+  "pinLocationRough": "Precise location is off for Snoutbook, so we can’t tell which street you’re on. You can turn it on in Settings.",
+  "@pinLocationRough": {
+    "description": "Why a dog could not be put on the map. \"Precise location\" is a switch in the phone’s settings: use its name on phones in this language."
+  },
+  "pinLocationVague": "We couldn’t get a close enough fix. Try again outdoors.",
+  "@pinLocationVague": {
+    "description": "Why a dog could not be put on the map: the phone does not know well enough where it is."
+  },
+  "mapRowFailed": "Sorry, that didn’t go through. Check your connection and try again.",
+  "@mapRowFailed": {
+    "description": "Short message: saving failed."
+  },
+  "mapRowNoName": "{name}’s place no longer has a name. You can give it one in Edit details.",
+  "@mapRowNoName": {
+    "description": "Short message after the dog was taken off the map. \"Edit details\" is a button on the dog’s page.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "mapRowNowReads": "{name}’s place now reads “{place}”. You can change that in Edit details.",
+  "@mapRowNowReads": {
+    "description": "Short message after the dog was taken off the map: its page now names only the area. \"Edit details\" is a button on the dog’s page.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "place": {
+        "type": "String",
+        "example": "Indiranagar, Bengaluru"
+      }
+    }
+  },
+  "mapRowStillSays": "{name} is off the map, but their page still says “{place}”. You can change that in Edit details.",
+  "@mapRowStillSays": {
+    "description": "Short message. \"Their\": the dog’s. \"Edit details\" is a button on the dog’s page.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "place": {
+        "type": "String",
+        "example": "Indiranagar"
+      }
+    }
+  },
+  "mapRowHeading": "ON THE MAP",
+  "@mapRowHeading": {
+    "description": "Small heading on the dog’s page. In capitals where the script has them."
+  },
+  "mapRowNeedsKind": "Say whether {name} is a street dog or a pet in Edit details, and you can put them on the map.",
+  "@mapRowNeedsKind": {
+    "description": "Under mapRowHeading. \"Edit details\" is a button on the dog’s page. \"Them\": the dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "mapRowMove": "Move the pin",
+  "@mapRowMove": {
+    "description": "Button: change where the dog is on the map."
+  },
+  "mapZoomIn": "Zoom in",
+  "@mapZoomIn": {
+    "description": "Read aloud for the button +. Not visible."
+  },
+  "mapZoomOut": "Zoom out",
+  "@mapZoomOut": {
+    "description": "Read aloud for the button −. Not visible."
+  },
+  "mapBackToYou": "Back to where you are",
+  "@mapBackToYou": {
+    "description": "Read aloud for the button that moves the map to the phone’s place. Not visible."
+  },
+  "dogOpenProfile": "Open full profile",
+  "@dogOpenProfile": {
+    "description": "Button on the small card of a dog: open its page."
+  },
+  "mapDogGone": "That dog isn’t on the map any more.",
+  "@mapDogGone": {
+    "description": "Short message."
+  },
+  "mapNamedDogGone": "{name} isn’t on the map any more.",
+  "@mapNamedDogGone": {
+    "description": "Short message.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "walkNoMaps": "Couldn’t open {app}. The walk is still drawn on this map.",
+  "@walkNoMaps": {
+    "description": "Short message. {app} is Apple Maps or Google Maps.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "Google Maps"
+      }
+    }
+  },
+  "walkNoPets": "Pets aren’t walk stops: their pin is the area they live in, not a street.",
+  "@walkNoPets": {
+    "description": "On the small card of a pet: why it can’t be added to a walk past street dogs."
+  },
+  "walkTakeOff": "On your walk · take off",
+  "@walkTakeOff": {
+    "description": "Button: the dog is one of the stops of the walk; a tap takes it out."
+  },
+  "walkAdd": "Add to walk",
+  "@walkAdd": {
+    "description": "Button: make this dog a stop of the walk. A walk is a round on foot past street dogs."
+  },
+  "mapTitle": "Map",
+  "@mapTitle": {
+    "description": "Title of the page with the map, and the button to it."
+  },
+  "mapList": "List",
+  "@mapList": {
+    "description": "Button: show the dogs as a list instead of on the map."
+  },
+  "walkCount": "{count, plural, =1{Dog walk · 1 dog} other{Dog walk · {count} dogs}}",
+  "@walkCount": {
+    "description": "Heading of the walk past street dogs, with the number of stops. Shown in capitals where the script has them.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "walkClear": "Clear",
+  "@walkClear": {
+    "description": "Button: throw the whole walk away and start again."
+  },
+  "walkSummary": "{distance} · {time} on foot",
+  "@walkSummary": {
+    "description": "How long the walk is. {distance} is aboutMetres or aboutKm, {time} is aboutMinutes, aboutHours or aboutHoursMinutes.",
+    "placeholders": {
+      "distance": {
+        "type": "String",
+        "example": "about 2.4 km"
+      },
+      "time": {
+        "type": "String",
+        "example": "about 25 min"
+      }
+    }
+  },
+  "walkFromDog": "From {name}, as we couldn’t find you.",
+  "@walkFromDog": {
+    "description": "Where the walk starts: at the first dog, because the phone does not know where the person is. walkStops comes after it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "walkFromYou": "From where you are.",
+  "@walkFromYou": {
+    "description": "Where the walk starts. walkStops comes after it."
+  },
+  "walkStops": "Each stop is where the dog’s person put its pin. The dog is usually somewhere in the 100 m circle around it: look around when you get there.",
+  "@walkStops": {
+    "description": "Under the walk. The dog’s person: whoever added the dog."
+  },
+  "walkOne": "Walk to this dog",
+  "@walkOne": {
+    "description": "Button: plan a walk to one dog."
+  },
+  "walkPlan": "Plan the walk",
+  "@walkPlan": {
+    "description": "Button: put the stops in a good order."
+  },
+  "walkOpenIn": "Open in {app}",
+  "@walkOpenIn": {
+    "description": "Button. {app} is Apple Maps or Google Maps.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "Google Maps"
+      }
+    }
+  },
+  "walkFull": "A walk takes up to {max} dogs. Take one off to add another.",
+  "@walkFull": {
+    "description": "Short message: the walk has the most stops it can have.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "mapLooking": "Looking for dogs…",
+  "@mapLooking": {
+    "description": "Above the map, while the dogs are loaded."
+  },
+  "mapZoomToSee": "Zoom in to see dogs",
+  "@mapZoomToSee": {
+    "description": "Above the map: it shows too large an area."
+  },
+  "mapFailed": "Couldn’t load dogs. Are you offline?",
+  "@mapFailed": {
+    "description": "Above the map."
+  },
+  "mapNoDogs": "No dogs here yet",
+  "@mapNoDogs": {
+    "description": "Above the map: nobody added a dog in this area."
+  },
+  "mapNoDogsHint": "Register a street dog and it shows up here.",
+  "@mapNoDogsHint": {
+    "description": "Under mapNoDogs."
+  },
+  "mapDogsNear": "{count, plural, =1{1 dog near you} other{{count} dogs near you}}",
+  "@mapDogsNear": {
+    "description": "Above the map.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "mapDogsHere": "{count, plural, =1{1 dog in this area} other{{count} dogs in this area}}",
+  "@mapDogsHere": {
+    "description": "Above the map, after the person moved it somewhere else.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "mapNoPlace": "We can’t see where you are",
+  "@mapNoPlace": {
+    "description": "Title of a note on the map: the phone does not tell the app where it is."
+  },
+  "mapPlaceOff": "Location is off on this phone. Turn it on to see dogs near you. We never keep your exact location.",
+  "@mapPlaceOff": {
+    "description": "Under mapNoPlace. PRIVACY: a promise. The last sentence must say exactly the same."
+  },
+  "mapPlaceDenied": "Turn on location for Snoutbook in Settings to see dogs near you. We never keep your exact location.",
+  "@mapPlaceDenied": {
+    "description": "Under mapNoPlace. \"Settings\" is the phone’s own settings app. PRIVACY: a promise. The last sentence must say exactly the same."
+  },
+  "mapShow": "Show on the map",
+  "@mapShow": {
+    "description": "Switch: other people see the dog on the map."
+  },
+  "mapShown": "Shown on the map",
+  "@mapShown": {
+    "description": "Next to the switch mapShow when it is on."
+  },
+  "mapHidden": "Hidden from the map",
+  "@mapHidden": {
+    "description": "Next to the switch mapShow when it is off."
+  },
+  "mapPetTitle": "Put your pet on the map?",
+  "@mapPetTitle": {
+    "description": "Question before a pet is shown on the map."
+  },
+  "mapPetText": "The pin marks the spot you choose, with a 100 m circle around it, for anyone signed in to Snoutbook to see. If you pin your home, people can find it. You can pin a park or street you walk your pet in instead.",
+  "@mapPetText": {
+    "description": "PRIVACY and SAFETY: under mapPetTitle. Must say exactly the same: who sees the pin, and that people could find the person’s home."
+  },
+  "mapPetOff": "It stays until you turn it off. Turning it off removes it straight away.",
+  "@mapPetOff": {
+    "description": "Under mapPetText. PRIVACY: a promise, must say exactly the same. \"It\": the pin."
+  },
+  "mapPetShow": "Show the area",
+  "@mapPetShow": {
+    "description": "Button: yes, show the pet on the map."
+  },
+  "mapPetKeepOff": "Keep it off",
+  "@mapPetKeepOff": {
+    "description": "Button: no, do not show the pet on the map."
+  },
+  "aboutMetres": "about {metres} m",
+  "@aboutMetres": {
+    "description": "A distance in metres, not exact.",
+    "placeholders": {
+      "metres": {
+        "type": "int",
+        "example": "300"
+      }
+    }
+  },
+  "aboutKm": "about {km} km",
+  "@aboutKm": {
+    "description": "A distance in kilometres, not exact.",
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "1.2"
+      }
+    }
+  },
+  "aboutMinutes": "about {minutes} min",
+  "@aboutMinutes": {
+    "description": "How long a walk takes, not exact. Short.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "25"
+      }
+    }
+  },
+  "aboutHours": "about {hours} h",
+  "@aboutHours": {
+    "description": "How long a walk takes, not exact. Short.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "aboutHoursMinutes": "about {hours} h {minutes} min",
+  "@aboutHoursMinutes": {
+    "description": "How long a walk takes, not exact. Short.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "1"
+      },
+      "minutes": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "seenToday": "seen today",
+  "@seenToday": {
+    "description": "When somebody last saw this dog. After a distance and a dot: \"about 300 m · seen today\"."
+  },
+  "seenYesterday": "seen yesterday",
+  "@seenYesterday": {
+    "description": "When somebody last saw this dog."
+  },
+  "seenDaysAgo": "seen {days} days ago",
+  "@seenDaysAgo": {
+    "description": "When somebody last saw this dog. Always 2 days or more.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "seenWeeksAgo": "seen {weeks} weeks ago",
+  "@seenWeeksAgo": {
+    "description": "When somebody last saw this dog. Always 2 weeks or more.",
+    "placeholders": {
+      "weeks": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "seenMonthsAgo": "seen {months} months ago",
+  "@seenMonthsAgo": {
+    "description": "When somebody last saw this dog. Always 2 months or more.",
+    "placeholders": {
+      "months": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "nearFailed": "We couldn’t load the dogs around you. Pull down to try again.",
+  "@nearFailed": {
+    "description": "Short message in place of the list."
+  },
+  "nearTitle": "Dogs near you",
+  "@nearTitle": {
+    "description": "Title of the page with the dogs that live near the phone."
+  },
+  "walkTakeOffSpoken": "Take off your walk",
+  "@walkTakeOffSpoken": {
+    "description": "Read aloud: an action for a dog in the list that is a stop of the walk. Not visible."
+  },
+  "walkIsOff": "{name} is off your walk.",
+  "@walkIsOff": {
+    "description": "Short message: the dog is no longer a stop of the walk.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "walkCannot": "{name} can’t go on your walk any more.",
+  "@walkCannot": {
+    "description": "Short message: the dog has moved or is gone.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "walkIsOn": "{name} is on your walk. Open the map to plan it.",
+  "@walkIsOn": {
+    "description": "Short message: the dog is now a stop of the walk.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "nearNoFix": "We couldn’t find where you are. Try again, outdoors if you can.",
+  "@nearNoFix": {
+    "description": "In place of the list."
+  },
+  "nearWhy": "Snoutbook shows the dogs that live around you. Allow location to see them.",
+  "@nearWhy": {
+    "description": "In place of the list, before the phone asks whether the app may know its place."
+  },
+  "nearAllow": "Allow location",
+  "@nearAllow": {
+    "description": "Button: let the app know where the phone is."
+  },
+  "nearNone": "No dogs on the map around you yet.",
+  "@nearNone": {
+    "description": "In place of the list: nobody added a dog near here."
+  },
+  "nearRegister": "Register a dog",
+  "@nearRegister": {
+    "description": "Button: add a dog to Snoutbook."
+  },
+  "dogUnknown": "Unknown",
+  "@dogUnknown": {
+    "description": "Sex or age of the dog: nobody knows."
+  },
+  "dogUnsure": "Unsure",
+  "@dogUnsure": {
+    "description": "Ear notch or collar of the dog: the person was not sure."
+  },
+  "dogEarNotched": "Ear-notched",
+  "@dogEarNotched": {
+    "description": "In a line of facts under the dog’s name: it has the small cut in the ear that shows it was sterilised."
+  },
+  "dogCollared": "Collared",
+  "@dogCollared": {
+    "description": "In a line of facts under the dog’s name: it wears a collar."
+  },
+  "breedLooksMostly": "Looks mostly {breed}",
+  "@breedLooksMostly": {
+    "description": "Heading: the breed the app guessed from the photos. A guess, not a fact.",
+    "placeholders": {
+      "breed": {
+        "type": "String",
+        "example": "Labrador"
+      }
+    }
+  },
+  "guideNone": "No guide for this breed yet. These tips apply to any dog.",
+  "@guideNone": {
+    "description": "In the breed guide on the dog’s page."
+  },
+  "guideGuessed": "Guessed from the photos. Breed estimates are rough, especially for Indies.",
+  "@guideGuessed": {
+    "description": "Under breedLooksMostly. Indie: the Indian street dog, a word people use with pride."
+  },
+  "guideDo": "Do",
+  "@guideDo": {
+    "description": "Heading above tips on how to behave around the dog: what to do."
+  },
+  "guideDont": "Don’t",
+  "@guideDont": {
+    "description": "Heading above tips on how to behave around the dog: what not to do. The opposite of guideDo."
+  },
+  "guideBackAway": "Back away if you see",
+  "@guideBackAway": {
+    "description": "SAFETY: heading above a list of warning signs, for example \"Stiff body\". The list goes on from this heading."
+  },
+  "guideSafety": "Safety",
+  "@guideSafety": {
+    "description": "SAFETY: heading above safety tips."
+  },
+  "guideTraits": "TRAITS",
+  "@guideTraits": {
+    "description": "Heading above facts about the breed, such as size and coat. In capitals where the script has them."
+  },
+  "guideIndia": "IN INDIA",
+  "@guideIndia": {
+    "description": "Heading above a text about this breed in India. In capitals where the script has them."
+  },
+  "guideDidYouKnow": "Did you know",
+  "@guideDidYouKnow": {
+    "description": "Heading above surprising facts about the breed."
+  },
+  "guideSources": "SOURCES",
+  "@guideSources": {
+    "description": "Heading above the names and addresses of the web pages the guide comes from. In capitals where the script has them."
+  },
+  "guideLess": "Less",
+  "@guideLess": {
+    "description": "Button: show less of the guide."
+  },
+  "guideMore": "Warning signs & safety",
+  "@guideMore": {
+    "description": "SAFETY: button that opens the rest of the guide."
+  },
+  "dogNotLoaded": "Sorry, we couldn’t load this dog right now.",
+  "@dogNotLoaded": {
+    "description": "Title in place of the dog’s page."
+  },
+  "dogNotFound": "We couldn’t find this dog.",
+  "@dogNotFound": {
+    "description": "Title in place of the dog’s page."
+  },
+  "dogNotFoundText": "The link may be old, or the profile was archived.",
+  "@dogNotFoundText": {
+    "description": "Under dogNotFound. Archived: its person has hidden it."
+  },
+  "dogEntry": "Entry",
+  "@dogEntry": {
+    "description": "Before the short number of the dog’s page in the notebook, for example \"Entry 7KQ2XD\"."
+  },
+  "dogSince": "since {date}",
+  "@dogSince": {
+    "description": "After the number of the dog’s page: the month it was added.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "JUN 2026"
+      }
+    }
+  },
+  "dogArchivedTag": "ARCHIVED",
+  "@dogArchivedTag": {
+    "description": "Small label next to the name of a dog that its person has hidden. In capitals where the script has them."
+  },
+  "dogEdit": "Edit details",
+  "@dogEdit": {
+    "description": "Button on the dog’s page: change what is written about it. mapRowNoName and others name this button."
+  },
+  "dogAvoidNote": "People have marked this dog as one to avoid. Please don’t approach them or feed them by hand.",
+  "@dogAvoidNote": {
+    "description": "SAFETY: a warning at the top of the page of a dog that may bite. \"Them\": the dog. Must be as clear and as strong as the English."
+  },
+  "dogNotesLabel": "NOTES",
+  "@dogNotesLabel": {
+    "description": "Heading above what the person wrote about the dog. In capitals where the script has them."
+  },
+  "dogReportPhoto": "Report photo",
+  "@dogReportPhoto": {
+    "description": "Button: tell us that a photo is not OK."
+  },
+  "dogRegisteredBy": "Registered by {name}",
+  "@dogRegisteredBy": {
+    "description": "Under the dog: who added it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Asha (@asha)"
+      }
+    }
+  },
+  "dogRegisteredByNeighbor": "Registered by a neighbor",
+  "@dogRegisteredByNeighbor": {
+    "description": "Under the dog, when the person who added it has deleted their account or has no name. Warm: somebody from around here."
+  },
+  "neighborName": "A neighbor",
+  "@neighborName": {
+    "description": "Stands where a person’s name would be, when it is not known. Warm: somebody from around here."
+  },
+  "dogArea": "Area",
+  "@dogArea": {
+    "description": "Fact about the dog: the part of town where it lives."
+  },
+  "editFindingName": "Finding the neighbourhood’s name…",
+  "@editFindingName": {
+    "description": "After changing \"street dog\" to \"pet\" or back: the place gets a less or more exact name."
+  },
+  "editNoPlaceName": "The place no longer has a name. You can give it one below.",
+  "@editNoPlaceName": {
+    "description": "After changing \"street dog\" to \"pet\" or back."
+  },
+  "editPlaceReads": "The place now reads “{place}”.",
+  "@editPlaceReads": {
+    "description": "After changing \"street dog\" to \"pet\" or back.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Indiranagar, Bengaluru"
+      }
+    }
+  },
+  "editDiscardTitle": "Discard your changes?",
+  "@editDiscardTitle": {
+    "description": "Question when the person closes the page without saving."
+  },
+  "editKeep": "Keep editing",
+  "@editKeep": {
+    "description": "Button: do not close the page."
+  },
+  "editNotSaved": "Sorry, that didn’t save. Check your connection and try again.",
+  "@editNotSaved": {
+    "description": "Short message."
+  },
+  "editNotSavedFor": "Your changes to {name} didn’t save. {why}",
+  "@editNotSavedFor": {
+    "description": "Short message after the page was closed. {why} is a whole sentence: commonCheckConnection, or the reason the server gave.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "why": {
+        "type": "String",
+        "example": "Check your connection and try again."
+      }
+    }
+  },
+  "editTitle": "Edit {name}",
+  "@editTitle": {
+    "description": "Title of the page where the details of a dog are changed.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "editName": "Name *",
+  "@editName": {
+    "description": "Name of the field for the dog’s name. The star means it must be filled in."
+  },
+  "editKind": "Street dog or pet?",
+  "@editKind": {
+    "description": "Question: what kind of dog."
+  },
+  "editKindMoves": "If {name} is on the map, this takes them off it. You can put them back from their profile.",
+  "@editKindMoves": {
+    "description": "After changing \"street dog\" to \"pet\" or back. \"Them\": the dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "editEarNotch": "Ear notch (sterilised marker)",
+  "@editEarNotch": {
+    "description": "Question: does the dog have the small cut in the ear that shows it was sterilised?"
+  },
+  "editTemperament": "TEMPERAMENT",
+  "@editTemperament": {
+    "description": "Heading above the traits to choose from, such as \"Friendly\" and \"Shy\". In capitals where the script has them."
+  },
+  "editWhereLives": "WHERE {name} LIVES",
+  "@editWhereLives": {
+    "description": "Heading above the place of the dog. In capitals where the script has them.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "BISCUIT"
+      }
+    }
+  },
+  "editKindFirst": "Say whether {name} is a street dog or a pet first.",
+  "@editKindFirst": {
+    "description": "In place of the map while the kind of dog is not chosen.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "photosMost": "A dog has at most {max} photos. Remove one first.",
+  "@photosMost": {
+    "description": "Short message.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "photoTooLarge": "That photo is too large. Try another one.",
+  "@photoTooLarge": {
+    "description": "Short message."
+  },
+  "photoNotUploaded": "That photo didn't upload. Tap it to try again.",
+  "@photoNotUploaded": {
+    "description": "Short message: the photo could not be sent."
+  },
+  "photosInReview": "{count, plural, =1{One photo is waiting for a quick review before it shows.} other{{count} photos are waiting for a quick review before they show.}}",
+  "@photosInReview": {
+    "description": "Short message: we look at the photo before others can see it.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "photoNotUploadedFor": "A photo for {name} didn’t upload. Add it again.",
+  "@photoNotUploadedFor": {
+    "description": "Short message after the page was closed.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "photosFewest": "{name} needs at least {min} photos. Add one before you remove one.",
+  "@photosFewest": {
+    "description": "Short message.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      },
+      "min": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "photoKeyFirst": "Make another photo the key photo first.",
+  "@photoKeyFirst": {
+    "description": "Short message: the key photo, the main photo of the dog, can’t be removed."
+  },
+  "photoRemoveAgain": "Try removing it again.",
+  "@photoRemoveAgain": {
+    "description": "The end of photoKeyMovedNotRemoved."
+  },
+  "photoKeyMovedNotRemoved": "Another photo is the key photo now, but this one wasn’t removed. {why}",
+  "@photoKeyMovedNotRemoved": {
+    "description": "Short message. {why} is a whole sentence: photoRemoveAgain, photoKeyFirst, photosFewest, or the reason the server gave.",
+    "placeholders": {
+      "why": {
+        "type": "String",
+        "example": "Try removing it again."
+      }
+    }
+  },
+  "photoNotSaved": "That didn't save. Try again.",
+  "@photoNotSaved": {
+    "description": "Short message."
+  },
+  "photoRemoved": "Photo removed.",
+  "@photoRemoved": {
+    "description": "Short message."
+  },
+  "photoNotOpened": "Sorry, we couldn't open that photo. Try again.",
+  "@photoNotOpened": {
+    "description": "Short message."
+  },
+  "photoAddOne": "Add photo",
+  "@photoAddOne": {
+    "description": "Read aloud for the \"+\" after the photos of a dog. Not visible."
+  },
+  "photosHelp": "Tap a photo to frame it, make it the key photo or remove it. Photo changes save straight away.",
+  "@photosHelp": {
+    "description": "Under the photos of a dog. To frame: choose which part is shown. Key photo: the main photo."
+  },
+  "photoLoading": "Loading photo",
+  "@photoLoading": {
+    "description": "Read aloud while a photo is loaded. Not visible."
+  },
+  "photoRetrySpoken": "Photo did not upload. Retry",
+  "@photoRetrySpoken": {
+    "description": "Read aloud for a photo that could not be sent: a tap sends it again. Not visible."
+  },
+  "photoRefusedSpoken": "Photo refused. Remove",
+  "@photoRefusedSpoken": {
+    "description": "Read aloud for a photo that is not allowed: a tap removes it. Not visible."
+  },
+  "photoSpoken": "Photo",
+  "@photoSpoken": {
+    "description": "Read aloud for a photo that has been sent. Not visible."
+  },
+  "photoUploadingSpoken": "Uploading photo",
+  "@photoUploadingSpoken": {
+    "description": "Read aloud for a photo that is being sent. Not visible."
+  },
+  "photoRetry": "Retry",
+  "@photoRetry": {
+    "description": "Tiny button on a photo that could not be sent: send it again. Very little room."
+  },
+  "photoDrop": "Drop this photo",
+  "@photoDrop": {
+    "description": "Read aloud for the X on a photo that could not be sent: do not add it. Not visible."
+  },
+  "photoRemoveOne": "Remove photo",
+  "@photoRemoveOne": {
+    "description": "Button: take this photo away from the dog’s page."
+  },
+  "photoTakeOne": "Take a photo",
+  "@photoTakeOne": {
+    "description": "Button: use the camera."
+  },
+  "photoFromLibrary": "Choose from library",
+  "@photoFromLibrary": {
+    "description": "Button: choose a photo that is on the phone."
+  },
+  "photoAddTitle": "Add this photo?",
+  "@photoAddTitle": {
+    "description": "Question: the dog may not be easy to see in the photo."
+  },
+  "photosAddTitle": "Add these photos?",
+  "@photosAddTitle": {
+    "description": "Question: the dog may not be easy to see in some of the photos."
+  },
+  "photoUnclear": "It may not show the dog clearly ({why}). People know a dog by its photos, so clear ones help.",
+  "@photoUnclear": {
+    "description": "Under photoAddTitle. {why} is verdictNoDog, verdictTooSmall or verdictBlurry.",
+    "placeholders": {
+      "why": {
+        "type": "String",
+        "example": "BLURRY"
+      }
+    }
+  },
+  "photosUnclear": "{count} of them may not show the dog clearly ({why}). People know a dog by its photos, so clear ones help.",
+  "@photosUnclear": {
+    "description": "Under photosAddTitle. {why} is one or more of verdictNoDog, verdictTooSmall and verdictBlurry.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      },
+      "why": {
+        "type": "String",
+        "example": "BLURRY, NO DOG?"
+      }
+    }
+  },
+  "photoAddAnyway": "Add anyway",
+  "@photoAddAnyway": {
+    "description": "Button: add the photo all the same."
+  },
+  "photoGoesFrom": "It goes from {name}'s page.",
+  "@photoGoesFrom": {
+    "description": "Under the question \"Remove this photo?\". \"It\": the photo.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "photoNextIsKey": "The next photo becomes the key photo.",
+  "@photoNextIsKey": {
+    "description": "After photoGoesFrom, when the key photo is removed."
+  },
+  "photoOfCount": "Photo {number} of {count}",
+  "@photoOfCount": {
+    "description": "Read aloud for the photos of a dog. Not visible.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "3"
+      },
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "photoSwipe": "Swipe for more photos",
+  "@photoSwipe": {
+    "description": "Read aloud after photoOfCount. Not visible."
+  },
+  "dogOptions": "Options for {name}",
+  "@dogOptions": {
+    "description": "Read aloud for the button with three dots. Not visible.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "dogMenuEdit": "Edit",
+  "@dogMenuEdit": {
+    "description": "In the menu of a dog: change its details."
+  },
+  "dogMenuRestore": "Restore dog",
+  "@dogMenuRestore": {
+    "description": "In the menu of a hidden dog: show it again."
+  },
+  "dogMenuArchive": "Archive",
+  "@dogMenuArchive": {
+    "description": "In the menu of a dog: hide it from everybody else, without deleting it. A verb."
+  },
+  "commonDelete": "Delete",
+  "@commonDelete": {
+    "description": "Button: delete for good."
+  },
+  "archiveFailed": "Couldn’t archive {name}. Check your connection and try again.",
+  "@archiveFailed": {
+    "description": "Short message.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "archiveDone": "{name} was archived.",
+  "@archiveDone": {
+    "description": "Short message: the dog is hidden now. A button commonUndo is next to it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "commonUndo": "Undo",
+  "@commonUndo": {
+    "description": "Button: take back what was just done. Short."
+  },
+  "archiveUndoFailed": "Couldn’t undo. Restore {name} from My Dogs.",
+  "@archiveUndoFailed": {
+    "description": "Short message. \"My Dogs\" is the page tabMyDogs.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "restoreFailed": "Couldn’t restore {name}. Check your connection and try again.",
+  "@restoreFailed": {
+    "description": "Short message.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "restoreDoneMap": "{name} is back, and on the map again.",
+  "@restoreDoneMap": {
+    "description": "Short message: the dog is no longer hidden.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "restoreDoneNoMap": "{name} is back. You can put them on the map from their page.",
+  "@restoreDoneNoMap": {
+    "description": "Short message: the dog is no longer hidden. \"Them\": the dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "restoreDone": "{name} is back.",
+  "@restoreDone": {
+    "description": "Short message: the dog is no longer hidden.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "dogDeleteFailed": "Couldn’t delete {name}. Check your connection and try again.",
+  "@dogDeleteFailed": {
+    "description": "Short message.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "dogDeleted": "{name} was deleted.",
+  "@dogDeleted": {
+    "description": "Short message: the dog’s page is gone. It is about the page, not the animal: say it so that nobody can misread it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "archiveTitle": "Archive {name}?",
+  "@archiveTitle": {
+    "description": "Question before a dog is hidden from everybody else.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "archiveNowLabel": "RIGHT AWAY",
+  "@archiveNowLabel": {
+    "description": "Label before archiveNow. In capitals where the script has them."
+  },
+  "archiveNow": "Hidden from everyone else. Off the map and out of scans.",
+  "@archiveNow": {
+    "description": "What happens to the dog’s page at once."
+  },
+  "archiveKeptLabel": "KEPT",
+  "@archiveKeptLabel": {
+    "description": "Label before archiveKept. In capitals where the script has them."
+  },
+  "archiveKept": "In your Archive at the bottom of My Dogs. Restore {name} any time.",
+  "@archiveKept": {
+    "description": "Where the dog’s page is kept. \"Archive\" is archiveHeading, \"My Dogs\" is tabMyDogs.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "archiveButton": "Archive {name}",
+  "@archiveButton": {
+    "description": "Button: yes, hide this dog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "dogDeleteTitle": "Delete {name} for good?",
+  "@dogDeleteTitle": {
+    "description": "Question before a dog’s page is deleted. It is about the page, not the animal: say it so that nobody can misread it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "dogDeleteGoneLabel": "GONE AT ONCE",
+  "@dogDeleteGoneLabel": {
+    "description": "Label before dogDeleteGone. In capitals where the script has them."
+  },
+  "dogDeleteGone": "The profile, photos, comments and map pin. Scans never offer it again.",
+  "@dogDeleteGone": {
+    "description": "What is deleted."
+  },
+  "dogDeleteNoUndoLabel": "NO UNDO",
+  "@dogDeleteNoUndoLabel": {
+    "description": "Label before dogDeleteNoUndo: it can’t be taken back. In capitals where the script has them."
+  },
+  "dogDeleteNoUndo": "To hide a dog for now, archive it instead.",
+  "@dogDeleteNoUndo": {
+    "description": "Archive: the menu entry dogMenuArchive."
+  },
+  "dogDeleteForGood": "Delete for good",
+  "@dogDeleteForGood": {
+    "description": "Red button."
+  },
+  "homeCheckLabel": "CHECK WHERE THEY LIVE",
+  "@homeCheckLabel": {
+    "description": "Heading above dogs whose place may be wrong. \"They\": the dogs. In capitals where the script has them."
+  },
+  "homeCheckText": "We couldn’t find these on the map from their area. A wrong place means the wrong people see them nearby.",
+  "@homeCheckText": {
+    "description": "Under homeCheckLabel. \"These\": these dogs."
+  },
+  "homeSet": "Set it",
+  "@homeSet": {
+    "description": "Button: choose the place of the dog."
+  },
+  "homeRight": "It’s right",
+  "@homeRight": {
+    "description": "Button: the place of the dog is correct."
+  },
+  "homeWhere": "Where {name} lives",
+  "@homeWhere": {
+    "description": "Title of the page where the place of a dog is chosen.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "myDogsVisitorTitle": "Your dogs live here",
+  "@myDogsVisitorTitle": {
+    "description": "Title of that page for somebody without an account."
+  },
+  "myDogsVisitorText": "Register the dogs you look after.",
+  "@myDogsVisitorText": {
+    "description": "Under myDogsVisitorTitle."
+  },
+  "myDogsCreate": "Create an account",
+  "@myDogsCreate": {
+    "description": "Button under myDogsVisitorText."
+  },
+  "myDogsNotLoaded": "Sorry, we couldn’t load your dogs",
+  "@myDogsNotLoaded": {
+    "description": "Title in place of the list."
+  },
+  "myDogsNone": "No dogs yet",
+  "@myDogsNone": {
+    "description": "Title in place of the list: the person has not added a dog."
+  },
+  "myDogsNoneText": "Dogs you register will show up here.",
+  "@myDogsNoneText": {
+    "description": "Under myDogsNone."
+  },
+  "myDogsNotNewest": "We couldn’t load the newest dogs.",
+  "@myDogsNotNewest": {
+    "description": "Short message above the list."
+  },
+  "bookDogs": "{count, plural, =1{DOG ON YOUR BOOK} other{DOGS ON YOUR BOOK}}",
+  "@bookDogs": {
+    "description": "Stands right after a big number: how many dogs the person has in the notebook. The number itself is not part of the text. In capitals where the script has them.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "bookArchived": "{count} ARCHIVED",
+  "@bookArchived": {
+    "description": "After bookDogs: how many dogs are hidden. In capitals where the script has them.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "archiveHeading": "ARCHIVE",
+  "@archiveHeading": {
+    "description": "Heading above the hidden dogs. A noun. In capitals where the script has them."
+  },
+  "archiveOnlyYou": "Only you can see these.",
+  "@archiveOnlyYou": {
+    "description": "Under archiveHeading. \"These\": these dogs."
+  },
+  "archivedNoDate": "Archived",
+  "@archivedNoDate": {
+    "description": "Under the name of a hidden dog."
+  },
+  "archivedOn": "Archived {date}",
+  "@archivedOn": {
+    "description": "Under the name of a hidden dog: the day it was hidden.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "3 Mar"
+      }
+    }
+  },
+  "restoreButton": "Restore",
+  "@restoreButton": {
+    "description": "Button: show the dog to everybody again."
+  },
+  "restoreSpoken": "Restore {name}",
+  "@restoreSpoken": {
+    "description": "Read aloud for the button restoreButton. Not visible.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Biscuit"
+      }
+    }
+  },
+  "rankPup": "Pup",
+  "@rankPup": {
+    "description": "Rank 1 of 5: a beginner. The ranks go from a young dog to the leader of the pack, and get grander. Playful, short: five of them stand side by side."
+  },
+  "rankSniffer": "Sniffer",
+  "@rankSniffer": {
+    "description": "Rank 2 of 5: a dog that has begun to sniff things out. Playful, short."
+  },
+  "rankTracker": "Tracker",
+  "@rankTracker": {
+    "description": "Rank 3 of 5: a dog that follows a trail. Playful, short."
+  },
+  "rankRanger": "Ranger",
+  "@rankRanger": {
+    "description": "Rank 4 of 5: a dog that knows the whole area and roams it. Playful, short."
+  },
+  "rankPackLeader": "Pack leader",
+  "@rankPackLeader": {
+    "description": "Rank 5 of 5: the leader of the pack, the highest. Two short words are fine: they stand under each other."
+  },
+  "ranksLabel": "RANKS",
+  "@ranksLabel": {
+    "description": "Heading above the line with the five ranks. In capitals where the script has them."
+  },
+  "ranksSpoken": "Ranks: {ranks}. You are a {level}, {points} points from {next}.",
+  "@ranksSpoken": {
+    "description": "Read aloud for the line with the ranks. {ranks} is a list of the five. Not visible.",
+    "placeholders": {
+      "ranks": {
+        "type": "String",
+        "example": "Pup, Sniffer, Tracker, Ranger, Pack leader"
+      },
+      "level": {
+        "type": "String",
+        "example": "Tracker"
+      },
+      "points": {
+        "type": "int",
+        "example": "35"
+      },
+      "next": {
+        "type": "String",
+        "example": "Ranger"
+      }
+    }
+  },
+  "ranksSpokenTop": "Ranks: {ranks}. You are a {level}, the top rank.",
+  "@ranksSpokenTop": {
+    "description": "Read aloud for the line with the ranks, for somebody who has the highest. Not visible.",
+    "placeholders": {
+      "ranks": {
+        "type": "String",
+        "example": "Pup, Sniffer, Tracker, Ranger, Pack leader"
+      },
+      "level": {
+        "type": "String",
+        "example": "Pack leader"
+      }
+    }
+  },
+  "rankTop": "THE TOP RANK",
+  "@rankTop": {
+    "description": "Under the line with the ranks, for somebody who has the highest. In capitals where the script has them."
+  },
+  "rankToNext": "{points} PTS TO {level}",
+  "@rankToNext": {
+    "description": "Under the line with the ranks: how many points are missing until the next rank. In capitals where the script has them.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "example": "35"
+      },
+      "level": {
+        "type": "String",
+        "example": "RANGER"
+      }
+    }
+  },
+  "boardYou": "YOU",
+  "@boardYou": {
+    "description": "Small label for the person’s own place on the board and on the line with the ranks. In capitals where the script has them."
+  },
+  "boardTopDogTag": "TOP DOG",
+  "@boardTopDogTag": {
+    "description": "Label on the first place of the board. A play on words: the winner, and a dog. Find something that is as light in this language. In capitals where the script has them."
+  },
+  "boardTopDog": "Top Dog",
+  "@boardTopDog": {
+    "description": "The same as boardTopDogTag, read aloud. Not visible."
+  },
+  "boardToPass": "{points} PTS TO PASS {name}",
+  "@boardToPass": {
+    "description": "How many points are missing to get past the person above. In capitals where the script has them.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "example": "12"
+      },
+      "name": {
+        "type": "String",
+        "example": "ASHA"
+      }
+    }
+  },
+  "boardResetsDays": "RESETS IN {days}D {hours}H",
+  "@boardResetsDays": {
+    "description": "The board starts again from zero every Monday. D: days, H: hours. Short. In capitals where the script has them.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "2"
+      },
+      "hours": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "boardResetsHours": "RESETS IN {hours}H",
+  "@boardResetsHours": {
+    "description": "The same as boardResetsDays, on the last day. H: hours. Short. In capitals where the script has them.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "boardResetsMinutes": "RESETS IN {minutes}M",
+  "@boardResetsMinutes": {
+    "description": "The same as boardResetsDays, in the last hour. M: minutes. Short. In capitals where the script has them.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "25"
+      }
+    }
+  },
+  "boardNumber": "Number {rank}",
+  "@boardNumber": {
+    "description": "Read aloud: the place on the board. Not visible.",
+    "placeholders": {
+      "rank": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "boardAt": "at {username}",
+  "@boardAt": {
+    "description": "Read aloud: the \"@\" before a username. Not visible.",
+    "placeholders": {
+      "username": {
+        "type": "String",
+        "example": "asha"
+      }
+    }
+  },
+  "boardScansSpoken": "{count} scans",
+  "@boardScansSpoken": {
+    "description": "Read aloud: how often a dog was scanned. Not visible.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "boardPointsTag": "PTS",
+  "@boardPointsTag": {
+    "description": "Right after a number: points, written short. In capitals where the script has them."
+  },
+  "boardScansTag": "{count, plural, =1{SCAN} other{SCANS}}",
+  "@boardScansTag": {
+    "description": "Right after a number: how often a dog was scanned. The number itself is not part of the text. In capitals where the script has them.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "boardUnknownDog": "A dog",
+  "@boardUnknownDog": {
+    "description": "On the board, for a dog whose name can’t be shown."
+  },
+  "youThisWeek": "THIS WEEK",
+  "@youThisWeek": {
+    "description": "Under the person’s place on the board: for this week. In capitals where the script has them."
+  },
+  "youAllTime": "ALL TIME",
+  "@youAllTime": {
+    "description": "Under the person’s place on the board: since the beginning. In capitals where the script has them."
+  },
+  "youNameSpoken": "Your name, {name}. Change",
+  "@youNameSpoken": {
+    "description": "Read aloud for the person’s own name: a tap changes it. Not visible.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Asha"
+      }
+    }
+  },
+  "youNameSpokenNone": "Your name, not set. Change",
+  "@youNameSpokenNone": {
+    "description": "The same as youNameSpoken, when there is no name yet. Not visible."
+  },
+  "youAddName": "Add your name",
+  "@youAddName": {
+    "description": "In place of the person’s name when there is none yet."
+  },
+  "youMet": "MET",
+  "@youMet": {
+    "description": "Under a number: how many dogs of other people this person has met. In capitals where the script has them."
+  },
+  "youAdded": "ADDED",
+  "@youAdded": {
+    "description": "Under a number: how many dogs this person has added. In capitals where the script has them."
+  },
+  "youMetAdded": "{met} MET · {added} ADDED",
+  "@youMetAdded": {
+    "description": "Under a name on the board: how many dogs the person has met and added. In capitals where the script has them.",
+    "placeholders": {
+      "met": {
+        "type": "int",
+        "example": "4"
+      },
+      "added": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "boardJoin": "Join the pack board",
+  "@boardJoin": {
+    "description": "Button for somebody without an account. Pack board: the list of people with their points."
+  },
+  "boardHeading": "THE BOARD",
+  "@boardHeading": {
+    "description": "Heading above the list of people or dogs with their points. In capitals where the script has them."
+  },
+  "boardPeople": "People",
+  "@boardPeople": {
+    "description": "Choice: the list shows people."
+  },
+  "boardDogs": "Dogs",
+  "@boardDogs": {
+    "description": "Choice: the list shows dogs."
+  },
+  "boardWeek": "This week",
+  "@boardWeek": {
+    "description": "Choice: only this week counts."
+  },
+  "boardAllTime": "All time",
+  "@boardAllTime": {
+    "description": "Choice: everything since the beginning counts."
+  },
+  "boardNear": "Near you",
+  "@boardNear": {
+    "description": "Choice: only dogs that live near the person."
+  },
+  "boardEverywhere": "Everywhere",
+  "@boardEverywhere": {
+    "description": "Choice: dogs from everywhere. boardNoPlace names this choice."
+  },
+  "boardNotRefreshed": "We couldn’t refresh the board. Check your connection.",
+  "@boardNotRefreshed": {
+    "description": "Short message."
+  },
+  "boardNotLoaded": "We couldn’t load the board. Pull down to try again.",
+  "@boardNotLoaded": {
+    "description": "In place of the list."
+  },
+  "boardEmpty": "Scan a dog someone else added and you’re on the board.",
+  "@boardEmpty": {
+    "description": "In place of the list, when nobody has points yet."
+  },
+  "boardNoPlace": "Turn on location to see the dogs near you, or choose Everywhere.",
+  "@boardNoPlace": {
+    "description": "In place of the list. \"Everywhere\" is boardEverywhere."
+  },
+  "boardNoDogsWeek": "No dog has been scanned here yet this week.",
+  "@boardNoDogsWeek": {
+    "description": "In place of the list."
+  },
+  "boardNoDogs": "No dog has been scanned here yet.",
+  "@boardNoDogs": {
+    "description": "In place of the list."
+  },
+  "settingsPolicyUpdated": "Settings, Privacy Policy updated",
+  "@settingsPolicyUpdated": {
+    "description": "Read aloud for the button with the gear when the Privacy Policy has changed. Not visible."
+  },
+  "avatarRefused": "That photo can't be used on Snoutbook. Try another.",
+  "@avatarRefused": {
+    "description": "Short message: the photo is not allowed."
+  },
+  "avatarFailed": "Your photo didn't upload. Try again.",
+  "@avatarFailed": {
+    "description": "Short message."
+  },
+  "avatarNotOpened": "That photo couldn't be opened. Try another.",
+  "@avatarNotOpened": {
+    "description": "Short message."
+  },
+  "avatarNotRemoved": "Your photo wasn't removed. Try again.",
+  "@avatarNotRemoved": {
+    "description": "Short message."
+  },
+  "avatarRow": "Profile photo",
+  "@avatarRow": {
+    "description": "Row in the settings: the photo of the person."
+  },
+  "commonSaving": "Saving…",
+  "@commonSaving": {
+    "description": "While something is saved."
+  },
+  "avatarChange": "Change",
+  "@avatarChange": {
+    "description": "At the end of the row avatarRow: choose another photo."
+  },
+  "avatarAdd": "Add",
+  "@avatarAdd": {
+    "description": "At the end of the row avatarRow: there is no photo yet."
+  },
+  "avatarGoogle": "Use Google photo",
+  "@avatarGoogle": {
+    "description": "Button: take the photo of the person’s Google account."
+  },
+  "avatarChoose": "Choose photo",
+  "@avatarChoose": {
+    "description": "Button: choose a photo that is on the phone."
+  },
+  "avatarRemove": "Remove photo",
+  "@avatarRemove": {
+    "description": "Red button: take the photo of the person away."
+  },
+  "avatarAskTitle": "Add a profile photo?",
+  "@avatarAskTitle": {
+    "description": "Question, asked once."
+  },
+  "avatarAskText": "It shows next to your name: on the dogs you register and on the board.",
+  "@avatarAskText": {
+    "description": "PRIVACY: under avatarAskTitle. Must say where others see the photo. \"It\": the photo."
+  },
+  "commentRefused": "Your comment has words we don’t allow. Please change them and try again.",
+  "@commentRefused": {
+    "description": "Short message: a bad word in a comment."
+  },
+  "ruleCourteous": "Be courteous to other people, including when you disagree.",
+  "@ruleCourteous": {
+    "description": "LEGAL: one of the rules a person agrees to before the first comment. Must say exactly the same."
+  },
+  "ruleNoAbuse": "Do not post abuse, slurs, threats, spam or advertising.",
+  "@ruleNoAbuse": {
+    "description": "LEGAL: one of the rules a person agrees to before the first comment. Must say exactly the same."
+  },
+  "ruleNoDetails": "Do not post any person’s phone number, address or other personal details, including your own.",
+  "@ruleNoDetails": {
+    "description": "LEGAL: one of the rules a person agrees to before the first comment. Must say exactly the same."
+  },
+  "ruleNoSafe": "Do not state that a dog is safe to touch or feed. Describe your own experience instead.",
+  "@ruleNoSafe": {
+    "description": "LEGAL: one of the rules a person agrees to before the first comment. Must say exactly the same. SAFETY."
+  },
+  "ruleReports": "Any user may report a comment. Snoutbook reviews every report and removes comments that break these rules or the Terms of Service.",
+  "@ruleReports": {
+    "description": "LEGAL: one of the rules a person agrees to before the first comment. Must say exactly the same."
+  },
+  "ruleHold": "Press and hold a comment to report it or to block its author.",
+  "@ruleHold": {
+    "description": "LEGAL: one of the rules a person agrees to before the first comment. Must say exactly the same."
+  },
+  "rulesTitle": "Comment rules",
+  "@rulesTitle": {
+    "description": "Title above the rules."
+  },
+  "rulesContact": "Questions and complaints: {email}",
+  "@rulesContact": {
+    "description": "Under the rules.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "comments@example.com"
+      }
+    }
+  },
+  "rulesAgain": "These rules are shown again every 12 months.",
+  "@rulesAgain": {
+    "description": "Under the rules."
+  },
+  "rulesAgree": "I agree",
+  "@rulesAgree": {
+    "description": "LEGAL: button under the rules."
+  },
+  "commentTooMany": "You’ve posted as many comments as you can today. Try again tomorrow.",
+  "@commentTooMany": {
+    "description": "Short message."
+  },
+  "commentClosed": "This dog doesn’t take new comments any more.",
+  "@commentClosed": {
+    "description": "Short message: the dog’s page was hidden."
+  },
+  "commentFailed": "Sorry, your comment didn’t go through. Try again.",
+  "@commentFailed": {
+    "description": "Short message."
+  },
+  "commentsHeading": "COMMENTS",
+  "@commentsHeading": {
+    "description": "Heading above the comments on a dog’s page. In capitals where the script has them."
+  },
+  "commentsNotLoaded": "Sorry, we couldn’t load comments.",
+  "@commentsNotLoaded": {
+    "description": "In place of the comments."
+  },
+  "commentsNone": "No comments yet.",
+  "@commentsNone": {
+    "description": "In place of the comments."
+  },
+  "commentsNotNewest": "We couldn’t load the newest comments.",
+  "@commentsNotNewest": {
+    "description": "Above the comments."
+  },
+  "commentAdd": "Add a comment",
+  "@commentAdd": {
+    "description": "Button, name of the field and the grey text in it: write a comment about this dog."
+  },
+  "commentPost": "Post",
+  "@commentPost": {
+    "description": "Button: send the comment. A verb."
+  },
+  "commentDelete": "Delete comment",
+  "@commentDelete": {
+    "description": "Button: delete one’s own comment."
+  },
+  "commentReportOrBlock": "Report or block",
+  "@commentReportOrBlock": {
+    "description": "Read aloud: an action for somebody else’s comment. Not visible."
+  },
+  "commentDeleted": "Comment deleted.",
+  "@commentDeleted": {
+    "description": "In place of a comment that was deleted."
+  },
+  "commentDeleteNote": "It’ll show as deleted.",
+  "@commentDeleteNote": {
+    "description": "Under commentDelete: others see that there was a comment."
+  },
+  "commentReport": "Report comment",
+  "@commentReport": {
+    "description": "Button: tell us that a comment breaks the rules."
+  },
+  "commentBlock": "Block {name}",
+  "@commentBlock": {
+    "description": "Button: do not show the comments of this person any more.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Asha"
+      }
+    }
+  },
+  "commentBlockNote": "You won’t see their comments, and they won’t be told.",
+  "@commentBlockNote": {
+    "description": "Under commentBlock."
+  },
+  "commentNotDeleted": "Sorry, we couldn’t delete your comment. Try again.",
+  "@commentNotDeleted": {
+    "description": "Short message."
+  },
+  "commentBlocked": "Blocked. You won’t see their comments.",
+  "@commentBlocked": {
+    "description": "Short message after blocking a person."
+  },
+  "commonJustNow": "Just now",
+  "@commonJustNow": {
+    "description": "In place of the date of a comment that was sent a moment ago."
+  },
+  "reportWhy": "Why are you reporting this?",
+  "@reportWhy": {
+    "description": "Title above the reasons."
+  },
+  "reportThanks": "Thanks for letting us know. We’ll review it.",
+  "@reportThanks": {
+    "description": "Short message after reporting something."
+  },
+  "reportFailed": "Sorry, your report didn’t go through. Try again.",
+  "@reportFailed": {
+    "description": "Short message."
+  },
+  "commonMore": "More",
+  "@commonMore": {
+    "description": "Read aloud for the button with three dots. Not visible."
+  },
+  "reportDog": "Report this dog",
+  "@reportDog": {
+    "description": "In the menu of a dog’s page: tell us that something on the page is not OK. It is about the page, not about the animal."
+  },
+  "reportSpam": "Spam or advertising",
+  "@reportSpam": {
+    "description": "Reason for reporting."
+  },
+  "reportHarassment": "Harassment or bullying",
+  "@reportHarassment": {
+    "description": "Reason for reporting."
+  },
+  "reportHate": "Hate speech",
+  "@reportHate": {
+    "description": "Reason for reporting: against a religion, caste, community, gender or similar."
+  },
+  "reportUnsafeAdvice": "Unsafe advice about a dog",
+  "@reportUnsafeAdvice": {
+    "description": "Reason for reporting. SAFETY: for example that a dog is safe to touch."
+  },
+  "reportPersonal": "Someone's personal information",
+  "@reportPersonal": {
+    "description": "Reason for reporting: a phone number, an address."
+  },
+  "reportSexual": "Sexual or explicit content",
+  "@reportSexual": {
+    "description": "Reason for reporting. Neutral, not crude."
+  },
+  "reportOther": "Something else",
+  "@reportOther": {
+    "description": "Reason for reporting."
+  },
+  "scanSignedOut": "You’re signed out. Sign in and try again.",
+  "@scanSignedOut": {
+    "description": "Under a scan that failed."
+  },
+  "scanBadReply": "Sorry, we got a reply we couldn’t read. Try again.",
+  "@scanBadReply": {
+    "description": "Under a scan that failed: our service answered with something broken."
+  },
+  "scanOurSide": "Sorry, something went wrong on our side ({code}). Try again in a minute.",
+  "@scanOurSide": {
+    "description": "Under a scan that failed. The code is for support: a number, sometimes with an English word after it.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "500"
+      }
+    }
+  },
+  "scanLimitDay": "That's a lot of scans for one day — try again tomorrow.",
+  "@scanLimitDay": {
+    "description": "The person has scanned as often as one day allows. Also shown after “This scan won’t count.”"
+  },
+  "scanLimitMoment": "You're scanning very fast — give it a moment.",
+  "@scanLimitMoment": {
+    "description": "Too many scans within a minute: wait a little. Also shown after “This scan won’t count.”"
+  },
+  "photoRefused": "This photo can't be used on Snoutbook. Please choose another photo of the dog.",
+  "@photoRefused": {
+    "description": "Our filter refused a photo as not suitable. Do not accuse the person."
+  },
+  "photoInReviewKey": "This photo is waiting for a quick review, so it can’t be the key photo yet. Make another photo the key photo.",
+  "@photoInReviewKey": {
+    "description": "A person at Snoutbook must look at the photo first. Key photo: the dog’s main photo."
+  },
+  "refusedWords": "There are words we don’t allow in the name, notes or place. Please change them and try again.",
+  "@refusedWords": {
+    "description": "Rude words in what the person wrote about a dog."
+  },
+  "refusedScanGone": "This scan can’t be saved any more. Scan again.",
+  "@refusedScanGone": {
+    "description": "Message under a failed action. The scan is too old."
+  },
+  "refusedAccount": "Snoutbook didn’t allow that from your account.",
+  "@refusedAccount": {
+    "description": "Message under a failed action."
+  },
+  "refusedPhotosFull": "This dog has all the photos it can have. Remove one first.",
+  "@refusedPhotosFull": {
+    "description": "Message under a failed action."
+  },
+  "refusedDogsDay": "You’ve added as many dogs as you can today. Try again tomorrow.",
+  "@refusedDogsDay": {
+    "description": "Message under a failed action."
+  },
+  "refusedDay": "You’ve reached today’s limit for that. Try again tomorrow.",
+  "@refusedDay": {
+    "description": "Message under a failed action."
+  },
+  "refusedTooLong": "Snoutbook couldn’t save that as it is. Shorten the name, notes or place, then try again.",
+  "@refusedTooLong": {
+    "description": "Message under a failed action."
+  },
+  "refusedDogExists": "This dog is already added. Look in My Dogs.",
+  "@refusedDogExists": {
+    "description": "Message under a failed action. My Dogs is the name of a screen: use the same words as its title."
+  },
+  "refusedPhotoMissing": "A photo didn’t reach Snoutbook. Try again to send it.",
+  "@refusedPhotoMissing": {
+    "description": "Message under a failed action."
+  },
+  "refusedDogGone": "This dog isn’t on Snoutbook any more.",
+  "@refusedDogGone": {
+    "description": "Message under a failed action."
+  },
+  "refusedSignedOut": "You’re signed out. Sign in again, then try once more.",
+  "@refusedSignedOut": {
+    "description": "Message under a failed action."
+  },
+  "breedUnsure": "Looks mixed, or hard to tell",
+  "@breedUnsure": {
+    "description": "Our guess of a dog’s breed, when it is not one breed. An estimate, not a fact."
+  },
+  "breedIndie": "Indie (Indian Pariah)",
+  "@breedIndie": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. The Indian street dog, first in the list. A proud, warm name for it, never a word that also means stray or mongrel as an insult."
+  },
+  "breedMixed": "Mixed / unsure",
+  "@breedMixed": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A mix of breeds, or the person does not know."
+  },
+  "breedLabradorRetriever": "Labrador Retriever",
+  "@breedLabradorRetriever": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedGoldenRetriever": "Golden Retriever",
+  "@breedGoldenRetriever": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedRetriever": "Retriever (other)",
+  "@breedRetriever": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A retriever that is neither a Labrador nor a Golden Retriever."
+  },
+  "breedGermanShepherd": "German Shepherd",
+  "@breedGermanShepherd": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedPomeranian": "Pomeranian / Indian Spitz",
+  "@breedPomeranian": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedSpitz": "Spitz",
+  "@breedSpitz": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedSiberianHusky": "Siberian Husky",
+  "@breedSiberianHusky": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedRottweiler": "Rottweiler",
+  "@breedRottweiler": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedDoberman": "Doberman",
+  "@breedDoberman": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedBoxer": "Boxer",
+  "@breedBoxer": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedGreatDane": "Great Dane",
+  "@breedGreatDane": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedSaintBernard": "Saint Bernard",
+  "@breedSaintBernard": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedMastiff": "Mastiff",
+  "@breedMastiff": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedGuardianDog": "Guardian dog",
+  "@breedGuardianDog": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A group: large dogs that guard animals or a house."
+  },
+  "breedMountainDog": "Mountain dog",
+  "@breedMountainDog": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A group: large dogs from the mountains, like the Bernese or the Himalayan sheepdog."
+  },
+  "breedDalmatian": "Dalmatian",
+  "@breedDalmatian": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedBeagle": "Beagle",
+  "@breedBeagle": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedBassetHound": "Basset Hound",
+  "@breedBassetHound": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedAfghanHound": "Afghan Hound",
+  "@breedAfghanHound": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedRhodesianRidgeback": "Rhodesian Ridgeback",
+  "@breedRhodesianRidgeback": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedSighthound": "Sighthound",
+  "@breedSighthound": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A group: slim, fast dogs that hunt by sight, like the Mudhol Hound or the Greyhound."
+  },
+  "breedHound": "Hound",
+  "@breedHound": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A group: hunting dogs with hanging ears."
+  },
+  "breedPitBull": "Pit Bull type",
+  "@breedPitBull": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedTerrier": "Terrier",
+  "@breedTerrier": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedSchnauzer": "Schnauzer",
+  "@breedSchnauzer": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedYorkshireTerrier": "Yorkshire Terrier",
+  "@breedYorkshireTerrier": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedBostonTerrier": "Boston Terrier",
+  "@breedBostonTerrier": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedCockerSpaniel": "Cocker Spaniel",
+  "@breedCockerSpaniel": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedSpaniel": "Spaniel",
+  "@breedSpaniel": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedPointerSetter": "Pointer / Setter",
+  "@breedPointerSetter": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedCollie": "Collie",
+  "@breedCollie": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedSheepdog": "Sheepdog",
+  "@breedSheepdog": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A group: dogs that herd sheep."
+  },
+  "breedCorgi": "Corgi",
+  "@breedCorgi": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedPoodle": "Poodle",
+  "@breedPoodle": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedPug": "Pug",
+  "@breedPug": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedShihTzu": "Shih Tzu",
+  "@breedShihTzu": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedPekingese": "Pekingese",
+  "@breedPekingese": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedMaltese": "Maltese",
+  "@breedMaltese": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedPapillon": "Papillon",
+  "@breedPapillon": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedChihuahua": "Chihuahua",
+  "@breedChihuahua": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedFrenchBulldog": "French Bulldog",
+  "@breedFrenchBulldog": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. Usually keep the English name, in the script of the language, as dog owners in India say it."
+  },
+  "breedToyCompanion": "Small companion breed",
+  "@breedToyCompanion": {
+    "description": "Breed, as shown on a dog’s page and in the list to choose from. A group: very small house dogs."
+  },
+  "traitSize": "Size",
+  "@traitSize": {
+    "description": "Breed guide, name of a detail: how big these dogs are."
+  },
+  "traitEnergy": "Energy",
+  "@traitEnergy": {
+    "description": "Breed guide, name of a detail: how active these dogs are."
+  },
+  "traitCoat": "Coat",
+  "@traitCoat": {
+    "description": "Breed guide, name of a detail: the fur."
+  },
+  "traitHeat": "Heat tolerance",
+  "@traitHeat": {
+    "description": "Breed guide, name of a detail: how well these dogs bear hot weather."
+  },
+  "traitLook": "Typical look",
+  "@traitLook": {
+    "description": "Breed guide, name of a detail: what these dogs look like."
+  },
+  "languageName": "English",
+  "@languageName": {
+    "description": "The name of THIS language, in the language itself and its own letters (हिन्दी, বাংলা, मराठी, తెలుగు). Not the word for English. In the list of languages in Settings."
+  },
+  "languageLabel": "Language",
+  "@languageLabel": {
+    "description": "Settings row and title of its list: the language of the app."
+  },
+  "languagePhone": "Same as your phone",
+  "@languagePhone": {
+    "description": "Choice at the top of the list of languages: the app uses the language the phone is set to."
+  }
+}

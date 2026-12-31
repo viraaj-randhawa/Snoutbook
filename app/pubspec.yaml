@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.1.0+1
 
 environment:
   sdk: ^3.12.2
@@ -30,6 +30,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # The app's texts in more than one language (docs/04-engineering/localisation.md):
+  # Flutter's own, with intl at the version it pins.
+  flutter_localizations:
+    sdk: flutter
+  intl: any
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -121,6 +126,9 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  # Dart's own parser: test/l10n finds texts written outside the .arb files.
+  # Already resolved transitively (pubspec.lock).
+  analyzer: ^12.1.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -133,16 +141,54 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # Writes lib/l10n/gen from the .arb files on `flutter pub get` (l10n.yaml).
+  generate: true
+
   fonts:
     - family: PhosphorRegular
       fonts:
         - asset: assets/icons/Phosphor-Regular.ttf
+    # The letters of the other scripts: a drawn face for headings and a plain one
+    # for text (lib/core/theme/script_type.dart). SIL OFL, files unchanged.
+    - family: Amita
+      fonts:
+        - asset: assets/fonts/Amita-Regular.ttf
+    - family: IBM Plex Sans Devanagari
+      fonts:
+        - asset: assets/fonts/IBMPlexSansDevanagari-Regular.ttf
+        - asset: assets/fonts/IBMPlexSansDevanagari-SemiBold.ttf
+          weight: 600
+    - family: Atma
+      fonts:
+        - asset: assets/fonts/Atma-Medium.ttf
+    - family: Hind Siliguri
+      fonts:
+        - asset: assets/fonts/HindSiliguri-Regular.ttf
+        - asset: assets/fonts/HindSiliguri-SemiBold.ttf
+          weight: 600
+    - family: Suranna
+      fonts:
+        - asset: assets/fonts/Suranna-Regular.ttf
+    - family: Hind Guntur
+      fonts:
+        - asset: assets/fonts/HindGuntur-Regular.ttf
+        - asset: assets/fonts/HindGuntur-SemiBold.ttf
+          weight: 600
+    - family: Benne
+      fonts:
+        - asset: assets/fonts/Benne-Regular.ttf
+    - family: Noto Sans Kannada
+      fonts:
+        - asset: assets/fonts/NotoSansKannada-Regular.ttf
+        - asset: assets/fonts/NotoSansKannada-SemiBold.ttf
+          weight: 600
 
   assets:
     # Curated breed knowledge (F-012, ADR-0011). Bundled rather than fetched:
     # the safety content has to work with no network, on a phone standing in
     # front of a dog, and every sentence in it is reviewed before it ships.
-    - assets/breeds/breed_knowledge.json
+    # One file per language.
+    - assets/breeds/
     # Field-notebook faces (DESIGN-notebook.md). Bundled, not fetched; google_fonts
     # finds them by their original file names, runtime fetching is off.
     - assets/google_fonts/

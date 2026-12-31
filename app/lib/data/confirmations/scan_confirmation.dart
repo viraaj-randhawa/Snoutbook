@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/env/app_version.dart';
+import '../../core/l10n/l10n.dart';
 import '../dogs/dog.dart';
 import '../dogs/dog_repository.dart' show firestoreProvider;
 import '../scan/scan_result.dart';
@@ -94,12 +95,15 @@ enum ConfirmationStatus {
 /// What the reviewer screen shows about breeds (ADR-0036 §2): at least 0.25
 /// is the breed gate's own "same breed" cut-off.
 enum BreedAgreement {
-  same('Same breed'),
-  differs('Breeds differ'),
-  unknown('Breed unknown');
+  same,
+  differs,
+  unknown;
 
-  const BreedAgreement(this.label);
-  final String label;
+  String get label => switch (this) {
+        same => l10n.reviewSameBreed,
+        differs => l10n.reviewBreedsDiffer,
+        unknown => l10n.reviewBreedUnknown,
+      };
 
   static BreedAgreement of(double? v) => v == null
       ? unknown

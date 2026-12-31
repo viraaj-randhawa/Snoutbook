@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../../../core/l10n/l10n.dart';
 import '../../../data/map/map_pin.dart';
 
 /// A point on the map, in degrees.
@@ -178,16 +179,18 @@ class DogWalk {
 String walkDistanceLabel(double metres) {
   if (metres < 950) {
     final m = math.max(50, (metres / 50).round() * 50);
-    return 'about $m m';
+    return l10n.aboutMetres(metres: m);
   }
-  return 'about ${(metres / 1000).toStringAsFixed(1)} km';
+  return l10n.aboutKm(km: (metres / 1000).toStringAsFixed(1));
 }
 
 /// "about 5 min", "about 25 min", "about 1 h 20 min".
 String walkTimeLabel(int minutes) {
   final m = math.max(5, (minutes / 5).round() * 5);
-  if (m < 60) return 'about $m min';
+  if (m < 60) return l10n.aboutMinutes(minutes: m);
   final h = m ~/ 60;
   final r = m % 60;
-  return r == 0 ? 'about $h h' : 'about $h h $r min';
+  return r == 0
+      ? l10n.aboutHours(hours: h)
+      : l10n.aboutHoursMinutes(hours: h, minutes: r);
 }

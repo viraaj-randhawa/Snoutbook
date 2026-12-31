@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_nearby">আপনার কাছাকাছি কুকুর</string>
+    <string name="channel_nearby_note">আপনার কাছাকাছি কোনো কুকুর যোগ করা হয়েছে বা দেখা গেছে</string>
+    <string name="channel_dogs">আপনার কুকুর</string>
+    <string name="channel_dogs_note">কেউ আপনার কুকুরকে দেখেছেন</string>
+</resources>

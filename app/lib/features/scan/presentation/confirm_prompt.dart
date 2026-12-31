@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/spring_sheet.dart';
@@ -87,10 +88,10 @@ class _ConfirmPromptState extends ConsumerState<ConfirmPrompt> {
         }
       }
       final text = !yes
-          ? 'Thanks for telling us.'
+          ? l10n.confirmThanksNo
           : dog.registeredBy == me.uid
-              ? 'Thanks.'
-              : 'Thanks. Sent for review.';
+              ? l10n.confirmThanks
+              : l10n.confirmThanksReview;
       _answered[widget.ticket.scanId] = _Answer(text, meet);
     } on Object {
       if (mounted) setState(() => _failed = true);
@@ -145,7 +146,7 @@ class _ConfirmPromptState extends ConsumerState<ConfirmPrompt> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Is this $name?', style: text.titleMedium),
+        Text(l10n.confirmIsThis(name: name), style: text.titleMedium),
         const SizedBox(height: AppSpace.xs),
         Row(
           children: [
@@ -155,7 +156,7 @@ class _ConfirmPromptState extends ConsumerState<ConfirmPrompt> {
                 ownSpinner: false, // the first "yes" explains itself
                 onPressed: _busy ? null : () => _answer(true),
                 icon: Icon(PhosphorIcons.checkCircle(), size: 18),
-                child: const Text('Yes'),
+                child: Text(l10n.commonYes),
               ),
             ),
             const SizedBox(width: AppSpace.s),
@@ -163,7 +164,7 @@ class _ConfirmPromptState extends ConsumerState<ConfirmPrompt> {
               child: AsyncButton.outlined(
                 onPressed: _busy ? null : () => _answer(false),
                 icon: Icon(PhosphorIcons.x(), size: 18),
-                child: const Text('No'),
+                child: Text(l10n.commonNo),
               ),
             ),
           ],
@@ -172,7 +173,7 @@ class _ConfirmPromptState extends ConsumerState<ConfirmPrompt> {
           Padding(
             padding: const EdgeInsets.only(top: AppSpace.xs),
             child: Text(
-              'Couldn’t save that.',
+              l10n.commonNotSavedShort,
               style: text.bodySmall?.copyWith(color: t.redPencil),
             ),
           ),
@@ -198,23 +199,21 @@ class ConfirmNote extends StatelessWidget {
       shrinkWrap: true,
       padding: const EdgeInsets.fromLTRB(AppSpace.l, 0, AppSpace.l, AppSpace.l),
       children: [
-        Text('Before you say yes', style: text.headlineMedium),
+        Text(l10n.confirmBefore, style: text.headlineMedium),
         const SizedBox(height: AppSpace.s),
         Text(
-          'We keep this crop of the dog until Snoutbook has checked it, and '
-          'don’t use it to teach Snoutbook. $name’s owner never sees who sent '
-          'it. It’s never sold or used for ads.',
+          l10n.confirmNote(name: name),
           style: text.bodyMedium?.copyWith(color: t.inkMuted),
         ),
         const SizedBox(height: AppSpace.l),
         FilledButton(
           onPressed: () => Navigator.of(context).pop(true),
-          child: Text('Yes, it’s $name'),
+          child: Text(l10n.scanYesItIs(name: name)),
         ),
         const SizedBox(height: AppSpace.s),
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
       ],
     );

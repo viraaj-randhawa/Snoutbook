@@ -3,10 +3,14 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/format/dates.dart';
+import '../../../core/format/dog_words.dart';
 import '../../../core/icons/phosphor_icons.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/notebook_type.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/announced.dart';
 import '../../../core/widgets/busy.dart';
@@ -66,20 +70,19 @@ class _MyDogsScreenState extends ConsumerState<MyDogsScreen> {
     if (ref.watch(signedOutBrowsingProvider) &&
         ref.watch(currentUserProvider) == null) {
       return LargeTitleScaffold(
-        title: 'My dogs',
+        title: l10n.tabMyDogs,
         controller: _scroll,
         slivers: [
           SliverFillRemaining(
             hasScrollBody: false,
             child: NotebookMessage(
               paw: true,
-              title: 'Your dogs live here',
-              subtitle: 'Register the dogs you look after.',
+              title: l10n.myDogsVisitorTitle,
+              subtitle: l10n.myDogsVisitorText,
               action: FilledButton(
                 key: const Key('my-dogs-sign-up'),
-                onPressed: () => requireAccount(context, 'keep your dogs',
-                    signInTo: 'see your dogs'),
-                child: const Text('Create an account'),
+                onPressed: () => requireAccount(context, AccountNeed.keepDogs),
+                child: Text(l10n.myDogsCreate),
               ),
             ),
           ),
@@ -98,7 +101,7 @@ class _MyDogsScreenState extends ConsumerState<MyDogsScreen> {
 
     // The large title (spec G6), collapsing into the bar as the list scrolls.
     return LargeTitleScaffold(
-      title: 'My dogs',
+      title: l10n.tabMyDogs,
       controller: _scroll,
       slivers: dogs.when(
         loading: () => [
@@ -119,12 +122,12 @@ class _MyDogsScreenState extends ConsumerState<MyDogsScreen> {
         error: (e, _) => [
           message(NotebookMessage(
             error: true,
-            title: 'Sorry, we couldn’t load your dogs',
-            subtitle: 'Check your connection and try again.',
+            title: l10n.myDogsNotLoaded,
+            subtitle: l10n.commonCheckConnection,
             action: AsyncButton.text(
               buttonKey: const Key('my-dogs-retry'),
               onPressed: () => readMyDogsAgain(ref),
-              child: const Text('Try again'),
+              child: Text(l10n.commonTryAgain),
             ),
           )),
         ],
@@ -133,12 +136,12 @@ class _MyDogsScreenState extends ConsumerState<MyDogsScreen> {
             return [
               message(NotebookMessage(
                 paw: true,
-                title: 'No dogs yet',
-                subtitle: 'Dogs you register will show up here.',
+                title: l10n.myDogsNone,
+                subtitle: l10n.myDogsNoneText,
                 action: FilledButton.icon(
                   onPressed: () => openAddDog(context),
                   icon: Icon(PhosphorIcons.plus()),
-                  label: const Text('Register a dog'),
+                  label: Text(l10n.nearRegister),
                 ),
               )),
             ];
@@ -150,7 +153,7 @@ class _MyDogsScreenState extends ConsumerState<MyDogsScreen> {
               sliver: SliverList.list(children: [
                 if (outdated)
                   NotLoaded(
-                    'We couldn’t load the newest dogs.',
+                    l10n.myDogsNotNewest,
                     retryKey: const Key('my-dogs-retry'),
                     onRetry: () => readMyDogsAgain(ref),
                   ),
@@ -193,10 +196,10 @@ class _Tally extends StatelessWidget {
           HighlighterMark(
             child: Text('$dogs', style: notebookData(t, size: 14)),
           ),
-          Text(dogs == 1 ? 'DOG ON YOUR BOOK' : 'DOGS ON YOUR BOOK',
+          Text(l10n.bookDogs(count: dogs),
               style: label?.copyWith(color: t.inkMuted)),
           if (archived > 0)
-            Text('· $archived ARCHIVED',
+            Text('· ${l10n.bookArchived(count: archived)}',
                 style: label?.copyWith(color: t.inkMuted)),
         ],
       ),
@@ -220,8 +223,8 @@ class _DogRow extends StatelessWidget {
     final t = context.snout;
     final theme = Theme.of(context);
     final facts = [
-      if (dog.ageBand != 'unknown') dog.ageBand,
-      if (dog.sex != 'unknown') dog.sex,
+      if (dog.ageBand != 'unknown') ageLabel(dog.ageBand),
+      if (dog.sex != 'unknown') sexLabel(dog.sex),
     ].join(' · ').toUpperCase();
     final area = dog.areaLabel?.trim() ?? '';
     final largeText = MediaQuery.textScalerOf(context).scale(10) > 13;
@@ -240,7 +243,7 @@ class _DogRow extends StatelessWidget {
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: AppSpace.m),
         color: t.redPencil,
-        child: Text('Archive',
+        child: Text(l10n.dogMenuArchive,
             style: theme.textTheme.labelLarge?.copyWith(color: t.paper)),
       ),
       // A card with its own pencil edge, seeded by the dog's id (R9-10).
@@ -274,7 +277,7 @@ class _DogRow extends StatelessWidget {
                           // The whole name, wrapped if long: never cut off.
                           Text(dog.name,
                               style: theme.textTheme.headlineSmall
-                                  ?.copyWith(fontSize: 24)),
+                                  ?.headAt(24)),
                           const SizedBox(height: 6),
                           Wrap(
                             spacing: 8,
@@ -387,10 +390,10 @@ class _RemovedHeader extends StatelessWidget {
       child: ReadApart(child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Heading(Text('ARCHIVE', style: notebookData(t, size: 12))),
+          Heading(Text(l10n.archiveHeading, style: notebookData(t, size: 12))),
           const SizedBox(height: 4),
           Text(
-            'Only you can see these.',
+            l10n.archiveOnlyYou,
             style: Theme.of(context)
                 .textTheme
                 .bodySmall
@@ -409,18 +412,13 @@ class _RemovedRow extends StatelessWidget {
 
   final Dog dog;
 
-  static const _months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-  ];
-
   @override
   Widget build(BuildContext context) {
     final t = context.snout;
     final theme = Theme.of(context);
     final at = dog.archivedAt;
     final when =
-        at == null ? 'Archived' : 'Archived ${at.day} ${_months[at.month - 1]}';
+        at == null ? l10n.archivedNoDate : l10n.archivedOn(date: shortDate(at));
 
     return Container(
       constraints: const BoxConstraints(minHeight: 64),
@@ -450,7 +448,7 @@ class _RemovedRow extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => restoreArchivedDog(context, dog),
-            child: Text('Restore', semanticsLabel: 'Restore ${dog.name}'),
+            child: Text(l10n.restoreButton, semanticsLabel: l10n.restoreSpoken(name: dog.name)),
           ),
           OwnerDogMenu(dog: dog),
         ],

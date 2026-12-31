@@ -9,15 +9,18 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/camera/camera_shot.dart';
 import '../../../core/camera/dog_camera_page.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/heading.dart';
 import 'add_dog_photos_page.dart';
 import '../../../core/camera/snout_camera.dart' show confirmDiscardDog;
+import '../../../core/format/dog_words.dart';
 import '../../../core/icons/phosphor_icons.dart';
 import '../../../core/images/dog_vision.dart';
 import '../../../core/images/key_frame.dart';
 import '../../../core/location/place_trust.dart';
 import '../../../core/motion/haptics.dart';
 import '../../../core/motion/springs.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/breed_field.dart';
 import '../../../core/widgets/key_photo_framer.dart';
@@ -257,12 +260,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
 /// Words the form uses more than once.
 abstract final class DetailsWords {
-  static const title = 'New dog';
-  static const name = 'Name';
-  static const notes = 'Notes';
-  static const notesHint = 'Markings, feeding spot…';
-  static const earNotchInfo =
-      'A small V cut in one ear: the dog has been sterilised.';
+  static String get title => l10n.cameraNewDog;
+  static String get name => l10n.settingsName;
+  static String get notes => l10n.detailsNotes;
+  static String get notesHint => l10n.detailsNotesHint;
+  static String get earNotchInfo =>
+      l10n.detailsEarNotchInfo;
 }
 
 /// One screen, pushed from the camera or the album: photos, name, kind,
@@ -333,8 +336,7 @@ class _RegisterDetailsScreenState extends ConsumerState<RegisterDetailsScreen> {
       final saved = ref.read(registerProgressProvider);
       if (saved != null && saved.saved < saved.total) {
         messenger.showSnackBar(SnackBar(
-          content: Text('Only ${saved.saved} of ${saved.total} photos were '
-              'saved. You can add the rest from $name’s page.'),
+          content: Text(l10n.registerSomePhotos(saved: saved.saved, total: saved.total, name: name)),
         ));
       }
       widget.onAdded((
@@ -349,7 +351,7 @@ class _RegisterDetailsScreenState extends ConsumerState<RegisterDetailsScreen> {
       if (mounted) {
         setState(() => _frozen = null);
         messenger.showSnackBar(_aboveAddBar(context,
-            'Your last dog is still being added. Wait a moment, then tap Add.'));
+            l10n.registerStillAdding));
       }
     } on KeyPhotoInReviewException {
       Haptics.error();
@@ -362,8 +364,7 @@ class _RegisterDetailsScreenState extends ConsumerState<RegisterDetailsScreen> {
         });
         messenger.showSnackBar(_aboveAddBar(
             context,
-            '$name’s key photo is waiting for a quick review. Make another '
-            'photo the key photo, then tap Add.'));
+            l10n.registerKeyInReview(name: name)));
       }
     } on ChangesNotSaved catch (e) {
       Haptics.error();
@@ -375,13 +376,12 @@ class _RegisterDetailsScreenState extends ConsumerState<RegisterDetailsScreen> {
             : refusalOf(e.cause)?.message;
         messenger.showSnackBar(_aboveAddBar(
             context,
-            '$name is added. Your last changes may not be saved yet. '
-            '${why ?? 'Check your connection and tap Add again, or make them on $name’s page.'}'));
+            l10n.registerChangesUnsure(
+                name: name, why: why ?? l10n.registerTapAddAgain(name: name))));
       } else {
         // The form is gone, and the changes with it.
         messenger.showSnackBar(SnackBar(
-          content: Text('$name is added, but your last changes may not be '
-              'saved. Check them on $name’s page.'),
+          content: Text(l10n.registerChangesLost(name: name)),
         ));
       }
     } catch (e) {
@@ -392,8 +392,7 @@ class _RegisterDetailsScreenState extends ConsumerState<RegisterDetailsScreen> {
         messenger.showSnackBar(_aboveAddBar(
             context,
             refusalOf(e)?.message ??
-                'Couldn’t add $name. Check your connection, or try again in a '
-                    'few minutes. Your photos are still here.'));
+                l10n.registerFailed(name: name)));
       }
       if (mounted) setState(() => _frozen = null);
     }
@@ -429,13 +428,13 @@ class _RegisterDetailsScreenState extends ConsumerState<RegisterDetailsScreen> {
     unawaited(showCupertinoModalPopup<void>(
       context: context,
       builder: (context) => CupertinoActionSheet(
-        title: const Text('Ear notch'),
-        message: const Text(DetailsWords.earNotchInfo),
+        title: Text(l10n.dogEarNotch),
+        message: Text(DetailsWords.earNotchInfo),
         cancelButton: CupertinoActionSheetAction(
           key: const Key('ear-notch-ok'),
           isDefaultAction: true,
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('OK'),
+          child: Text(l10n.commonOk),
         ),
       ),
     ));
@@ -512,7 +511,7 @@ class _RegisterDetailsScreenState extends ConsumerState<RegisterDetailsScreen> {
             const SizedBox(height: 12),
             NotebookSegmented<DogKind>(
               values: const [DogKind.street, DogKind.pet],
-              labels: const ['Street dog', 'Pet'],
+              labels: [l10n.dogStreet, l10n.dogPet],
               selected: kind,
               segmentKeys: const [Key('kind-street'), Key('kind-pet')],
               onChanged: busy ? null : controller.setKind,
@@ -555,16 +554,16 @@ class _RegisterDetailsScreenState extends ConsumerState<RegisterDetailsScreen> {
             ),
             const SizedBox(height: 20),
             Heading(Text(
-              'ABOUT ${name.isEmpty ? 'THIS DOG' : name.toUpperCase()}',
+              name.isEmpty ? l10n.detailsAboutThisDog : l10n.detailsAbout(name: name.toUpperCase()),
               style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted),
             )),
             const SizedBox(height: 10),
             about(
-              'Sex',
+              l10n.dogSex,
               NotebookSegmented<String>(
-                question: 'Sex',
+                question: l10n.dogSex,
                 values: const ['male', 'female', 'unknown'],
-                labels: const ['Male', 'Female', '?'],
+                labels: [l10n.dogMale, l10n.dogFemale, '?'],
                 selected: w.sex,
                 segmentKeys: const [
                   Key('sex-male'),
@@ -575,11 +574,11 @@ class _RegisterDetailsScreenState extends ConsumerState<RegisterDetailsScreen> {
               ),
             ),
             about(
-              'Age',
+              l10n.dogAge,
               NotebookSegmented<String>(
-                question: 'Age',
+                question: l10n.dogAge,
                 values: const ['puppy', 'adult', 'senior', 'unknown'],
-                labels: const ['Puppy', 'Adult', 'Senior', '?'],
+                labels: [l10n.dogPuppy, l10n.dogAdult, l10n.dogSenior, '?'],
                 selected: w.ageBand,
                 segmentKeys: const [
                   Key('age-puppy'),
@@ -591,21 +590,21 @@ class _RegisterDetailsScreenState extends ConsumerState<RegisterDetailsScreen> {
               ),
             ),
             about(
-              'Ear notch',
+              l10n.dogEarNotch,
               info: SizedBox.square(
                 dimension: 44,
                 child: IconButton(
                   key: const Key('ear-notch-info'),
-                  tooltip: 'Ear notch',
+                  tooltip: l10n.dogEarNotch,
                   padding: EdgeInsets.zero,
                   icon: Icon(PhosphorIcons.info(), size: 18, color: t.inkMuted),
                   onPressed: _explainEarNotch,
                 ),
               ),
               NotebookSegmented<String>(
-                question: 'Ear notch',
+                question: l10n.dogEarNotch,
                 values: const ['yes', 'no', 'unsure'],
-                labels: const ['Yes', 'No', '?'],
+                labels: [l10n.commonYes, l10n.commonNo, '?'],
                 selected: w.earNotch,
                 segmentKeys: const [
                   Key('ear-yes'),
@@ -616,11 +615,11 @@ class _RegisterDetailsScreenState extends ConsumerState<RegisterDetailsScreen> {
               ),
             ),
             about(
-              'Collar',
+              l10n.dogCollar,
               NotebookSegmented<String>(
-                question: 'Collar',
+                question: l10n.dogCollar,
                 values: const ['yes', 'no', 'unsure'],
-                labels: const ['Yes', 'No', '?'],
+                labels: [l10n.commonYes, l10n.commonNo, '?'],
                 selected: w.collar,
                 segmentKeys: const [
                   Key('collar-yes'),
@@ -673,14 +672,6 @@ class _RegisterDetailsScreenState extends ConsumerState<RegisterDetailsScreen> {
     );
   }
 }
-
-/// A temperament tag's words (spec §3.4).
-String tagLabel(String tag) => switch (tag) {
-      'food-loving' => 'Food-loving',
-      'keeps-distance' => 'Keeps distance',
-      'avoid' => 'Avoid',
-      _ => '${tag[0].toUpperCase()}${tag.substring(1)}',
-    };
 
 /// A multi-select chip: highlighter when on, a press scales it 0.95 -> 1
 /// with a selection haptic.
@@ -750,9 +741,9 @@ class _TagChipState extends State<_TagChip> {
 
 /// The tag a photo Vision flags gets (no sentence).
 String? verdictTag(DogCheck? check) => switch (check?.verdict) {
-      DogVerdict.noDog => 'NO DOG?',
-      DogVerdict.tooSmall => 'TOO SMALL',
-      DogVerdict.tooBlurry => 'BLURRY',
+      DogVerdict.noDog => l10n.verdictNoDog,
+      DogVerdict.tooSmall => l10n.verdictTooSmall,
+      DogVerdict.tooBlurry => l10n.verdictBlurry,
       _ => null,
     };
 
@@ -790,23 +781,23 @@ class _PhotoStrip extends ConsumerWidget {
             CupertinoActionSheetAction(
               key: const Key('photo-make-key'),
               onPressed: () => Navigator.of(context).pop('key'),
-              child: const Text('Make key'),
+              child: Text(l10n.photoMakeKey),
             ),
           CupertinoActionSheetAction(
             key: const Key('photo-frame'),
             onPressed: () => Navigator.of(context).pop('frame'),
-            child: const Text('Frame'),
+            child: Text(l10n.photoFrame),
           ),
           CupertinoActionSheetAction(
             key: const Key('photo-remove'),
             isDestructiveAction: true,
             onPressed: () => Navigator.of(context).pop('remove'),
-            child: const Text('Remove'),
+            child: Text(l10n.commonRemove),
           ),
         ],
         cancelButton: CupertinoActionSheetAction(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
       ),
     );
@@ -846,7 +837,7 @@ class _PhotoStrip extends ConsumerWidget {
                 frame: wizard.frameOf(i),
                 number: i + 1,
                 tag: identical(shots[i].bytes, inReview)
-                    ? 'IN REVIEW'
+                    ? l10n.photoInReviewTag
                     : verdictTag(wizard.checkOf(i)),
                 onLongPress:
                     enabled ? () => unawaited(_menu(context, ref, i)) : null,
@@ -888,11 +879,11 @@ class _StripPhoto extends StatelessWidget {
     return MergeSemantics(
       child: Semantics(
         image: true,
-        label: [isKey ? 'Key photo, Dog photo' : 'Dog photo $number', ?tag]
+        label: [isKey ? l10n.photoKeyDog : l10n.photoDogNumber(number: number), ?tag]
             .join(', '),
         // Holding a photo down is hard to find by ear: an action of its own.
         customSemanticsActions: {
-          const CustomSemanticsAction(label: 'Make key, frame or remove'):
+          CustomSemanticsAction(label: l10n.photoActions):
               ?onLongPress,
         },
         child: GestureDetector(
@@ -922,7 +913,7 @@ class _StripPhoto extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 1),
                           color: t.highlighter.withValues(alpha: 0.9),
-                          child: Text('KEY',
+                          child: Text(l10n.photoKeyTag,
                               semanticsLabel: '',
                               style: label?.copyWith(
                                   fontSize: 10, color: t.onHighlighter)),
@@ -933,17 +924,24 @@ class _StripPhoto extends StatelessWidget {
                 if (tag != null)
                   Positioned(
                     left: 4,
+                    right: 4,
                     bottom: 4,
-                    child: Container(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                      decoration: BoxDecoration(
-                        color: t.tomato,
-                        borderRadius: BorderRadius.circular(3),
+                    // With large text the tag is only as large as the photo
+                    // is wide.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.bottomLeft,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 1),
+                        decoration: BoxDecoration(
+                          color: t.tomato,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                        child: Text(tag!,
+                            semanticsLabel: '',
+                            style: label?.copyWith(fontSize: 9, color: t.paper)),
                       ),
-                      child: Text(tag!,
-                          semanticsLabel: '',
-                          style: label?.copyWith(fontSize: 9, color: t.paper)),
                     ),
                   ),
                 Positioned(right: 4, top: 4, child: _UploadMark(bytes: bytes)),
@@ -966,7 +964,7 @@ class _AddTile extends StatelessWidget {
     final t = context.snout;
     return Semantics(
       button: true,
-      label: 'Add photos',
+      label: l10n.photoAdd,
       child: InkWell(
         key: const Key('strip-add'),
         onTap: onTap,
@@ -1010,13 +1008,13 @@ class _UploadMark extends ConsumerWidget {
             child: CircularProgressIndicator(
                 strokeWidth: 1.5, color: t.inkMuted),
           ),
-          'Uploading',
+          l10n.uploadRunning,
         ),
       PhotoUploadStatus.done =>
-        (Icon(PhosphorIcons.check(), size: 12, color: t.greenInk), 'Uploaded'),
+        (Icon(PhosphorIcons.check(), size: 12, color: t.greenInk), l10n.uploadDone),
       PhotoUploadStatus.failed => (
           Icon(PhosphorIcons.wifiSlash(), size: 12, color: t.inkMuted),
-          'Will upload when you add the dog',
+          l10n.uploadLater,
         ),
     };
     return Semantics(
@@ -1100,7 +1098,7 @@ class _AddBarState extends State<_AddBar> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final t = context.snout;
     final theme = Theme.of(context);
-    final label = widget.name.isEmpty ? 'Add' : 'Add ${widget.name}';
+    final label = widget.name.isEmpty ? l10n.addButton : l10n.addButtonNamed(name: widget.name);
     return Container(
       color: t.paper,
       padding: EdgeInsets.fromLTRB(20, _AddBar._pad, 20,
@@ -1124,8 +1122,8 @@ class _AddBarState extends State<_AddBar> with SingleTickerProviderStateMixin {
                 border: Border.all(color: t.ink, width: 1.5),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              // The bar stays one line high.
-              child: MediaQuery.withClampedTextScaling(maxScaleFactor: 2, child: Row(
+              // The bar stays one line high; a taller script has its line sooner.
+              child: MediaQuery.withClampedTextScaling(maxScaleFactor: scriptType == null ? 2 : 1.7, child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (widget.busy)

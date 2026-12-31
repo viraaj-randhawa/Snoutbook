@@ -11,12 +11,14 @@ on:
     paths:
       - "ai-service/**"
       - "deploy/modal/**"
+      - "tools/fixtures/word_filter_cases.json"
       - ".github/workflows/ai-service.yml"
   push:
     branches: [main, "build/**"]
     paths:
       - "ai-service/**"
       - "deploy/modal/**"
+      - "tools/fixtures/word_filter_cases.json"
       - ".github/workflows/ai-service.yml"
 
 permissions:

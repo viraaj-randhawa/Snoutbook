@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/icons/phosphor_icons.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/heading.dart';
+import '../../../core/widgets/notebook/pencil.dart';
 import '../../../data/breeds/breed_knowledge.dart';
 import '../../../data/breeds/breed_labels.dart';
 import '../../../data/dogs/dog.dart';
@@ -30,7 +33,7 @@ class BreedKnowledgeBlock extends ConsumerWidget {
     final breed = dog.breed;
     if (breed == null) return const SizedBox.shrink();
 
-    final knowledge = ref.watch(breedKnowledgeProvider);
+    final knowledge = ref.watch(breedKnowledgeProvider(l10n.localeName));
     return knowledge.maybeWhen(
       // A failed asset load is silence, not an error card: the profile is still
       // worth reading, and there is nothing the reader could do about it.
@@ -94,7 +97,7 @@ class _BlockState extends State<_Block> {
     final name = widget.generic ? widget.labelName : entry.name;
     final heading = widget.confirmed
         ? name
-        : widget.guessText ?? 'Looks mostly $name';
+        : widget.guessText ?? l10n.breedLooksMostly(breed: name);
 
     // A ledger-style section: a 1 pt ink rule on top, no fill. The dog's own
     // facts above it are the only accent on the screen.
@@ -121,8 +124,7 @@ class _BlockState extends State<_Block> {
                     if (widget.generic) ...[
                       const SizedBox(height: 2),
                       Text(
-                        'No guide for this breed yet. These tips apply to any '
-                        'dog.',
+                        l10n.guideNone,
                         style: theme.textTheme.bodyMedium
                             ?.copyWith(color: t.inkMuted),
                       ),
@@ -130,8 +132,7 @@ class _BlockState extends State<_Block> {
                     if (!widget.confirmed) ...[
                       const SizedBox(height: 2),
                       Text(
-                        'Guessed from the photos. Breed estimates are rough, '
-                        'especially for Indies.',
+                        l10n.guideGuessed,
                         style: theme.textTheme.bodyMedium
                             ?.copyWith(color: t.inkMuted),
                       ),
@@ -145,7 +146,7 @@ class _BlockState extends State<_Block> {
             const SizedBox(height: 10),
             Text(
               entry.summary,
-              style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
+              style: theme.textTheme.bodyMedium?.lines(1.45),
             ),
           ],
 
@@ -155,7 +156,7 @@ class _BlockState extends State<_Block> {
             _List(
               icon: PhosphorIcons.checkCircle(),
               color: t.greenInk,
-              title: 'Do',
+              title: l10n.guideDo,
               items: entry.approach,
             ),
           ],
@@ -164,7 +165,7 @@ class _BlockState extends State<_Block> {
             _List(
               icon: PhosphorIcons.prohibit(),
               color: t.redPencil,
-              title: 'Don’t',
+              title: l10n.guideDont,
               items: entry.avoid,
             ),
           ],
@@ -175,7 +176,7 @@ class _BlockState extends State<_Block> {
               _List(
                 icon: PhosphorIcons.warning(),
                 color: t.redPencil,
-                title: 'Back away if you see',
+                title: l10n.guideBackAway,
                 items: entry.warningSigns,
               ),
             ],
@@ -184,33 +185,30 @@ class _BlockState extends State<_Block> {
               _List(
                 icon: PhosphorIcons.shieldCheck(),
                 color: t.ink,
-                title: 'Safety',
+                title: l10n.guideSafety,
                 items: entry.safetyNotes,
               ),
             ],
             if (entry.traits.isNotEmpty) ...[
               const SizedBox(height: AppSpace.m),
-              Heading(Text('TRAITS', style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
+              Heading(Text(l10n.guideTraits, style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
               const SizedBox(height: 6),
               Wrap(
                 spacing: 8,
-                runSpacing: 4,
+                runSpacing: 8,
                 children: [
                   for (final trait in entry.traits.entries)
-                    Chip(
-                      label: Text('${trait.key}: ${trait.value}'),
-                      visualDensity: VisualDensity.compact,
-                    ),
+                    _Trait('${trait.key}: ${trait.value}'),
                 ],
               ),
             ],
             if (entry.indiaContext.isNotEmpty) ...[
               const SizedBox(height: AppSpace.m),
-              Heading(Text('IN INDIA', style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
+              Heading(Text(l10n.guideIndia, style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
               const SizedBox(height: 6),
               Text(
                 entry.indiaContext,
-                style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
+                style: theme.textTheme.bodyMedium?.lines(1.45),
               ),
             ],
             if (entry.funFacts.isNotEmpty) ...[
@@ -218,13 +216,13 @@ class _BlockState extends State<_Block> {
               _List(
                 icon: PhosphorIcons.sparkle(),
                 color: t.ink,
-                title: 'Did you know',
+                title: l10n.guideDidYouKnow,
                 items: entry.funFacts,
               ),
             ],
             if (entry.sources.isNotEmpty) ...[
               const SizedBox(height: AppSpace.m),
-              Heading(Text('SOURCES', style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
+              Heading(Text(l10n.guideSources, style: theme.textTheme.labelSmall?.copyWith(color: t.inkMuted))),
               const SizedBox(height: 6),
               // Shown, not just recorded: advice about behaving around an
               // animal that can hurt you should be checkable by whoever is
@@ -238,7 +236,7 @@ class _BlockState extends State<_Block> {
                   child: SelectableText(
                     '${source.title}\n${source.url}',
                     style: theme.textTheme.bodyMedium
-                        ?.copyWith(color: t.inkMuted, height: 1.35),
+                        ?.copyWith(color: t.inkMuted).lines(1.35),
                   ),
                 ),
             ],
@@ -255,11 +253,39 @@ class _BlockState extends State<_Block> {
                     : PhosphorIcons.caretDown(),
                 size: 18,
               ),
-              label: Text(_expanded ? 'Less' : 'Warning signs & safety'),
+              label: Text(_expanded ? l10n.guideLess : l10n.guideMore),
             ),
           ),
         ],
       )),
+      ),
+    );
+  }
+}
+
+/// One detail of the breed in the pencil box of a chip. Not a [Chip]: that
+/// keeps its label on one line and fades out what is left, and "Typical look:
+/// …" is wider than a small phone.
+class _Trait extends StatelessWidget {
+  const _Trait(this.words);
+
+  final String words;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.snout;
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        shape: PencilRRectBorder(
+          side: BorderSide(color: t.inkMuted, width: 1.2),
+          radius: 8,
+          seed: 'chip',
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Text(words,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: t.ink)),
       ),
     );
   }
@@ -288,8 +314,10 @@ class _List extends StatelessWidget {
           children: [
             Icon(icon, size: 18, color: color),
             const SizedBox(width: 8),
-            Heading(Text(title.toUpperCase(),
-                style: theme.textTheme.labelSmall?.copyWith(color: color))),
+            Expanded(
+              child: Heading(Text(title.toUpperCase(),
+                  style: theme.textTheme.labelSmall?.copyWith(color: color))),
+            ),
           ],
         ),
         const SizedBox(height: 6),
@@ -304,7 +332,7 @@ class _List extends StatelessWidget {
                 Expanded(
                   child: Text(
                     item,
-                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.4),
+                    style: theme.textTheme.bodyMedium?.lines(1.4),
                   ),
                 ),
               ],

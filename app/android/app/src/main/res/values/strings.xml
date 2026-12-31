@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the phone shows by itself. The app's own texts are in lib/l10n. -->
+<resources>
+    <string name="channel_nearby">Dogs near you</string>
+    <string name="channel_nearby_note">A dog added or seen near you</string>
+    <string name="channel_dogs">Your dogs</string>
+    <string name="channel_dogs_note">Someone spotted your dog</string>
+</resources>

@@ -13,6 +13,7 @@ import '../../../core/camera/snout_camera.dart'
 import '../../../core/icons/phosphor_icons.dart';
 import '../../../core/images/pick_failed.dart';
 import '../../../core/images/same_photo.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/motion/haptics.dart';
 import '../../../core/theme/notebook_type.dart';
 import '../../../core/theme/snout_tokens.dart';
@@ -24,19 +25,19 @@ import '../../../core/widgets/notebook/tape.dart';
 
 /// Copy for the first page of Add dog (M2).
 abstract final class AddDogPhotosWords {
-  static const title = 'Add dog';
-  static const cancel = 'Cancel';
-  static const heading = 'Add 2 photos';
-  static const subtitle =
-      'Different angles help people tell this dog apart. Add up to 5.';
-  static const takePhoto = 'Take photo';
-  static const library = 'Library';
-  static const photosLabel = 'PHOTOS';
-  static const optional = 'Optional';
-  static const keyTag = 'KEY';
-  static const next = 'Next';
-  static const makeKey = 'Make key';
-  static const remove = 'Remove';
+  static String get title => l10n.addDogTitle;
+  static String get cancel => l10n.commonCancel;
+  static String get heading => l10n.addDogTwoPhotos;
+  static String get subtitle =>
+      l10n.addDogAngles;
+  static String get takePhoto => l10n.cameraTakePhoto;
+  static String get library => l10n.addDogLibrary;
+  static String get photosLabel => l10n.addDogPhotosLabel;
+  static String get optional => l10n.addDogOptional;
+  static String get keyTag => l10n.photoKeyTag;
+  static String get next => l10n.commonNext;
+  static String get makeKey => l10n.photoMakeKey;
+  static String get remove => l10n.commonRemove;
 }
 
 /// First page of Add dog (M2): hand-drawn notebook picker offering "Take photo"
@@ -144,18 +145,18 @@ class _AddDogPhotosPageState extends ConsumerState<AddDogPhotosPage> {
             CupertinoActionSheetAction(
               key: const Key('add-dog-photo-make-key'),
               onPressed: () => Navigator.of(context).pop('key'),
-              child: const Text(AddDogPhotosWords.makeKey),
+              child: Text(AddDogPhotosWords.makeKey),
             ),
           CupertinoActionSheetAction(
             key: const Key('add-dog-photo-remove'),
             isDestructiveAction: true,
             onPressed: () => Navigator.of(context).pop('remove'),
-            child: const Text(AddDogPhotosWords.remove),
+            child: Text(AddDogPhotosWords.remove),
           ),
         ],
         cancelButton: CupertinoActionSheetAction(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text(AddDogPhotosWords.cancel),
+          child: Text(AddDogPhotosWords.cancel),
         ),
       ),
     );
@@ -214,10 +215,13 @@ class _AddDogPhotosPageState extends ConsumerState<AddDogPhotosPage> {
             leading: TextButton(
               key: const Key('add-dog-cancel'),
               onPressed: _cancel,
-              child: const Text(AddDogPhotosWords.cancel),
+              child: Text(AddDogPhotosWords.cancel),
             ),
             centerTitle: true,
-            title: Text(AddDogPhotosWords.title, style: notebookNavTitle(t)),
+            title: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(AddDogPhotosWords.title,
+                    style: notebookNavTitle(t))),
           )),
           body: SafeArea(
             top: false,
@@ -302,7 +306,7 @@ class _AddDogPhotosPageState extends ConsumerState<AddDogPhotosPage> {
                             onPressed: _enough
                                 ? _next
                                 : () => showTooFewPhotos(context, _shots.length),
-                            child: const Text(AddDogPhotosWords.next),
+                            child: Text(AddDogPhotosWords.next),
                           ),
                         ),
                       ),
@@ -437,8 +441,8 @@ class _FilledSlot extends StatelessWidget {
     final tilt = (index.isEven ? -1.5 : 1.3) * math.pi / 180;
     return Semantics(
       button: true,
-      label: isKey ? 'Key photo' : 'Photo ${index + 1}',
-      hint: 'Shows the options',
+      label: isKey ? l10n.photoKey : l10n.photoNumber(number: index + 1),
+      hint: l10n.photoShowsOptions,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -474,7 +478,7 @@ class _FilledSlot extends StatelessWidget {
             Positioned(
               top: -8,
               child: isKey
-                  ? const ExcludeSemantics(
+                  ? ExcludeSemantics(
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Tape(

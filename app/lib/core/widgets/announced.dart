@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
+import '../l10n/l10n.dart';
+
 /// Words a screen reader says by itself, when they appear and when they
 /// change.
 class Announced extends StatelessWidget {
@@ -27,7 +29,7 @@ class InProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-        label: 'In progress',
+        label: l10n.commonInProgress,
         liveRegion: true,
         excludeSemantics: true,
         child: child,
@@ -66,7 +68,7 @@ class _LoadingState extends State<Loading> {
   @override
   Widget build(BuildContext context) => Semantics(
         container: true,
-        label: 'Loading',
+        label: l10n.commonLoading,
         liveRegion: _long,
         excludeSemantics: true,
         child: widget.child,

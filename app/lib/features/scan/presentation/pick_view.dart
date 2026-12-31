@@ -54,7 +54,7 @@ const kMeetTimeout = Duration(seconds: 10);
 /// without its meet, and a second tap on another dog would meet "already
 /// saved".
 const kPickSlow = Duration(seconds: 10);
-const _slowNote = 'Still saving. Check your connection.';
+String get _slowNote => l10n.pickStillSaving;
 
 /// "Not {name}?" takes a pick back on the server (`POST /v1/meets/undo`):
 /// true when it was taken back. Tests swap it.
@@ -86,7 +86,7 @@ class _PickViewState extends ConsumerState<_PickView> {
       setState(() {
         _limited = e.message;
         if (_answer == null && !_busy) {
-          _problem = 'This scan won’t count. ${e.message}';
+          _problem = l10n.pickWontCount(why: e.message);
         }
       });
     }).ignore();
@@ -233,7 +233,7 @@ class _PickViewState extends ConsumerState<_PickView> {
       _answer = _options.indexWhere((d) => d.id == dog.id);
       Haptics.success();
     } on Object {
-      _problem = 'Couldn’t save that. Try again.';
+      _problem = l10n.commonNotSaved;
       Haptics.error();
       if (mounted) await _checkStillThere(dog);
     } finally {
@@ -247,12 +247,12 @@ class _PickViewState extends ConsumerState<_PickView> {
   }
 
   String _alreadySaved(String? dogId) {
-    if (dogId == null) return 'This scan is already saved as a new dog.';
+    if (dogId == null) return l10n.pickSavedAsNew;
     final name =
         _options.where((d) => d.id == dogId).map((d) => d.name).firstOrNull;
     return name == null
-        ? 'This scan is already saved as another dog.'
-        : 'This scan is already saved as $name.';
+        ? l10n.pickSavedAsAnother
+        : l10n.pickSavedAs(name: name);
   }
 
   /// The pick is saved by now: a meet that fails costs only the points, and
@@ -297,7 +297,7 @@ class _PickViewState extends ConsumerState<_PickView> {
       final undone = await ref.read(undoPickProvider)(scanId);
       if (!mounted) return;
       if (!undone) {
-        _problem = 'This pick can’t be changed any more.';
+        _problem = l10n.pickTooLate;
         return;
       }
       Haptics.light();
@@ -311,7 +311,7 @@ class _PickViewState extends ConsumerState<_PickView> {
       _met = false;
       _meet = null;
     } on Object {
-      _problem = 'Couldn’t reach Snoutbook. Try again.';
+      _problem = l10n.commonNoReach;
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -338,7 +338,7 @@ class _PickViewState extends ConsumerState<_PickView> {
     }
     _round =
         _round.withOptions([for (final d in _options) if (d.id != dog.id) d]);
-    _problem = '${dog.name} is no longer on Snoutbook.';
+    _problem = l10n.pickDogGone(name: dog.name);
   }
 
   /// Best effort: a person with a new dog is never held up by the record.
@@ -387,17 +387,17 @@ class _PickViewState extends ConsumerState<_PickView> {
           context: context,
           builder: (context) => AlertDialog(
             scrollable: true,
-            title: const Text('Start a new dog?'),
-            content: const Text(
-                'You were already adding a dog. Starting this one clears it.'),
+            title: Text(l10n.pickNewTitle),
+            content: Text(
+                l10n.pickNewText),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
-                child: const Text('Keep it'),
+                child: Text(l10n.pickKeep),
               ),
               TextButton(
                 onPressed: () => Navigator.of(context).pop(true),
-                child: const Text('Start this one'),
+                child: Text(l10n.pickStartNew),
               ),
             ],
           ),
@@ -467,8 +467,8 @@ class _PickViewState extends ConsumerState<_PickView> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _Said(
-                'Which dog?',
-                child: Text('Which dog?', style: theme.textTheme.headlineLarge),
+                l10n.pickWhich,
+                child: Text(l10n.pickWhich, style: theme.textTheme.headlineLarge),
               ),
               // Before the dogs: "New dog" for one who has a page makes a
               // second one.
@@ -476,8 +476,7 @@ class _PickViewState extends ConsumerState<_PickView> {
                 Padding(
                   padding: const EdgeInsets.only(top: AppSpace.xs),
                   child: NotLoaded(
-                    'We couldn’t load all the dogs around here, so this one '
-                    'may be missing.',
+                    l10n.pickNotAllLoaded,
                     retryKey: const Key('pick-retry'),
                     // Off while a pick is on its way: the page it lands on
                     // must still be there.
@@ -510,7 +509,7 @@ class _PickViewState extends ConsumerState<_PickView> {
                 // Never held by a pick that hangs (H7). A pick already sent
                 // may still land: it was the person's answer.
                 onPressed: widget.onReset,
-                child: const Text('Scan again'),
+                child: Text(l10n.scanAgain),
               ),
             ],
           ),
@@ -551,7 +550,7 @@ class _PickViewState extends ConsumerState<_PickView> {
       child: dog == null
           ? _PickTile(
               dashed: true,
-              semanticLabel: 'New dog',
+              semanticLabel: l10n.cameraNewDog,
               onTap: _busy
                   ? null
                   : () {
@@ -609,8 +608,11 @@ class _PickViewState extends ConsumerState<_PickView> {
               if (kAiMatching && offer.topDogId != null) ...[
                 Text(
                   same
-                      ? 'Snoutbook thought so too'
-                      : 'Snoutbook guessed ${_round.topName ?? 'another dog'}',
+                      ? l10n.pickAgreed
+                      : switch (_round.topName) {
+                          final name? => l10n.pickGuessed(name: name),
+                          null => l10n.pickGuessedOther,
+                        },
                   style: theme.textTheme.titleMedium
                       ?.copyWith(color: same ? t.greenInk : t.ink),
                 ),
@@ -632,15 +634,14 @@ class _PickViewState extends ConsumerState<_PickView> {
                     key: const Key('pick-points'),
                     // The day's picks are used up: nothing was counted
                     // before, so "Already counted" was wrong (L7).
-                    label: _quotaUsed ? 'No more points today' : 'Already counted',
+                    label: _quotaUsed ? l10n.pickNoMorePoints : l10n.pointsCounted,
                     haptic: false,
                   ),
                 ),
               if (_notSaved) ...[
                 const SizedBox(height: AppSpace.xs),
                 _Problem(
-                  'We couldn’t keep this pick, so it doesn’t count. '
-                  '${_limited ?? 'Try scanning again in a few minutes.'}',
+                  l10n.pickNotKept(why: _limited ?? l10n.pickRetryLater),
                   style: muted,
                 ),
               ],
@@ -660,7 +661,7 @@ class _PickViewState extends ConsumerState<_PickView> {
                     Expanded(
                       child: _ActionTile(
                         icon: PhosphorIcons.dog(),
-                        label: 'Open page',
+                        label: l10n.scanOpenPage,
                         filled: true,
                         onTap: () => context.push('/dog/${dog.id}'),
                       ),
@@ -669,7 +670,7 @@ class _PickViewState extends ConsumerState<_PickView> {
                     Expanded(
                       child: _ActionTile(
                         icon: PhosphorIcons.pencilSimple(),
-                        label: 'Comment',
+                        label: l10n.scanComment,
                         onTap: () => showScanComments(context, dog),
                       ),
                     ),
@@ -677,7 +678,7 @@ class _PickViewState extends ConsumerState<_PickView> {
                     Expanded(
                       child: _ActionTile(
                         icon: PhosphorIcons.arrowClockwise(),
-                        label: 'Scan again',
+                        label: l10n.scanAgain,
                         onTap: widget.onReset,
                       ),
                     ),
@@ -690,7 +691,7 @@ class _PickViewState extends ConsumerState<_PickView> {
                   child: TextButton(
                     key: const Key('pick-undo'),
                     onPressed: _busy ? null : _undo,
-                    child: Text('Not ${dog.name}?'),
+                    child: Text(l10n.pickNotThisDog(name: dog.name)),
                   ),
                 ),
               ],
@@ -729,12 +730,12 @@ class _PickViewState extends ConsumerState<_PickView> {
                 liveRegion: true,
                 child: Text(
                   picked
-                      ? 'A dog we don’t know yet'
+                      ? l10n.pickUnknownTitle
                       : noPlace
-                          ? 'Where did you see this dog?'
+                          ? l10n.pickWhereTitle
                           : unsure
-                              ? 'No dogs we can show here'
-                              : 'No dogs on file here',
+                              ? l10n.pickNoneToShow
+                              : l10n.pickNoneOnFile,
                   style: theme.textTheme.headlineMedium,
                 ),
               ),
@@ -750,22 +751,18 @@ class _PickViewState extends ConsumerState<_PickView> {
               if (picked && kAiMatching) ...[
                 Text(
                   name == null
-                      ? 'Snoutbook had no guess either.'
-                      : 'Snoutbook’s closest was $name.',
+                      ? l10n.pickNoGuess
+                      : l10n.pickClosest(name: name),
                   style: theme.textTheme.titleMedium,
                 ),
                 const SizedBox(height: AppSpace.xs),
               ],
               Text(
                 noPlace
-                    ? 'We show the dogs that live where you saw this one. '
-                        'Turn on location, or put the spot on the map.'
+                    ? l10n.pickWhereText
                     : unsure
-                    ? 'Some dogs may be registered around here that we can’t '
-                        'show. Scan again, or register this dog if you’re '
-                        'sure they’re new.'
-                    : 'Register this dog so people nearby can name them '
-                        'next time. Your photo is already added.',
+                    ? l10n.pickNoneToShowText
+                    : l10n.pickRegisterText,
                 style:
                     theme.textTheme.bodyMedium?.copyWith(color: t.inkMuted),
               ),
@@ -774,7 +771,7 @@ class _PickViewState extends ConsumerState<_PickView> {
                 FilledButton.icon(
                   onPressed: _busy ? null : widget.onChoosePlace,
                   icon: Icon(PhosphorIcons.mapPin()),
-                  label: const Text('Put the spot on the map'),
+                  label: Text(l10n.pickPutOnMap),
                 ),
                 const SizedBox(height: AppSpace.s),
               ],
@@ -783,7 +780,7 @@ class _PickViewState extends ConsumerState<_PickView> {
                   : FilledButton.icon)(
                 onPressed: _busy ? null : _addDog,
                 icon: Icon(PhosphorIcons.heart()),
-                label: const Text('Register this dog'),
+                label: Text(l10n.scanRegister),
               ),
               const SizedBox(height: AppSpace.s),
               _scanAgainButton(widget.onReset),
@@ -798,9 +795,11 @@ class _PickViewState extends ConsumerState<_PickView> {
 /// "120 M", "1.2 KM", "12 KM": how far the dog's pin is. Pins are cells, so
 /// under a kilometre it is rounded to 10 m and never says 0.
 String distanceTag(double metres) {
-  if (metres < 1000) return '${math.max(10, (metres / 10).round() * 10)} M';
+  if (metres < 1000) {
+    return l10n.distanceMetres(metres: math.max(10, (metres / 10).round() * 10));
+  }
   final km = metres / 1000;
-  return km < 10 ? '${km.toStringAsFixed(1)} KM' : '${km.round()} KM';
+  return l10n.distanceKm(km: km < 10 ? km.toStringAsFixed(1) : '${km.round()}');
 }
 
 /// Why a pick didn't go through, said when it appears.
@@ -960,7 +959,7 @@ class _DogFace extends StatelessWidget {
               Text(
                 dog.name,
                 style: text.headlineSmall
-                    ?.copyWith(fontSize: 22, height: 26 / 22),
+                    ?.headAt(22, height: 26 / 22),
               ),
               if (metres != null)
                 Text(
@@ -998,12 +997,12 @@ class _NewDogFace extends StatelessWidget {
             ),
             const SizedBox(height: AppSpace.xs),
             Text(
-              'New dog',
+              l10n.cameraNewDog,
               textAlign: TextAlign.center,
               style: Theme.of(context)
                   .textTheme
                   .headlineSmall
-                  ?.copyWith(fontSize: 22, height: 26 / 22),
+                  ?.headAt(22, height: 26 / 22),
             ),
           ],
         ),

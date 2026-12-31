@@ -40,6 +40,8 @@
 | `http` | F-011's AI client — multipart `POST /v1/analyze`. Dart-team maintained, MIT; was already resolving transitively via the Firebase plugins, promoted to a direct dependency once the app started calling it itself (2026-07-23) |
 | `geolocator` | The coarse-location signal ([ADR-0008](../02-architecture/decisions/ADR-0008-soft-candidate-filtering.md), added 2026-07-26). MIT, Baseflow-maintained, the de-facto Flutter geolocation plugin. **Only ever called at `LocationAccuracy.low`** and the reading is reduced to a geohash-5 cell before anything is stored or sent — the plugin can return a precise fix, and the app deliberately declines to keep one (`core/location/geohash.dart`, Android manifest requests `ACCESS_COARSE_LOCATION` only). Every failure path (permission denied, services off, timeout) returns null and the feature simply sits out; nothing it does can block a registration or a scan |
 | `url_launcher` | Opens the privacy policy and terms (in-app browser) and the Grievance Officer's email from Settings and the age step (Apple 5.1.1(i), IT Rules 2021; added 2026-11-16). BSD-3-Clause, maintained by the Flutter team. Tests replace it through `linkOpenerProvider` (`core/legal/legal_links.dart`). The Android manifest declares `https` and `mailto` queries |
+| `flutter_localizations` + `intl` | The app's texts, dates and Flutter's own buttons in more than one language ([Localisation](localisation.md), added 2026-12-30). BSD-3-Clause, Flutter and Dart teams; `intl` at the version Flutter pins |
+| `analyzer` (dev) | Dart's own parser, for the test that finds texts written outside the `.arb` files. BSD-3-Clause, Dart team; already a transitive dep, never in the app |
 
 ### AI service
 

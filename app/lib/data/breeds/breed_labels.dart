@@ -18,55 +18,74 @@
 /// are first-class rather than a leftover "other".
 library;
 
+import 'dart:ui' show Locale;
+
+import '../../core/l10n/l10n.dart';
+import '../../l10n/gen/app_l10n.dart' show lookupAppL10n;
+
 /// Slug → the name a person reads. Order here is the order the picker shows,
 /// and it is not alphabetical on purpose: the two labels that describe most of
 /// the dogs this app is for come first ([Principle 4] — Indies are first-class).
-const Map<String, String> kBreedDisplayNames = {
-  'indie': 'Indie (Indian Pariah)',
-  'mixed': 'Mixed / unsure',
-  'labrador-retriever': 'Labrador Retriever',
-  'golden-retriever': 'Golden Retriever',
-  'retriever': 'Retriever (other)',
-  'german-shepherd': 'German Shepherd',
-  'pomeranian': 'Pomeranian / Indian Spitz',
-  'spitz': 'Spitz',
-  'siberian-husky': 'Siberian Husky',
-  'rottweiler': 'Rottweiler',
-  'doberman': 'Doberman',
-  'boxer': 'Boxer',
-  'great-dane': 'Great Dane',
-  'saint-bernard': 'Saint Bernard',
-  'mastiff': 'Mastiff',
-  'guardian-dog': 'Guardian dog',
-  'mountain-dog': 'Mountain dog',
-  'dalmatian': 'Dalmatian',
-  'beagle': 'Beagle',
-  'basset-hound': 'Basset Hound',
-  'afghan-hound': 'Afghan Hound',
-  'rhodesian-ridgeback': 'Rhodesian Ridgeback',
-  'sighthound': 'Sighthound',
-  'hound': 'Hound',
-  'pit-bull': 'Pit Bull type',
-  'terrier': 'Terrier',
-  'schnauzer': 'Schnauzer',
-  'yorkshire-terrier': 'Yorkshire Terrier',
-  'boston-terrier': 'Boston Terrier',
-  'cocker-spaniel': 'Cocker Spaniel',
-  'spaniel': 'Spaniel',
-  'pointer-setter': 'Pointer / Setter',
-  'collie': 'Collie',
-  'sheepdog': 'Sheepdog',
-  'corgi': 'Corgi',
-  'poodle': 'Poodle',
-  'pug': 'Pug',
-  'shih-tzu': 'Shih Tzu',
-  'pekingese': 'Pekingese',
-  'maltese': 'Maltese',
-  'papillon': 'Papillon',
-  'chihuahua': 'Chihuahua',
-  'french-bulldog': 'French Bulldog',
-  'toy-companion': 'Small companion breed',
-};
+Map<String, String> get kBreedDisplayNames => _breedNames(l10n);
+
+/// The names in the language of [l10n], which is not always the app's.
+Map<String, String> _breedNames(AppL10n l10n) => {
+      'indie': l10n.breedIndie,
+      'mixed': l10n.breedMixed,
+      'labrador-retriever': l10n.breedLabradorRetriever,
+      'golden-retriever': l10n.breedGoldenRetriever,
+      'retriever': l10n.breedRetriever,
+      'german-shepherd': l10n.breedGermanShepherd,
+      'pomeranian': l10n.breedPomeranian,
+      'spitz': l10n.breedSpitz,
+      'siberian-husky': l10n.breedSiberianHusky,
+      'rottweiler': l10n.breedRottweiler,
+      'doberman': l10n.breedDoberman,
+      'boxer': l10n.breedBoxer,
+      'great-dane': l10n.breedGreatDane,
+      'saint-bernard': l10n.breedSaintBernard,
+      'mastiff': l10n.breedMastiff,
+      'guardian-dog': l10n.breedGuardianDog,
+      'mountain-dog': l10n.breedMountainDog,
+      'dalmatian': l10n.breedDalmatian,
+      'beagle': l10n.breedBeagle,
+      'basset-hound': l10n.breedBassetHound,
+      'afghan-hound': l10n.breedAfghanHound,
+      'rhodesian-ridgeback': l10n.breedRhodesianRidgeback,
+      'sighthound': l10n.breedSighthound,
+      'hound': l10n.breedHound,
+      'pit-bull': l10n.breedPitBull,
+      'terrier': l10n.breedTerrier,
+      'schnauzer': l10n.breedSchnauzer,
+      'yorkshire-terrier': l10n.breedYorkshireTerrier,
+      'boston-terrier': l10n.breedBostonTerrier,
+      'cocker-spaniel': l10n.breedCockerSpaniel,
+      'spaniel': l10n.breedSpaniel,
+      'pointer-setter': l10n.breedPointerSetter,
+      'collie': l10n.breedCollie,
+      'sheepdog': l10n.breedSheepdog,
+      'corgi': l10n.breedCorgi,
+      'poodle': l10n.breedPoodle,
+      'pug': l10n.breedPug,
+      'shih-tzu': l10n.breedShihTzu,
+      'pekingese': l10n.breedPekingese,
+      'maltese': l10n.breedMaltese,
+      'papillon': l10n.breedPapillon,
+      'chihuahua': l10n.breedChihuahua,
+      'french-bulldog': l10n.breedFrenchBulldog,
+      'toy-companion': l10n.breedToyCompanion,
+    };
+
+/// The English names, which people also know and type in another language.
+final _englishNames = _breedNames(lookupAppL10n(const Locale('en')));
+
+/// Whether [typed], in the search field of the picker, finds the breed [label]:
+/// by its name in the app's language, or by its English one.
+bool breedMatches(String label, String typed) {
+  final needle = typed.trim().toLowerCase();
+  return [breedDisplayName(label), _englishNames[label] ?? '']
+      .any((name) => name.toLowerCase().contains(needle));
+}
 
 /// The fallback every unknown label resolves to — never an empty breed, never
 /// a raw slug shown to a person (breed-knowledge-base.md § fallback rule).
@@ -81,8 +100,8 @@ bool isKnownBreedLabel(String? label) =>
 /// a breed a dog can look mostly like.
 String breedGuessText(String? label) =>
     label == kMixedBreedLabel || !isKnownBreedLabel(label)
-        ? 'Looks mixed, or hard to tell'
-        : 'Looks mostly ${breedDisplayName(label)}';
+        ? l10n.breedUnsure
+        : l10n.breedLooksMostly(breed: breedDisplayName(label));
 
 /// The human-readable name for [label], falling back to the `mixed` entry.
 String breedDisplayName(String? label) =>

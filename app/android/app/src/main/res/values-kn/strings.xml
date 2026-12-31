@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_nearby">ನಿಮ್ಮ ಹತ್ತಿರದ ನಾಯಿಗಳು</string>
+    <string name="channel_nearby_note">ನಿಮ್ಮ ಹತ್ತಿರ ಒಂದು ನಾಯಿಯನ್ನು ಸೇರಿಸಿದ್ದಾರೆ ಅಥವಾ ನೋಡಿದ್ದಾರೆ</string>
+    <string name="channel_dogs">ನಿಮ್ಮ ನಾಯಿಗಳು</string>
+    <string name="channel_dogs_note">ಯಾರೋ ನಿಮ್ಮ ನಾಯಿಯನ್ನು ನೋಡಿದ್ದಾರೆ</string>
+</resources>

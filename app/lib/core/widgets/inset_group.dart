@@ -43,7 +43,7 @@ class InsetGroup extends StatelessWidget {
           if (header != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 22, 16, 6),
-              child: Heading(Text(header!.toUpperCase(),
+              child: Heading(Text(header!,
                   style: text.labelSmall?.copyWith(color: t.inkMuted))),
             )
           else

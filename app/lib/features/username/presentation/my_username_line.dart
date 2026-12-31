@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../application/usernames.dart';
 import 'username_sheet.dart';
@@ -33,7 +34,7 @@ class MyUsernameLine extends ConsumerWidget {
         ));
     return Semantics(
       button: true,
-      label: name == null ? 'Pick a username' : 'Your username, $name. Change',
+      label: name == null ? l10n.usernamePick : l10n.usernameYoursSpoken(username: name),
       onTap: change,
       excludeSemantics: true,
       child: InkWell(
@@ -42,7 +43,7 @@ class MyUsernameLine extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.only(top: 2),
           child: Text(
-            name == null ? 'Pick a username' : '@$name',
+            name == null ? l10n.usernamePick : '@$name',
             style: text.titleSmall?.copyWith(
               color: name == null ? t.highlighterInk : t.inkMuted,
               decoration: name == null ? TextDecoration.underline : null,

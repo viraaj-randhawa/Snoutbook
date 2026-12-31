@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/images/image_pipeline.dart';
 import '../../../core/images/pick_failed.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/inset_group.dart';
 import '../../../core/widgets/message_stays.dart';
 import '../../../core/widgets/spring_sheet.dart';
@@ -34,8 +35,8 @@ class AvatarRow extends ConsumerWidget {
     final has = ref.watch(hasAvatarProvider(user.uid));
     return InsetRow(
       key: const Key('settings-photo'),
-      label: 'Profile photo',
-      detail: busy ? 'Saving…' : (has ? 'Change' : 'Add'),
+      label: l10n.avatarRow,
+      detail: busy ? l10n.commonSaving : (has ? l10n.avatarChange : l10n.avatarAdd),
       leading: UserAvatar(
         uid: user.uid,
         size: 32,
@@ -66,14 +67,14 @@ Future<void> showAvatarActions(BuildContext context) async {
           );
       return CupertinoActionSheet(
         actions: [
-          if (google) item('google', 'Use Google photo'),
-          item('library', 'Choose photo'),
-          item('camera', 'Take photo'),
-          if (has) item('remove', 'Remove photo', destructive: true),
+          if (google) item('google', l10n.avatarGoogle),
+          item('library', l10n.avatarChoose),
+          item('camera', l10n.cameraTakePhoto),
+          if (has) item('remove', l10n.avatarRemove, destructive: true),
         ],
         cancelButton: CupertinoActionSheetAction(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(l10n.commonCancel),
         ),
       );
     },
@@ -135,7 +136,7 @@ void _tell(ScaffoldMessengerState? messenger, ProviderContainer container, Strin
     action: canRetry
         ? SnackBarAction(
             key: const Key('avatar-retry'),
-            label: 'Retry',
+            label: l10n.photoRetry,
             onPressed: () => unawaited(() async {
               final again = await container.read(avatarEditProvider.notifier).retry();
               if (again != null) _tell(messenger, container, again);
@@ -216,25 +217,25 @@ Future<String?> showAvatarPrompt(BuildContext context, {required bool google}) =
       builder: (context) => AlertDialog(
         scrollable: true,
         key: const Key('avatar-prompt'),
-        title: const Text('Add a profile photo?'),
-        content: const Text(
-            'It shows next to your name: on the dogs you register and on the board.'),
+        title: Text(l10n.avatarAskTitle),
+        content: Text(
+            l10n.avatarAskText),
         actions: [
           TextButton(
             key: const Key('avatar-prompt-later'),
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Not now'),
+            child: Text(l10n.commonNotNow),
           ),
           TextButton(
             key: const Key('avatar-prompt-choose'),
             onPressed: () => Navigator.of(context).pop('library'),
-            child: const Text('Choose photo'),
+            child: Text(l10n.avatarChoose),
           ),
           if (google)
             TextButton(
               key: const Key('avatar-prompt-google'),
               onPressed: () => Navigator.of(context).pop('google'),
-              child: const Text('Use Google photo'),
+              child: Text(l10n.avatarGoogle),
             ),
         ],
       ),
@@ -274,7 +275,7 @@ Future<void> showAvatarViewer(BuildContext context,
                     }
                   }));
                 },
-                child: const Text('Report photo'),
+                child: Text(l10n.dogReportPhoto),
               ),
           ],
         ),
