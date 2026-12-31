@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/icons/phosphor_icons.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/script_type.dart';
 import '../../../core/theme/snout_tokens.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../data/map/map_pin.dart';
@@ -423,11 +424,14 @@ class _MapScreenState extends ConsumerState<MapScreen>
         title: Text(l10n.mapTitle),
         actions: [
           // The same dogs as a list, nearest first.
-          TextButton.icon(
-            key: const Key('map-open-list'),
-            onPressed: () => context.go('/near'),
-            icon: const Icon(Icons.format_list_bulleted),
-            label: Text(l10n.mapList),
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: barScale,
+            child: TextButton.icon(
+              key: const Key('map-open-list'),
+              onPressed: () => context.go('/near'),
+              icon: const Icon(Icons.format_list_bulleted),
+              label: Text(l10n.mapList),
+            ),
           ),
         ],
       ),
