@@ -583,7 +583,7 @@ class _SnoutCameraState extends ConsumerState<SnoutCamera>
               child: Text(widget.cancelLabel ?? CameraWords.cancel),
             ),
           ),
-          title: Text(CameraWords.newDog),
+          title: FittedBox(fit: BoxFit.scaleDown, child: Text(CameraWords.newDog)),
           actions: [
             Padding(
               padding: const EdgeInsets.only(right: AppSpace.s),

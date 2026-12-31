@@ -57,6 +57,7 @@ class CheckHomeList extends ConsumerWidget {
                       style: theme.textTheme.bodyLarge
                           ?.copyWith(fontWeight: FontWeight.w600)),
                   Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       TextButton(
                         onPressed: () => CheckHomeSheet.show(context, dog),
