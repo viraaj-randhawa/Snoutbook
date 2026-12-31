@@ -108,7 +108,11 @@ jobs:
 
       - name: The Privacy Policy date is set (kPolicyDate)
         if: github.event_name == 'workflow_dispatch'
-        run: flutter test --dart-define=STORE_BUILD=true test/features/shell/policy_date_test.dart
+        # pub get first: it also writes lib/l10n/gen (the app's texts), which is
+        # not in git, and `flutter test` does not make it by itself here.
+        run: |
+          flutter pub get
+          flutter test --dart-define=STORE_BUILD=true test/features/shell/policy_date_test.dart
 
       - name: Build AAB + APK
         run: |
