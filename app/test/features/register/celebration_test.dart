@@ -113,7 +113,7 @@ void main() {
 
   testWidgets("a taller script's Done stays whole in the bar at the largest text", (tester) async {
     addTearDown(() => useL10n(lookupAppL10n(const Locale('en'))));
-    for (final code in ['en', 'hi', 'mr']) {
+    for (final code in AppL10n.supportedLocales.map((l) => l.languageCode)) {
       useL10n(lookupAppL10n(Locale(code)));
       await tester.pumpWidget(_app(_board, reduceMotion: true, textScale: 3.1, key: ValueKey(code)));
       await tester.pump(const Duration(seconds: 1));
