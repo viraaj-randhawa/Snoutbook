@@ -103,7 +103,8 @@ void main() {
               find.descendant(of: find.byKey(ValueKey(name)), matching: find.byType(RichText))))
             p.getMaxIntrinsicWidth(double.infinity),
         ];
-        expect(joined, lessThan(loose - 1), reason: '$code, $name: the letters stand apart');
+        // Without the rule the two are drawn alike. Telugu's are wider joined.
+        expect((joined - loose).abs(), greaterThan(1), reason: '$code, $name: the letters stand apart');
       }
     }
   });
