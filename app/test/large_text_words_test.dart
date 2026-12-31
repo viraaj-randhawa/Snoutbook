@@ -35,6 +35,30 @@ void main() {
     expectWhole(tester, 'Choose a breed');
   });
 
+  testWidgets('a long breed is whole beside its GUESS tag', (tester) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(500, 844);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_page(BreedField(
+        value: 'pomeranian', suggestedLabel: 'pomeranian', onChanged: (_) {})));
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const Key('breed-guess')), findsOneWidget);
+    expectWhole(tester, 'Pomeranian / Indian Spitz');
+  });
+
+  testWidgets('an error under a field is whole on a small phone',
+      (tester) async {
+    smallPhoneLargestText(tester);
+    tester.platformDispatcher.textScaleFactorTestValue = 1;
+    const error = 'That doesn’t look like an email address';
+    await tester.pumpWidget(_page(
+        const TextField(decoration: InputDecoration(errorText: error))));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expectWhole(tester, error);
+  });
+
   testWidgets('a settings row shows its value whole at the largest text (sb52)',
       (tester) async {
     largeText(tester);

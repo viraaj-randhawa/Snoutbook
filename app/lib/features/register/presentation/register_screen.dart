@@ -924,17 +924,24 @@ class _StripPhoto extends StatelessWidget {
                 if (tag != null)
                   Positioned(
                     left: 4,
+                    right: 4,
                     bottom: 4,
-                    child: Container(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                      decoration: BoxDecoration(
-                        color: t.tomato,
-                        borderRadius: BorderRadius.circular(3),
+                    // With large text the tag is only as large as the photo
+                    // is wide.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.bottomLeft,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 1),
+                        decoration: BoxDecoration(
+                          color: t.tomato,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                        child: Text(tag!,
+                            semanticsLabel: '',
+                            style: label?.copyWith(fontSize: 9, color: t.paper)),
                       ),
-                      child: Text(tag!,
-                          semanticsLabel: '',
-                          style: label?.copyWith(fontSize: 9, color: t.paper)),
                     ),
                   ),
                 Positioned(right: 4, top: 4, child: _UploadMark(bytes: bytes)),

@@ -201,15 +201,16 @@ void main() {
     expect(library.manages, 1);
   });
 
-  testWidgets('limited access: a long word for Manage stays on the screen', (tester) async {
+  testWidgets('limited access: Manage and the words beside it are whole', (tester) async {
     useL10n(_LongManage());
     addTearDown(() => useL10n(AppL10nEn()));
     smallPhoneLargestText(tester);
     await _pump(tester, FakeDogLibrary(access: LibraryAccess.limited, photos: [_photo('a')]));
     expect(tester.takeException(), isNull);
+    expectWhole(tester, AlbumWords.dogPhotos);
+    expectWhole(tester, AlbumWords.manage);
     final button = tester.getRect(find.widgetWithText(TextButton, AlbumWords.manage));
     expect(button.right, lessThanOrEqualTo(390));
-    expect(button.left, greaterThan(tester.getRect(find.text(AlbumWords.dogPhotos)).left));
   });
 
   testWidgets('no library (Android): live tile and Choose a photo', (tester) async {

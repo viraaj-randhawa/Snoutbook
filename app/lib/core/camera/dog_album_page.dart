@@ -241,7 +241,9 @@ class _DogAlbumPageState extends ConsumerState<DogAlbumPage> {
             child: Text(AlbumWords.cancel),
           ),
           centerTitle: true,
-          title: Text(AlbumWords.title, style: notebookNavTitle(t)),
+          title: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(AlbumWords.title, style: notebookNavTitle(t))),
           actions: [
             Semantics(
               hint: enough ? null : CameraWords.tooFew(_shots.length),
@@ -303,23 +305,20 @@ class _DogAlbumPageState extends ConsumerState<DogAlbumPage> {
           SliverPadding(
             padding: EdgeInsets.fromLTRB(16, limited ? 4 : 12, limited ? 8 : 16, limited ? 0 : 8),
             sliver: SliverToBoxAdapter(
-              child: LayoutBuilder(
-                builder: (context, box) => Row(
-                  children: [
-                    Expanded(child: Text(caption, style: mono.copyWith(color: t.inkMuted))),
-                    if (limited)
-                      // A long word goes on a second line, not off the screen.
-                      ConstrainedBox(
-                        constraints: BoxConstraints(maxWidth: box.maxWidth * 2 / 3),
-                        child: TextButton(
-                          onPressed: () async {
-                            if (await _library.manage()) await _refresh();
-                          },
-                          child: Text(AlbumWords.manage),
-                        ),
-                      ),
-                  ],
-                ),
+              // Manage goes under the words when it doesn't fit beside them.
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(caption, style: mono.copyWith(color: t.inkMuted)),
+                  if (limited)
+                    TextButton(
+                      onPressed: () async {
+                        if (await _library.manage()) await _refresh();
+                      },
+                      child: Text(AlbumWords.manage),
+                    ),
+                ],
               ),
             ),
           ),
