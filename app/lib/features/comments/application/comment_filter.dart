@@ -69,6 +69,16 @@ const _words = <String>[
   'దెంగిన', 'దెంగడం', 'దెంగాలి',
   // Kannada
   'ಸೂಳೆ', 'ತುಲ್ಲು', 'ತುಣ್ಣೆ', 'ಗಾಂಡು', 'ಚಿನಾಲಿ', 'ಛಿನಾಲಿ',
+  // More spellings of the Hindi words
+  'lawda', 'lawde', 'haraami', 'haraamkhor', 'haraamzada', 'haraamzade',
+  'haraamzadi', 'haramiyo', 'haramiyon', 'haramkhoro', 'haramkhoron',
+  'haramkhoor', 'chutiyo', 'chutye', 'chutyo', 'chutyapa', 'chutyape', 'randwe',
+  'randiyo', 'randiyon', 'bhadwe', 'bhadwo', 'katue', 'bsdka', 'bsdke',
+  'bsdwale', 'bosdk', 'bosdike', 'bosdiwala', 'bosdiwale', 'bosdiwalo',
+  'betichod', 'madarjaat', 'madarchood', 'bhenchood', 'bhosrike', 'bhosrika',
+  'bhosriwala', 'bhosriwale', 'bhosda', 'bhosde', 'bhosdk', 'madharchod',
+  'maadharchod', 'madrchod', 'madherchod', 'maadherchod', 'maadarchod',
+  'motherchod', 'behnchod', 'bahnchod',
 ];
 
 /// Strings blocked anywhere inside a word. Only ones that never occur inside
@@ -93,6 +103,8 @@ const _fragments = <String>[
   'మాదర్చోద',
   // Kannada
   'ಸೂಳೆಮಗ', 'ಸೂಳೇಮಗ', 'ಸೂಳೆಮುಂಡ', 'ಬೋಳಿಮಗ', 'ಮಾದರ್ಚೋದ',
+  // More spellings of the Hindi words
+  'मादर्चोद',
 ];
 
 /// Phrases, matched on whole words.
@@ -101,6 +113,9 @@ const _phrases = <String>[
   'madar chod', 'मादर चोद', 'बहन चोद',
   'lanja kodaka', 'lanja koduku', 'sule magane', 'boli magane', 'ಬೋಳಿ ಮಗ',
   'ಬೋಳಿ ಮಗನೆ', 'ಬೋಳಿ ಮಗನೇ',
+  // Single words, matched as written: without the double letter they are
+  // ordinary words or names.
+  'gaand', 'gandoo', 'gaandoo', 'chootiya', 'chootiye',
 ];
 
 /// Leetspeak and symbol stand-ins for letters.
@@ -157,7 +172,10 @@ bool commentIsBlocked(String text) {
     _tokenise(text, leet: false),
   ]) {
     final joined = ' ${words.join(' ')} ';
-    if (_phraseList.any(joined.contains)) return true;
+    final calm = ' ${words.map(_squeeze).join(' ')} ';
+    if (_phraseList.any((p) => joined.contains(p) || calm.contains(p))) {
+      return true;
+    }
     for (final w in words) {
       final squeezed = _squeeze(w);
       if (_wordSet.contains(w) || _wordSet.contains(squeezed)) return true;
