@@ -87,6 +87,7 @@ TextStyle _head(TextStyle latin, ScriptType? script) {
   final size = latin.fontSize! * script.headScale;
   return latin.copyWith(
     fontFamilyFallback: [script.head],
+    locale: script.headLocale,
     fontSize: size,
     height: script.headHeight(latin.height ?? 1.3),
     // None of the drawn faces has an italic, and a slanted copy looks broken.

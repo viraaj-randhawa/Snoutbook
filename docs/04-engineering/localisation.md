@@ -44,7 +44,7 @@ Latin letters, digits and signs keep the app's faces in every language. The othe
 
 `app/lib/core/theme/script_type.dart` holds their size, line height and word space, and `ScriptTheme` puts them into the theme. These scripts have no capitals, no mono face and no italic, and letter-spacing pulls their words apart. So take styles from the theme or `notebook_type.dart`, and write `letterSpacing: tracking(1.5)`, which is 0 for them.
 
-A new script is one line in `ScriptType`, its fonts in `pubspec.yaml` and its licences.
+A new script is one line in `ScriptType`, its fonts in `pubspec.yaml` and its licences. A font can have rules of its own for one language, and the text engine picks them by the page's language: Amita's rules for Marathi don't join letters, so its headings are set by the Hindi ones (`headLocale`). `script_joins_test.dart` checks with the real fonts that letters join in every language.
 
 ## The checks (`app/test/l10n/`)
 
