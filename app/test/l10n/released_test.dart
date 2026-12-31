@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,6 +48,26 @@ void main() {
     expect(wanted, isNotEmpty);
     for (final code in others) {
       expect(_all(names, _read('android/app/src/main/res/values-$code/strings.xml')), wanted, reason: code);
+    }
+  });
+
+  // Marathi and Hindi share their letters, so for these two it can't tell
+  // whose words are missing.
+  test('the comment filter has words in the letters of every released language', () {
+    const letters = {
+      'hi': r'\p{Script=Devanagari}',
+      'mr': r'\p{Script=Devanagari}',
+      'bn': r'\p{Script=Bengali}',
+      'te': r'\p{Script=Telugu}',
+      'kn': r'\p{Script=Kannada}',
+    };
+    // comment_filter_test.dart checks that the filter blocks each of these.
+    final cases = jsonDecode(_read('../tools/fixtures/word_filter_cases.json')) as Map<String, dynamic>;
+    final blocked = (cases['blocked'] as List).cast<String>();
+    expect(letters.keys.toSet(), containsAll(others), reason: 'a new language needs its words, then its letters here');
+    for (final code in others) {
+      final own = RegExp(letters[code]!, unicode: true);
+      expect(blocked.where(own.hasMatch).length, greaterThanOrEqualTo(5), reason: code);
     }
   });
 }
