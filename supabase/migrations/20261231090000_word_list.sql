@@ -110,7 +110,8 @@ language sql immutable set search_path = public, pg_temp as $$
     '(?<![a-z0-9_])(bhangi|chamar|lund)(?![a-z0-9_])|भंगी|चमार|ಸೂಳೆ +ಕೆರೆ', ' ', 'gi'))
 $$;
 
--- As in 20261230200000, with the list's new entries.
+-- As in 20261230200000, with the list's new entries, prepared once instead of for every part
+-- of the name: with the longer list that had become slow. Same answers.
 create or replace function public.username_problem(p text) returns text
 language plpgsql immutable set search_path = public as $$
 declare
@@ -118,6 +119,8 @@ declare
   leet text;
   plain text;
   t text;
+  sq text;
+  word_set text[];
   -- The comment filter's whole words (app/lib/features/comments/application/
   -- comment_filter.dart), less "randi" (a name) and "katwa" (a town) (Duet L13).
   words text[] := array[
@@ -161,17 +164,18 @@ begin
   -- Two readings, as the comment filter: digits as letters ("b1tch"), and digits as breaks.
   leet := translate(v, '013457', 'oieast');
   plain := regexp_replace(v, '[^a-z]+', '.', 'g');
+  -- Each word as written and with every double collapsed ("faggggot" -> "fagot").
+  select array_agg(x) into word_set
+    from unnest(words) w, lateral unnest(array[w, regexp_replace(w, '(.)\1+', '\1', 'g')]) x;
   foreach t in array regexp_split_to_array(leet, '[._]+') || regexp_split_to_array(plain, '\.') loop
-    -- as written or with stretched letters squeezed ("fuuuk"), against each word as
-    -- written and fully collapsed ("faggggot" -> "fagot"); "pakki" stays "pakki".
-    if exists (select 1 from unnest(words) w
-                where w = t or w = regexp_replace(t, '(.)\1{2,}', '\1', 'g')
-                   or regexp_replace(w, '(.)\1+', '\1', 'g') in (t, regexp_replace(t, '(.)\1{2,}', '\1', 'g')))
+    -- as written, or with stretched letters squeezed ("fuuuk"); "pakki" stays "pakki".
+    sq := regexp_replace(t, '(.)\1{2,}', '\1', 'g');
+    if t = any(word_set) or sq = any(word_set)
     then return 'reserved'; end if;
   end loop;
   foreach t in array array[replace(replace(leet, '.', ''), '_', ''), replace(plain, '.', '')] loop
-    if exists (select 1 from unnest(fragments) f
-                where position(f in t) > 0 or position(f in regexp_replace(t, '(.)\1{2,}', '\1', 'g')) > 0)
+    sq := regexp_replace(t, '(.)\1{2,}', '\1', 'g');
+    if exists (select 1 from unnest(fragments) f where position(f in t) > 0 or position(f in sq) > 0)
     then return 'reserved'; end if;
   end loop;
   return null;
