@@ -28,8 +28,27 @@ _WORDS = (
     "gandu", "gaandu", "randi", "randwa", "lund", "lauda", "lavda", "loda",
     "lodu", "harami", "haramzada", "haramzade", "haramkhor", "chamar",
     "bhangi", "katua", "chinki", "bsdk",
-    "गांडू", "गान्डू", "रंडी", "लंड", "लौड़ा", "लोडू", "हरामी", "हरामज़ादा",
-    "हरामखोर", "चमार", "भंगी", "कटुआ",
+    "गांडू", "गान्डू", "रंडी", "लंड", "लौड़ा", "लोडू", "हरामी",
+    "चमार", "भंगी", "कटुआ",
+    "banchod", "banchot", "bainchod", "bainchot", "bokachod", "khankir", "haramjada", "haramjadi",
+    "haramjade", "haramzadi", "aighalya", "aaighalya", "ayghalya", "aayghalya", "aizavadya",
+    "ayzavadya", "zavadya", "zhavadya", "yedzava", "yedzavya", "lavdya", "lavdyachya", "bhadvya",
+    "bhadvyano", "bhadkhau", "chutya", "chutyano", "sulemaga", "sulemagane", "bolimaga",
+    "bolimagane", "bolimagne", "lanjakodaka", "lanjakoduku", "lanjodaka", "erripuku", "erripooku",
+    "madarchot", "madarchut",
+    "गांडु", "गांडुओं", "गांड", "गांडीत", "रंडियां", "रंडियों", "रंडीबाज़", "लंडों", "लौड़े",
+    "लौड़ों", "हरामियों", "कटुए", "झवाड्या", "झवाड्यांनो", "झवाडा", "झवाझवी", "झवा", "झवतो",
+    "झवला", "झवली", "झवून", "झवायला", "लवडा", "लवडे", "लवड्या", "लवड्याच्या", "भड़वा", "भड़वे",
+    "भडव्या", "भडव्यांनो", "भाडखाऊ", "भाडखाव", "रांडेच्या", "रांडेचा", "रांडेच्यांनो", "छिनाल",
+    "छिनाळ", "चुत्या", "चुत्यांनो",
+    "মাগী", "মাগীর", "মাগীরা", "মাগীটা", "মাগীদের", "খানকি", "খানকির", "খানকী", "খানকীর",
+    "খানকিমাগী", "ভোদা", "ভোদার", "ভোদায়", "গুদ", "গুদে", "গুদের", "গান্ডু", "গাণ্ডু", "গাঁড়",
+    "গাঁড়ে", "গাঁড়ের", "লেওড়া", "ল্যাওড়া", "ছিনাল", "মালাউন", "মালাউনের", "হারামি", "হারামির",
+    "হারামিরা", "হারামী", "হারামীর", "হারামখোর", "বেজন্মা", "চুদি", "চুদির", "চুদা", "চুদে",
+    "চুদতে", "চুদবো", "চোদা", "চোদার", "চোদন",
+    "లంజ", "లంజా", "లంజలు", "పూకు", "పూకులో", "మొడ్డ", "మొడ్డని", "గుద్ద", "గుద్దలో", "కొజ్జా",
+    "దెంగు", "దెంగెయ్", "దెంగేయ్", "దెంగి", "దెంగే", "దెంగిన", "దెంగడం", "దెంగాలి",
+    "ಸೂಳೆ", "ತುಲ್ಲು", "ತುಣ್ಣೆ", "ಗಾಂಡು", "ಚಿನಾಲಿ", "ಛಿನಾಲಿ",
 )
 
 _FRAGMENTS = (
@@ -37,12 +56,21 @@ _FRAGMENTS = (
     "madarchod", "maderchod", "behenchod", "bhenchod", "benchod",
     "behanchod", "bahenchod", "bahanchod",
     "bhosdi", "bhosad", "chutiya", "chutiye", "chutia",
-    "मादरचोद", "बहनचोद", "भेनचोद", "भोसड़", "भोसडी", "चूतिया", "चुतिया",
+    "मादरचोद", "बहनचोद", "भेनचोद", "भोसड़", "भोसडी",
+    "bokachoda", "chutmarani", "chudmarani", "bhikarchot",
+    "हरामज़ाद", "हरामखोर", "भैनचोद", "बहिनचोद", "चूतिय", "चूतिए", "चुतिय", "चुतिए", "आईघाल्य",
+    "आयघाल्य", "आईझव", "आयझव", "येडझव", "चुतमार", "भिकारचोट",
+    "বোকাচোদ", "চুদাচুদ", "চোদাচুদ", "চুদমার", "চুতমার", "বানচোদ", "বানচোত", "বাঞ্চোদ", "বাঞ্চোত",
+    "বাইনচোদ", "বাইনচোত", "মাদারচোদ", "মাদারচোত", "হারামজাদ",
+    "లంజకొడ", "లంజాకొడ", "లంజోడ", "లంజముండ", "ఎర్రిపూక", "దెంగుతా", "దెంగించ", "మాదర్చోద",
+    "ಸೂಳೆಮಗ", "ಸೂಳೇಮಗ", "ಸೂಳೆಮುಂಡ", "ಬೋಳಿಮಗ", "ಮಾದರ್ಚೋದ",
 )
 
 _PHRASES = (
     "kill yourself", "kill urself", "hope you die",
     "madar chod", "मादर चोद", "बहन चोद",
+    "lanja kodaka", "lanja koduku", "sule magane", "boli magane", "ಬೋಳಿ ಮಗ", "ಬೋಳಿ ಮಗನೆ",
+    "ಬೋಳಿ ಮಗನೇ",
 )
 # fmt: on
 
@@ -68,6 +96,17 @@ _NUKTA = str.maketrans(
     "\u0915\u0916\u0917\u091c\u0921\u0922\u092b\u092f\u09a1\u09a2\u09af",
     "\u093c\u09bc",
 )
+# Vowel signs typed in two parts (Bengali, Telugu, Kannada) and the one sign they are. In
+# this order: the last is made from the fourth.
+_VOWELS = {
+    "\u09c7\u09be": "\u09cb",
+    "\u09c7\u09d7": "\u09cc",
+    "\u0c46\u0c56": "\u0c48",
+    "\u0cc6\u0cc2": "\u0cca",
+    "\u0cbf\u0cd5": "\u0cc0",
+    "\u0cc6\u0cd5": "\u0cc7",
+    "\u0cca\u0cd5": "\u0ccb",
+}
 # One nasal sound, three spellings: half n or half retroflex n before "da", and
 # chandrabindu after a vowel sign, are read as anusvara.
 _HALF_NASAL = re.compile("[\u0923\u0928]\u094d(?=\u0921)")
@@ -83,6 +122,8 @@ _RUN = re.compile(r"(.)\1{2,}")
 
 def _tokenise(text: str, *, leet: bool) -> list[str]:
     s = _SILENT.sub("", text.lower())
+    for parts, sign in _VOWELS.items():
+        s = s.replace(parts, sign)
     if leet:
         s = "".join(_LEET.get(c, c) for c in s)
     s = _HALF_NASAL.sub("\u0902", s.translate(_NUKTA))

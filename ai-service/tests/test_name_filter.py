@@ -31,16 +31,17 @@ def test_the_lists_match_the_apps(dart: str, python: str) -> None:
     assert getattr(name_filter, python) == _dart_list(dart)
 
 
-# The newest migration that writes name_blocked is the one the database runs.
-SQL = [
-    f
-    for f in sorted((REPO / "supabase/migrations").glob("*.sql"))
-    if "function public.name_blocked(" in f.read_text(encoding="utf-8")
-][-1]
+def _sql(function: str) -> str:
+    """The function as the database runs it: from the newest migration that writes it."""
+    start = f"create or replace function public.{function}("
+    texts = [
+        f.read_text(encoding="utf-8") for f in sorted((REPO / "supabase/migrations").glob("*.sql"))
+    ]
+    return [t for t in texts if start in t][-1].split(start)[1]
 
 
 def _sql_list(name: str, function: str = "name_blocked") -> tuple[str, ...]:
-    text = SQL.read_text(encoding="utf-8").split(f"function public.{function}(")[1]
+    text = _sql(function)
     body = re.search(rf"{name} text\[\] := array\[(.*?)\];", text, re.S)
     assert body, name
     return tuple(re.findall(r"'([^']*)'", body.group(1)))
@@ -61,12 +62,12 @@ def test_the_username_check_has_the_same_latin_entries() -> None:
     # A username holds a phrase only run together.
     fragments = [f for f in name_filter._FRAGMENTS if f.isascii()]
     phrases = [p.replace(" ", "") for p in name_filter._PHRASES if p.isascii()]
-    fragments += [p for p in phrases if p not in fragments]
+    fragments += [p for p in phrases if p not in fragments + words]
     assert _sql_list("fragments", "username_problem") == tuple(fragments)
 
 
 def test_the_display_name_filter_has_the_same_leet_map() -> None:
-    body = re.search(r"translate\(s, '([^']*)', '([^']*)'\)", SQL.read_text())
+    body = re.search(r"translate\(s, '([^']*)', '([^']*)'\)", _sql("_name_tokens"))
     assert body
     assert dict(zip(body.group(1), body.group(2), strict=True)) == name_filter._LEET
 
