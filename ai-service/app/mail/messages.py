@@ -147,14 +147,14 @@ PRIVACY = "privacy@snoutbook.in"
 def waitlist(to: str) -> Email:
     return Email(
         subject="You're on the Snoutbook Android beta list",
-        preheader="When the test opens, we'll email this address a link to join it on Google Play.",
+        preheader="We'll email this address a link to join the test on Google Play.",
         label="Android beta",
         title="You're on the list.",
         blocks=(
             Para(
-                "Thanks for signing up to test Snoutbook on Android. The test hasn't started "
-                "yet. When it does, we'll email you the link to join. We only email you "
-                "about the test."
+                "Thanks for signing up to test Snoutbook on Android. The Android test is open. "
+                "We'll email you your link as soon as we've added you, usually within a day. "
+                "We only email you about the test."
             ),
             Steps(
                 "What happens next",
